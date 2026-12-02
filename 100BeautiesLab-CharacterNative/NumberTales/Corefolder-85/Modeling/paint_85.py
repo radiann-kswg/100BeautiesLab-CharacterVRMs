@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parents[1]/'Corefolder-49/Modeling'))
@@ -13,6 +13,41 @@ def lit_swatch(color,factor=.77):
     a=np.array(color,dtype=float)/255
     lin=np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4)*factor
     return tuple(np.rint(255*np.where(lin<=.0031308,12.92*lin,1.055*lin**(1/2.4)-.055)).astype(int))
+
+
+def refine_iris_colors(face):
+    """Deepen the top of each cyan iris without altering eyelids or reflections."""
+    pixels = np.array(face.convert('RGBA'))
+    y, x = np.mgrid[:159, :148]
+    lateral = np.clip((abs((x - 74) / 74) - .52) / .48, 0, 1) ** 1.7
+    for x0, y0 in ((750, 865), (10, 500)):
+        island = pixels[y0:y0 + 159, x0:x0 + 148]
+        r, g, b, a = island.transpose(2, 0, 1).astype(float)
+        iris = (g > r + 25) & (b > r + 25) & (a > 200)
+        existing_light = np.clip(r / 117, 0, 1)
+        toward_lid = np.clip((82 - y) / 80, 0, 1)
+        upper = np.array([3, 132, 156]) - toward_lid[:, :, None] * np.array([0, 28, 27])
+        lower = np.array([118, 217, 225]) + np.clip((y - 75) / 85, 0, 1)[:, :, None] * np.array([8, 4, 3])
+        blended = upper + existing_light[:, :, None] * (lower - upper)
+        blended *= (1 - .12 * lateral[:, :, None])
+        island[iris, :3] = np.round(blended[iris]).astype(np.uint8)
+    return Image.fromarray(pixels, 'RGBA')
+
+
+def soften_cheek_transition(face):
+    """Feather the narrow face-to-fur transition next to the cheek locks."""
+    pixels = np.array(face.convert('RGBA'))
+    patch = face.crop((0, 0, 203, 274)).convert('RGB')
+    blurred = np.array(patch.filter(ImageFilter.GaussianBlur(3.0)), dtype=float)
+    y, x = np.mgrid[:274, :203]
+    seam = np.interp(y, [0, 40, 70, 90, 110, 130, 150, 170, 190, 210, 230, 250, 270],
+                     [114, 114, 111, 107, 102, 99, 101, 103, 105, 107, 110, 116, 135]) + 2
+    side = np.clip((12 - abs(x - seam)) / 7, 0, 1)
+    height = np.clip((y - 54) / 28, 0, 1) * np.clip((238 - y) / 28, 0, 1)
+    blend = .78 * (side * height)[:, :, None]
+    base = pixels[:274, :203, :3]
+    base[:] = np.round(base * (1 - blend) + blurred * blend).astype(np.uint8)
+    return Image.fromarray(pixels, 'RGBA')
 
 
 def paint():
@@ -88,7 +123,7 @@ def paint():
     # eye's mapping reverses U, so it needs its own island and opposite offset.
     draw.ellipse((844,902,869,926),fill=(255,255,248,255))
     draw.ellipse((54,537,79,561),fill=(255,255,248,255))
-    face.save(HERE/'85-face.png')
+    soften_cheek_transition(refine_iris_colors(face)).save(HERE/'85-face.png')
 
 
 if __name__=='__main__':

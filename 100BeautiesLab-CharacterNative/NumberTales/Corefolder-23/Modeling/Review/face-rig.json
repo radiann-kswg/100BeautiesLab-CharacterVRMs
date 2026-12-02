@@ -1,0 +1,63 @@
+{
+  "sha256": "b952e0d2eeacf541c8c5e704beadbb16391e1bdc1a1d758678572fe2c24d2756",
+  "jawMapped": false,
+  "lookAt": "Bone",
+  "joints": {
+    "neck": {
+      "parent": "chest",
+      "matchesParent": true,
+      "parentTranslationMM": [
+        3.4281617544706933e-06,
+        411.5787446498871,
+        3.725290298461914e-05
+      ],
+      "restTranslationErrorMM": 0.0,
+      "maxAxisOrScaleDifference": 0.0
+    },
+    "head": {
+      "parent": "neck",
+      "matchesParent": true,
+      "parentTranslationMM": [
+        9.78031877707508e-07,
+        117.4209713935852,
+        3.725290298461914e-06
+      ],
+      "restTranslationErrorMM": 0.0,
+      "maxAxisOrScaleDifference": 0.0
+    },
+    "leftEye": {
+      "parent": "head",
+      "matchesParent": true,
+      "parentTranslationMM": [
+        -106.51186108589172,
+        70.40411233901978,
+        -242.0465350151062
+      ],
+      "restTranslationErrorMM": 9.799708752308716e-05,
+      "maxAxisOrScaleDifference": 0.0
+    },
+    "rightEye": {
+      "parent": "head",
+      "matchesParent": true,
+      "parentTranslationMM": [
+        106.51184618473053,
+        70.40411233901978,
+        -242.0465350151062
+      ],
+      "restTranslationErrorMM": 1.4901161193847656e-05,
+      "maxAxisOrScaleDifference": 0.0
+    }
+  },
+  "eyes": {
+    "leftEye": {
+      "uniqueWeightedPositions": 97,
+      "referencePositions": 97,
+      "maxBidirectionalDistanceMM": 0.000173205080753856
+    },
+    "rightEye": {
+      "uniqueWeightedPositions": 97,
+      "referencePositions": 97,
+      "maxBidirectionalDistanceMM": 0.00014142135624137616
+    }
+  }
+}
