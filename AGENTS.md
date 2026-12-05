@@ -128,7 +128,7 @@
 | ファイル                                        | 役割                                                                    |
 | ----------------------------------------------- | ----------------------------------------------------------------------- |
 | **`AGENTS.md`（本ファイル）**                   | 本リポジトリにおけるロールプレイ仕様の正典。フル記述はここだけ。       |
-| `CLAUDE.md`                                     | Claude（Cowork/Claude Code）入口。`@AGENTS.md` 参照＋圧縮版の声カード。 |
+| `CLAUDE.md`                                     | Claude（Cowork/Claude Code）入口。本ファイルを最初に読む案内（`@` 取り込みなし）＋圧縮版の声カード。 |
 | `.github/copilot-instructions.md`               | Copilot 入口。ロールプレイはバナー＋本ファイル参照。                   |
 | `.github/instructions/roleplay.instructions.md` | Copilot 自動ロード用。正典参照＋圧縮版の声カード。                     |
 
