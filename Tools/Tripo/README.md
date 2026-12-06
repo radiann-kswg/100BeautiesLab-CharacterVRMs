@@ -47,6 +47,22 @@ $art = 'D:/VisualStudio Code Userfile/100BeautiesLab_CreationsDB/data/Works_Numb
 & $studioPython Tools/Tripo/tripo.py -c 85 studio reference "$art/corefolder/85/emstk_corefolderNTS-85-1.png" "$trial/reference-93-front.png" "$art/attr/tailsUnit/attr_tailsUnitNTS-85.png" --prompt-file "$trial/prompt.txt" --max-credits 30
 ```
 
+## Tripo Studio MCP で作る（2026-12-03〜）
+
+Claude のコネクタ「Tripo Studio」など、個人の Studio アカウントにつないだ MCP があれば、Studio の画面を開かずに送信と取得ができるよ。料金の承認、設定の既定値、記録の書き方は `AGENTS.md` §12.8 にまとめてある。流れはこう。
+
+1. 対象・設定・Studio の実残高・見込み消費を示して、送信の承認をもらう。MCP では残高が見えないので、Studio の画面か User に確かめてね。
+2. 利用条件（`AGENTS.md` §12.4・§13.1）を満たす画像について `tripo_create_image_upload_grant` で許可をもらい、返った URL へ必須ヘッダーをすべて付けて PUT する。URL とキーは記録に残さない。
+3. 承認済みの設定と固定の `idempotency_key` で `tripo_image_to_model`（多視点は `tripo_multiview_to_model`）を送る。ラフの既定は `family: "hd"`、`model_version: "v3.5-20261108"`、`texture: false`。
+4. `tripo_get_model_task` で完了を待ち、`tripo_get_model_asset` で形式（`.glb` か）を確かめる。ダウンロードの承認をもらってから、`model_url` の GLB を `.cache/tripo-mcp/` へ取る。
+5. 一時ファイルの作成・配置・削除ができる環境（Windows など）で、次のコマンドで検査して保存する。保存だけなら Playwright は要らないので、Python 3.10 以上ならどれでも動くよ。
+
+```powershell
+python Tools/Tripo/tripo.py -c 85 studio save <model_id> .cache/tripo-mcp/<model_id>.glb --date 2026-12-03
+```
+
+保存先は Studio の画面から作ったラフと同じ `TripoGenerated/studio/<日付>/Corefolder-<番号>-<model_id>.glb`。GLB が `EXT_meshopt_compression` などの必須拡張を使っていると、保存のときに「必須拡張」として表示するよ。
+
 ## API 経路のセットアップ（Windows / PowerShell）
 
 ```powershell

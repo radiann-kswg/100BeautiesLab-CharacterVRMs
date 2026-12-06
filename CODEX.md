@@ -43,6 +43,7 @@ Codex は `AGENTS.md` を自動で読み込むので、「AGENTS.md → 本フ�
 ### Tripo
 
 - 検証用モデル（ラフ）の作成は AGENTS.md §12 に従う。Studio 優先（§12.0）で、生成前に残高・見込み消費・設定を示して User の承認を得る。`.env`（API キー）は読まない・出力しない・コミットしない。
+- 検証用モデルの作成と Tripo Studio MCP の利用は AGENTS.md §12.0・§12.8 を参照する。
 
 ---
 
