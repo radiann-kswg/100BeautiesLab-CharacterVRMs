@@ -174,22 +174,20 @@
 
 > 本リポジトリでは、**VRM 制作の検証用モデル（ラフ）の作成を Tripo で行う**（§13）。ラフで奥行きや配置を確かめ、造形・評価は GPT（Codex）が行う。
 
-### 12.0 作業経路の方針（2026-11-26 User 指定・本章で最優先）
+### 12.0 作業経路の方針（2026-12-03 Studio MCP 対応・本章で最優先）
 
-- Claude / Codex のセッションでは、ベースメッシュの生成・加工・ログイン状態の確認・残高確認を **Tripo Studio（https://studio.tripo3d.ai の Web UI）** で行う。
-- **API は原則使わない**（`Tools/Tripo/tripo.py` の `studio` 以外のサブコマンド・`tripo_cli.py`・npm の `tripo` CLI（`tripo-cli`）・`tripo mcp`・`TRIPO_API_KEY`）。例外は MCP サーバーや Bot など **API キーでの運用が必須の場合のみ**で、その場合も User の明示承認を得る。
-- Studio と API のクレジットは別会計（CLI の `balance` は API 残高で、Studio の残高ではない）。生成前に Studio 上の残クレジット・見込み消費・設定（モデルバージョン・品質など）を示し、User の承認を得る。§12.3 の要承認項目（5 件以上のバッチ・高品質設定・リグ・残高の 30% 超）は Studio でも同じ扱い。
-- ブラウザ操作ツールが使えるエージェント（Claude in Chrome など）は User のログイン済みブラウザで Studio を操作し、使えない場合は手順（使う入力画像・設定値・押すボタン）を提示して User に操作してもらう。
-- Studio の操作には、`Tools/Tripo/tripo.py studio ...`（専用 Chrome プロファイルで Studio を操作し、GLB を検査して保存する CLI。手順は `Tools/Tripo/README.md`）か、User のログイン済みブラウザ（Claude in Chrome など）を使う。操作は Claude・Codex のどちらが行ってもよく、どちらの場合も本節の承認ルールに従う（§13）。
-- 成果物のダウンロードは都度 User に確認し、`Corefolder-<N>/TripoGenerated/studio/<YYYY-MM-DD>/` に保存する。使った設定・seed は User 承認のうえ `TripoGenerated/notes.md` に追記する。
-- §12.1〜§12.3・§12.6・§12.7 の CLI 手順は、例外として API を使う場合の手順。§12.4（入力の扱い）・§12.5（成果物の扱い）・§8 は Studio でも有効。
-- 大元（Dropbox `tripo-3d-studio/AGENTS.md` §0）と同じ方針。
+- **Tripo Studio MCP を優先する。** Claude / Codex は、接続済みの個人 Studio アカウントで、検証用ラフの生成・加工、タスクの進捗・結果の確認に使う。利用可能なら `tripo-studio-mcp` スキルを読み、接続済みツールの説明と §12.8 に従う。素材は送信前に §12.4・§13.1 の利用条件を確認する。
+- MCP が未接続の場合や、ログイン・残高確認など MCP が対応しない操作には、User のログイン済み [Studio Web UI](https://studio.tripo3d.ai) または [Studio CLI](Tools/Tripo/README.md)（`Tools/Tripo/tripo.py studio ...`）を使う。どちらも操作できない場合は、必要な画面・入力・設定を User に伝える。
+- **生成前に承認を得る。** 作業するアカウントの実残高を Studio 画面で確認し、対象・モデルバージョン・品質などの設定と見込み消費を User に示す。MCP の料金資料は見積もりの参考に使う。§12.3 の要承認項目（5 件以上のバッチ・高品質設定・リグ・残高の 30% 超）も適用する。Studio と OpenAPI は別会計で、CLI の `balance` が示すのは OpenAPI 側の残高。
+- MCP で生成・加工を送信するときは、操作ごとに固定の `idempotency_key` を使い、返されたタスク ID を控える。結果まで依頼されていれば、対応するタスク取得ツールで完了を確認してから成果物 ID を使う。受付が不明ならツールのエラー指示に従い、`recover_task` の場合に元のキーで照会する。受付が確定するまでは Web UI や CLI からの再送も止める。
+- 成果物は都度 User の承認を得てダウンロードし、`Corefolder-<N>/TripoGenerated/studio/<YYYY-MM-DD>/` に追記保存する。MCP で取得するときは、まずモデル取得ツールで成果物の形式を確認し、希望形式と一致すればそのファイルを使う。変換が必要な場合は承認範囲を確認してエクスポートする。署名付き URL・アップロード許可情報はログや制作記録に残さず、設定・seed・タスク ID は User の承認を得て `TripoGenerated/notes.md` に追記する。
+- API キーを使う **Tripo OpenAPI は、Bot などで必須の場合に限り、User の明示承認を得て使う。** `Tools/Tripo/tripo.py` の API 用サブコマンド、`tripo_cli.py`、npm の `tripo` CLI（`tripo-cli`）とその `tripo mcp` はこの経路に含む。§12.1〜§12.3・§12.7 はその経路の手順。§12.4〜§12.6・§8 は Studio にも適用する。
 
 ### 12.1 構成と置き場
 
 | パス | 役割 |
 | --- | --- |
-| `Tools/Tripo/tripo.py` | **唯一の実行入口**。`-c <キャラ>` でキャラクターフォルダを指定して CLI を実行する |
+| `Tools/Tripo/tripo.py` | **ローカル CLI の実行入口**。`-c <キャラ>` でキャラクターフォルダを指定して CLI を実行する |
 | `Tools/Tripo/scripts/tripo_cli.py` | Tripo 3D Studio の CLI 複製（公式 SDK `tripo3d` のラッパー）。原本との差分はファイル冒頭に明記 |
 | `Tools/Tripo/config/tripo.yaml` | 既定バージョン・presets（draft / standard / hq / game / parts / print） |
 | `.env`（リポジトリ直下） | `TRIPO_API_KEY`。**git 管理外**。雛形は `.env.example` |
@@ -246,7 +244,36 @@ python Tools/Tripo/tripo.py -c 16 multiview2model --front Training/front.png --l
 
 - 生成はローカル PC 上（Claude Code / デスクトップ環境の Python）で行う前提。Cowork のサンドボックスから実行する場合は Egress 許可リストに `*.tripo3d.ai` と `s3.us-west-2.amazonaws.com` が必要で、未許可なら `doctor` が `host_not_allowed` を示す。
 - `import`（既存 3D モデル取り込み）はローカルファイルの STS アップロードが必要なため、Dropbox コネクタ経由では実行できない。
+- Cowork に承認済みの Studio MCP コネクタが表示される場合は §12.8 を使う。ファイル転送は共有・送信が許可された素材と、環境で利用可能な経路に限る。
 - ロールプレイ（§0・§7）は Tripo 作業中も維持する。コマンド・パス・`task.json` の内容はそのまま、説明文だけ一春の口調にする。
+
+### 12.8 Tripo Studio MCP で操作する場合（Codex / Claude 共通）
+
+> Tripo Studio MCP は、User の個人 Studio アカウントに接続して、画像のアップロード・生成・加工・取得を行う MCP コネクタ（ツール名は `tripo_*`。Claude ではコネクタ「Tripo Studio」）。Studio のクレジットを使い、API キーは使わない。
+
+- **使える範囲**: 接続した個人 Studio アカウントの ID だけ。API（OpenAPI）のタスク、公開ギャラリー、別のアカウントの ID は `not_found` になる。Studio の画面や `tripo.py studio` で作った ID が MCP で見つからないときは、MCP と画面で同じアカウントにログインしているかを User に確かめる。
+- **承認なしで使ってよいもの**: 一覧・取得（`tripo_list_*`・`tripo_get_*`）と、アップロード許可の発行（`tripo_create_image_upload_grant`）。どれも生成やクレジット消費をしない。
+- **承認が要るもの**: ツール説明に「This submits work」とあるもの（`tripo_image_to_model`・`tripo_multiview_to_model`・`tripo_generate_multiview_images`・`tripo_texture_model`・`tripo_rig_model`・`tripo_export_model` など）。MCP は残高を確かめられず、上限額も守らないので、送信前に Studio の残高（Claude in Chrome で Studio の画面を見るか、User に確かめる）・見込み消費（Studio の料金表による参考値）・設定を示して User の承認を得る。§12.3 の要承認項目（5 件以上のバッチ・高品質設定・リグ・残高の 30% 超）は MCP でも同じ。タスクの取り消し（`tripo_cancel_model_task`）とモデルの複製（`tripo_copy_model`）も User の承認を得てから行う。
+- **ラフの既定の設定**: これまでの Studio のラフ（H3.5・ウルトラメッシュ品質・テクスチャ・パーツ補完はオフ。約 190 万〜200 万面）にそろえ、`family: "hd"`・`model_version: "v3.5-20261108"`・`texture: false` から始める。`geometry_quality`・`face_limit`・`generate_parts` は指定しない（standard・上限 200 万面・パーツなし）。版名が変わっていたらツール説明で確かめて User に伝える。四角形メッシュ（Smart Mesh Nexus v2 の既定）は FBX で届き `studio save` で保存できないので、ラフには使わない。
+- **入力画像**: §12.4 と §13.1 の条件を守る（一次創作素材だけ。`100BeautiesLab_CreationsDB` の画像は AI 利用が許可されたものだけ）。
+  1. 画像の正確なバイト数で `tripo_create_image_upload_grant` を呼ぶ（PNG・JPEG・WebP、20 MiB まで）。
+  2. 返ってきた `upload_url` へ、`required_headers` をすべて付けて HTTP PUT する。Cowork では画像のある User の PC 側シェル（device_bash）から `curl -T` で送る（2026-12-03 に `tripo-data.s3.us-west-2.amazonaws.com` へ届くことを確認）。許可は 15 分で切れる。
+  3. 返ってきた `object_key` を生成ツールの `image_key`（多視点は `front`・`left`・`back`・`right`）に渡す。
+  - `upload_url`・`object_key`・ダウンロード URL は、ログ・ファイル・制作記録・会話に書き写さない。
+  - Studio で作った画像（`tripo_generate_multiview_images` の四面図など）をモデルにするときは、`tripo_get_image_asset` で取得して手順 1〜3 で上げ直す。`result_key`（`front` など）は画像の指定に使えない。
+- **送信と待機**: 依頼 1 件ごとに `idempotency_key` を 1 つ決める。形式は `cvrm-<番号>-<YYYYMMDD>-<操作>-<連番>`（例: `cvrm-85-20261203-i2m-01`）。同じキーで送り直しても最初のタスクが返るだけで、やり直しにはならない。設定を変えたら新しいキーにする。送信の結果が分からないときは自動で再送せず、同じキーで `tripo_get_model_task_by_idempotency_key`（画像は `tripo_get_image_task_by_idempotency_key`）を使って確かめる。`tripo_get_model_task` で `success` になってから `model_ids` を読む。同時に動かせる数に限りがあるので、まとめて並列に送らない。失敗したらエラーを読み、入力か設定を直してから再送の承認を得る（§12.3）。
+- **保存**: `tripo_get_model_asset` の `model_url`（期限付き）が、そのモデル本来の形式のファイルを返す（三角形メッシュは `.glb`）。`.glb` なら `tripo_export_model` は使わない（エクスポートは枠を使う）。ダウンロードは User に確認してから `.cache/tripo-mcp/` に置き、次のコマンドで検査して `TripoGenerated/studio/<日付>/Corefolder-<N>-<model_id>.glb` に保存する（Studio の画面で作ったラフと同じ置き場・同じ検査）。
+
+  ```powershell
+  python Tools/Tripo/tripo.py -c 85 studio save <model_id> .cache/tripo-mcp/<model_id>.glb --date 2026-12-03
+  ```
+
+  - `studio save` は保存先の一時ファイルを消して仕上げるので、ファイル削除が許可されていない Cowork の PC 側シェルでは実行せず、User の Windows で実行してもらう（保存だけなら Playwright は要らず、Python 3.10 以上で動く）。
+  - MCP の GLB は `EXT_meshopt_compression` を使うことがある。`studio save` が「必須拡張」を表示したら、GPT（Codex）への依頼書にそのことを書く（Blender の読み込みで展開が要ることがある）。
+- **記録**: User の承認のうえ、`TripoGenerated/notes.md` に日付・経路（Tripo Studio MCP）・`task_id`・`model_id`・`idempotency_key`・入力ファイル・設定・保存したファイルと SHA-256 を追記する。
+
+- **接続確認と引き継ぎ**: 新規セッションでは、各クライアントが認可した Studio MCP のツール一覧と少数のタスク／モデルの読み取りだけで疎通を確認する。[Tripo 公式の接続案内](https://studio.tripo3d.ai/mcp)。OAuth はクライアントごとに行い、認証情報はコピーしない。同じ Studio アカウントを使う場合は残高も共有される。
+- **同じ作業の二重送信を防ぐ**: 依頼を引き継ぐときは、承認範囲内で対象・操作・受付状態・既存タスク ID または同じ冪等キー・次の作業だけを必要な相手に渡す。別のエージェントの受付が未確定なら、先に読み取りで照会し、別キーや Web UI で送信し直さない。素材の送信可否は生成承認とは別に先に確かめる。
 
 ---
 
@@ -261,7 +288,7 @@ python Tools/Tripo/tripo.py -c 16 multiview2model --front Training/front.png --l
 | **モデルの評価** | **GPT（Codex）** | 公式絵・規範6体・前の版との比較、合否と改善点の所見、Unity の撮影や Play Mode の結果の読み取り（スキル `corefolder-visual-review`） |
 | **画像解析** | **GPT（Codex）** | 原画・レンダー・尾アトラス・三面図の観察（配色・輪郭・房数・顔パーツの位置など）、Tripo のラフを部位ごとに採るか決めるための所見 |
 | **メッシュ編集** | **GPT（Codex）** | Blender（Blender MCP・`--background` のスクリプト）でのスカルプト・リトポ・UV・ウェイト・シェイプキー・Spring Bone の設定・VRM の書き出し |
-| **検証用モデルの作成** | **Tripo**（操作は Claude・Codex のどちらでも可） | 公式絵・規範レンダーからのラフ生成（§12）。生成物は叩き台で、完成モデルとして扱わない |
+| **検証用モデルの作成** | **Tripo**（操作は Claude・Codex のどちらでも可） | 公式絵・規範レンダーからのラフ生成（§12。Studio MCP が使えるなら §12.8）。生成物は叩き台で、完成モデルとして扱わない |
 | 計画・進行管理・記録 | Claude（Codex のセッションでは Codex） | 作業計画、依頼書の作成、GPT の所見の整理、制作記録・README・`TripoGenerated/notes.md` の更新 |
 | Unity エディタ操作 | Claude・Codex のどちらでも可 | VRM の取り込み、比較シーンの撮影、Play Mode・Console の確認。結果の評価は GPT が行う |
 

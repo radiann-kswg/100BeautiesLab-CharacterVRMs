@@ -32,7 +32,7 @@ $starter = "$work/starters/Corefolder-$n/Corefolder-$n-Starter.vrm"
 | 公式立ち絵だけで特徴が読める | 立ち絵1枚から形状ラフを1件 | 正面の比率、耳先、首飾りの位置 |
 | 厚み・後ろ姿・装着位置が曖昧 | 同じ子の整合した複数方向の資料があれば多視点入力。足りない場合は公式絵＋規範VRMの撮影画像＋対象の尾資料から見本を作り、その子の前・左・背・右を展開 | 生成する見本で対象の特徴を確認し、側面の厚みと背面の房の重なりを比べる |
 
-実行入口は `Tools/Tripo/tripo.py`。先に `--list` で対象フォルダを確認し、新規番号なら `100BeautiesLab-CharacterNative/NumberTales/Corefolder-N/` を用意する。API経路は `doctor`・`balance`、初回は承認済みの `--preset draft`。Studio経路はログイン済みの専用Chromeで、残高・見積もり・対象画像を確認する。複数資料の `studio reference` ではプロンプト内で「画像1は対象の外見、画像2は規範の丸みと陰影、画像3は対象の尾」のように役割を指定する。CLIの実引数、見本確認、保存までの例はこちら。[Tripo CLIの実行例](../../../Tools/Tripo/README.md) ／ [ハッコに使った指示と規範画像](../Corefolder-85/Training/StudioReference-20261126/)
+先に `python Tools/Tripo/tripo.py --list` で対象フォルダを確認し、新規番号なら `100BeautiesLab-CharacterNative/NumberTales/Corefolder-N/` を用意する。ラフの生成は [AGENTS.md](../../../AGENTS.md) §12.0 に従って Studio MCP を優先する。Studio CLI の `studio reference` で複数資料を渡すときは、プロンプト内で「画像1は対象の外見、画像2は規範の丸みと陰影、画像3は対象の尾」のように役割を指定するよ。[Tripo CLIの実行例](../../../Tools/Tripo/README.md) ／ [ハッコに使った指示と規範画像](../Corefolder-85/Training/StudioReference-20261126/)
 
 **ラフの採否は部位ごとに決める。** ハッコでは多視点版で胸に載る石と後ろへ伸びる尾を側面から読めた。一方、背面中央の大きな房は公式の8本を隠した。ここで尾を再生成し続けず、公式尾図から8本を個別に組む。ラフは `TripoGenerated/` に追記保存し、ジョブID・入力・条件・採用した部位と未確定の箇所を制作メモに残すよ。[同じハッコでの単一画像版と多視点版の比較](production-review/hakko-studio-multiview.png)
 
