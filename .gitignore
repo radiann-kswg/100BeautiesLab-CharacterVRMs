@@ -106,6 +106,12 @@ InitTestScene*.unity*
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
 
+# Local training dependencies and checkpoints
+/.cache/
+/100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/runs/
+
+# Blender/Python training scripts
+/100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/__pycache__/
 # ---- 100BeautiesLab: Tripo AI (Tools/Tripo) ----
 # API キー等のローカル環境変数 (雛形 .env.example はコミットする)
 .env
@@ -116,10 +122,3 @@ InitTestScene*.unity*
 /Tools/Tripo/logs/
 /Tools/Tripo/.venv/
 __pycache__/
-
-# Local training dependencies and checkpoints
-/.cache/
-/100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/runs/
-
-# Blender/Python training scripts
-/100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/__pycache__/
