@@ -19,7 +19,7 @@ namespace UnauthedLogica.Editor
         Bounds bounds;
         string loaded;
         string Tag => "7274IS"+Codes[unit]+(form==1 ? "-Armored" : "");
-        static string PathFor(string tag) => "Assets/7274Automata/"+tag+"-cycle.prefab";
+        static string PathFor(string tag) => "Assets/100BeautiesLab-CharacterVRM/7274Automata/"+tag+"-cycle.prefab";
 
         [MenuItem("Tools/7274/Review")]
         public static void Open()
