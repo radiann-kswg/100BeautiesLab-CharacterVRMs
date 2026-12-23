@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7274 オートマトン | 変形検証</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f3;color:#173338;font:14px system-ui,"Yu Gothic UI",sans-serif}
+main{max-width:1460px;margin:auto;padding:0 4vw;display:grid;grid-template-rows:auto minmax(340px,1fr) auto;min-height:100svh}
+header,footer,.row,.cluster{display:flex;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between;gap:10px}
+header{padding:22px 0 16px;border-bottom:1px solid #b7cacc}
+small,.num,output,.mark{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.08em;color:#396368}
+h1{font-weight:600;font-size:clamp(16px,2vw,23px);margin:4px 0 0}
+button,select{border:1px solid #bfd0d1;border-radius:5px;min-height:38px;background:#f9fcfc;color:inherit;font:inherit;padding:7px 10px;cursor:pointer}
+button:hover,select:hover,button:focus-visible{background:#d4e8e8;border-color:#528f91}
+#run{background:#066564;color:white;min-width:85px;border-color:transparent}#run:hover{background:#064849}
+.cluster{gap:6px}#stage{position:relative;background:radial-gradient(ellipse at center,#fff9,transparent 75%);isolation:isolate}
+#stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#7f9d9e55 .75px,transparent .8px);background-size:22px 22px;mask-image:radial-gradient(ellipse,#0000 20%,#000 84%)}
+canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#stats,#status,.mark{position:absolute;pointer-events:none}#stats{top:18px;left:0;line-height:1.9;font-size:13px;color:#37565c}
+#stats strong{font:600 16px Consolas,monospace;color:#173338}#status{bottom:13px;left:0;color:#48666b;font-size:12px}
+.mark{top:20px;right:0;text-align:right;font-size:13px}
+footer{border-top:1px solid #b7cacc;padding:16px 0;gap:12px}footer>.row{width:100%}#seek{flex:1;min-width:100px;height:26px;cursor:ew-resize;accent-color:#007572}
+output{min-width:111px;font-size:15px;letter-spacing:.015em}#phase{color:#076263;font-size:14px}#fine{font-size:11px;color:#51696e}
+@media(max-width:690px){header{padding-top:10px}button,select{font-size:13px;min-height:36px;padding:6px 10px}#stats{top:8px;font-size:11px;line-height:1.4}#stats strong,.mark{font-size:12px}.mark{top:9px}small{font-size:10px}footer{padding-top:10px;gap:8px}#status{font-size:10px;bottom:6px}#phase{display:none}}
+#field{display:grid;grid-template-columns:minmax(0,1fr) 31%;min-width:0}
+#field.solo{display:block;position:relative}
+.solo #reference{display:none}
+.solo #stage{position:absolute;inset:0}
+#reference{margin:15px 0 15px 10px;position:relative;background:#fcf9f5}
+#art{position:absolute;width:100%;height:calc(100% - 34px);object-fit:contain}
+#reference figcaption{position:absolute;bottom:0;width:100%;padding:8px;background:#dee9ea;font-size:12px;text-align:center}
+button[aria-pressed=true]{background:#d1e8e9;border-color:#8ec4c4}
+@media(max-width:740px){
+  #field:not(.solo){grid-template-columns:1fr;grid-template-rows:minmax(370px,1fr) 265px}
+  #reference{margin:0 0 8px}
+  #compare{font-size:12px}
+  #model{max-width:47vw}
+}
+#detail{color:#31585e;line-height:1.4;font-size:13px}
+.dock #next,.dock #prev,.dock #model{display:none}
+.dock #stats{line-height:1.55}
+@media(max-width:690px){#detail{font-size:12px}#stats{pointer-events:none}}
+button{transition:transform .14s ease-out}
+button:active{transform:scale(.97)}
+button:focus-visible,select:focus-visible{outline:2px solid #066564;outline-offset:3px}
+#chooser{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#chooser small{padding-right:4px}
+#chooser button{min-height:31px;font-size:12px;padding:5px 10px}
+#chooser.dormant,#chooser[hidden],#drive[hidden]{display:none}
+#drive{color:#005f65;font-weight:600}
+#detail{max-width:100%;text-wrap:pretty;line-height:1.5}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+@media(hover:none){button:hover,select:hover{background:#f9fcfc;border-color:#bfd0d1}button[aria-pressed=true]{background:#d1e8e9;border-color:#8ec4c4}}
+@media(max-width:740px){#chooser button{min-height:40px}#chooser small{width:100%}.cluster{gap:5px}footer{padding-bottom:24px}}
+</style>
+<main><header>
+<div><small>UNAUTHED LOGICA　 /　 MECHANICAL STUDY　 10</small><h1>7274 オートマトン　変形検証</h1></div>
+<div class="cluster"><select id="form" aria-label="形態"><option value="standard">通常形態</option><option value="armed">武装形態</option><option value="dock">六腕合体</option></select><button id="compare" aria-pressed="true">機構図</button><select id="model" aria-label="機体"></select><button id="prev" aria-label="前の機体">‹</button><button id="next" aria-label="次の機体">›</button></div></header>
+<div id="field"><section id="stage"><canvas id="scene" aria-label="変形機構の立体表示"></canvas>
+<div id="stats"></div><div class="mark" id="id"></div>
+<div id="status" role="status">モデルを準備中…</div></section>
+<figure id="reference"><img id="art" alt="通常VRMから撮影した変形と四面図"><figcaption id="date"></figcaption></figure></div>
+<footer>
+<div class="row"><div id="detail"></div><button id="guards" aria-pressed="false">脚装甲</button><button id="plate" hidden aria-pressed="false">板腕と比較</button><button id="drive" aria-pressed="false">駆動を比較</button></div>
+<div id="chooser" hidden><small>武装時の足回り</small>
+<button data-drive="181">履帯　181</button><button data-drive="27">ホバー　27</button><button data-drive="20">左右リンク　20</button><button data-drive="30">九輪　30</button>
+<button data-drive="00">独立四脚　00</button><button data-drive="11">三脚　11</button></div><div class="row clock"><output id="frame">088 / 205</output><input id="seek" aria-label="表示フレーム" type="range" min="1" max="205" value="88" step="0.1"><span id="phase"></span></div>
+<div class="row"><div class="cluster clock">
+<button id="run">▶ 再生</button><button id="rev">逆再生</button>
+<button id="back" aria-label="1コマ戻る">−1</button><button id="step" aria-label="1コマ進む">＋1</button>
+<select id="speed" aria-label="再生速度"><option value="0.25">¼ 倍</option><option value="0.5">½ 倍</option><option value="1" selected>1 倍</option></select>
+</div><div class="cluster clock"><button data-f="1">コア</button><button data-f="42">途中</button><button data-f="88">通常</button></div>
+<div class="cluster"><button data-view="0">正面</button><button data-view="1">側面</button><button data-view="2">背面</button><button id="top" aria-pressed="false">上面刻印</button><button id="cut" aria-pressed="false">断面</button><button id="panels" aria-pressed="false">外板色分け</button><button data-view="3">斜め</button><button id="pads" aria-pressed="false">脚を下から</button></div></div>
+<div class="row" id="fine"><span id="fineText">剛体試作 10　／　24 fps　／　通常形態の展開途中に内部干渉あり</span><span>© 2026 RadianN_kswg　/　100BeautiesLab.　/　PenchantManufacture by RadianN_kswg · CC BY 4.0</span></div>
+</footer></main>
+<script>/*LICENSE*/</script>
+<script>const robots=/*ROBOTS*/;</script>
+<script>/*ENTRY*/</script></html>
