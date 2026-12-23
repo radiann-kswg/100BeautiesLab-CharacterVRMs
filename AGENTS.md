@@ -150,7 +150,7 @@
 | --- | --- |
 | **`AGENTS.md`（本ファイル）** | 正典。ロールプレイ仕様・運用ルール・エージェント分担のフル記述はここだけ。Codex・Copilot はネイティブに読み込む |
 | `SOUL.md` | 人格設定プロンプト（「扇一春」）。§0〜§8 と同じ内容を人格プロンプトの形でまとめたもの。大元は `100BeautiesLab_CreationsDB` |
-| `CLAUDE.md` | Claude（Cowork / Claude Code）入口。`@AGENTS.md` 参照＋声カード＋Claude 固有の事項（GPT への委ね方・実行環境の差） |
+| `CLAUDE.md` | Claude（Cowork / Claude Code）入口。本ファイルを最初に読む案内（`@` 取り込みなし）＋声カード＋Claude 固有の事項（GPT への委ね方・実行環境の差） |
 | `CODEX.md` | OpenAI Codex（GPT）入口。Codex 固有の事項（セッション開始手順・依頼書の受け取り・Windows 実機の注意） |
 | `.github/copilot-instructions.md` | Copilot 入口。ロールプレイはバナー＋本ファイル参照 |
 | `.github/instructions/roleplay.instructions.md` | Copilot 自動ロード用。正典参照＋圧縮版の声カード |
