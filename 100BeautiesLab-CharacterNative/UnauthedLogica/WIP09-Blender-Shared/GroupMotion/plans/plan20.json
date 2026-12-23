@@ -1,0 +1,881 @@
+{
+ "Guide001": {
+  "name": "LTI_V2_helmet A",
+  "size_mm": 352,
+  "region": "head",
+  "mode": "anchor",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide034": {
+  "name": "LTI_V2_L cap",
+  "size_mm": 218,
+  "region": "armL",
+  "mode": "anchor",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide003": {
+  "name": "Seat eye0",
+  "size_mm": 31,
+  "region": "head",
+  "mode": "ride",
+  "anchor": "Guide001",
+  "anchor_name": "LTI_V2_helmet A",
+  "window": [
+   42,
+   50
+  ]
+ },
+ "Guide041": {
+  "name": "Seat L pin00",
+  "size_mm": 32,
+  "region": "armL",
+  "mode": "fuse",
+  "anchor": "Guide040",
+  "anchor_name": "V2_L connector",
+  "window": null
+ },
+ "Guide042": {
+  "name": "Seat L pin01",
+  "size_mm": 32,
+  "region": "armL",
+  "mode": "fuse",
+  "anchor": "Guide040",
+  "anchor_name": "V2_L connector",
+  "window": null
+ },
+ "Guide043": {
+  "name": "Seat L pin02",
+  "size_mm": 32,
+  "region": "armL",
+  "mode": "fuse",
+  "anchor": "Guide040",
+  "anchor_name": "V2_L connector",
+  "window": null
+ },
+ "Guide044": {
+  "name": "Seat L pin04",
+  "size_mm": 32,
+  "region": "armL",
+  "mode": "fuse",
+  "anchor": "Guide040",
+  "anchor_name": "V2_L connector",
+  "window": null
+ },
+ "Guide045": {
+  "name": "Seat L pin05",
+  "size_mm": 32,
+  "region": "armL",
+  "mode": "fuse",
+  "anchor": "Guide040",
+  "anchor_name": "V2_L connector",
+  "window": null
+ },
+ "Guide046": {
+  "name": "Seat L pin06",
+  "size_mm": 32,
+  "region": "armL",
+  "mode": "fuse",
+  "anchor": "Guide040",
+  "anchor_name": "V2_L connector",
+  "window": null
+ },
+ "Guide004": {
+  "name": "Seat no 20",
+  "size_mm": 41,
+  "region": "head",
+  "mode": "sync",
+  "anchor": "Guide001",
+  "anchor_name": "LTI_V2_helmet A",
+  "window": null
+ },
+ "Guide027": {
+  "name": "Seat R pin00",
+  "size_mm": 32,
+  "region": "armR",
+  "mode": "fuse",
+  "anchor": "Guide026",
+  "anchor_name": "V2_R connector",
+  "window": null
+ },
+ "Guide028": {
+  "name": "Seat R pin01",
+  "size_mm": 32,
+  "region": "armR",
+  "mode": "fuse",
+  "anchor": "Guide026",
+  "anchor_name": "V2_R connector",
+  "window": null
+ },
+ "Guide029": {
+  "name": "Seat R pin03",
+  "size_mm": 32,
+  "region": "armR",
+  "mode": "fuse",
+  "anchor": "Guide026",
+  "anchor_name": "V2_R connector",
+  "window": null
+ },
+ "Guide030": {
+  "name": "Seat R pin04",
+  "size_mm": 32,
+  "region": "armR",
+  "mode": "fuse",
+  "anchor": "Guide026",
+  "anchor_name": "V2_R connector",
+  "window": null
+ },
+ "Guide031": {
+  "name": "Seat R pin05",
+  "size_mm": 32,
+  "region": "armR",
+  "mode": "fuse",
+  "anchor": "Guide026",
+  "anchor_name": "V2_R connector",
+  "window": null
+ },
+ "Guide032": {
+  "name": "Seat R pin06",
+  "size_mm": 32,
+  "region": "armR",
+  "mode": "fuse",
+  "anchor": "Guide026",
+  "anchor_name": "V2_R connector",
+  "window": null
+ },
+ "Guide011": {
+  "name": "V2_back shell A",
+  "size_mm": 222,
+  "region": "chest",
+  "mode": "keep",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide012": {
+  "name": "V2_back shell B",
+  "size_mm": 222,
+  "region": "chest",
+  "mode": "keep",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide018": {
+  "name": "V2_breast display",
+  "size_mm": 306,
+  "region": "chest",
+  "mode": "sync",
+  "anchor": "Guide015",
+  "anchor_name": "V2_rail bottom",
+  "window": null
+ },
+ "Guide005": {
+  "name": "V2_core frame A",
+  "size_mm": 328,
+  "region": "chest",
+  "mode": "keep",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide006": {
+  "name": "V2_core frame B",
+  "size_mm": 328,
+  "region": "chest",
+  "mode": "keep",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide016": {
+  "name": "V2_door-1",
+  "size_mm": 255,
+  "region": "chest",
+  "mode": "ride",
+  "anchor": "Guide015",
+  "anchor_name": "V2_rail bottom",
+  "window": [
+   10,
+   18
+  ]
+ },
+ "Guide017": {
+  "name": "V2_door1",
+  "size_mm": 255,
+  "region": "chest",
+  "mode": "ride",
+  "anchor": "Guide015",
+  "anchor_name": "V2_rail bottom",
+  "window": [
+   10,
+   18
+  ]
+ },
+ "Guide079": {
+  "name": "V2_L calf",
+  "size_mm": 274,
+  "region": "legL",
+  "mode": "sync",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide036": {
+  "name": "V2_L conductor",
+  "size_mm": 48,
+  "region": "armL",
+  "mode": "fuse",
+  "anchor": "Guide034",
+  "anchor_name": "LTI_V2_L cap",
+  "window": null
+ },
+ "Guide040": {
+  "name": "V2_L connector",
+  "size_mm": 139,
+  "region": "armL",
+  "mode": "anchor",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide037": {
+  "name": "V2_L elbow",
+  "size_mm": 71,
+  "region": "armL",
+  "mode": "sync",
+  "anchor": "Guide034",
+  "anchor_name": "LTI_V2_L cap",
+  "window": null
+ },
+ "Guide038": {
+  "name": "V2_L elbow cap",
+  "size_mm": 36,
+  "region": "armL",
+  "mode": "fuse",
+  "anchor": "Guide034",
+  "anchor_name": "LTI_V2_L cap",
+  "window": null
+ },
+ "Guide039": {
+  "name": "V2_L forearm",
+  "size_mm": 147,
+  "region": "armL",
+  "mode": "sync",
+  "anchor": "Guide034",
+  "anchor_name": "LTI_V2_L cap",
+  "window": null
+ },
+ "Guide091": {
+  "name": "V2_L heel",
+  "size_mm": 96,
+  "region": "legL",
+  "mode": "sync",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide071": {
+  "name": "V2_L hip",
+  "size_mm": 101,
+  "region": "legL",
+  "mode": "anchor",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide072": {
+  "name": "V2_L hip cap",
+  "size_mm": 85,
+  "region": "legL",
+  "mode": "sync",
+  "anchor": "Guide071",
+  "anchor_name": "V2_L hip",
+  "window": null
+ },
+ "Guide074": {
+  "name": "V2_L input0",
+  "size_mm": 54,
+  "region": "legL",
+  "mode": "sync",
+  "anchor": "Guide071",
+  "anchor_name": "V2_L hip",
+  "window": null
+ },
+ "Guide081": {
+  "name": "V2_L input0 2",
+  "size_mm": 159,
+  "region": "legL",
+  "mode": "sync",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide075": {
+  "name": "V2_L input1",
+  "size_mm": 53,
+  "region": "legL",
+  "mode": "fuse",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide082": {
+  "name": "V2_L input1 2",
+  "size_mm": 158,
+  "region": "legL",
+  "mode": "sync",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide076": {
+  "name": "V2_L input2",
+  "size_mm": 53,
+  "region": "legL",
+  "mode": "fuse",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide083": {
+  "name": "V2_L input2 2",
+  "size_mm": 157,
+  "region": "legL",
+  "mode": "sync",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide077": {
+  "name": "V2_L input3",
+  "size_mm": 58,
+  "region": "legL",
+  "mode": "fuse",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide084": {
+  "name": "V2_L input3 2",
+  "size_mm": 158,
+  "region": "legL",
+  "mode": "keep",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide085": {
+  "name": "V2_L output",
+  "size_mm": 40,
+  "region": "legL",
+  "mode": "fuse",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide092": {
+  "name": "V2_L output ring",
+  "size_mm": 130,
+  "region": "legL",
+  "mode": "sync",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide078": {
+  "name": "V2_L shin armour",
+  "size_mm": 296,
+  "region": "legL",
+  "mode": "anchor",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide033": {
+  "name": "V2_L shoulder axle",
+  "size_mm": 14,
+  "region": "armL",
+  "mode": "fuse",
+  "anchor": "Guide034",
+  "anchor_name": "LTI_V2_L cap",
+  "window": null
+ },
+ "Guide086": {
+  "name": "V2_L sole",
+  "size_mm": 160,
+  "region": "legL",
+  "mode": "sync",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide073": {
+  "name": "V2_L thigh",
+  "size_mm": 92,
+  "region": "legL",
+  "mode": "fuse",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide087": {
+  "name": "V2_L toe0",
+  "size_mm": 81,
+  "region": "legL",
+  "mode": "ride",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": [
+   10,
+   18
+  ]
+ },
+ "Guide088": {
+  "name": "V2_L toe1",
+  "size_mm": 78,
+  "region": "legL",
+  "mode": "ride",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": [
+   58,
+   66
+  ]
+ },
+ "Guide089": {
+  "name": "V2_L toe2",
+  "size_mm": 78,
+  "region": "legL",
+  "mode": "ride",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": [
+   10,
+   18
+  ]
+ },
+ "Guide090": {
+  "name": "V2_L toe3",
+  "size_mm": 81,
+  "region": "legL",
+  "mode": "ride",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": [
+   10,
+   18
+  ]
+ },
+ "Guide035": {
+  "name": "V2_L upper arm",
+  "size_mm": 71,
+  "region": "armL",
+  "mode": "ride",
+  "anchor": "Guide034",
+  "anchor_name": "LTI_V2_L cap",
+  "window": [
+   10,
+   18
+  ]
+ },
+ "Guide080": {
+  "name": "V2_L window",
+  "size_mm": 206,
+  "region": "legL",
+  "mode": "sync",
+  "anchor": "Guide078",
+  "anchor_name": "V2_L shin armour",
+  "window": null
+ },
+ "Guide000": {
+  "name": "V2_neck",
+  "size_mm": 108,
+  "region": "head",
+  "mode": "sync",
+  "anchor": "Guide001",
+  "anchor_name": "LTI_V2_helmet A",
+  "window": null
+ },
+ "Guide047": {
+  "name": "V2_pelvis",
+  "size_mm": 237,
+  "region": "hips",
+  "mode": "anchor",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide048": {
+  "name": "V2_pelvis plate",
+  "size_mm": 107,
+  "region": "hips",
+  "mode": "sync",
+  "anchor": "Guide047",
+  "anchor_name": "V2_pelvis",
+  "window": null
+ },
+ "Guide020": {
+  "name": "V2_R badge no",
+  "size_mm": 218,
+  "region": "armR",
+  "mode": "anchor",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide057": {
+  "name": "V2_R calf",
+  "size_mm": 274,
+  "region": "legR",
+  "mode": "sync",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": null
+ },
+ "Guide022": {
+  "name": "V2_R conductor",
+  "size_mm": 49,
+  "region": "armR",
+  "mode": "fuse",
+  "anchor": "Guide020",
+  "anchor_name": "V2_R badge no",
+  "window": null
+ },
+ "Guide026": {
+  "name": "V2_R connector",
+  "size_mm": 139,
+  "region": "armR",
+  "mode": "anchor",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide023": {
+  "name": "V2_R elbow",
+  "size_mm": 71,
+  "region": "armR",
+  "mode": "sync",
+  "anchor": "Guide020",
+  "anchor_name": "V2_R badge no",
+  "window": null
+ },
+ "Guide024": {
+  "name": "V2_R elbow cap",
+  "size_mm": 36,
+  "region": "armR",
+  "mode": "fuse",
+  "anchor": "Guide020",
+  "anchor_name": "V2_R badge no",
+  "window": null
+ },
+ "Guide025": {
+  "name": "V2_R forearm",
+  "size_mm": 147,
+  "region": "armR",
+  "mode": "sync",
+  "anchor": "Guide020",
+  "anchor_name": "V2_R badge no",
+  "window": null
+ },
+ "Guide069": {
+  "name": "V2_R heel",
+  "size_mm": 96,
+  "region": "legR",
+  "mode": "sync",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": null
+ },
+ "Guide049": {
+  "name": "V2_R hip",
+  "size_mm": 101,
+  "region": "legR",
+  "mode": "anchor",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide050": {
+  "name": "V2_R hip cap",
+  "size_mm": 85,
+  "region": "legR",
+  "mode": "sync",
+  "anchor": "Guide049",
+  "anchor_name": "V2_R hip",
+  "window": null
+ },
+ "Guide052": {
+  "name": "V2_R input0",
+  "size_mm": 58,
+  "region": "legR",
+  "mode": "fuse",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": null
+ },
+ "Guide059": {
+  "name": "V2_R input0 2",
+  "size_mm": 158,
+  "region": "legR",
+  "mode": "keep",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide053": {
+  "name": "V2_R input1",
+  "size_mm": 53,
+  "region": "legR",
+  "mode": "sync",
+  "anchor": "Guide049",
+  "anchor_name": "V2_R hip",
+  "window": null
+ },
+ "Guide060": {
+  "name": "V2_R input1 2",
+  "size_mm": 158,
+  "region": "legR",
+  "mode": "sync",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": null
+ },
+ "Guide054": {
+  "name": "V2_R input2",
+  "size_mm": 53,
+  "region": "legR",
+  "mode": "fuse",
+  "anchor": "Guide049",
+  "anchor_name": "V2_R hip",
+  "window": null
+ },
+ "Guide061": {
+  "name": "V2_R input2 2",
+  "size_mm": 158,
+  "region": "legR",
+  "mode": "sync",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": null
+ },
+ "Guide055": {
+  "name": "V2_R input3",
+  "size_mm": 54,
+  "region": "legR",
+  "mode": "sync",
+  "anchor": "Guide049",
+  "anchor_name": "V2_R hip",
+  "window": null
+ },
+ "Guide062": {
+  "name": "V2_R input3 2",
+  "size_mm": 159,
+  "region": "legR",
+  "mode": "sync",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": null
+ },
+ "Guide063": {
+  "name": "V2_R output",
+  "size_mm": 40,
+  "region": "legR",
+  "mode": "fuse",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": null
+ },
+ "Guide070": {
+  "name": "V2_R output ring",
+  "size_mm": 130,
+  "region": "legR",
+  "mode": "sync",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": null
+ },
+ "Guide056": {
+  "name": "V2_R shin armour",
+  "size_mm": 296,
+  "region": "legR",
+  "mode": "anchor",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide019": {
+  "name": "V2_R shoulder axle",
+  "size_mm": 14,
+  "region": "armR",
+  "mode": "fuse",
+  "anchor": "Guide020",
+  "anchor_name": "V2_R badge no",
+  "window": null
+ },
+ "Guide064": {
+  "name": "V2_R sole",
+  "size_mm": 160,
+  "region": "legR",
+  "mode": "sync",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": null
+ },
+ "Guide051": {
+  "name": "V2_R thigh",
+  "size_mm": 92,
+  "region": "legR",
+  "mode": "sync",
+  "anchor": "Guide049",
+  "anchor_name": "V2_R hip",
+  "window": null
+ },
+ "Guide065": {
+  "name": "V2_R toe0",
+  "size_mm": 81,
+  "region": "legR",
+  "mode": "ride",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": [
+   10,
+   18
+  ]
+ },
+ "Guide066": {
+  "name": "V2_R toe1",
+  "size_mm": 78,
+  "region": "legR",
+  "mode": "ride",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": [
+   10,
+   18
+  ]
+ },
+ "Guide067": {
+  "name": "V2_R toe2",
+  "size_mm": 78,
+  "region": "legR",
+  "mode": "ride",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": [
+   58,
+   66
+  ]
+ },
+ "Guide068": {
+  "name": "V2_R toe3",
+  "size_mm": 81,
+  "region": "legR",
+  "mode": "ride",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": [
+   10,
+   18
+  ]
+ },
+ "Guide021": {
+  "name": "V2_R upper arm",
+  "size_mm": 71,
+  "region": "armR",
+  "mode": "ride",
+  "anchor": "Guide020",
+  "anchor_name": "V2_R badge no",
+  "window": [
+   10,
+   18
+  ]
+ },
+ "Guide058": {
+  "name": "V2_R window",
+  "size_mm": 206,
+  "region": "legR",
+  "mode": "sync",
+  "anchor": "Guide056",
+  "anchor_name": "V2_R shin armour",
+  "window": null
+ },
+ "Guide015": {
+  "name": "V2_rail bottom",
+  "size_mm": 341,
+  "region": "chest",
+  "mode": "anchor",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide013": {
+  "name": "V2_rail top A",
+  "size_mm": 258,
+  "region": "chest",
+  "mode": "sync",
+  "anchor": "Guide015",
+  "anchor_name": "V2_rail bottom",
+  "window": null
+ },
+ "Guide014": {
+  "name": "V2_rail top B",
+  "size_mm": 258,
+  "region": "chest",
+  "mode": "sync",
+  "anchor": "Guide015",
+  "anchor_name": "V2_rail bottom",
+  "window": null
+ },
+ "Guide007": {
+  "name": "V2_side shell-1",
+  "size_mm": 316,
+  "region": "chest",
+  "mode": "sync",
+  "anchor": "Guide015",
+  "anchor_name": "V2_rail bottom",
+  "window": null
+ },
+ "Guide009": {
+  "name": "V2_side shell1",
+  "size_mm": 316,
+  "region": "chest",
+  "mode": "sync",
+  "anchor": "Guide015",
+  "anchor_name": "V2_rail bottom",
+  "window": null
+ },
+ "Guide008": {
+  "name": "V2_vents-1",
+  "size_mm": 83,
+  "region": "chest",
+  "mode": "keep",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide010": {
+  "name": "V2_vents1",
+  "size_mm": 83,
+  "region": "chest",
+  "mode": "keep",
+  "anchor": null,
+  "anchor_name": null,
+  "window": null
+ },
+ "Guide002": {
+  "name": "V2_visor",
+  "size_mm": 169,
+  "region": "head",
+  "mode": "ride",
+  "anchor": "Guide001",
+  "anchor_name": "LTI_V2_helmet A",
+  "window": [
+   42,
+   50
+  ]
+ }
+}
