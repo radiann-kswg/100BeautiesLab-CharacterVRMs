@@ -1,7 +1,7 @@
 # Tools/Tripo — Tripo AI モデリング用ラッパー
 
 [Tripo AI](https://studio.tripo3d.ai) でイラスト・三面図からベースメッシュを生成するための薄いラッパーです。
-運用ルール（承認・禁止事項・成果物の扱い）は **`AGENTS.md` §12** が正典です。
+Studio MCP の利用と作業経路の選び方は [AGENTS.md](../../AGENTS.md) §12.0 を参照。このページでは Studio のブラウザ操作を補助する CLI と、承認を得て OpenAPI を使う場合の CLI 手順を説明するよ。
 
 | ファイル | 役割 |
 | --- | --- |
@@ -35,7 +35,7 @@ $image = 'D:/VisualStudio Code Userfile/100BeautiesLab_CreationsDB/data/Works_Nu
 & $studioPython Tools/Tripo/tripo.py -c 49 studio export e20cf34b-d67d-41f1-b11a-97c4dfe76324 --date 2026-11-26
 ```
 
-保存先は `Corefolder-<番号>/TripoGenerated/studio/<日付>/Corefolder-<番号>-<ID>.glb`。日付を省くとPCの当日を使う。既にブラウザで取得したGLBは `studio save <ID> <GLBのパス> [--date YYYY-MM-DD]` で取り込めるよ。どちらもGLBのコンテナとメッシュを検査し、SHA-256を表示する。同じ保存先には追記も上書きもしない。送信後に表示が途切れた場合はStudioのアセット一覧で受付を確認し、既に生成されたIDから `export` で再開できる。
+保存先は `Corefolder-<番号>/TripoGenerated/studio/<日付>/Corefolder-<番号>-<ID>.glb`。日付を省くとPCの当日を使う。Studio MCP やブラウザでダウンロード済みの GLB は `python Tools/Tripo/tripo.py -c <番号> studio save <ID> <GLBのパス> [--date YYYY-MM-DD]` で取り込めるよ。MCP で取得した GLB には対応するモデル ID を指定する。`save` と `export` はどちらも GLB のコンテナとメッシュを検査し、SHA-256 を表示する。保存済みのファイルは上書きしない。CLI での生成送信後に表示が途切れた場合は Studio のアセット一覧で受付を確認し、既に生成された ID から `export` で再開できる。
 
 ### 規範VRMの撮影画像を添えてラフを作る
 

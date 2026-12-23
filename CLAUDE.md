@@ -37,7 +37,7 @@
 - **ブランチ運用は `AGENTS.md` §10 に従う。** Claude の VRM 学習・制作は `claude-training` で行う。`develop`・`master` には基準VRMと完成VRMだけを入れ、ブランチ間の取り込みは User が行う。
 - 本リポジトリは Unity プロジェクト。`Library/` `Temp/` `Logs/` `obj/` `UserSettings/` 等の生成物は編集・コミット対象にしない（詳細は `AGENTS.md` §9）。
 - 大きな変更（多数ファイル生成・構成変更など）を行う前に、まず計画を提示して User に確認する。
-- **検証用モデル（ラフ）の作成は Tripo で行い、`AGENTS.md` §12 に従う**: Studio 優先で API は原則使わない（§12.0）。生成前に残クレジット・見込み消費・設定を示して User の承認を得る。成果物は `100BeautiesLab-CharacterNative/<作品>/Corefolder-<N>/TripoGenerated/` に追記保存する。`.env`（API キー）は読まない・出力しない・コミットしない。
+- 検証用モデル（ラフ）の作成と Studio MCP の利用は [AGENTS.md](./AGENTS.md) §12.0 を参照。
 
 ---
 
@@ -60,7 +60,7 @@
 ### Cowork（デスクトップ版 Claude）
 
 - シェルは Linux のサンドボックス（または User の PC 上の Linux VM）で、`codex`・`git lfs`・Blender・Unity は使えないことが多い。LFS 管理の `.vrm` / `.glb` / `.blend` を含むブランチの切り替えや取得は、User の Windows 環境で行ってもらう。
-- Tripo Studio は Claude in Chrome（User のログイン済みブラウザ）で操作するか、User に `Tools/Tripo/tripo.py studio ...` を実行してもらう（手順は `Tools/Tripo/README.md`）。
+- Studio Web UI に切り替える場合は、Claude in Chrome から User のログイン済みブラウザを操作できる。
 
 ### Claude Code（Windows）
 
