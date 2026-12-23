@@ -34,7 +34,11 @@ namespace UnauthedLogica.Editor
         float turnRadius, fullRadius;
         string loaded;
         string Tag => Numbers ? Path.GetFileNameWithoutExtension(numberPath) : "7274IS"+Codes[unit]+(form==1 ? "-Armored" : "");
-        static string PathFor(string tag) => "Assets/100BeautiesLab-CharacterVRM/7274Automata/"+tag+"-cycle.prefab";
+        static string PathFor(string tag)
+        {
+            string unitId = tag.Split('-')[0];
+            return $"Assets/100BeautiesLab-CharacterVRM/7274Automata/{unitId}/{tag}-cycle.prefab";
+        }
 
         [MenuItem("Tools/" + WindowTitle + "/Review")]
         public static void Open()
