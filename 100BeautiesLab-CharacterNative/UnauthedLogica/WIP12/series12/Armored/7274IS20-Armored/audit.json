@@ -1,0 +1,48 @@
+{
+  "spec": {
+    "id": "7274IS20",
+    "height_mm": 1500,
+    "height_basis": "Height_cm[armed]",
+    "legs": 2,
+    "pins": 14,
+    "reference": "rough-standard_unarmed-20261217",
+    "study": "左右の胸板と盾、別々の腰軸から離して立てた二脚",
+    "standard_mm": 760,
+    "main_kg": 19,
+    "armament_kg": 270,
+    "logic_detail": "4入力NAND×2。左右に離した二脚と2枚の盾。胸、腰、脛を2系統に分け、それぞれ4本を独立した反転環へ導く"
+  },
+  "proportions": {
+    "hip_radius_mm": 56,
+    "waist_halfwidth_mm": 185,
+    "main_kg": 19,
+    "armament_kg": 270,
+    "shoe_margin_mm": 12,
+    "thigh_radius_mm": 55
+  },
+  "source_sha256": "943ff305cef1eca425b890be027bdd515a11c92f9970e3c0d6cf3eecb080ba89",
+  "core_radius_mm": 174.52000000000004,
+  "core_objects": 129,
+  "center_mm": [
+    0,
+    0,
+    985
+  ],
+  "stroke_mm": 198,
+  "extraction_mm": 490,
+  "core_frame": 1,
+  "type_badge": "ID Penchant",
+  "outer_mark": "numeric identifier and model number only",
+  "model_glyphs": "Model20",
+  "part_number": "AM-LG 7274IS20",
+  "parts": 404,
+  "inlay": {
+    "Core_LTI_V2_helmet A": "Core_V2_helmet A",
+    "Core_LTI_V2_helmet B": "Core_V2_helmet B",
+    "Core_LTI_V2_L cap": "Core_V2_L cap"
+  },
+  "source_file": "7274IS20-Armored-WIP.blend",
+  "source_blend_sha256": "adc0b1e5fac928f33939a2e91cd1a94a5e0d77ecbc04ac80073e586a8d9a0ae9",
+  "core_vrm_sha256": "a4363fd4bb10556a6e4415ee57bbb8ce3c0d0cec73b4210586ba92cd5d9cd6e4",
+  "bones": 24
+}
