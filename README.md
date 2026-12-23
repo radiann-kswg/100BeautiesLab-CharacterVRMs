@@ -37,6 +37,19 @@ For usage permissions and derivative-work rules, see the canonical guideline fil
 
 ### ナンバーテールズ (NumberTales)
 
+#### 新しくクローンしたとき・追跡解除を初めて取り込んだとき
+
+**Unity を開く前に**、リポジトリ直下の PowerShell で次を実行してください。
+
+```powershell
+.\scripts\restore-numbertales-assets.ps1
+```
+
+16 個の Prefab が参照する [Unity 生成ファイル 189 件](Assets/100BeautiesLab-CharacterVRM/NumberTales/.gitignore) は、再保存による差分を避けるため Git の追跡対象から外しています。参照用の GUID を保持するため、対応する `.meta` は引き続き管理します。
+スクリプトは履歴内の `2e019f3` から不足している `.asset` だけを作業フォルダに復元します。既存ファイルとステージ内容はそのままです。浅いクローンでは、このコミットを含む履歴が必要です。
+
+#### 収録一覧
+
 | フォルダ | VRM ファイル | サムネイル | 備考 |
 | --- | --- | --- | --- |
 | `NumberTales/Corefolder-4` | `vrm_corefolder4.vrm` | `vrm_corefolder4.png` | 導入済み |
