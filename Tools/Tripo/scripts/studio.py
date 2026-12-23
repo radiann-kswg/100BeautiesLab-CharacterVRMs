@@ -32,11 +32,18 @@ def validate_glb(path):
             raise ValueError("BINチャンクが不完全です")
         if model["asset"]["version"] != "2.0" or not model.get("meshes"):
             raise ValueError("メッシュを含む glTF 2.0 が必要です")
+        required = model.get("extensionsRequired", [])
+        if not isinstance(required, list) or not all(isinstance(name, str) for name in required):
+            raise ValueError("extensionsRequired は文字列の配列である必要があります")
+    return model
 
 
 def digest(path):
+    sha = hashlib.sha256()  # hashlib.file_digest は 3.11 以降なので自前で読む
     with path.open("rb") as src:
-        return hashlib.file_digest(src, "sha256").hexdigest()
+        for block in iter(lambda: src.read(1 << 20), b""):
+            sha.update(block)
+    return sha.hexdigest()
 
 
 def archive(source, target):
@@ -45,7 +52,7 @@ def archive(source, target):
         stage = Path(tmp.name)
     try:
         shutil.copyfile(source, stage)
-        validate_glb(stage)
+        model = validate_glb(stage)
         checksum = digest(stage)
         try:
             if os.name == "nt":
@@ -56,6 +63,8 @@ def archive(source, target):
             if digest(target) != checksum:
                 raise ValueError(f"異なる内容の保存先が既にあります: {target}")
         print(f"{target}\nSHA-256 {checksum}")
+        if model.get("extensionsRequired"):  # MCP 経由の GLB は EXT_meshopt_compression のことがある
+            print("必須拡張 " + ", ".join(model["extensionsRequired"]))
     finally:
         stage.unlink(missing_ok=True)
 
