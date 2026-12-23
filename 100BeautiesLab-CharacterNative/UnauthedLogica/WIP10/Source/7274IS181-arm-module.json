@@ -1,0 +1,96 @@
+{
+ "unit": "mm (GLB is metres)",
+ "axes": "Y up, +Z front, +X = robot left",
+ "fps": 24,
+ "frames": [
+  1,
+  88
+ ],
+ "parent_bone": {
+  "L": "Guide003 (V2_core frame B)",
+  "R": "Guide002 (V2_core frame A)"
+ },
+ "reverse": "frames 88..205: play the same keys backwards in the order plate/elbow/pauldron -> carriage",
+ "joints": {
+  "carriage": {
+   "type": "cylindrical (yaw + lift on a vertical mast)",
+   "pivot_mm": [
+    37.4,
+    0.0,
+    14.7
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "deg": 90.0,
+   "lift_mm": 25.0,
+   "frames": [
+    62,
+    80
+   ]
+  },
+  "pauldron": {
+   "type": "hinge",
+   "pivot_mm": [
+    28.0,
+    200.0,
+    116.0
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "deg": 97.0,
+   "frames": [
+    74,
+    87
+   ]
+  },
+  "elbow": {
+   "type": "hinge",
+   "pivot_mm": [
+    47.0,
+    137.0,
+    146.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "deg": -50.0,
+   "frames": [
+    72,
+    86
+   ]
+  },
+  "wrist": {
+   "type": "turntable",
+   "pivot_mm": [
+    34.0,
+    137.0,
+    159.009
+   ],
+   "axis": [
+    0.20544,
+    -0.21511,
+    0.95474
+   ],
+   "deg": -90.0,
+   "frames": [
+    72,
+    86
+   ]
+  }
+ },
+ "requires": [
+  "remove V2_* arm parts: forearm, elbow, elbow cap, upper arm, connector, conductor, shoulder axle, cap, number plate, no",
+  "trim Lbelt1/Rbelt1 to rest y < 106 mm (the plates take y 108..166)"
+ ],
+ "font": "PenchantManufacture (CC BY 4.0, RadianN_kswg)",
+ "easing": "smoothstep t*t*(3-2t) between the two frames",
+ "note": "L values in the rest (core, frame 1) pose; R is the X mirror. Pivot coordinates are world mm at frame 1; the module follows its parent bone translation."
+}
