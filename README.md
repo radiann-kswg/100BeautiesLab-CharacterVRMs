@@ -56,7 +56,7 @@ For usage permissions and derivative-work rules, see the canonical guideline fil
 .\scripts\restore-numbertales-assets.ps1
 ```
 
-16 個の Prefab が参照する [Unity 生成ファイル 189 組](Assets/100BeautiesLab-CharacterVRM/NumberTales/.gitignore) は、`.asset` と対応する `.asset.meta` を両方とも Git の追跡対象から外しています。
+完成版のムイ・ヨチカ・イズナ・ハッコは、Prefab が参照するメッシュとアバターを元の `.meta` と一緒に Git で管理しています。規範モデルと試作版の復元対象は [NumberTales の除外一覧](Assets/100BeautiesLab-CharacterVRM/NumberTales/.gitignore) にある `.asset` と `.asset.meta` の組です。
 スクリプトは履歴内の `2e019f3` から不足分だけを復元します。Prefab の参照に必要な GUID は元の `.asset.meta` に入っているため、Unity が新しい GUID を発行する前に実行してください。既存ファイルとステージ内容はそのままです。浅いクローンでは、このコミットを含む履歴が必要です。
 
 #### 収録一覧
@@ -69,10 +69,10 @@ For usage permissions and derivative-work rules, see the canonical guideline fil
 | `NumberTales/Corefolder-25` | `vrm_corefolder25.vrm` | `vrm_corefolder25.png` | 導入済み |
 | `NumberTales/Corefolder-22` | `VRCModel_CoreFloder-22.vrm` | — | 導入済み（サムネイル未整備） |
 | `NumberTales/Corefolder-93` | `VRCModel_CoreFloder-93.vrm` | — | 導入済み（サムネイル未整備） |
-| `NumberTales/Corefolder-6` | [Corefolder-6.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-6/Corefolder-6.vrm) | — | ムイ |
-| `NumberTales/Corefolder-49` | [Corefolder-49.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-49/Corefolder-49.vrm) | — | ヨチカ |
-| `NumberTales/Corefolder-57` | [Corefolder-57.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-57/Corefolder-57.vrm) | — | イズナ |
-| `NumberTales/Corefolder-85` | [Corefolder-85.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-85/Corefolder-85.vrm) | — | ハッコ |
+| `NumberTales/Corefolder-6` | [Corefolder-6.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-6/Corefolder-6.vrm) | — | ムイ（[Corefolder-6.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-6/Corefolder-6.prefab)） |
+| `NumberTales/Corefolder-49` | [Corefolder-49.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-49/Corefolder-49.vrm) | — | ヨチカ（[Corefolder-49.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-49/Corefolder-49.prefab)） |
+| `NumberTales/Corefolder-57` | [Corefolder-57.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-57/Corefolder-57.vrm) | — | イズナ（[Corefolder-57.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-57/Corefolder-57.prefab)） |
+| `NumberTales/Corefolder-85` | [Corefolder-85.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-85/Corefolder-85.vrm) | — | ハッコ（[Corefolder-85.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-85/Corefolder-85.prefab)） |
 
 各キャラクターの公式設定は [100BeautiesLab_CreationsDB](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB) のデータベース（Works_NumberTales）を参照してください。
 
