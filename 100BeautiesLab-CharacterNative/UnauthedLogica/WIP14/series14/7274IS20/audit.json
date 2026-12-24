@@ -1,0 +1,751 @@
+{
+  "height_mm": 760,
+  "top_mm": 760,
+  "diameter_mm": 349.0401398723897,
+  "parts": 167,
+  "bones": 94,
+  "source_sha256": "6279e40320fb9d781bcc93657fea6d61bd7b2cf4c6dae99e4d780fa1d234e853",
+  "source_parts": 112,
+  "union_l": 25.490044279551526,
+  "source_tracks": {
+    "neck": "Guide000",
+    "helmet A": "Guide001",
+    "helmet B": "Guide001",
+    "number plate": "Guide001",
+    "ear-1": "Guide001",
+    "ear slots-1": "Guide001",
+    "ear1": "Guide001",
+    "ear slots1": "Guide001",
+    "visor": "Guide002",
+    "eye0": "Guide003",
+    "no 20": "Guide004",
+    "core frame A": "Guide005",
+    "core frame B": "Guide006",
+    "side shell-1": "Guide007",
+    "vents-1": "Guide008",
+    "side shell1": "Guide009",
+    "vents1": "Guide010",
+    "back shell A": "Guide011",
+    "back shell B": "Guide012",
+    "rail top A": "Guide013",
+    "rail top B": "Guide014",
+    "rail bottom": "Guide015",
+    "door-1": "Guide016",
+    "door1": "Guide017",
+    "motif panel": "Guide018",
+    "motif gate 1": "Guide018",
+    "motif in 1": "Guide018",
+    "motif bubble 1": "Guide018",
+    "motif gate 2": "Guide018",
+    "motif in 2": "Guide018",
+    "motif bubble 2": "Guide018",
+    "breast display": "Guide018",
+    "state lamp": "Guide018",
+    "no 20 2": "Guide018",
+    "R shoulder axle": "Guide019",
+    "R cap": "Guide020",
+    "R shoulder badge": "Guide020",
+    "R badge no": "Guide020",
+    "R upper arm": "Guide021",
+    "R conductor": "Guide022",
+    "R elbow": "Guide023",
+    "R elbow cap": "Guide024",
+    "R forearm": "Guide025",
+    "R connector": "Guide026",
+    "R pin00": "Guide027",
+    "R pin01": "Guide028",
+    "R pin03": "Guide029",
+    "R pin04": "Guide030",
+    "R pin05": "Guide031",
+    "R pin06": "Guide032",
+    "L shoulder axle": "Guide033",
+    "L cap": "Guide034",
+    "L shoulder badge": "Guide034",
+    "L badge no": "Guide034",
+    "L upper arm": "Guide035",
+    "L conductor": "Guide036",
+    "L elbow": "Guide037",
+    "L elbow cap": "Guide038",
+    "L forearm": "Guide039",
+    "L connector": "Guide040",
+    "L pin00": "Guide041",
+    "L pin01": "Guide042",
+    "L pin02": "Guide043",
+    "L pin04": "Guide044",
+    "L pin05": "Guide045",
+    "L pin06": "Guide046",
+    "pelvis": "Guide047",
+    "pelvis plate": "Guide048",
+    "R hip": "Guide049",
+    "R hip cap": "Guide050",
+    "R thigh": "Guide051",
+    "R input0": "Guide052",
+    "R input1": "Guide053",
+    "R input2": "Guide054",
+    "R input3": "Guide055",
+    "R shin armour": "Guide056",
+    "R calf": "Guide057",
+    "R window": "Guide058",
+    "R input0 2": "Guide059",
+    "R input1 2": "Guide060",
+    "R input2 2": "Guide061",
+    "R input3 2": "Guide062",
+    "R output": "Guide063",
+    "R sole": "Guide064",
+    "R toe0": "Guide065",
+    "R toe1": "Guide066",
+    "R toe2": "Guide067",
+    "R toe3": "Guide068",
+    "R heel": "Guide069",
+    "R output ring": "Guide070",
+    "L hip": "Guide071",
+    "L hip cap": "Guide072",
+    "L thigh": "Guide073",
+    "L input0": "Guide074",
+    "L input1": "Guide075",
+    "L input2": "Guide076",
+    "L input3": "Guide077",
+    "L shin armour": "Guide078",
+    "L calf": "Guide079",
+    "L window": "Guide080",
+    "L input0 2": "Guide081",
+    "L input1 2": "Guide082",
+    "L input2 2": "Guide083",
+    "L input3 2": "Guide084",
+    "L output": "Guide085",
+    "L sole": "Guide086",
+    "L toe0": "Guide087",
+    "L toe1": "Guide088",
+    "L toe2": "Guide089",
+    "L toe3": "Guide090",
+    "L heel": "Guide091",
+    "L output ring": "Guide092"
+  },
+  "supports": 2,
+  "model_glyphs": "Model20",
+  "part_number": "AM-LG 7274IS20",
+  "inlay": {
+    "LTI_V2_helmet A": "V2_helmet A",
+    "LTI_V2_helmet B": "V2_helmet B",
+    "LTI_V2_L cap": "V2_L cap"
+  },
+  "source_file": "7274IS20-WIP.blend",
+  "source_blend_sha256": "5eb38fae7aa3c43ee52758c8801af107ace1b40390f787e32649285c57e7d555",
+  "max_ground_lift_mm": 0.0,
+  "removed_bones": [
+    "Rmantle0Pivot",
+    "Lmantle0Pivot",
+    "Rmantle1Pivot",
+    "Lmantle1Pivot",
+    "Rmantle2Pivot",
+    "Lmantle2Pivot",
+    "Rmantle3Pivot",
+    "Lmantle3Pivot",
+    "Rmantle4Pivot",
+    "Lmantle4Pivot",
+    "Rmantle5Pivot",
+    "Lmantle5Pivot",
+    "Carrier0",
+    "Carrier1",
+    "Rguard2Pivot",
+    "Rguard3Pivot",
+    "Rguard4Pivot",
+    "Rguard0Pivot",
+    "Rguard1Pivot",
+    "Rguard5Pivot"
+  ],
+  "ground_delta_mm": [
+    -194.9799358844757,
+    0.0
+  ],
+  "mounts": {
+    "V2_no 20": {
+      "bone": "Guide001",
+      "group": "serial",
+      "yaw": 0,
+      "print_ratio": 1,
+      "fitted_plate": true
+    },
+    "Seat no 20": {
+      "bone": "Guide001",
+      "group": "serial",
+      "yaw": 0,
+      "print_ratio": 1,
+      "fitted_plate": true
+    },
+    "V2_L elbow cap": {
+      "bone": "Guide037",
+      "mounted_shift_mm": [
+        -11.2,
+        0.0,
+        0.0
+      ],
+      "group": "elbow",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_L pin00": {
+      "bone": "Guide040",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat L pin00": {
+      "bone": "Guide040",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_L pin01": {
+      "bone": "Guide040",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat L pin01": {
+      "bone": "Guide040",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_L pin02": {
+      "bone": "Guide040",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat L pin02": {
+      "bone": "Guide040",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_L pin04": {
+      "bone": "Guide040",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat L pin04": {
+      "bone": "Guide040",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_L pin05": {
+      "bone": "Guide040",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat L pin05": {
+      "bone": "Guide040",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_L pin06": {
+      "bone": "Guide040",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat L pin06": {
+      "bone": "Guide040",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R elbow cap": {
+      "bone": "Guide023",
+      "mounted_shift_mm": [
+        11.2,
+        0.0,
+        0.0
+      ],
+      "group": "elbow",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R pin00": {
+      "bone": "Guide026",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat R pin00": {
+      "bone": "Guide026",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R pin01": {
+      "bone": "Guide026",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat R pin01": {
+      "bone": "Guide026",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R pin03": {
+      "bone": "Guide026",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat R pin03": {
+      "bone": "Guide026",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R pin04": {
+      "bone": "Guide026",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat R pin04": {
+      "bone": "Guide026",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R pin05": {
+      "bone": "Guide026",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat R pin05": {
+      "bone": "Guide026",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R pin06": {
+      "bone": "Guide026",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat R pin06": {
+      "bone": "Guide026",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "terminal",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_eye0": {
+      "bone": "Guide002",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "optics",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat eye0": {
+      "bone": "Guide002",
+      "mounted_shift_mm": [
+        0,
+        0,
+        0
+      ],
+      "group": "optics",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_L conductor": {
+      "bone": "Guide035",
+      "mounted_shift_mm": [
+        -0.5982692716600418,
+        4.372539331828052,
+        3.616409211791321
+      ],
+      "group": "drive",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_L hip cap": {
+      "bone": "Guide071",
+      "mounted_shift_mm": [
+        -0.7357488632260376,
+        -0.18336716886100773,
+        -1.9967588772069575
+      ],
+      "group": "drive",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_L input0": {
+      "bone": "Guide073",
+      "mounted_shift_mm": [
+        8.10374823248003,
+        4.71662223794192,
+        -1.7600266660156194
+      ],
+      "group": "drive",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_L input1": {
+      "bone": "Guide073",
+      "mounted_shift_mm": [
+        2.6462075210938565,
+        4.839478639245499,
+        -1.006870554323541
+      ],
+      "group": "drive",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_L input2": {
+      "bone": "Guide073",
+      "mounted_shift_mm": [
+        -2.1957924295511475,
+        5.0534555914118755,
+        -1.062660494553711
+      ],
+      "group": "drive",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_L input3": {
+      "bone": "Guide073",
+      "mounted_shift_mm": [
+        -7.527354469893908,
+        3.9940057025673923,
+        -3.55705893378763
+      ],
+      "group": "drive",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R conductor": {
+      "bone": "Guide021",
+      "mounted_shift_mm": [
+        -0.1766941026212379,
+        4.199330141459371,
+        2.987991250978113
+      ],
+      "group": "drive",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R hip cap": {
+      "bone": "Guide049",
+      "mounted_shift_mm": [
+        -0.052701377862830155,
+        -0.5239727854305266,
+        -2.44111007349602
+      ],
+      "group": "drive",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R input0": {
+      "bone": "Guide051",
+      "mounted_shift_mm": [
+        7.352942696212267,
+        4.7491283641579685,
+        -3.15025961738138
+      ],
+      "group": "drive",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R input1": {
+      "bone": "Guide051",
+      "mounted_shift_mm": [
+        2.7908775735941163,
+        4.945749044628428,
+        -0.6415636927958985
+      ],
+      "group": "drive",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R input2": {
+      "bone": "Guide051",
+      "mounted_shift_mm": [
+        -2.722091386450302,
+        5.182552960992325,
+        -1.2855418189719785
+      ],
+      "group": "drive",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_R input3": {
+      "bone": "Guide051",
+      "mounted_shift_mm": [
+        -8.36232748663042,
+        4.8810933873865,
+        -0.5879533017578069
+      ],
+      "group": "drive",
+      "yaw": 0,
+      "print_ratio": 1
+    }
+  },
+  "removed_sliders": [
+    "Guide003",
+    "Guide004",
+    "Guide022",
+    "Guide024",
+    "Guide027",
+    "Guide028",
+    "Guide029",
+    "Guide030",
+    "Guide031",
+    "Guide032",
+    "Guide036",
+    "Guide038",
+    "Guide041",
+    "Guide042",
+    "Guide043",
+    "Guide044",
+    "Guide045",
+    "Guide046",
+    "Guide050",
+    "Guide052",
+    "Guide053",
+    "Guide054",
+    "Guide055",
+    "Guide072",
+    "Guide074",
+    "Guide075",
+    "Guide076",
+    "Guide077"
+  ],
+  "linkage": {
+    "Ram.wrist.L": {
+      "parent": "Guide039",
+      "tip": "Guide040",
+      "root_mm": [
+        374.8741760253906,
+        -45.253841400146484,
+        535.6890258789062
+      ],
+      "socket_mm": [
+        363.5054626464844,
+        13.41557502746582,
+        605.3696899414062
+      ],
+      "radii": [
+        6.8,
+        5.44
+      ],
+      "stages": 2,
+      "barrel_mm": 52.44917990615925,
+      "stroke_mm": [
+        65.50917990615925,
+        102.4742037248723
+      ],
+      "engagement_mm": 14.8841560874462
+    },
+    "Ram.wrist.R": {
+      "parent": "Guide025",
+      "tip": "Guide026",
+      "root_mm": [
+        -374.9297180175781,
+        -45.98454666137695,
+        535.5330810546875
+      ],
+      "socket_mm": [
+        -363.5055236816406,
+        13.41557502746582,
+        605.3696899414062
+      ],
+      "radii": [
+        6.8,
+        5.44
+      ],
+      "stages": 2,
+      "barrel_mm": 52.44903199800337,
+      "stroke_mm": [
+        65.50903199800337,
+        102.04814369348725
+      ],
+      "engagement_mm": 15.309920302519487
+    },
+    "Ram.visor.L": {
+      "parent": "Guide001",
+      "tip": "Guide002",
+      "root_mm": [
+        81.04989624023438,
+        -69.19676971435547,
+        706.0006713867188
+      ],
+      "socket_mm": [
+        50.59617614746094,
+        -103.05925750732422,
+        674.8377685546875
+      ],
+      "radii": [
+        5.27,
+        4.216
+      ],
+      "stages": 3,
+      "barrel_mm": 44.27754549906752,
+      "stroke_mm": [
+        55.18354549906753,
+        132.24581031436543
+      ],
+      "engagement_mm": 5.146413091418559
+    },
+    "Ram.visor.R": {
+      "parent": "Guide001",
+      "tip": "Guide002",
+      "root_mm": [
+        -81.75370788574219,
+        -69.19676971435547,
+        706.0006713867188
+      ],
+      "socket_mm": [
+        -50.59617614746094,
+        -103.05925750732422,
+        674.8377685546875
+      ],
+      "radii": [
+        5.27,
+        4.216
+      ],
+      "stages": 3,
+      "barrel_mm": 44.66905218874067,
+      "stroke_mm": [
+        55.57505218874068,
+        132.24581031436543
+      ],
+      "engagement_mm": 5.733673125928284
+    }
+  },
+  "baseline": "WIP13",
+  "used_bones": 75
+}

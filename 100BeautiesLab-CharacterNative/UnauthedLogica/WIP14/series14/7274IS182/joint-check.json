@@ -1,0 +1,30 @@
+{
+  "sha256": "40766ac314375645dce0e9e731954dd8ce432d6b1aac84a58f6f55aa08a55c68",
+  "orthogonality_error": 1.0728836059570312e-06,
+  "joints": {
+    "Ram.wrist.L": {
+      "stages": 2,
+      "minimum_overlap_mm": 1.4011315000976476,
+      "range_mm": [
+        64.56842747683348,
+        119.67673414441006
+      ],
+      "fixed_center_error_mm": 0.0002945930028490564,
+      "moving_center_error_keys_mm": 0.0004819174349279151,
+      "moving_center_error_quarter_samples_mm": 0.812783870988351,
+      "peak_frame": 59.5
+    },
+    "Ram.wrist.R": {
+      "stages": 2,
+      "minimum_overlap_mm": 2.3701859282610527,
+      "range_mm": [
+        64.63434557979588,
+        119.00603160000128
+      ],
+      "fixed_center_error_mm": 0.0003034495451293549,
+      "moving_center_error_keys_mm": 0.000474330532370962,
+      "moving_center_error_quarter_samples_mm": 0.8139471536406864,
+      "peak_frame": 59.5
+    }
+  }
+}

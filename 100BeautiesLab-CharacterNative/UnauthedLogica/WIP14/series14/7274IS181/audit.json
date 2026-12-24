@@ -1,0 +1,216 @@
+{
+  "height_mm": 580,
+  "top_mm": 580,
+  "diameter_mm": 349.0400772531721,
+  "parts": 146,
+  "bones": 64,
+  "source_sha256": "5c77f337ff7938891b8dcf65213d4452561b202bb336cc5603f2fa377bf290c2",
+  "source_parts": 105,
+  "union_l": 18.55738960057173,
+  "source_tracks": {
+    "neck": "Guide000",
+    "helmet A": "Guide001",
+    "helmet B": "Guide001",
+    "visor": "Guide001",
+    "brow line": "Guide001",
+    "mask seam": "Guide001",
+    "side slots-1": "Guide001",
+    "side slots1": "Guide001",
+    "eye": "Guide002",
+    "no 181": "Guide003",
+    "core frame A": "Guide004",
+    "core frame B": "Guide005",
+    "breast-1": "Guide006",
+    "back plate-1": "Guide007",
+    "breast1": "Guide008",
+    "back plate1": "Guide009",
+    "collar": "Guide010",
+    "waist": "Guide011",
+    "waist lip": "Guide012",
+    "F0": "Guide013",
+    "F1": "Guide013",
+    "F2": "Guide013",
+    "F3": "Guide013",
+    "carry chain": "Guide014",
+    "R tyre": "Guide015",
+    "R wheel cap": "Guide015",
+    "R carry ring": "Guide015",
+    "R wheel disc": "Guide015",
+    "R hub": "Guide015",
+    "R hub rim": "Guide015",
+    "R hub lamp": "Guide015",
+    "R bit lamp0": "Guide015",
+    "R bit lamp1": "Guide015",
+    "R bit lamp2": "Guide015",
+    "R bit lamp3": "Guide015",
+    "R axle": "Guide016",
+    "R hip drive": "Guide017",
+    "L tyre": "Guide018",
+    "L wheel cap": "Guide018",
+    "L carry ring": "Guide018",
+    "L wheel disc": "Guide018",
+    "L hub": "Guide018",
+    "L hub rim": "Guide018",
+    "L hub lamp": "Guide018",
+    "L bit lamp0": "Guide018",
+    "L bit lamp1": "Guide018",
+    "L bit lamp2": "Guide018",
+    "L bit lamp3": "Guide018",
+    "L axle": "Guide019",
+    "L hip drive": "Guide020",
+    "pelvis A": "Guide021",
+    "pelvis B": "Guide022",
+    "pelvis plate": "Guide023",
+    "stay-1 tyre": "Guide024",
+    "stay-1 rim": "Guide024",
+    "stay-1 cap": "Guide024",
+    "stay1 tyre": "Guide025",
+    "stay1 rim": "Guide025",
+    "stay1 cap": "Guide025",
+    "dock port under": "Guide026",
+    "dock port under key": "Guide026",
+    "dock port rear": "Guide027",
+    "dock port rear key": "Guide027",
+    "stay arm": "Guide028"
+  },
+  "supports": 2,
+  "model_glyphs": "Model181",
+  "part_number": "AM-LG 7274IS181",
+  "inlay": {
+    "LTI_Arm181.L.pauldron 0": "Arm181.L.pauldron 0",
+    "LTI_V2_helmet A": "V2_helmet A"
+  },
+  "retimed_sha256": "037b700c4f4b8696848b1464cd202bf10b203ac48d3e5d629b86b1977971f965",
+  "rail_mm": {
+    "length": 80,
+    "centres": 52,
+    "stroke": 40,
+    "shaft_d": 11,
+    "bore_d": 12.5
+  },
+  "source_file": "7274IS181-WIP.blend",
+  "source_blend_sha256": "b0af9f3951cb3ba58e92c19c4cdf31171a5bcb3ee1ceb6be4621ce1ee7f8c070",
+  "max_ground_lift_mm": 4.574577331542968,
+  "removed_bones": [
+    "Rbelt0Pivot",
+    "Lbelt0Pivot",
+    "Rbelt1Pivot",
+    "Lbelt1Pivot",
+    "Rbelt2Pivot",
+    "Lbelt2Pivot",
+    "Rbelt3Pivot",
+    "Lbelt3Pivot",
+    "Rbelt4Pivot",
+    "Lbelt4Pivot",
+    "Rbelt5Pivot",
+    "Lbelt5Pivot"
+  ],
+  "ground_delta_mm": [
+    -0.24809215686939345,
+    4.574577331542968
+  ],
+  "mounts": {
+    "V2_no 181": {
+      "bone": "Guide001",
+      "mounted_shift_mm": [
+        0.0,
+        3.5,
+        -23.0
+      ],
+      "group": "serial",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat no 181": {
+      "bone": "Guide001",
+      "mounted_shift_mm": [
+        0.0,
+        3.5,
+        -23.0
+      ],
+      "group": "serial",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "V2_eye": {
+      "bone": "Guide001",
+      "mounted_shift_mm": [
+        0.0,
+        -1.8,
+        -9.5
+      ],
+      "group": "optics",
+      "yaw": 0,
+      "print_ratio": 1
+    },
+    "Seat eye": {
+      "bone": "Guide001",
+      "mounted_shift_mm": [
+        0.0,
+        -1.8,
+        -9.5
+      ],
+      "group": "optics",
+      "yaw": 0,
+      "print_ratio": 1
+    }
+  },
+  "removed_sliders": [
+    "Guide002",
+    "Guide003"
+  ],
+  "linkage": {
+    "Ram.shoulder.L": {
+      "parent": "Guide005",
+      "tip": "Arm181.L.carriage",
+      "root_mm": [
+        79.37023162841797,
+        -66.95452880859375,
+        312.1768798828125
+      ],
+      "socket_mm": [
+        219.68382263183594,
+        -0.43328410387039185,
+        423.56439208984375
+      ],
+      "radii": [
+        5.95,
+        4.760000000000001
+      ],
+      "stages": 4,
+      "barrel_mm": 49.666263702725495,
+      "stroke_mm": [
+        62.39626370272549,
+        191.10248727981343
+      ],
+      "engagement_mm": 6.164189177029513
+    },
+    "Ram.shoulder.R": {
+      "parent": "Guide004",
+      "tip": "Arm181.R.carriage",
+      "root_mm": [
+        -79.34156036376953,
+        -66.95841979980469,
+        312.0311584472656
+      ],
+      "socket_mm": [
+        -219.82960510253906,
+        -0.4371611773967743,
+        423.5356750488281
+      ],
+      "radii": [
+        5.95,
+        4.760000000000001
+      ],
+      "stages": 4,
+      "barrel_mm": 49.672039838119495,
+      "stroke_mm": [
+        62.40203983811949,
+        191.29877977794644
+      ],
+      "engagement_mm": 6.106459858177175
+    }
+  },
+  "baseline": "WIP13",
+  "used_bones": 44
+}

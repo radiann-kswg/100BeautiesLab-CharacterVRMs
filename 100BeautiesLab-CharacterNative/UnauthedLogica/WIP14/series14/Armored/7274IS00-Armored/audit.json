@@ -1,0 +1,51 @@
+{
+  "spec": {
+    "id": "7274IS00",
+    "height_mm": 1450,
+    "height_basis": "Height_cm[armed]",
+    "legs": 4,
+    "pins": 14,
+    "reference": "rough-standard_unarmed-20261217",
+    "study": "四枚の花弁肩と4区画の前装甲、独立した前後左右の四脚",
+    "standard_mm": 740,
+    "main_kg": 18,
+    "armament_kg": 245,
+    "logic_detail": "2入力NAND×4。胸の4枚と前後左右の独立四脚を対応させ、各脚で一対の入力を1個の反転環へ導く"
+  },
+  "proportions": {
+    "hip_radius_mm": 50,
+    "waist_halfwidth_mm": 170,
+    "main_kg": 18,
+    "armament_kg": 245,
+    "shoe_margin_mm": 6,
+    "thigh_radius_mm": 45
+  },
+  "source_sha256": "3cefadccdbe856da74faefa43a2962e8ff0ec9f7bf352a59101c3c8a0cf14ff7",
+  "core_radius_mm": 174.52024055621706,
+  "core_objects": 191,
+  "center_mm": [
+    0,
+    0,
+    935
+  ],
+  "stroke_mm": 198,
+  "extraction_mm": 490,
+  "core_frame": 1,
+  "type_badge": "ID Penchant",
+  "outer_mark": "numeric identifier and model number only",
+  "model_glyphs": "Model00",
+  "part_number": "AM-LG 7274IS00",
+  "parts": 510,
+  "inlay": {
+    "Core_LTI_V2_helmet A": "Core_V2_helmet A",
+    "Core_LTI_V2_helmet B": "Core_V2_helmet B",
+    "Core_LTI_V2_L petal0": "Core_V2_L petal0"
+  },
+  "source_file": "7274IS00-Armored-WIP.blend",
+  "source_blend_sha256": "3c120986e40da42e820258fe851d365af324a70fff05fcc187dcb7cbb2a9c840",
+  "core_vrm_sha256": "d899779d21fa6a34d05658b78504cbad4e1faa86d0414d27d59c897fe134953c",
+  "bones": 30,
+  "validated_normal_vrm_sha256": "d899779d21fa6a34d05658b78504cbad4e1faa86d0414d27d59c897fe134953c",
+  "validated_normal_blend_sha256": "3cefadccdbe856da74faefa43a2962e8ff0ec9f7bf352a59101c3c8a0cf14ff7",
+  "used_bones": 30
+}
