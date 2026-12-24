@@ -1,0 +1,147 @@
+{
+ "unit": "00",
+ "standing_diff_mm": 3.4752455349007505e-05,
+ "mirror_err_mm": 0.0,
+ "bbox_src": [
+  487.4,
+  388.5,
+  740.0
+ ],
+ "bbox_new": [
+  487.4,
+  388.5,
+  740.0
+ ],
+ "old_surface_missing_share_over_6mm": 0.0894,
+ "new_surface_added_share_over_6mm": 0.1221,
+ "lowest_min_mm": -0.0,
+ "lowest_max_mm": 12.0,
+ "core_radius_src": 174.4,
+ "core_radius_new": 174.4,
+ "bones": 158,
+ "bodies": 131,
+ "scale_keys": 0,
+ "triangles_src": 237346,
+ "triangles_new": 278537,
+ "clash_source": {
+  "pairs": 615,
+  "pair_frames": 6004,
+  "depth_sum": 38953,
+  "core": 1,
+  "standing": 73,
+  "core_max": 9.5,
+  "standing_max": 13.9,
+  "worst": [
+   [
+    53.6,
+    16,
+    "f19",
+    "V2_RH calf",
+    "V2_RH sole"
+   ],
+   [
+    53.5,
+    17,
+    "f46",
+    "V2_RH hip",
+    "V2_RH shin armour"
+   ],
+   [
+    44.5,
+    16,
+    "f19",
+    "V2_LF calf",
+    "V2_LF sole"
+   ],
+   [
+    43.1,
+    12,
+    "f22",
+    "V2_LF calf",
+    "V2_RF sole"
+   ],
+   [
+    37.0,
+    15,
+    "f28",
+    "V2_pelvis",
+    "V2_RH calf"
+   ],
+   [
+    34.4,
+    11,
+    "f43",
+    "V2_LH toe0",
+    "V2_LH heel"
+   ]
+  ]
+ },
+ "clash_jointed": {
+  "pairs": 240,
+  "pair_frames": 2423,
+  "depth_sum": 19210,
+  "core": 179,
+  "standing": 51,
+  "core_max": 73.5,
+  "standing_max": 34.9,
+  "worst": [
+   [
+    73.5,
+    1,
+    "f1",
+    "Armour side shell-",
+    "Armour RF shin arm"
+   ],
+   [
+    73.4,
+    1,
+    "f1",
+    "Armour side shell-",
+    "Armour RH shin arm"
+   ],
+   [
+    45.5,
+    28,
+    "f52",
+    "Armour RF sole G07",
+    "Armour RF toe1 G07"
+   ],
+   [
+    45.5,
+    29,
+    "f19",
+    "Armour LH sole G10",
+    "Armour LH toe1 G10"
+   ],
+   [
+    45.4,
+    30,
+    "f28",
+    "Armour RH sole G09",
+    "Armour RH toe1 G09"
+   ],
+   [
+    45.4,
+    23,
+    "f46",
+    "Armour LF sole G06",
+    "Armour LF toe1 G06"
+   ]
+  ]
+ },
+ "pieces_max": 3,
+ "pieces": {
+  "13": [
+   [
+    3.7,
+    "vents1",
+    "Armour core frame B G006"
+   ],
+   [
+    3.7,
+    "vents-1",
+    "Armour core frame A G005"
+   ]
+  ]
+ }
+}

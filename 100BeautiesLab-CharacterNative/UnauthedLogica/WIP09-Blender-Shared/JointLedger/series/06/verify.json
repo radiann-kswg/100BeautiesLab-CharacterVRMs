@@ -1,0 +1,147 @@
+{
+ "unit": "06",
+ "standing_diff_mm": 5.0093459771360926e-05,
+ "mirror_err_mm": 0.0,
+ "bbox_src": [
+  501.4,
+  257.2,
+  740.0
+ ],
+ "bbox_new": [
+  501.4,
+  257.2,
+  740.0
+ ],
+ "old_surface_missing_share_over_6mm": 0.0779,
+ "new_surface_added_share_over_6mm": 0.0982,
+ "lowest_min_mm": -0.0,
+ "lowest_max_mm": 12.0,
+ "core_radius_src": 174.4,
+ "core_radius_new": 174.6,
+ "bones": 144,
+ "bodies": 121,
+ "scale_keys": 0,
+ "triangles_src": 321744,
+ "triangles_new": 438655,
+ "clash_source": {
+  "pairs": 498,
+  "pair_frames": 4945,
+  "depth_sum": 26264,
+  "core": 0,
+  "standing": 91,
+  "core_max": 0,
+  "standing_max": 10.1,
+  "worst": [
+   [
+    24.3,
+    19,
+    "f52",
+    "V2_L truck",
+    "V2_L drive2 cap"
+   ],
+   [
+    23.3,
+    20,
+    "f37",
+    "V2_R truck",
+    "V2_R drive0 cap"
+   ],
+   [
+    22.5,
+    18,
+    "f52",
+    "V2_R truck",
+    "V2_R drive2 cap"
+   ],
+   [
+    21.8,
+    14,
+    "f28",
+    "V2_R drive1 cap",
+    "V2_R motor ring1"
+   ],
+   [
+    19.0,
+    25,
+    "f28",
+    "V2_R shin armour",
+    "V2_R drive0 cap"
+   ],
+   [
+    17.8,
+    12,
+    "f25",
+    "V2_R drive0 cap",
+    "V2_R motor ring0"
+   ]
+  ]
+ },
+ "clash_jointed": {
+  "pairs": 277,
+  "pair_frames": 3867,
+  "depth_sum": 25094,
+  "core": 207,
+  "standing": 106,
+  "core_max": 33.6,
+  "standing_max": 33.6,
+  "worst": [
+   [
+    33.6,
+    30,
+    "f88",
+    "Armour pelvis G054",
+    "Armour pelvis plat"
+   ],
+   [
+    31.5,
+    21,
+    "f52",
+    "Armour R calf Coll",
+    "Armour R calf Flan"
+   ],
+   [
+    31.5,
+    21,
+    "f52",
+    "Armour L calf Coll",
+    "Armour L calf Flan"
+   ],
+   [
+    29.0,
+    29,
+    "f40",
+    "Armour L calf Flan",
+    "Armour L shin armo"
+   ],
+   [
+    28.3,
+    29,
+    "f37",
+    "Armour R calf Flan",
+    "Armour R shin armo"
+   ],
+   [
+    28.1,
+    4,
+    "f7",
+    "Armour helmet A Ch",
+    "Armour L cap G040"
+   ]
+  ]
+ },
+ "pieces_max": 3,
+ "pieces": {
+  "45": [
+   [
+    5.5,
+    "vents1",
+    "Armour L forearm G045"
+   ],
+   [
+    5.6,
+    "vents-1",
+    "Armour R forearm G030"
+   ]
+  ]
+ }
+}

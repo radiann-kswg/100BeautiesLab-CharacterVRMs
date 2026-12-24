@@ -1,0 +1,134 @@
+{
+ "unit": "182",
+ "standing_diff_mm": 0.000431274196415643,
+ "mirror_err_mm": 2.117582368135751e-21,
+ "bbox_src": [
+  474.2,
+  375.6,
+  520.0
+ ],
+ "bbox_new": [
+  474.1,
+  375.4,
+  520.0
+ ],
+ "old_surface_missing_share_over_6mm": 0.0129,
+ "new_surface_added_share_over_6mm": 0.1007,
+ "lowest_min_mm": -0.0,
+ "lowest_max_mm": 12.0,
+ "core_radius_src": 173.8,
+ "core_radius_new": 175.3,
+ "bones": 155,
+ "bodies": 129,
+ "scale_keys": 0,
+ "triangles_src": 134798,
+ "triangles_new": 152933,
+ "clash_source": {
+  "pairs": 383,
+  "pair_frames": 3627,
+  "depth_sum": 21059,
+  "core": 0,
+  "standing": 48,
+  "core_max": 0,
+  "standing_max": 9.7,
+  "worst": [
+   [
+    18.6,
+    15,
+    "f40",
+    "V2_group1 calf",
+    "V2_group1 shoe"
+   ],
+   [
+    18.5,
+    15,
+    "f40",
+    "V2_group2 calf",
+    "V2_group2 shoe"
+   ],
+   [
+    18.3,
+    15,
+    "f40",
+    "V2_group0 calf",
+    "V2_group0 shoe"
+   ],
+   [
+    15.9,
+    7,
+    "f34",
+    "V2_core frame B",
+    "V2_group3 shoe"
+   ],
+   [
+    15.4,
+    15,
+    "f37",
+    "V2_group3 calf",
+    "V2_group3 shoe"
+   ],
+   [
+    15.4,
+    7,
+    "f31",
+    "Seat R pin00",
+    "V2_front block"
+   ]
+  ]
+ },
+ "clash_jointed": {
+  "pairs": 277,
+  "pair_frames": 3335,
+  "depth_sum": 27077,
+  "core": 206,
+  "standing": 68,
+  "core_max": 52.3,
+  "standing_max": 22.8,
+  "worst": [
+   [
+    52.4,
+    30,
+    "f34",
+    "Armour breast base",
+    "Armour breast base"
+   ],
+   [
+    52.4,
+    30,
+    "f34",
+    "Armour breast base",
+    "Armour breast base"
+   ],
+   [
+    38.8,
+    30,
+    "f16",
+    "Armour group1 shin",
+    "Armour group1 calf"
+   ],
+   [
+    38.7,
+    30,
+    "f16",
+    "Armour group0 shin",
+    "Armour group0 calf"
+   ],
+   [
+    38.6,
+    30,
+    "f13",
+    "Armour group3 shin",
+    "Armour group3 calf"
+   ],
+   [
+    38.5,
+    30,
+    "f1",
+    "Armour group2 shin",
+    "Armour group2 calf"
+   ]
+  ]
+ },
+ "pieces_max": 1,
+ "pieces": {}
+}

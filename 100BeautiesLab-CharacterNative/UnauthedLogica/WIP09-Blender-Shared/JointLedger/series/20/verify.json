@@ -1,0 +1,385 @@
+{
+ "unit": "20",
+ "standing_diff_mm": 4.203987674600285e-05,
+ "mirror_err_mm": 0.0,
+ "bbox_src": [
+  487.5,
+  255.9,
+  760.0
+ ],
+ "bbox_new": [
+  487.5,
+  255.9,
+  760.0
+ ],
+ "old_surface_missing_share_over_6mm": 0.0885,
+ "new_surface_added_share_over_6mm": 0.1149,
+ "lowest_min_mm": -0.0,
+ "lowest_max_mm": 12.0,
+ "core_radius_src": 174.4,
+ "core_radius_new": 174.3,
+ "bones": 132,
+ "bodies": 111,
+ "scale_keys": 0,
+ "triangles_src": 174561,
+ "triangles_new": 241707,
+ "clash_source": {
+  "pairs": 400,
+  "pair_frames": 4016,
+  "depth_sum": 24529,
+  "core": 0,
+  "standing": 47,
+  "core_max": 0,
+  "standing_max": 11.7,
+  "worst": [
+   [
+    55.3,
+    12,
+    "f52",
+    "V2_R shin armour",
+    "V2_L shin armour"
+   ],
+   [
+    37.3,
+    17,
+    "f55",
+    "V2_R shin armour",
+    "V2_L calf"
+   ],
+   [
+    32.6,
+    17,
+    "f28",
+    "V2_R calf",
+    "V2_L shin armour"
+   ],
+   [
+    29.8,
+    24,
+    "f61",
+    "V2_L shin armour",
+    "V2_L calf"
+   ],
+   [
+    29.5,
+    13,
+    "f55",
+    "V2_R calf",
+    "V2_L calf"
+   ],
+   [
+    22.4,
+    3,
+    "f58",
+    "V2_R calf",
+    "V2_R toe3"
+   ]
+  ]
+ },
+ "clash_jointed": {
+  "pairs": 198,
+  "pair_frames": 2375,
+  "depth_sum": 16956,
+  "core": 137,
+  "standing": 61,
+  "core_max": 33.6,
+  "standing_max": 40.0,
+  "worst": [
+   [
+    73.5,
+    1,
+    "f28",
+    "Armour R heel Foot",
+    "Armour rail top A "
+   ],
+   [
+    73.5,
+    1,
+    "f28",
+    "Armour L heel Foot",
+    "Armour rail top B "
+   ],
+   [
+    72.5,
+    1,
+    "f28",
+    "Armour rail top B ",
+    "Armour L sole G086"
+   ],
+   [
+    72.5,
+    1,
+    "f28",
+    "Armour rail top A ",
+    "Armour R sole G064"
+   ],
+   [
+    40.0,
+    21,
+    "f58",
+    "Armour L shin armo",
+    "Armour L calf G079"
+   ],
+   [
+    40.0,
+    21,
+    "f52",
+    "Armour R shin armo",
+    "Armour R calf G057"
+   ]
+  ]
+ },
+ "pieces_max": 5,
+ "pieces": {
+  "1": [
+   [
+    8.6,
+    "R shoulder axle",
+    "Armour R calf Flank R"
+   ],
+   [
+    8.7,
+    "L shoulder axle",
+    "Armour L calf Flank L"
+   ]
+  ],
+  "9": [
+   [
+    5.7,
+    "L shoulder axle",
+    "Armour L calf Flank L"
+   ],
+   [
+    6.0,
+    "R shoulder axle",
+    "Armour R calf Flank R"
+   ]
+  ],
+  "13": [
+   [
+    5.7,
+    "L shoulder axle",
+    "Armour L calf Flank L"
+   ],
+   [
+    6.0,
+    "R shoulder axle",
+    "Armour R calf Flank R"
+   ]
+  ],
+  "17": [
+   [
+    5.7,
+    "L shoulder axle",
+    "Armour L calf Flank L"
+   ],
+   [
+    6.0,
+    "R shoulder axle",
+    "Armour R calf Flank R"
+   ]
+  ],
+  "21": [
+   [
+    5.7,
+    "L shoulder axle",
+    "Armour L calf Flank L"
+   ],
+   [
+    6.0,
+    "R shoulder axle",
+    "Armour R calf Flank R"
+   ]
+  ],
+  "25": [
+   [
+    5.9,
+    "R shoulder axle",
+    "Armour R calf Flank R"
+   ],
+   [
+    6.0,
+    "L shoulder axle",
+    "Armour L calf Flank L"
+   ]
+  ],
+  "29": [
+   [
+    14.9,
+    "R shoulder axle",
+    "Armour R calf G057"
+   ],
+   [
+    14.9,
+    "L shoulder axle",
+    "Armour L calf G079"
+   ]
+  ],
+  "33": [
+   [
+    33.6,
+    "L shoulder axle",
+    "Armour L cap Cap in L"
+   ],
+   [
+    33.6,
+    "R shoulder axle",
+    "Armour R cap Cap in R"
+   ]
+  ],
+  "37": [
+   [
+    33.5,
+    "L shoulder axle",
+    "Armour L cap Cap in L"
+   ],
+   [
+    33.6,
+    "R shoulder axle",
+    "Armour R cap Cap in R"
+   ]
+  ],
+  "41": [
+   [
+    27.8,
+    "L shoulder axle",
+    "Armour core frame B G006"
+   ],
+   [
+    27.9,
+    "R shoulder axle",
+    "Armour core frame A G005"
+   ]
+  ],
+  "45": [
+   [
+    3.7,
+    "vents1",
+    "Armour core frame B G006"
+   ],
+   [
+    3.7,
+    "vents-1",
+    "Armour core frame A G005"
+   ],
+   [
+    12.1,
+    "L shoulder axle",
+    "Armour core frame B G006"
+   ],
+   [
+    12.1,
+    "R shoulder axle",
+    "Armour core frame A G005"
+   ]
+  ],
+  "57": [
+   [
+    3.5,
+    "Lid lid R0",
+    "Armour rail top A G013"
+   ],
+   [
+    3.6,
+    "Lid lid L0",
+    "Armour rail top B G014"
+   ]
+  ],
+  "61": [
+   [
+    3.5,
+    "Lid lid R0",
+    "Armour rail top A G013"
+   ],
+   [
+    3.6,
+    "Lid lid L0",
+    "Armour rail top B G014"
+   ]
+  ],
+  "65": [
+   [
+    3.5,
+    "Lid lid R0",
+    "Armour rail top A G013"
+   ],
+   [
+    3.6,
+    "Lid lid L0",
+    "Armour rail top B G014"
+   ]
+  ],
+  "69": [
+   [
+    3.5,
+    "Lid lid R0",
+    "Armour rail top A G013"
+   ],
+   [
+    3.6,
+    "Lid lid L0",
+    "Armour rail top B G014"
+   ]
+  ],
+  "73": [
+   [
+    3.5,
+    "Lid lid R0",
+    "Armour rail top A G013"
+   ],
+   [
+    3.6,
+    "Lid lid L0",
+    "Armour rail top B G014"
+   ]
+  ],
+  "77": [
+   [
+    3.5,
+    "Lid lid R0",
+    "Armour rail top A G013"
+   ],
+   [
+    3.6,
+    "Lid lid L0",
+    "Armour rail top B G014"
+   ]
+  ],
+  "81": [
+   [
+    3.5,
+    "Lid lid R0",
+    "Armour rail top A G013"
+   ],
+   [
+    3.6,
+    "Lid lid L0",
+    "Armour rail top B G014"
+   ]
+  ],
+  "85": [
+   [
+    3.5,
+    "Lid lid R0",
+    "Armour rail top A G013"
+   ],
+   [
+    3.6,
+    "Lid lid L0",
+    "Armour rail top B G014"
+   ]
+  ],
+  "88": [
+   [
+    3.5,
+    "Lid lid R0",
+    "Armour rail top A G013"
+   ],
+   [
+    3.6,
+    "Lid lid L0",
+    "Armour rail top B G014"
+   ]
+  ]
+ }
+}
