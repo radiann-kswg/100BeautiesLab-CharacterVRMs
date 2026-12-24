@@ -1,0 +1,223 @@
+{
+ "summary": {
+  "joints": 30,
+  "src_over_end_by_5": 17,
+  "new_over_end_by_5": 2,
+  "src_sum_excess": 822,
+  "new_sum_excess": 42,
+  "src_worst": 145.60000000000002,
+  "new_worst": 20.5
+ },
+ "rows": [
+  {
+   "part": "L hip drive",
+   "parent": "pelvis A",
+   "end_gap": 0.6,
+   "src_max": 0.6,
+   "new_max": 0.6
+  },
+  {
+   "part": "R hip drive",
+   "parent": "pelvis A",
+   "end_gap": 0.6,
+   "src_max": 0.6,
+   "new_max": 0.6
+  },
+  {
+   "part": "L axle",
+   "parent": "L hip drive",
+   "end_gap": 0.0,
+   "src_max": 7.2,
+   "new_max": 0.0
+  },
+  {
+   "part": "R axle",
+   "parent": "R hip drive",
+   "end_gap": 0.0,
+   "src_max": 7.3,
+   "new_max": 0.0
+  },
+  {
+   "part": "L bit lamp0",
+   "parent": "L axle",
+   "end_gap": 0.1,
+   "src_max": 57.1,
+   "new_max": 0.1
+  },
+  {
+   "part": "R bit lamp0",
+   "parent": "R axle",
+   "end_gap": 0.1,
+   "src_max": 57.1,
+   "new_max": 0.1
+  },
+  {
+   "part": "stay arm",
+   "parent": "pelvis A",
+   "end_gap": 29.5,
+   "src_max": 35.6,
+   "new_max": 30.9
+  },
+  {
+   "part": "stay-1 cap",
+   "parent": "stay arm",
+   "end_gap": 0.0,
+   "src_max": 113.8,
+   "new_max": 0.0
+  },
+  {
+   "part": "stay1 cap",
+   "parent": "stay arm",
+   "end_gap": 0.0,
+   "src_max": 114.1,
+   "new_max": 0.0
+  },
+  {
+   "part": "dock port under",
+   "parent": "pelvis A",
+   "end_gap": 9.2,
+   "src_max": 154.8,
+   "new_max": 9.2
+  },
+  {
+   "part": "pelvis plate",
+   "parent": "pelvis A",
+   "end_gap": 0.0,
+   "src_max": 71.3,
+   "new_max": 0.0
+  },
+  {
+   "part": "pelvis B",
+   "parent": "pelvis A",
+   "end_gap": 1.1,
+   "src_max": 73.0,
+   "new_max": 1.1
+  },
+  {
+   "part": "waist",
+   "parent": "pelvis B",
+   "end_gap": 31.6,
+   "src_max": 44.3,
+   "new_max": 31.6
+  },
+  {
+   "part": "waist lip",
+   "parent": "waist",
+   "end_gap": 0.0,
+   "src_max": 45.5,
+   "new_max": 0.0
+  },
+  {
+   "part": "dock port rear",
+   "parent": "waist",
+   "end_gap": 36.4,
+   "src_max": 36.4,
+   "new_max": 36.4
+  },
+  {
+   "part": "core frame B",
+   "parent": "waist",
+   "end_gap": 0.0,
+   "src_max": 0.9,
+   "new_max": 0.0
+  },
+  {
+   "part": "core frame A",
+   "parent": "waist",
+   "end_gap": 0.0,
+   "src_max": 0.9,
+   "new_max": 0.0
+  },
+  {
+   "part": "breast1",
+   "parent": "core frame B",
+   "end_gap": 0.0,
+   "src_max": 0.0,
+   "new_max": 0.0
+  },
+  {
+   "part": "breast-1",
+   "parent": "core frame A",
+   "end_gap": 0.0,
+   "src_max": 0.0,
+   "new_max": 0.0
+  },
+  {
+   "part": "back plate1",
+   "parent": "core frame B",
+   "end_gap": 12.2,
+   "src_max": 12.2,
+   "new_max": 12.2
+  },
+  {
+   "part": "back plate-1",
+   "parent": "core frame A",
+   "end_gap": 12.5,
+   "src_max": 12.5,
+   "new_max": 12.5
+  },
+  {
+   "part": "collar",
+   "parent": "core frame B",
+   "end_gap": 2.0,
+   "src_max": 10.7,
+   "new_max": 2.0
+  },
+  {
+   "part": "neck",
+   "parent": "collar",
+   "end_gap": 3.8,
+   "src_max": 46.6,
+   "new_max": 3.8
+  },
+  {
+   "part": "helmet A",
+   "parent": "collar",
+   "end_gap": 0.0,
+   "src_max": 18.2,
+   "new_max": 0.0
+  },
+  {
+   "part": "carry chain",
+   "parent": "breast1",
+   "end_gap": 0.0,
+   "src_max": 0.0,
+   "new_max": 0.0
+  },
+  {
+   "part": "F0",
+   "parent": "carry chain",
+   "end_gap": 3.0,
+   "src_max": 3.0,
+   "new_max": 3.0
+  },
+  {
+   "part": "Carrier0-1 foot0",
+   "parent": "back plate1",
+   "end_gap": 8.2,
+   "src_max": 8.2,
+   "new_max": 8.2
+  },
+  {
+   "part": "Carrier bridge",
+   "parent": "Carrier0-1 foot0",
+   "end_gap": 0.7,
+   "src_max": 0.7,
+   "new_max": 0.7
+  },
+  {
+   "part": "Arm181.L.pauldron 0",
+   "parent": "core frame B",
+   "end_gap": 42.4,
+   "src_max": 62.9,
+   "new_max": 62.9
+  },
+  {
+   "part": "Arm181.R.pauldron 0",
+   "parent": "core frame A",
+   "end_gap": 42.4,
+   "src_max": 62.9,
+   "new_max": 62.9
+  }
+ ]
+}

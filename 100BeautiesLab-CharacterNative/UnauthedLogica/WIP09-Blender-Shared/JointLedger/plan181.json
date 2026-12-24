@@ -1,0 +1,992 @@
+{
+ "ledger": [
+  {
+   "part": "pelvis A",
+   "bone": "Guide021",
+   "parent": null,
+   "joint": "root",
+   "note": "base of the tree; rides the ground rule",
+   "travel": [
+    -0.2,
+    16.6,
+    89.4
+   ],
+   "window": [
+    14,
+    40
+   ]
+  },
+  {
+   "part": "L hip drive",
+   "bone": "Guide020",
+   "parent": "pelvis A",
+   "joint": "para",
+   "axis": [
+    0.187,
+    0.973,
+    -0.132
+   ],
+   "angle": 77.4,
+   "link_len": 54.0,
+   "axial_slide": 0.0,
+   "window": [
+    2,
+    18
+   ],
+   "chord": [
+    53.6,
+    -15.5,
+    -38.0
+   ],
+   "pivots_parent": [
+    [
+     39.0,
+     -39.0,
+     23.0
+    ],
+    [
+     18.0,
+     37.0,
+     61.0
+    ]
+   ],
+   "pivots_child": [
+    [
+     37.0,
+     -31.0,
+     76.0
+    ],
+    [
+     15.0,
+     45.0,
+     114.0
+    ]
+   ],
+   "hits_F1": [
+    0,
+    1
+   ],
+   "hits_F88": [
+    0,
+    0
+   ]
+  },
+  {
+   "part": "R hip drive",
+   "bone": "Guide017",
+   "parent": "pelvis A",
+   "joint": "para",
+   "axis": [
+    0.179,
+    -0.976,
+    0.127
+   ],
+   "angle": 76.9,
+   "link_len": 54.0,
+   "axial_slide": 0.0,
+   "window": [
+    2,
+    18
+   ],
+   "chord": [
+    -53.3,
+    -14.7,
+    -38.1
+   ],
+   "pivots_parent": [
+    [
+     -39.0,
+     -38.0,
+     23.0
+    ],
+    [
+     -17.0,
+     38.0,
+     61.0
+    ]
+   ],
+   "pivots_child": [
+    [
+     -37.0,
+     -31.0,
+     76.0
+    ],
+    [
+     -15.0,
+     45.0,
+     114.0
+    ]
+   ],
+   "hits_F1": [
+    0,
+    1
+   ],
+   "hits_F88": [
+    0,
+    0
+   ]
+  },
+  {
+   "part": "L axle",
+   "bone": "Guide019",
+   "parent": "L hip drive",
+   "joint": "slide",
+   "window": [
+    2,
+    24
+   ],
+   "dir": [
+    0.014,
+    0.013,
+    -1.0
+   ],
+   "travel": 31.1,
+   "rail_on": "L hip drive",
+   "rail_len": 39,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    56.0,
+    17.0,
+    102.0
+   ]
+  },
+  {
+   "part": "R axle",
+   "bone": "Guide016",
+   "parent": "R hip drive",
+   "joint": "slide",
+   "window": [
+    2,
+    24
+   ],
+   "dir": [
+    -0.014,
+    -0.017,
+    -1.0
+   ],
+   "travel": 31.0,
+   "rail_on": "R hip drive",
+   "rail_len": 39,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    -56.0,
+    17.0,
+    102.0
+   ]
+  },
+  {
+   "part": "L bit lamp0",
+   "bone": "Guide018",
+   "parent": "L axle",
+   "joint": "crank",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "angle": 91.2,
+   "link_len": 31.8,
+   "axial_slide": 10.4,
+   "window": [
+    2,
+    24
+   ],
+   "chord": [
+    10.4,
+    6.4,
+    -45.0
+   ],
+   "pivots_parent": [
+    [
+     69.0,
+     25.0,
+     155.0
+    ]
+   ],
+   "pivots_child": [
+    [
+     69.0,
+     0.0,
+     175.0
+    ]
+   ],
+   "hits_F1": [
+    0
+   ],
+   "hits_F88": [
+    0
+   ]
+  },
+  {
+   "part": "R bit lamp0",
+   "bone": "Guide015",
+   "parent": "R axle",
+   "joint": "crank",
+   "axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "angle": 91.3,
+   "link_len": 31.8,
+   "axial_slide": -10.3,
+   "window": [
+    2,
+    24
+   ],
+   "chord": [
+    -10.3,
+    6.6,
+    -45.0
+   ],
+   "pivots_parent": [
+    [
+     -69.0,
+     25.0,
+     155.0
+    ]
+   ],
+   "pivots_child": [
+    [
+     -69.0,
+     0.0,
+     175.0
+    ]
+   ],
+   "hits_F1": [
+    0
+   ],
+   "hits_F88": [
+    0
+   ]
+  },
+  {
+   "part": "stay arm",
+   "bone": "Guide028",
+   "parent": "pelvis A",
+   "joint": "para",
+   "axis": [
+    1.0,
+    -0.0,
+    -0.002
+   ],
+   "angle": 107.5,
+   "link_len": 69.7,
+   "axial_slide": 0.0,
+   "window": [
+    10,
+    30
+   ],
+   "chord": [
+    -0.2,
+    -11.2,
+    -111.8
+   ],
+   "pivots_parent": [
+    [
+     6.0,
+     36.0,
+     53.0
+    ],
+    [
+     11.0,
+     39.0,
+     31.0
+    ]
+   ],
+   "pivots_child": [
+    [
+     6.0,
+     83.0,
+     105.0
+    ],
+    [
+     11.0,
+     85.0,
+     83.0
+    ]
+   ],
+   "hits_F1": [
+    1,
+    1
+   ],
+   "hits_F88": [
+    0,
+    0
+   ]
+  },
+  {
+   "part": "stay-1 cap",
+   "bone": "Guide024",
+   "parent": "stay arm",
+   "joint": "slide",
+   "window": [
+    18,
+    28
+   ],
+   "dir": [
+    -0.39,
+    -0.169,
+    -0.905
+   ],
+   "travel": 39.3,
+   "rail_on": "stay arm",
+   "rail_len": 47,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    -14.0,
+    114.0,
+    90.0
+   ]
+  },
+  {
+   "part": "stay1 cap",
+   "bone": "Guide025",
+   "parent": "stay arm",
+   "joint": "slide",
+   "window": [
+    18,
+    28
+   ],
+   "dir": [
+    0.414,
+    -0.158,
+    -0.896
+   ],
+   "travel": 40.2,
+   "rail_on": "stay arm",
+   "rail_len": 48,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    16.0,
+    114.0,
+    91.0
+   ]
+  },
+  {
+   "part": "dock port under",
+   "bone": "Guide026",
+   "parent": "pelvis A",
+   "joint": "slide",
+   "window": [
+    2,
+    24
+   ],
+   "dir": [
+    0.015,
+    -0.784,
+    -0.621
+   ],
+   "travel": 21.2,
+   "rail_on": "pelvis A",
+   "rail_len": 42,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    -6.0,
+    28.0,
+    27.0
+   ]
+  },
+  {
+   "part": "pelvis plate",
+   "bone": "Guide023",
+   "parent": "pelvis A",
+   "joint": "slide",
+   "window": [
+    40,
+    50
+   ],
+   "dir": [
+    0.039,
+    -0.736,
+    0.676
+   ],
+   "travel": 13.8,
+   "rail_on": "pelvis plate",
+   "rail_len": 22,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    26.0,
+    -74.0,
+    30.0
+   ]
+  },
+  {
+   "part": "pelvis B",
+   "bone": "Guide022",
+   "parent": "pelvis A",
+   "joint": "slide",
+   "window": [
+    14,
+    40
+   ],
+   "dir": [
+    0.006,
+    0.02,
+    1.0
+   ],
+   "travel": 59.9,
+   "rail_on": "pelvis A",
+   "rail_len": 69,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    43.0,
+    -79.0,
+    61.0
+   ]
+  },
+  {
+   "part": "waist",
+   "bone": "Guide011",
+   "parent": "pelvis B",
+   "joint": "slide",
+   "window": [
+    36,
+    52
+   ],
+   "dir": [
+    -0.005,
+    -0.394,
+    -0.919
+   ],
+   "travel": 43.8,
+   "rail_on": "pelvis B",
+   "rail_len": 52,
+   "hits_F1": 1,
+   "hits_F88": 0,
+   "at": [
+    54.0,
+    55.0,
+    151.0
+   ]
+  },
+  {
+   "part": "waist lip",
+   "bone": "Guide012",
+   "parent": "waist",
+   "joint": "slide",
+   "window": [
+    48,
+    56
+   ],
+   "dir": [
+    0.014,
+    -0.784,
+    -0.62
+   ],
+   "travel": 12.0,
+   "rail_on": "waist lip",
+   "rail_len": 20,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    15.0,
+    -46.0,
+    168.0
+   ]
+  },
+  {
+   "part": "dock port rear",
+   "bone": "Guide027",
+   "parent": "waist",
+   "joint": "slide",
+   "window": [
+    40,
+    54
+   ],
+   "dir": [
+    0.003,
+    -0.997,
+    0.071
+   ],
+   "travel": 36.5,
+   "rail_on": "waist",
+   "rail_len": 45,
+   "hits_F1": 1,
+   "hits_F88": 0,
+   "at": [
+    -24.0,
+    92.0,
+    167.0
+   ]
+  },
+  {
+   "part": "core frame B",
+   "bone": "Guide005",
+   "parent": "waist",
+   "joint": "para",
+   "axis": [
+    -0.001,
+    1.0,
+    -0.002
+   ],
+   "angle": 49.2,
+   "link_len": 81.6,
+   "axial_slide": 0.0,
+   "window": [
+    40,
+    62
+   ],
+   "chord": [
+    30.1,
+    0.2,
+    61.0
+   ],
+   "pivots_parent": [
+    [
+     -10.0,
+     55.0,
+     175.0
+    ],
+    [
+     -36.0,
+     55.0,
+     175.0
+    ]
+   ],
+   "pivots_child": [
+    [
+     42.0,
+     55.0,
+     112.0
+    ],
+    [
+     16.0,
+     55.0,
+     112.0
+    ]
+   ],
+   "hits_F1": [
+    2,
+    3
+   ],
+   "hits_F88": [
+    2,
+    2
+   ]
+  },
+  {
+   "part": "core frame A",
+   "bone": "Guide004",
+   "parent": "waist",
+   "joint": "para",
+   "axis": [
+    -0.001,
+    -1.0,
+    0.002
+   ],
+   "angle": 49.1,
+   "link_len": 81.6,
+   "axial_slide": 0.0,
+   "window": [
+    40,
+    62
+   ],
+   "chord": [
+    -30.1,
+    0.2,
+    60.9
+   ],
+   "pivots_parent": [
+    [
+     10.0,
+     55.0,
+     175.0
+    ],
+    [
+     36.0,
+     55.0,
+     175.0
+    ]
+   ],
+   "pivots_child": [
+    [
+     -42.0,
+     55.0,
+     112.0
+    ],
+    [
+     -16.0,
+     55.0,
+     112.0
+    ]
+   ],
+   "hits_F1": [
+    2,
+    3
+   ],
+   "hits_F88": [
+    2,
+    2
+   ]
+  },
+  {
+   "part": "breast1",
+   "bone": "Guide008",
+   "parent": "core frame B",
+   "joint": "slide",
+   "window": [
+    44,
+    58
+   ],
+   "dir": [
+    0.6,
+    -0.786,
+    0.149
+   ],
+   "travel": 16.4,
+   "rail_on": "core frame B",
+   "rail_len": 24,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    49.0,
+    -14.0,
+    224.0
+   ]
+  },
+  {
+   "part": "breast-1",
+   "bone": "Guide006",
+   "parent": "core frame A",
+   "joint": "slide",
+   "window": [
+    44,
+    58
+   ],
+   "dir": [
+    -0.596,
+    -0.779,
+    0.195
+   ],
+   "travel": 16.6,
+   "rail_on": "core frame A",
+   "rail_len": 25,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    -51.0,
+    -50.0,
+    237.0
+   ]
+  },
+  {
+   "part": "back plate1",
+   "bone": "Guide009",
+   "parent": "core frame B",
+   "joint": "slide",
+   "window": [
+    44,
+    58
+   ],
+   "dir": [
+    0.175,
+    -0.971,
+    0.163
+   ],
+   "travel": 36.1,
+   "rail_on": "core frame B",
+   "rail_len": 44,
+   "hits_F1": 1,
+   "hits_F88": 0,
+   "at": [
+    50.0,
+    82.0,
+    198.0
+   ]
+  },
+  {
+   "part": "back plate-1",
+   "bone": "Guide007",
+   "parent": "core frame A",
+   "joint": "slide",
+   "window": [
+    44,
+    58
+   ],
+   "dir": [
+    -0.171,
+    -0.972,
+    0.159
+   ],
+   "travel": 36.5,
+   "rail_on": "core frame A",
+   "rail_len": 44,
+   "hits_F1": 1,
+   "hits_F88": 0,
+   "at": [
+    -32.0,
+    94.0,
+    144.0
+   ]
+  },
+  {
+   "part": "collar",
+   "bone": "Guide010",
+   "parent": "core frame B",
+   "joint": "wedge",
+   "twin": "core frame A",
+   "note": "stays centred between the mirror halves; progress tied to their spread",
+   "dir": [
+    -0.456,
+    -0.02,
+    0.89
+   ],
+   "travel": 66.7,
+   "rail_on": "core frame B",
+   "rail_len": 75,
+   "hits_F1": 1,
+   "hits_F88": 0,
+   "at": [
+    49.0,
+    32.0,
+    185.0
+   ],
+   "rail2_on": "core frame A",
+   "rail2_hits": [
+    1,
+    0
+   ]
+  },
+  {
+   "part": "neck",
+   "bone": "Guide000",
+   "parent": "collar",
+   "joint": "slide",
+   "window": [
+    62,
+    66
+   ],
+   "travel": 2.4,
+   "note": "travel under 4 mm: treated as a seated lock, no rail"
+  },
+  {
+   "part": "helmet A",
+   "bone": "Guide001",
+   "parent": "collar",
+   "joint": "slide",
+   "window": [
+    70,
+    78
+   ],
+   "dir": [
+    -0.003,
+    -0.101,
+    0.995
+   ],
+   "travel": 11.0,
+   "rail_on": "helmet A",
+   "rail_len": 19,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    -30.0,
+    -42.0,
+    182.0
+   ]
+  },
+  {
+   "part": "carry chain",
+   "bone": "Guide014",
+   "parent": "breast1",
+   "joint": "wedge",
+   "twin": "breast-1",
+   "note": "stays centred between the mirror halves; progress tied to their spread",
+   "dir": [
+    -0.986,
+    -0.131,
+    0.099
+   ],
+   "travel": 40.8,
+   "rail_on": "breast1",
+   "rail_len": 49,
+   "hits_F1": 1,
+   "hits_F88": 1,
+   "at": [
+    2.0,
+    -81.0,
+    178.0
+   ],
+   "rail2_on": "breast-1",
+   "rail2_hits": [
+    1,
+    1
+   ]
+  },
+  {
+   "part": "F0",
+   "bone": "Guide013",
+   "parent": "carry chain",
+   "joint": "slide",
+   "window": [
+    66,
+    72
+   ],
+   "dir": [
+    0.016,
+    -0.138,
+    0.99
+   ],
+   "travel": 6.8,
+   "rail_on": "carry chain",
+   "rail_len": 15,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    18.0,
+    -85.0,
+    178.0
+   ]
+  },
+  {
+   "part": "Carrier0-1 foot0",
+   "bone": "chest",
+   "parent": "back plate1",
+   "joint": "wedge",
+   "twin": "back plate-1",
+   "note": "stays centred between the mirror halves; progress tied to their spread",
+   "dir": [
+    -0.883,
+    -0.308,
+    -0.353
+   ],
+   "travel": 41.2,
+   "rail_on": "back plate1",
+   "rail_len": 52,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    20.0,
+    129.0,
+    151.0
+   ],
+   "rail2_on": "back plate-1",
+   "rail2_hits": [
+    0,
+    0
+   ]
+  },
+  {
+   "part": "Carrier bridge",
+   "bone": "Carrier0",
+   "parent": "Carrier0-1 foot0",
+   "joint": "slide",
+   "window": [
+    66,
+    80
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "travel": 40.0,
+   "rail_on": "Carrier0-1 foot0",
+   "rail_len": 50,
+   "hits_F1": 0,
+   "hits_F88": 0,
+   "at": [
+    -27.0,
+    146.0,
+    194.0
+   ]
+  },
+  {
+   "part": "arm chain leftShoulder",
+   "bone": "leftShoulder",
+   "parent": "core frame B",
+   "joint": "slide",
+   "travel": 31.4,
+   "dir": [
+    -0.961,
+    -0.024,
+    -0.277
+   ],
+   "window": [
+    40,
+    60
+   ],
+   "note": "the four arm parts keep their own hinges (pauldron-carriage-forearm-plate); only the carrier now rides the torso half. No rail geometry yet."
+  },
+  {
+   "part": "arm chain rightShoulder",
+   "bone": "rightShoulder",
+   "parent": "core frame A",
+   "joint": "slide",
+   "travel": 31.3,
+   "dir": [
+    0.962,
+    -0.024,
+    -0.273
+   ],
+   "window": [
+    40,
+    60
+   ],
+   "note": "the four arm parts keep their own hinges (pauldron-carriage-forearm-plate); only the carrier now rides the torso half. No rail geometry yet."
+  }
+ ],
+ "member_third_part_frames": {
+  "Pin L hip drive 1a": 10,
+  "Pin R hip drive 1a": 10,
+  "Pin L bit lamp0 0a": 3,
+  "Pin L bit lamp0 0b": 4,
+  "Pin R bit lamp0 0a": 3,
+  "Pin R bit lamp0 0b": 4,
+  "Pin stay arm 1a": 8,
+  "Shoe pelvis plate": 7,
+  "Rail waist": 10,
+  "Shoe waist": 18,
+  "Shoe waist lip": 19,
+  "Rail dock port rear": 20,
+  "Pin core frame B 0a": 30,
+  "Pin core frame A 0a": 30,
+  "Rail back plate1": 16,
+  "Shoe back plate1": 15,
+  "Rail back plate-1": 17,
+  "Rail collar a": 4,
+  "Shoe collar a": 8,
+  "Rail collar b": 13,
+  "Rail carry chain a": 23,
+  "Shoe carry chain a": 30,
+  "Rail carry chain b": 24,
+  "Shoe carry chain b": 30,
+  "Shoe F0": 21,
+  "Link L hip drive 1": 12,
+  "Link R hip drive 1": 12,
+  "Link stay arm 0": 10,
+  "Link stay arm 1": 8,
+  "Link core frame B 0": 30,
+  "Link core frame B 1": 30,
+  "Link core frame A 0": 30,
+  "Link core frame A 1": 30,
+  "Pin L hip drive 1b": 2,
+  "Pin R hip drive 1b": 2,
+  "Shoe collar b": 1,
+  "Link L hip drive 0": 5,
+  "Link R hip drive 0": 5,
+  "Pin core frame B 0b": 3,
+  "Pin core frame B 1b": 4,
+  "Pin core frame A 0b": 3,
+  "Pin core frame A 1b": 4,
+  "Shoe breast1": 2,
+  "Shoe helmet A": 2,
+  "Rail waist lip": 3,
+  "Pin core frame B 1a": 14,
+  "Pin core frame A 1a": 14,
+  "Rail breast1": 1,
+  "Rail breast-1": 1,
+  "Shoe breast-1": 1,
+  "Rail F0": 3,
+  "Shoe dock port rear": 13,
+  "Rail helmet A": 8
+ },
+ "frames_sampled": 30
+}
