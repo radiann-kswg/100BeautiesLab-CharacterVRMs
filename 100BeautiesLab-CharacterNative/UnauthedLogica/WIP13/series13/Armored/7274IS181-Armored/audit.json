@@ -1,0 +1,49 @@
+{
+  "spec": {
+    "id": "7274IS181",
+    "height_mm": 1500,
+    "height_basis": "Height_cm[armed]",
+    "legs": 2,
+    "pins": 24,
+    "reference": "stage3-armored-20261204",
+    "study": "水平の単眼、角形ヘルメット、左右の肩、V字の胸、履帯、背面の合体受け",
+    "standard_mm": 580,
+    "main_kg": 18,
+    "armament_kg": 288,
+    "logic_detail": "4ビットALU。左右の胸のA・B各4本と前腕の4本のライン、左右4転輪の履帯。合体時も前腕と下腿を担当"
+  },
+  "proportions": {
+    "hip_radius_mm": 59,
+    "waist_halfwidth_mm": 188,
+    "main_kg": 18,
+    "armament_kg": 288,
+    "shoe_margin_mm": 0,
+    "thigh_radius_mm": null
+  },
+  "source_sha256": "b0af9f3951cb3ba58e92c19c4cdf31171a5bcb3ee1ceb6be4621ce1ee7f8c070",
+  "core_radius_mm": 174.52003862658606,
+  "core_objects": 116,
+  "center_mm": [
+    0,
+    0,
+    985
+  ],
+  "stroke_mm": 198,
+  "extraction_mm": 490,
+  "core_frame": 1,
+  "type_badge": "ID Penchant",
+  "outer_mark": "numeric identifier and model number only",
+  "model_glyphs": "ModelRU181",
+  "part_number": "АМ-ЛГ 7274ИС181",
+  "parts": 460,
+  "inlay": {
+    "Core_LTI_Arm181.L.pauldron 0": "Core_Arm181.L.pauldron 0",
+    "Core_LTI_V2_helmet A": "Core_V2_helmet A"
+  },
+  "bones": 24,
+  "core_vrm_sha256": "56cf994aacfbd26d176bbfd398e81f2b03eaa079fedb49ff45720f6154d26a61",
+  "source_file": "7274IS181-Armored-WIP.blend",
+  "source_blend_sha256": "9dfb8005b70c0884752b03176542d899cd52d5c7a625ffa77d047ea7217b840e",
+  "validated_normal_vrm_sha256": "56cf994aacfbd26d176bbfd398e81f2b03eaa079fedb49ff45720f6154d26a61",
+  "validated_normal_blend_sha256": "b0af9f3951cb3ba58e92c19c4cdf31171a5bcb3ee1ceb6be4621ce1ee7f8c070"
+}

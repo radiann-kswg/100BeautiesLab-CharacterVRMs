@@ -1,0 +1,50 @@
+{
+  "spec": {
+    "id": "7274IS30",
+    "height_mm": 1500,
+    "height_basis": "Height_cm[armed]",
+    "legs": 2,
+    "pins": 14,
+    "reference": "rough-standard_unarmed-20261217",
+    "study": "八角形の頭部、放射状の8本の入力と左右の脚を中央の胴に集約",
+    "standard_mm": 760,
+    "main_kg": 19,
+    "armament_kg": 270,
+    "logic_detail": "8入力NAND×1。八角形の頭、放射8本の胸、中央胴に寄せた二脚。左右各4本を腰の共通節へ集約"
+  },
+  "proportions": {
+    "hip_radius_mm": 56,
+    "waist_halfwidth_mm": 185,
+    "main_kg": 19,
+    "armament_kg": 270,
+    "shoe_margin_mm": 0,
+    "thigh_radius_mm": 55
+  },
+  "source_sha256": "f1687f25d18c256385a9111b027b4c38d4d9de5ce173c3166ed88c60ca7c4aa8",
+  "core_radius_mm": 174.52001251138373,
+  "core_objects": 136,
+  "center_mm": [
+    0,
+    0,
+    985
+  ],
+  "stroke_mm": 198,
+  "extraction_mm": 490,
+  "core_frame": 1,
+  "type_badge": "ID Penchant",
+  "outer_mark": "numeric identifier and model number only",
+  "model_glyphs": "Model30",
+  "part_number": "AM-LG 7274IS30",
+  "parts": 403,
+  "inlay": {
+    "Core_LTI_V2_L facet cap": "Core_V2_L facet cap",
+    "Core_LTI_V2_octagon helmet A": "Core_V2_octagon helmet A",
+    "Core_LTI_V2_octagon helmet B": "Core_V2_octagon helmet B"
+  },
+  "source_file": "7274IS30-Armored-WIP.blend",
+  "source_blend_sha256": "c7dfe54018a25a4e4739afbd0b221597753573afad9b8664e4e0570e029a9873",
+  "core_vrm_sha256": "9d5058bb3dfdac3d858cd83a9cd71dedc5045dd2dc4d571741a6f8187aa12543",
+  "bones": 24,
+  "validated_normal_vrm_sha256": "9d5058bb3dfdac3d858cd83a9cd71dedc5045dd2dc4d571741a6f8187aa12543",
+  "validated_normal_blend_sha256": "f1687f25d18c256385a9111b027b4c38d4d9de5ce173c3166ed88c60ca7c4aa8"
+}

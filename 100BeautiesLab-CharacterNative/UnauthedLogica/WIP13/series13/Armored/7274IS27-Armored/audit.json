@@ -1,0 +1,51 @@
+{
+  "spec": {
+    "id": "7274IS27",
+    "height_mm": 1480,
+    "height_basis": "Height_cm[armed]",
+    "legs": 3,
+    "pins": 14,
+    "reference": "rough-standard_unarmed-20261217",
+    "study": "前部の3表示、丸い分割スカート、左右と前中央のホバー脚",
+    "standard_mm": 760,
+    "main_kg": 18,
+    "armament_kg": 225,
+    "hover_mm": 60,
+    "logic_detail": "3入力NOR×3。胸の3基の反転表示に対応して、各3本の吸気ガイドを持つ3基のホバーを60 mm浮かせる"
+  },
+  "proportions": {
+    "hip_radius_mm": 46,
+    "waist_halfwidth_mm": 161,
+    "main_kg": 18,
+    "armament_kg": 225,
+    "shoe_margin_mm": 0,
+    "thigh_radius_mm": 37
+  },
+  "source_sha256": "d02693d22352848820c358bb60200295b1b165df24eaf0892dfda21b992b195e",
+  "core_radius_mm": 174.52014685270575,
+  "core_objects": 163,
+  "center_mm": [
+    0,
+    0,
+    1025
+  ],
+  "stroke_mm": 198,
+  "extraction_mm": 490,
+  "core_frame": 1,
+  "type_badge": "ID Penchant",
+  "outer_mark": "numeric identifier and model number only",
+  "model_glyphs": "Model27",
+  "part_number": "AM-LG 7274IS27",
+  "parts": 479,
+  "inlay": {
+    "Core_LTI_V2_helmet A": "Core_V2_helmet A",
+    "Core_LTI_V2_helmet B": "Core_V2_helmet B",
+    "Core_LTI_V2_L cap": "Core_V2_L cap"
+  },
+  "source_file": "7274IS27-Armored-WIP.blend",
+  "source_blend_sha256": "6f1f61a6547a1ff5293546c13924abb35d2f9131c5589d84c2ed0579c59c1d9f",
+  "core_vrm_sha256": "6ee66f56a64ece6518905ac25c924167aae5636cd78388177e16229f8389a828",
+  "bones": 25,
+  "validated_normal_vrm_sha256": "44b373ce2dbcfda8958adc6e0eeae9da97c8d56a05b7d0e3f4c0a767d88471aa",
+  "validated_normal_blend_sha256": "430999c6b84d494cb2d048afb2e950f899730a7d9fec8bd79b4739d2bf721c2f"
+}
