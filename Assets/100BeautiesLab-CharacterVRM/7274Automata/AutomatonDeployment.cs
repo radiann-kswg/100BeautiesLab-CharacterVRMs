@@ -22,6 +22,55 @@ public sealed class AutomatonDeployment : MonoBehaviour
         public int frames;
         public float fps;
         public Track[] tracks;
+        public Support[] supports;
+    }
+
+    // A ball pivot followed by concentric sliding tubes. Reconcile the two
+    // independently interpolated endpoints after applying all motion tracks.
+    [Serializable] sealed class Support
+    {
+        public string[] chain;
+        public string seat;
+        public Vector3 endLocal, seatLocal;
+        [NonSerialized] Transform[] tubes;
+        [NonSerialized] Transform socket;
+
+        public void Bind(Dictionary<string, Transform> bones)
+        {
+            if (chain == null || chain.Length < 2 || !bones.TryGetValue(seat, out socket))
+                throw new ArgumentException("Invalid 7274 support: " + seat);
+            tubes = new Transform[chain.Length];
+            for (int i = 0; i < tubes.Length; i++)
+                if (!bones.TryGetValue(chain[i], out tubes[i]) ||
+                    (i > 0 && tubes[i].parent != tubes[i - 1]))
+                    throw new ArgumentException("Invalid 7274 tube: " + chain[i]);
+        }
+
+        Vector3 Tip => tubes[tubes.Length - 1].TransformPoint(endLocal);
+        Vector3 Seat => socket.TransformPoint(seatLocal);
+        public float Error => Vector3.Distance(Tip, Seat);
+
+        public void Align()
+        {
+            var pivot = tubes[0];
+            var from = (Tip - pivot.position).normalized;
+            var to = (Seat - pivot.position).normalized;
+            // The baked pose is already close. Keep even small angular corrections.
+            var axis = Vector3.Cross(from, to);
+            var turn = new Quaternion(axis.x, axis.y, axis.z, 1f + Vector3.Dot(from, to));
+            pivot.rotation = turn.normalized * pivot.rotation;
+            float shift = Vector3.Dot(Seat - Tip, to) / (tubes.Length - 1);
+            for (int i = 1; i < tubes.Length; i++)
+                tubes[i].localPosition += tubes[i - 1].InverseTransformVector(to * shift);
+        }
+    }
+
+    public float MaxSocketErrorMm()
+    {
+        float error = 0;
+        if (clip?.supports != null)
+            foreach (var support in clip.supports) error = Mathf.Max(error, support.Error);
+        return error * 1000f;
     }
 
     public TextAsset motion;
@@ -45,6 +94,8 @@ public sealed class AutomatonDeployment : MonoBehaviour
                 track.data.Length != value.frames * (track.rotation ? 4 : 3))
                 throw new ArgumentException("Motion does not match rig: " + track.bone);
         }
+        if (value.supports != null)
+            foreach (var support in value.supports) support.Bind(bones);
         clip = value;
         motion = asset;
         time = 0;
@@ -79,5 +130,7 @@ public sealed class AutomatonDeployment : MonoBehaviour
             else
                 t.target.localPosition = Vector3.Lerp(t.Position(a), t.Position(b), frame-a);
         }
+        if (clip.supports != null)
+            foreach (var support in clip.supports) support.Align();
     }
 }
