@@ -137,4 +137,5 @@ def u273():
 globals()['u'+n]()
 if SPLAY: splay_arms(k)
 elif n!='20': raise_arms(k)
+typeplate(k,n)
 k.save(out)

@@ -14,6 +14,35 @@ def nameplate(k,lines,x1,y,bone='leftShoulder',mat='Burnt umber'):
     for s,w,z in lines:
         v,q=text(s,f,30,w,'LEFT',1.6);v[:,0]-=v[:,0].max();v[:,2]-=.4;ms.append((ap(frame((x1,y,z),(1,0,0),(0,0,1)),v),q))
     return k.add('Nameplate','%s'%bone,mat,join(*ms),0,mirror=False,flat=True)
+def closecap(name):
+    # the shoulder cap is open behind the plate: close it with the convex surface through the cap around the opening (work in mm)
+    B=np.array([x.co for x in bpy.data.objects[name].data.vertices])*1000;lo,hi=B.min(0),B.max(0)
+    for q in (' cap',' cap step'):
+        o=bpy.data.objects.get(name.replace(' shoulder badge',q))
+        if not o: continue
+        V=np.array([x.co for x in o.data.vertices])*1000;m=(V[:,0]>lo[0]-12)&(V[:,0]<hi[0]+12)&(V[:,2]>lo[2]-12)&(V[:,2]<hi[2]+12)&(V[:,1]<hi[1]+25)
+        if m.sum()<8: continue
+        V=np.unique(V[m].round(3),axis=0);h=bmesh.new();vs=[h.verts.new(p) for p in V];r=bmesh.ops.convex_hull(h,input=vs);bmesh.ops.recalc_face_normals(h,faces=h.faces[:]);h.normal_update()
+        bmesh.ops.delete(h,geom=[f for f in h.faces if f.normal.y>-.15],context='FACES');bmesh.ops.delete(h,geom=[x for x in h.verts if not x.link_faces],context='VERTS')
+        for ax,s_,c in ((0,-1,max(lo[0]-3,V[:,0].min()+.5)),(0,1,min(hi[0]+3,V[:,0].max()-.5)),(2,-1,max(lo[2]-3,V[:,2].min()+.5)),(2,1,min(hi[2]+3,V[:,2].max()-.5))):
+            n=[0,0,0];n[ax]=s_;p=[0,0,0];p[ax]=c;bmesh.ops.bisect_plane(h,geom=h.verts[:]+h.edges[:]+h.faces[:],plane_co=p,plane_no=n,clear_outer=True)
+        bmesh.ops.triangulate(h,faces=h.faces[:]);h.normal_update();h.verts.index_update();pv=[(np.array(x.co)-np.array(x.normal)*.15)/1000 for x in h.verts];pf=[[x.index for x in f.verts] for f in h.faces];h.free()
+        b=bmesh.new();b.from_mesh(o.data);b.verts.ensure_lookup_table();b.faces.ensure_lookup_table();d=b.verts.layers.deform.verify();w=dict(b.verts[0][d].items());mi=b.faces[0].material_index;nv=[b.verts.new(p) for p in pv]
+        for x in nv:
+            for g,z in w.items(): x[d][g]=z
+        for f in pf: b.faces.new([nv[i] for i in f]).material_index=mi
+        b.to_mesh(o.data);b.free();o.data.update();print('closed',o.name,len(pf))
+def typeplate(k,n):
+    # model number on a second plate below the shoulder number (User, 2026-12-24 16:10: Cyrillic, same form as 181 and 182); the black shoulder plates of the core are removed whole
+    gone=[o.name for o in bpy.data.objects if o.type=='MESH' and 'badge' in o.name]
+    for x in gone:
+        if 'shoulder badge' in x: closecap(x)
+    for x in gone: bpy.data.objects.remove(bpy.data.objects[x],do_unlink=True)
+    P,T=bpy.data.objects['ID plaque'],bpy.data.objects['ID Penchant'];q=k.posed(P);lo,hi=q.min(0),q.max(0);cx=(lo[0]+hi[0])/2;b=T.vertex_groups[0].name;v=k.posed(T);front=v[:,1].max();z=np.sort(v[:,2]);g=np.diff(z);m=z<z[0]+.4*np.ptp(z)
+    c=z[:-1][g>1.2];c=c[c<z[0]+.45*np.ptp(z)][0]+.6;w=v[v[:,2]<c];lw,hw=w.min(0),w.max(0)       # the small line under the number was the model number in Latin letters
+    bm=bmesh.new();bm.from_mesh(T.data);bm.verts.ensure_lookup_table();bmesh.ops.delete(bm,geom=[x for x,h in zip(bm.verts,v[:,2]) if h<c],context='VERTS');bm.to_mesh(T.data);bm.free();T.data.update()
+    f=bpy.data.fonts.load(FONT,check_existing=True);t,g=text('АМ-ЛГ 7274ИС'+n,f,30,None,'LEFT',max(1.6,np.ptp(w[:,1])));s=min(8.2/np.ptp(t[:,1]),84./np.ptp(t[:,0]));t[:,:2]*=s;t[:,0]-=(t[:,0].min()+t[:,0].max())/2;t[:,1]-=(t[:,1].min()+t[:,1].max())/2
+    k.add('Type Penchant',b,T.data.materials[0].name,(ap(frame((cx,front,max((lw[2]+hw[2])/2,lo[2]+3+4.1)),(1,0,0),(0,0,1)),t),g),0,mirror=False,flat=True);print('type line',n,'old %.1f-%.1f h %.1f w %.0f, next text from %.1f, new h %.1f w %.0f'%(lw[2],hw[2],np.ptp(w[:,2]),np.ptp(w[:,0]),v[v[:,2]>c][:,2].min(),np.ptp(t[:,1]),np.ptp(t[:,0])),'removed',len(gone))
 def wedge_shoulder(k,poly,y0,y1,mat='Ceramic',bev=5,name='left wedge pauldron'):
     return k.add(name,'leftShoulder',mat,prism(poly,y0,y1,'y'),bev)
 def wheel(r,x0,x1,seg=36):

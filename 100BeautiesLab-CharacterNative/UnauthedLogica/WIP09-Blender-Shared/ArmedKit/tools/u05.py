@@ -15,4 +15,4 @@ WH=[(-92,48,32),(6,44,28),(104,48,32),(20,206,42)];LL='leftLowerLeg'
 crawler(k,'left crawler',LL,WH,[(36,86),(214,268)],3,zmin=128)
 k.add('left crawler axle',LL,'Charcoal',on(disc(20,80,220,2,24),(0,20,206),'x'));k.add('left crawler bogie',LL,'Steel',join(*[join(arm_link((20,206),(y,z),17,11,x,x+6)) for x in(88,206) for y,z in((-92,48),(104,48))]+[arm_link((-92,48),(104,48),9,9,x,x+6) for x in(88,206)]),1.5)
 k.add('left crawler bracket',LL,'Charcoal',box((118,-10,180),(184,64,236)),4)
-raise_arms(k);k.save(out)
+raise_arms(k);typeplate(k,'05');k.save(out)
