@@ -1,0 +1,35 @@
+{
+  "sha256": "61311af075228628326a163d2d50822a14726cad921286a9a338eb199f6b60d9",
+  "orthogonality_error": 8.344650268554688e-07,
+  "joints": {
+    "Ram.shoulder.L": {
+      "stages": 4,
+      "minimum_overlap_mm": 26.550435114013194,
+      "range_mm": [
+        62.396230762381066,
+        129.94353283548537
+      ],
+      "fixed_center_error_mm": 5.1353874965335496e-05,
+      "moving_center_error_keys_mm": 0.00030553805901503944,
+      "moving_center_error_quarter_samples_mm": 0.17493141217130373,
+      "peak_frame": 134.5
+    },
+    "Ram.shoulder.R": {
+      "stages": 4,
+      "minimum_overlap_mm": 26.55819732792402,
+      "range_mm": [
+        62.40199294453185,
+        129.9434888438787
+      ],
+      "fixed_center_error_mm": 6.352732720762199e-05,
+      "moving_center_error_keys_mm": 0.0002525696389573567,
+      "moving_center_error_quarter_samples_mm": 0.17508429431855552,
+      "peak_frame": 134.5
+    }
+  },
+  "rocker": {
+    "pin_drift_mm": 2.3669707663669654e-05,
+    "arm_length_mm": 33.48194563843414,
+    "length_change_mm": 1.8498074929595987e-05
+  }
+}

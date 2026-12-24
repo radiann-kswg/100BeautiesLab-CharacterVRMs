@@ -1,0 +1,54 @@
+{
+  "sha256": "f8e979ab7003765976586c0381bae63fcaeb2b4ff26cb921a8f97c6aaebb1bcd",
+  "orthogonality_error": 1.6689300537109375e-06,
+  "joints": {
+    "Ram.wrist.L": {
+      "stages": 2,
+      "minimum_overlap_mm": 18.12652619102297,
+      "range_mm": [
+        76.0215876081403,
+        120.27064723429677
+      ],
+      "fixed_center_error_mm": 0.00016359620848748198,
+      "moving_center_error_keys_mm": 0.00031380104073688544,
+      "moving_center_error_quarter_samples_mm": 0.20458916005446215,
+      "peak_frame": 73.5
+    },
+    "Ram.wrist.R": {
+      "stages": 2,
+      "minimum_overlap_mm": 18.592669934673403,
+      "range_mm": [
+        76.02200988676844,
+        119.79925288598808
+      ],
+      "fixed_center_error_mm": 0.000154993753783867,
+      "moving_center_error_keys_mm": 0.00025496447917567396,
+      "moving_center_error_quarter_samples_mm": 0.20444711626323275,
+      "peak_frame": 132.5
+    },
+    "Ram.visor.L": {
+      "stages": 2,
+      "minimum_overlap_mm": 15.96002529012138,
+      "range_mm": [
+        41.85643035209488,
+        56.84672984369703
+      ],
+      "fixed_center_error_mm": 9.19722282069399e-05,
+      "moving_center_error_keys_mm": 0.00021081842935491708,
+      "moving_center_error_quarter_samples_mm": 0.25593753896545035,
+      "peak_frame": 176.5
+    },
+    "Ram.visor.R": {
+      "stages": 2,
+      "minimum_overlap_mm": 15.961584023372613,
+      "range_mm": [
+        41.86024150946332,
+        56.85296552864994
+      ],
+      "fixed_center_error_mm": 9.641266786979217e-05,
+      "moving_center_error_keys_mm": 0.00020889365588103054,
+      "moving_center_error_quarter_samples_mm": 0.2558124874486507,
+      "peak_frame": 176.5
+    }
+  }
+}
