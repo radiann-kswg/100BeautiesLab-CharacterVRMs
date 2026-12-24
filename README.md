@@ -56,8 +56,8 @@ For usage permissions and derivative-work rules, see the canonical guideline fil
 .\scripts\restore-numbertales-assets.ps1
 ```
 
-16 個の Prefab が参照する [Unity 生成ファイル 189 件](Assets/100BeautiesLab-CharacterVRM/NumberTales/.gitignore) は、再保存による差分を避けるため Git の追跡対象から外しています。参照用の GUID を保持するため、対応する `.meta` は引き続き管理します。
-スクリプトは履歴内の `2e019f3` から不足している `.asset` だけを作業フォルダに復元します。既存ファイルとステージ内容はそのままです。浅いクローンでは、このコミットを含む履歴が必要です。
+16 個の Prefab が参照する [Unity 生成ファイル 189 組](Assets/100BeautiesLab-CharacterVRM/NumberTales/.gitignore) は、`.asset` と対応する `.asset.meta` を両方とも Git の追跡対象から外しています。
+スクリプトは履歴内の `2e019f3` から不足分だけを復元します。Prefab の参照に必要な GUID は元の `.asset.meta` に入っているため、Unity が新しい GUID を発行する前に実行してください。既存ファイルとステージ内容はそのままです。浅いクローンでは、このコミットを含む履歴が必要です。
 
 #### 収録一覧
 
