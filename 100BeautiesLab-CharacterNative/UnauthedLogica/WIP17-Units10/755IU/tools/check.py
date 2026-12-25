@@ -1,0 +1,138 @@
+"""Saved blend vs VRM, frame symmetry, exact sampled BVH overlaps, per part pair."""
+import sys
+from pathlib import Path
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from readback import *
+from mathutils.bvhtree import BVHTree
+from collections import Counter,defaultdict
+x=load()
+source=out/(tag+'-jointed.blend')
+bpy.ops.wm.open_mainfile(filepath=str(source),use_scripts=False,load_ui=False)
+s=bpy.context.scene
+rig,=[o for o in s.objects if o.type=='ARMATURE']
+assert (s.frame_start,s.frame_end,s.render.fps)==(1,205,24)
+objs={o.name:o for o in s.objects if o.type=='MESH'}
+assert set(objs)==set(x.bind)
+for k,o in objs.items():
+    assert len(o.vertex_groups)==1 and o.vertex_groups[0].name==x.nodes[x.bind[k]]['name']
+    assert not o.data.shape_keys and not o.hide_render and not o.hide_viewport
+    assert all(len(v.groups)==1 and v.groups[0].weight==1 for v in o.data.vertices)
+    assert len(o.modifiers)==1 and o.modifiers[0].object==rig
+    assert np.max(abs(np.array(o.matrix_world)-np.eye(4)))<1e-7
+    v=np.zeros(len(o.data.vertices)*3,'f')
+    o.data.vertices.foreach_get('co',v)
+    assert set(map(tuple,v.reshape(-1,3)))==set(map(tuple,x.rest[k]))
+action=rig.animation_data.action
+assert not any(fc.data_path.endswith('scale') for layer in action.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves)
+doc,get=decode(out/(tag+'-WIP.vrm'))
+assert doc['extensions']['VRMC_vrm']['specVersion']=='1.0'
+assert not any('targets' in p for m in doc['meshes'] for p in m['primitives'])
+motion=json.loads((out/(tag+'-motion.json')).read_text())
+assert (motion['fps'],motion['frames'])==(24,205)
+anim,=doc['animations']
+assert len(anim['channels'])==len(motion['tracks'])
+for chan,t in zip(anim['channels'],motion['tracks']):
+    target=chan['target']
+    assert target['path']==('rotation' if t['rotation'] else 'translation') and x.nodes[target['node']]['name']==t['bone']
+    data=get(anim['samplers'][chan['sampler']]['output'])
+    flip=[1,-1,-1,1] if t['rotation'] else [-1,1,1]
+    assert np.max(abs(np.array(t['data'])-(data*flip).ravel()))<1e-8
+C=np.array(x.conversion)
+names=list(objs);idx=np.array([x.bind[k] for k in names])
+groups={i:[k for k in names if x.bind[k]==i] for i in set(idx)}
+rest={i:np.concatenate([x.rest[k] for k in ks]) for i,ks in groups.items()}
+def transform(v,m):return (v@np.array(m)[:3,:3].T+m[:3,3])*1000
+frames={};err=delta=hold=floorerr=0
+def compare(f):
+    global err
+    s.frame_set(f)
+    trans={i:C@m@C.T for i,m in x.mats(f-1).items() if i in groups}
+    for i,m in trans.items():
+        pb=rig.pose.bones[x.nodes[i]['name']]
+        mat=np.array(pb.matrix@pb.bone.matrix_local.inverted())
+        err=max(err,float(np.max(abs(m-mat))))
+    return trans
+for f in range(1,206):
+    frames[f]=compare(f)
+    if f>103 or 88<=f<=118:
+        other=frames[88 if 88<=f<=118 else 206-f]
+        for i,m in frames[f].items():
+            diff=m-other[i]
+            if diff.any():
+                d=float(np.linalg.norm(transform(rest[i],diff),axis=1).max())
+                if 88<=f<=118:hold=max(hold,d)
+                else:delta=max(delta,d)
+    if f<=88:
+        floorerr=max(floorerr,abs(float(min(transform(rest[i],m)[:,2].min() for i,m in frames[f].items()))))
+def bounds(f):
+    pts=np.vstack([transform(rest[i],m) for i,m in frames[f].items()])
+    return dict(min_z_mm=float(pts[:,2].min()),height_mm=float(np.ptp(pts[:,2])),
+                radius_mm=float(np.linalg.norm(pts-[0,0,174.7],axis=1).max()))
+poses={f:bounds(f) for f in [1,88,118,205]}
+print(poses,err,delta,hold,floorerr,flush=True)
+assert err<.00001 and max(delta,hold)<.001 and floorerr<.01
+assert all(poses[f]['radius_mm']<=175 for f in [1,205])
+assert all(abs(poses[f]['height_mm']-H)<.01 for f in [88,118])
+
+
+sample=sorted(set(range(1,206,3))|{88,118,205})
+def contact(f):
+    vs=[transform(x.rest[k],frames[f][x.bind[k]]) for k in names]
+    low=np.array([v.min(0) for v in vs])
+    high=np.array([v.max(0) for v in vs])
+    cand=np.triu(idx[:,None]!=idx[None,:],1)
+    for a,b in zip(low.T,high.T):
+        cand&=(a[:,None]<=b[None,:])&(b[:,None]>=a[None,:])
+    trees={}
+    def tree(i):
+        if i not in trees:trees[i]=BVHTree.FromPolygons(vs[i].tolist(),x.F[names[i]],all_triangles=True)
+        return trees[i]
+    pairs={}
+    edges=defaultdict(set)
+    for i,j in zip(*np.nonzero(cand)):
+        count=len(tree(i).overlap(tree(j)))
+        if count:
+            pairs[names[i]+' | '+names[j]]=count
+            edges[idx[i]].add(idx[j]);edges[idx[j]].add(idx[i])
+    seen=set()
+    def visit(i):
+        if i not in seen:
+            seen.add(i)
+            for j in edges[i]:visit(j)
+    visit(x.bind[next(k for k in names if k.startswith('chest '))])
+    isolated=sorted(x.nodes[i]['name'] for i in groups if i not in seen)
+    # A sleeve with running clearance has no intersecting triangles. Establish
+    # additional edges only on a real vertex-to-triangle distance <= 3 mm.
+    if isolated:
+        near=np.triu(idx[:,None]!=idx[None,:],1)
+        for a,b in zip(low.T,high.T):
+            near&=(a[:,None]<=b[None,:]+3)&(b[:,None]>=a[None,:]-3)
+        candidates=list(zip(*np.nonzero(near)))
+        while len(seen)<len(groups):
+            before=len(seen)
+            for i,j in candidates:
+                if (idx[i] in seen)==(idx[j] in seen):continue
+                if any(tree(a).find_nearest(v,3.)[0] is not None for a,b in ((i,j),(j,i)) for v in vs[b]):
+                    visit(idx[i]);visit(idx[j])
+            if before==len(seen):break
+    gap=sorted(x.nodes[i]['name'] for i in groups if i not in seen)
+    return dict(no_path_within_3mm=gap,part_pairs=len(pairs),triangle_pairs=sum(pairs.values()),by_part=pairs,
+                no_surface_path_to_chest=isolated)
+checks={}
+for f in sample:
+    other=88 if 88<=f<=118 else 206-f
+    if other in checks and all(np.array_equal(m,frames[other][i]) for i,m in frames[f].items()):
+        checks[f]=checks[other]
+    else:checks[f]=contact(f)
+    if f in (1,43,88):print('sample',f,checks[f]['part_pairs'],checks[f]['triangle_pairs'],checks[f]['no_path_within_3mm'],flush=True)
+def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+report=dict(model=tag,sha256={p.name:digest(p) for p in out.iterdir() if p.suffix in ('.json','.vrm','.blend') and p.name!='check.json'},
+    fps=24,frames=205,pose=poses,parts=len(names),bones=len(rig.data.bones),triangles=sum(map(len,x.F.values())),
+    single_weight=True,scale_keys=0,shape_keys=0,vrm_vs_blend_matrix_max=err,
+    reverse_max_mm=delta,hold_max_mm=hold,floor_error_max_mm=floorerr,
+    center_mm=[0,0,174.7],sample_frames=sample,
+    note='BVHTree overlap across distinct bones only. Includes pivots, sleeves and mounting surfaces. No surface path can include nested parts or running clearances. No continuous collision or containment test.',
+    overlap=checks)
+(out/'check.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+
