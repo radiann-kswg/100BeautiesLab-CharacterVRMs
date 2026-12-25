@@ -1,0 +1,31 @@
+{
+  "name": "E | Wheel return",
+  "drives": [
+    {
+      "group": "E_Fork",
+      "parent": "E_Base",
+      "channel": "angle",
+      "values": [
+        180,
+        0
+      ],
+      "frames": [
+        2,
+        86
+      ]
+    },
+    {
+      "group": "E_Wheel",
+      "parent": "E_Fork",
+      "channel": "angle",
+      "values": [
+        -180,
+        0
+      ],
+      "frames": [
+        2,
+        86
+      ]
+    }
+  ]
+}

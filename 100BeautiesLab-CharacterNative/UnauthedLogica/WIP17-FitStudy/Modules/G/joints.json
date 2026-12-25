@@ -1,0 +1,31 @@
+{
+  "name": "G | Guide and lock",
+  "drives": [
+    {
+      "group": "G_Probe",
+      "parent": "G_Base",
+      "channel": "X",
+      "values": [
+        0,
+        112
+      ],
+      "frames": [
+        24,
+        88
+      ]
+    },
+    {
+      "group": "G_Crossbolt",
+      "parent": "G_Base",
+      "channel": "Z",
+      "values": [
+        0,
+        22
+      ],
+      "frames": [
+        1,
+        21
+      ]
+    }
+  ]
+}

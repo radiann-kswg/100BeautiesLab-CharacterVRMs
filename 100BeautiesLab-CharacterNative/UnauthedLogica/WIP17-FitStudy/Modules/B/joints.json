@@ -1,0 +1,44 @@
+{
+  "name": "B | Level lift",
+  "drives": [
+    {
+      "group": "B_Rocker-37",
+      "parent": "B_Base",
+      "channel": "angle",
+      "values": [
+        23,
+        107
+      ],
+      "frames": [
+        1,
+        88
+      ]
+    },
+    {
+      "group": "B_Rocker37",
+      "parent": "B_Base",
+      "channel": "angle",
+      "values": [
+        23,
+        107
+      ],
+      "frames": [
+        1,
+        88
+      ]
+    },
+    {
+      "group": "B_LevelDeck",
+      "parent": "B_Rocker37",
+      "channel": "angle",
+      "values": [
+        -23,
+        -107
+      ],
+      "frames": [
+        1,
+        88
+      ]
+    }
+  ]
+}
