@@ -14,6 +14,35 @@ rig,=[o for o in s.objects if o.type=='ARMATURE']
 assert (s.frame_start,s.frame_end,s.render.fps)==(1,205,24)
 objs={o.name:o for o in s.objects if o.type=='MESH'}
 assert set(objs)==set(x.bind)
+
+def shell_volumes(mesh):
+    # Weld split normals on a copy. Test each edge-connected shell separately.
+    bm=bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=1e-6)
+    volumes=[]
+    for face in bm.faces:
+        if face.tag:continue
+        face.tag=True
+        stack=[face]
+        origin=face.verts[0].co.copy()
+        volume=0.
+        while stack:
+            f=stack.pop()
+            for e in f.edges:
+                assert e.is_manifold,(mesh.name,'open or non-manifold shell')
+                for other in e.link_faces:
+                    if not other.tag:
+                        other.tag=True
+                        stack.append(other)
+            a,*rest=[v.co-origin for v in f.verts]
+            volume+=sum(a.dot(b.cross(c)) for b,c in zip(rest,rest[1:]))
+        volumes.append(volume*1e9/6)
+        assert volumes[-1]>=0,(mesh.name,'inward shell (mm^3)',volumes[-1])
+    bm.free()
+    return volumes
+
+volumes={}
 for k,o in objs.items():
     assert len(o.vertex_groups)==1 and o.vertex_groups[0].name==x.nodes[x.bind[k]]['name']
     assert not o.data.shape_keys and not o.hide_render and not o.hide_viewport
@@ -23,6 +52,12 @@ for k,o in objs.items():
     v=np.zeros(len(o.data.vertices)*3,'f')
     o.data.vertices.foreach_get('co',v)
     assert set(map(tuple,v.reshape(-1,3)))==set(map(tuple,x.rest[k]))
+    blend_volumes=shell_volumes(o.data)
+    mesh=bpy.data.meshes.new('VRM '+k)
+    mesh.from_pydata(x.rest[k].tolist(),[],x.F[k])
+    volumes[k]=shell_volumes(mesh)
+    bpy.data.meshes.remove(mesh)
+    assert len(blend_volumes)==len(volumes[k]),k
 action=rig.animation_data.action
 assert not any(fc.data_path.endswith('scale') for layer in action.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves)
 doc,get=decode(out/(tag+'-WIP.vrm'))
@@ -152,6 +187,7 @@ for f in sample:
     if f in (1,43,88):print('sample',f,checks[f]['part_pairs'],checks[f]['triangle_pairs'],checks[f]['no_path_within_3mm'],flush=True)
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 report=dict(model=tag,logo=dict(width_mm=width,number_gap_y_mm=gap,closed_paths=7),sha256={p.name:digest(p) for p in out.iterdir() if p.suffix in ('.json','.vrm','.blend') and p.name!='check.json'},
+    shells=dict(closed=sum(map(len,volumes.values())),negative=0,crown_mm3=volumes['head crown'][0]),
     fps=24,frames=205,pose=poses,parts=len(names),bones=len(rig.data.bones),triangles=sum(map(len,x.F.values())),
     single_weight=True,scale_keys=0,shape_keys=0,vrm_vs_blend_matrix_max=err,
     reverse_max_mm=delta,hold_max_mm=hold,floor_error_max_mm=floorerr,

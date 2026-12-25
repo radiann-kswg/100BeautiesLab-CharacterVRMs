@@ -65,6 +65,9 @@ class Carrier:
         bm=bmesh.new();bm.from_mesh(m)
         bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.0001)
         bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+        # Blender can orient a closed shell inward at the crown's folded rim.
+        if bm.calc_volume(signed=True)<0 and all(e.is_manifold for e in bm.edges):
+            bmesh.ops.reverse_faces(bm,faces=list(bm.faces))
         if bevel:
             bmesh.ops.bevel(bm,geom=list(bm.edges),offset=bevel,segments=3,affect='EDGES',clamp_overlap=True)
         bm.to_mesh(m);bm.free();m.update()
