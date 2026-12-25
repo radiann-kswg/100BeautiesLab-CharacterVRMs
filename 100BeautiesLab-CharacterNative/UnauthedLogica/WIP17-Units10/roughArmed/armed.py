@@ -137,7 +137,7 @@ def ring(label,p,rad,width,m,axis=Y,arc=360):
 
 from mathutils import Matrix
 from mathutils.bvhtree import BVHTree
-H=material('Heat',(1,.105,.006),.12,2.2)
+H=material('Heat',(.85,.43,.067),.12,1.4)
 W=material('Plate',(.61,.655,.66),.34)
 K=material('Rubber',(.009,.014,.022),.06)
 sides=(-1,1)
