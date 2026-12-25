@@ -31,6 +31,23 @@ For usage permissions and derivative-work rules, see the canonical guideline fil
 
 ---
 
+## VRMモデルの作成手順
+
+手順書は作品ごとの非公開リポジトリにあります。GitHubのリンクは各 `main` の最新版です。このプロジェクトが指定する版は、右欄のファイルをローカルで開いてください。
+
+| 作品 | 手順書（GitHub） | このプロジェクトでの参照先 |
+| --- | --- | --- |
+| ナンバーテールズ | [コアフォルダの資料準備・造形・VRM出力・Unity検証](https://github.com/radiann-kswg/NumberTales-GeneratorsAI/blob/main/docs/vrm-modeling.md) | `numbertales-assist/docs/vrm-modeling.md` |
+| アンオースドロジカ | [7274オートマトンの仮メカデザイン・変形機構・VRM出力](https://github.com/radiann-kswg/UnauthedLogica-GeneratorsAI/blob/main/docs/7274-design-and-vrm-method.md) | `unauthed-logica-assist/docs/7274-design-and-vrm-method.md` |
+
+7274オートマトンは、同じフォルダの[作者の指示](https://github.com/radiann-kswg/UnauthedLogica-GeneratorsAI/blob/main/docs/7274-modeling-guide.md)と[試作ごとの検査手順](https://github.com/radiann-kswg/UnauthedLogica-GeneratorsAI/blob/main/docs/7274-vrm.md)も参照してください。VRMの読み込みと、動作データを使う変形の再生は別々に確認します。
+
+新しくクローンしたときは、両リポジトリの読み取り権限があるアカウントで次を実行します。手順書を読むだけなら直下の2件で足ります。既存の作業コピーでの更新は [AGENTS.md §9.2](AGENTS.md) を参照してください。
+
+```powershell
+git submodule update --init -- numbertales-assist unauthed-logica-assist
+```
+
 ## Unity Editor でのプレビュー
 
 **Tools → 100BtysLabVRM → Review** で共通タブを開き、上部のボタンで作品を選びます。プレビュー専用のシーンを使うため、編集中のシーンにモデルを置く必要はありません。
