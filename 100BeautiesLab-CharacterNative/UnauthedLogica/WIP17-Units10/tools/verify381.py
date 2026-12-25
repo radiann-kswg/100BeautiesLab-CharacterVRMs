@@ -2,7 +2,7 @@
 import bpy,sys,json,numpy as np
 from pathlib import Path
 sys.dont_write_bytecode=True
-root=Path(__file__).resolve().parents[2]
+root=Path(__file__).resolve().parents[4]
 sys.path.insert(0,str(root/'100BeautiesLab-CharacterNative/UnauthedLogica/WIP13'))
 from capture import Capture
 folder=Path(sys.argv[sys.argv.index('--')+1]).resolve()
