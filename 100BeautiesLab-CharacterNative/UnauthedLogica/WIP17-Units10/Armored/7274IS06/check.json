@@ -1,0 +1,7709 @@
+{
+  "model": "7274IS06-Armored",
+  "bones": 35,
+  "parts": 99,
+  "humanoid": 19,
+  "materials": 24,
+  "triangles": 247247,
+  "fps": 24,
+  "sha256": {
+    "armedA.blend": "dcaafb8de892ac0434507550f44fe735c3d32c3b40a9995010a4525f33036231",
+    "7274IS06-WIP.vrm": "3d9fe627dec542b845b25236d5fdb7e11e65e7a412d23cda2d041c6a6951ffe7",
+    "LogicheskiyRomantica_Industry.svg": "e517035f274f29439e700ff31bcb7eaa0c0d9e0dcd0e066f81b2271a2fab6157",
+    "armedA.py": "3d4b2ed687f0951d64265244db0a45a704312b01aca3df64cbed78caf03d2c34",
+    "7274IS06-Armored-cycle.json": "4a253b5f0c9bad5947ff9fa88374661279942d3731513aae371a6fb494a92d1c",
+    "7274IS06-Armored-jointed.blend": "89ca520a013551621b606d5979f9b27fec309561c44c6ea25f92635650fcc5b1",
+    "7274IS06-Armored-lights.json": "d5ee2788cdca0bdd19bd905d20af9040280ac30c67651756d37cf7fd068f7d6c",
+    "7274IS06-Armored-tray.json": "5b1670f31db9e6ca99810008211c53662fa48ab9ef9941f8e8239832327faaa4",
+    "7274IS06-Armored-WIP.vrm": "8f900408c99257d1308d386f9a0e788c01e6d44a4d4e7c20a1bbf2cf4b97aacd"
+  },
+  "single_weight": true,
+  "scale_keys": 0,
+  "shape_keys": 0,
+  "exact_rest_triangles": true,
+  "armor_shells": {
+    "positive": 460,
+    "negative": 0,
+    "zero": 0,
+    "open": 0
+  },
+  "armor_issues": {},
+  "core_shells": {
+    "positive": 267,
+    "negative": 0,
+    "zero": 0,
+    "open": 11856
+  },
+  "core_issues": {
+    "Armour R cap Cap in R": [
+      "open",
+      9437.268093965326
+    ],
+    "Armour side shell1 G014": [
+      "open",
+      168031.65156436973
+    ],
+    "Cheek L | V2_helmet B": [
+      "open",
+      0.0
+    ],
+    "Cheek L | V2_helmet B.001": [
+      "open",
+      -5.544987895215551e-06
+    ],
+    "Cheek R | V2_helmet A": [
+      "open",
+      0.0
+    ],
+    "Cheek R | V2_helmet A.001": [
+      "open",
+      0.0
+    ],
+    "Guard LB | V2_L mudguard": [
+      "open",
+      0.0
+    ],
+    "Guard LF | V2_L mudguard": [
+      "open",
+      0.0
+    ],
+    "Guard RB | V2_R mudguard": [
+      "open",
+      4.430301487445831e-06
+    ],
+    "Guard RF | V2_R mudguard": [
+      "open",
+      -0.02666830539237708
+    ],
+    "Lip B | V2_helmet A": [
+      "open",
+      -751.8500551874414
+    ],
+    "Lip B | V2_helmet B": [
+      "open",
+      -0.1923614705641133
+    ],
+    "Lip F | V2_helmet A": [
+      "open",
+      0.0
+    ],
+    "Lip F | V2_helmet B": [
+      "open",
+      0.0
+    ],
+    "V2_door1": [
+      "open",
+      -0.017073192012806732
+    ],
+    "V2_door-1": [
+      "open",
+      0.001362907389799754
+    ],
+    "V2_helmet A": [
+      "open",
+      0.43814198220206885
+    ],
+    "V2_helmet B": [
+      "open",
+      0.0
+    ],
+    "V2_L mudguard": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 1": [
+      "open",
+      -1.1323218132019974e-05
+    ],
+    "V2_motif gate 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 3": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 4": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 6": [
+      "open",
+      0.0
+    ],
+    "V2_R mudguard": [
+      "open",
+      0.0
+    ],
+    "Armour L calf Flank L": [
+      "open",
+      15644.600187045548
+    ],
+    "Armour L calf G089": [
+      "open",
+      52796.23920583395
+    ],
+    "Cheek L | V2_ear slots1": [
+      "open",
+      0.014924946844985243
+    ],
+    "Cheek R | V2_ear slots-1": [
+      "open",
+      0.0
+    ],
+    "V2_core frame A": [
+      "open",
+      0.510881265004476
+    ],
+    "V2_core frame B": [
+      "open",
+      109.5488669872284
+    ],
+    "V2_L thigh": [
+      "open",
+      0.0
+    ],
+    "V2_R thigh": [
+      "open",
+      -0.008336067199707031
+    ],
+    "Gate L | V2_rail bottom": [
+      "open",
+      4.615977426369985
+    ],
+    "Gate R | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "V2_L elbow": [
+      "open",
+      0.0
+    ],
+    "V2_L hip": [
+      "open",
+      0.0
+    ],
+    "V2_L shoulder axle": [
+      "open",
+      0.0
+    ],
+    "V2_L truck": [
+      "open",
+      0.0
+    ],
+    "V2_L upper arm": [
+      "open",
+      0.0
+    ],
+    "V2_neck": [
+      "open",
+      -5.743320135683424e-05
+    ],
+    "V2_R elbow": [
+      "open",
+      0.0
+    ],
+    "V2_R hip": [
+      "open",
+      0.0
+    ],
+    "V2_R shoulder axle": [
+      "open",
+      0.0
+    ],
+    "V2_R truck": [
+      "open",
+      0.0
+    ],
+    "V2_R upper arm": [
+      "open",
+      0.0
+    ],
+    "V2_rail bottom": [
+      "open",
+      1.8628865585390788
+    ],
+    "V2_rail top A": [
+      "open",
+      0.0
+    ],
+    "V2_rail top B": [
+      "open",
+      0.0
+    ],
+    "V2_vents1": [
+      "open",
+      0.0
+    ],
+    "V2_vents-1": [
+      "open",
+      0.0
+    ],
+    "Cheek L | V2_ear1": [
+      "open",
+      -0.005805930743614833
+    ],
+    "Cheek R | V2_ear-1": [
+      "open",
+      0.0
+    ],
+    "V2_L drive0 rim": [
+      "open",
+      0.0
+    ],
+    "V2_L drive1 rim": [
+      "open",
+      0.0
+    ],
+    "V2_L drive2 rim": [
+      "open",
+      0.0
+    ],
+    "V2_L driver0": [
+      "open",
+      0.0
+    ],
+    "V2_L driver1": [
+      "open",
+      0.0
+    ],
+    "V2_L driver-1": [
+      "open",
+      0.0004686845889712762
+    ],
+    "V2_L elbow cap": [
+      "open",
+      494.6823826606075
+    ],
+    "V2_L fin0": [
+      "open",
+      0.0
+    ],
+    "V2_L fin1": [
+      "open",
+      0.0
+    ],
+    "V2_L fin2": [
+      "open",
+      0.0
+    ],
+    "V2_L fin3": [
+      "open",
+      0.012610721091429392
+    ],
+    "V2_L fin4": [
+      "open",
+      0.0
+    ],
+    "V2_L fin5": [
+      "open",
+      0.0
+    ],
+    "V2_L heat sink": [
+      "open",
+      0.0
+    ],
+    "V2_L hip cap": [
+      "open",
+      4.0590942755140226e-08
+    ],
+    "V2_motif od0": [
+      "open",
+      153.29979578653973
+    ],
+    "V2_motif od1": [
+      "open",
+      153.3004213968913
+    ],
+    "V2_motif od2": [
+      "open",
+      3.9330916479229927e-07
+    ],
+    "V2_motif od3": [
+      "open",
+      -1.1602416634559631e-05
+    ],
+    "V2_motif od4": [
+      "open",
+      153.30050786336264
+    ],
+    "V2_motif od5": [
+      "open",
+      153.29977798461914
+    ],
+    "V2_R drive0 rim": [
+      "open",
+      0.0
+    ],
+    "V2_R drive1 rim": [
+      "open",
+      0.0
+    ],
+    "V2_R drive2 rim": [
+      "open",
+      0.0
+    ],
+    "V2_R driver0": [
+      "open",
+      0.0
+    ],
+    "V2_R driver1": [
+      "open",
+      -2.2530555725097656e-05
+    ],
+    "V2_R driver-1": [
+      "open",
+      0.0
+    ],
+    "V2_R elbow cap": [
+      "open",
+      348.6000304290403
+    ],
+    "V2_R fin0": [
+      "open",
+      0.0
+    ],
+    "V2_R fin1": [
+      "open",
+      0.0
+    ],
+    "V2_R fin2": [
+      "open",
+      0.0
+    ],
+    "V2_R fin3": [
+      "open",
+      0.015062386790911356
+    ],
+    "V2_R fin4": [
+      "open",
+      -0.008834148446718851
+    ],
+    "V2_R fin5": [
+      "open",
+      0.0
+    ],
+    "V2_R heat sink": [
+      "open",
+      0.0
+    ],
+    "V2_R hip cap": [
+      "open",
+      1.9402553637822468e-11
+    ],
+    "V2_R pin06": [
+      "open",
+      259.0082688704133
+    ],
+    "LTI_V2_helmet A": [
+      "open",
+      0.02402695538815654
+    ],
+    "LTI_V2_helmet B": [
+      "open",
+      0.07627895025219306
+    ],
+    "LTI_V2_L fin5": [
+      "open",
+      1.0100743348399797
+    ],
+    "V2_L conductor": [
+      "open",
+      0.0
+    ],
+    "V2_L drive0 cap": [
+      "open",
+      0.0
+    ],
+    "V2_L drive1 cap": [
+      "open",
+      0.0
+    ],
+    "V2_L drive2 cap": [
+      "open",
+      0.0
+    ],
+    "V2_L input0": [
+      "open",
+      0.0
+    ],
+    "V2_L input1": [
+      "open",
+      1.8911663346443675e-06
+    ],
+    "V2_L input2": [
+      "open",
+      0.00011438577742713581
+    ],
+    "V2_L load0": [
+      "open",
+      -4.181250308950742e-06
+    ],
+    "V2_L load1": [
+      "open",
+      -2.955133095383644e-05
+    ],
+    "V2_L load-1": [
+      "open",
+      0.00012276504033555588
+    ],
+    "V2_L pin01": [
+      "open",
+      247.77695980668065
+    ],
+    "V2_L pin03": [
+      "open",
+      253.9853712407251
+    ],
+    "V2_L pin05": [
+      "open",
+      256.45213743795955
+    ],
+    "V2_motif in 1": [
+      "open",
+      -1.1093315019176467e-05
+    ],
+    "V2_motif in 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 3": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 4": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 6": [
+      "open",
+      -4.110952820231736e-06
+    ],
+    "V2_R conductor": [
+      "open",
+      0.0
+    ],
+    "V2_R drive0 cap": [
+      "open",
+      0.0
+    ],
+    "V2_R drive1 cap": [
+      "open",
+      0.0
+    ],
+    "V2_R drive2 cap": [
+      "open",
+      0.0
+    ],
+    "V2_R input0": [
+      "open",
+      0.00015835293769820655
+    ],
+    "V2_R input1": [
+      "open",
+      0.00023301984930412797
+    ],
+    "V2_R input2": [
+      "open",
+      -4.377005582985778e-05
+    ],
+    "V2_R load0": [
+      "open",
+      0.0
+    ],
+    "V2_R load1": [
+      "open",
+      0.0
+    ],
+    "V2_R load-1": [
+      "open",
+      0.0
+    ],
+    "V2_R pin00": [
+      "open",
+      257.5176468690236
+    ],
+    "V2_R pin02": [
+      "open",
+      262.9046941796939
+    ],
+    "V2_R pin04": [
+      "open",
+      263.1707690333327
+    ],
+    "V2_breast display": [
+      "open",
+      0.0
+    ],
+    "V2_L connector": [
+      "open",
+      0.0
+    ],
+    "V2_L drive0 tyre": [
+      "open",
+      0.0
+    ],
+    "V2_L drive1 tyre": [
+      "open",
+      0.0
+    ],
+    "V2_L drive2 tyre": [
+      "open",
+      0.0
+    ],
+    "V2_L window": [
+      "open",
+      0.0
+    ],
+    "V2_motif panel": [
+      "open",
+      0.0
+    ],
+    "V2_number plate": [
+      "open",
+      -1.6296703057984512
+    ],
+    "V2_R connector": [
+      "open",
+      0.0
+    ],
+    "V2_R drive0 tyre": [
+      "open",
+      -2.030926407314837e-05
+    ],
+    "V2_R drive1 tyre": [
+      "open",
+      0.0
+    ],
+    "V2_R drive2 tyre": [
+      "open",
+      0.0
+    ],
+    "V2_R window": [
+      "open",
+      0.0
+    ],
+    "V2_visor": [
+      "open",
+      0.0
+    ],
+    "V2_eye0": [
+      "open",
+      96.40226530066384
+    ],
+    "V2_eye1": [
+      "open",
+      90.27199319625896
+    ],
+    "V2_eye2": [
+      "open",
+      84.8144137241567
+    ],
+    "V2_eye3": [
+      "open",
+      83.82940183521714
+    ],
+    "V2_eye4": [
+      "open",
+      87.60005688323874
+    ],
+    "V2_eye5": [
+      "open",
+      91.37913663778454
+    ],
+    "V2_L motor ring0": [
+      "open",
+      0.0
+    ],
+    "V2_L motor ring1": [
+      "open",
+      54.08821153881339
+    ],
+    "V2_L motor ring2": [
+      "open",
+      0.0
+    ],
+    "V2_L pin02": [
+      "open",
+      251.35032801826793
+    ],
+    "V2_L pin04": [
+      "open",
+      255.68365803360945
+    ],
+    "V2_L pin06": [
+      "open",
+      256.2810942785194
+    ],
+    "V2_motif bubble 1": [
+      "open",
+      143.58423707898078
+    ],
+    "V2_motif bubble 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 3": [
+      "open",
+      -4.2711777496151626e-05
+    ],
+    "V2_motif bubble 4": [
+      "open",
+      -2.0885102761288483e-05
+    ],
+    "V2_motif bubble 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 6": [
+      "open",
+      0.0
+    ],
+    "V2_R motor ring0": [
+      "open",
+      -0.008496066351654008
+    ],
+    "V2_R motor ring1": [
+      "open",
+      0.0036105479260998643
+    ],
+    "V2_R motor ring2": [
+      "open",
+      0.0
+    ],
+    "V2_R pin01": [
+      "open",
+      260.8972326318423
+    ],
+    "V2_R pin03": [
+      "open",
+      263.6333784361681
+    ],
+    "V2_R pin05": [
+      "open",
+      261.60049456357956
+    ],
+    "V2_state lamp": [
+      "open",
+      878.8567731447207
+    ],
+    "V2_L pin00": [
+      "open",
+      243.24504567186042
+    ],
+    "V2_no 06": [
+      "open",
+      0.0
+    ]
+  },
+  "source_core_shells": {
+    "positive": 271,
+    "negative": 0,
+    "zero": 0,
+    "open": 18830
+  },
+  "source_core_issues": {
+    "Cheek L | V2_ear1": [
+      "open",
+      0.0
+    ],
+    "Cheek L | V2_ear slots1": [
+      "open",
+      0.014939756536477944
+    ],
+    "Cheek L | V2_helmet B": [
+      "open",
+      0.0
+    ],
+    "Cheek L | V2_helmet B.001": [
+      "open",
+      -5.677390921240051e-06
+    ],
+    "Cheek R | V2_ear slots-1": [
+      "open",
+      0.0
+    ],
+    "Cheek R | V2_ear-1": [
+      "open",
+      0.0
+    ],
+    "Cheek R | V2_helmet A": [
+      "open",
+      0.0
+    ],
+    "Cheek R | V2_helmet A.001": [
+      "open",
+      0.0
+    ],
+    "Gate L | V2_rail bottom": [
+      "open",
+      4.589819331963858
+    ],
+    "Gate R | V2_rail bottom": [
+      "open",
+      0.00011761877370493797
+    ],
+    "Guard LB | V2_L mudguard": [
+      "open",
+      0.0
+    ],
+    "Guard LF | V2_L mudguard": [
+      "open",
+      0.0
+    ],
+    "Guard RB | V2_R mudguard": [
+      "open",
+      4.3281664450963335e-06
+    ],
+    "Guard RF | V2_R mudguard": [
+      "open",
+      -8.473296960194905e-05
+    ],
+    "Lip B | V2_helmet A": [
+      "open",
+      -751.8500429390077
+    ],
+    "Lip B | V2_helmet B": [
+      "open",
+      -0.19235235675781345
+    ],
+    "Lip F | V2_helmet A": [
+      "open",
+      0.0
+    ],
+    "Lip F | V2_helmet B": [
+      "open",
+      0.0
+    ],
+    "LTI_V2_helmet A": [
+      "open",
+      0.02405350661380605
+    ],
+    "LTI_V2_helmet B": [
+      "open",
+      0.0762740952210758
+    ],
+    "LTI_V2_L fin5": [
+      "open",
+      1.010139433046182
+    ],
+    "V2_breast display": [
+      "open",
+      0.0
+    ],
+    "V2_core frame A": [
+      "open",
+      0.49032195409138996
+    ],
+    "V2_core frame B": [
+      "open",
+      109.64856291655451
+    ],
+    "V2_door1": [
+      "open",
+      0.0
+    ],
+    "V2_door-1": [
+      "open",
+      1.8029337904105583e-07
+    ],
+    "V2_eye0": [
+      "open",
+      96.40212283593917
+    ],
+    "V2_eye1": [
+      "open",
+      90.27194149730104
+    ],
+    "V2_eye2": [
+      "open",
+      84.8143871963645
+    ],
+    "V2_eye3": [
+      "open",
+      83.82924537942746
+    ],
+    "V2_eye4": [
+      "open",
+      87.60000407035115
+    ],
+    "V2_eye5": [
+      "open",
+      91.37888489353162
+    ],
+    "V2_helmet A": [
+      "open",
+      0.4351576320202876
+    ],
+    "V2_helmet B": [
+      "open",
+      0.0
+    ],
+    "V2_L conductor": [
+      "open",
+      0.0
+    ],
+    "V2_L connector": [
+      "open",
+      0.0
+    ],
+    "V2_L drive0 cap": [
+      "open",
+      0.0
+    ],
+    "V2_L drive0 rim": [
+      "open",
+      0.0
+    ],
+    "V2_L drive0 tyre": [
+      "open",
+      0.0
+    ],
+    "V2_L drive1 cap": [
+      "open",
+      0.0
+    ],
+    "V2_L drive1 rim": [
+      "open",
+      0.0
+    ],
+    "V2_L drive1 tyre": [
+      "open",
+      -4.482770051457881e-07
+    ],
+    "V2_L drive2 cap": [
+      "open",
+      0.0
+    ],
+    "V2_L drive2 rim": [
+      "open",
+      0.0
+    ],
+    "V2_L drive2 tyre": [
+      "open",
+      5.0339390543996394e-05
+    ],
+    "V2_L driver0": [
+      "open",
+      0.0
+    ],
+    "V2_L driver1": [
+      "open",
+      0.0
+    ],
+    "V2_L driver-1": [
+      "open",
+      -9.511087938562923e-06
+    ],
+    "V2_L elbow": [
+      "open",
+      0.0
+    ],
+    "V2_L elbow cap": [
+      "open",
+      494.6819404736161
+    ],
+    "V2_L fin0": [
+      "open",
+      1.3253242769906137e-07
+    ],
+    "V2_L fin1": [
+      "open",
+      0.0
+    ],
+    "V2_L fin2": [
+      "open",
+      1.3795221699789788e-06
+    ],
+    "V2_L fin3": [
+      "open",
+      1.5044541214592773e-05
+    ],
+    "V2_L fin4": [
+      "open",
+      -3.1783202530277777e-05
+    ],
+    "V2_L fin5": [
+      "open",
+      -4.1072967604804944e-07
+    ],
+    "V2_L heat sink": [
+      "open",
+      0.0
+    ],
+    "V2_L hip": [
+      "open",
+      -6.22716110380376e-07
+    ],
+    "V2_L hip cap": [
+      "open",
+      -8.172515701213948e-09
+    ],
+    "V2_L input0": [
+      "open",
+      0.0
+    ],
+    "V2_L input1": [
+      "open",
+      2.5256449210549667e-06
+    ],
+    "V2_L input2": [
+      "open",
+      5.08948323840741e-05
+    ],
+    "V2_L load0": [
+      "open",
+      0.0
+    ],
+    "V2_L load1": [
+      "open",
+      0.0
+    ],
+    "V2_L load-1": [
+      "open",
+      0.0
+    ],
+    "V2_L motor ring0": [
+      "open",
+      0.0
+    ],
+    "V2_L motor ring1": [
+      "open",
+      0.8147203003366789
+    ],
+    "V2_L motor ring2": [
+      "open",
+      0.0
+    ],
+    "V2_L mudguard": [
+      "open",
+      -2.63056717813015e-05
+    ],
+    "V2_L pin00": [
+      "open",
+      243.2446521619956
+    ],
+    "V2_L pin01": [
+      "open",
+      247.77725451191267
+    ],
+    "V2_L pin02": [
+      "open",
+      251.35054966807365
+    ],
+    "V2_L pin03": [
+      "open",
+      253.98596555491287
+    ],
+    "V2_L pin04": [
+      "open",
+      255.68341466536125
+    ],
+    "V2_L pin05": [
+      "open",
+      256.45182059953606
+    ],
+    "V2_L pin06": [
+      "open",
+      256.2806726073226
+    ],
+    "V2_L shoulder axle": [
+      "open",
+      1.936413658161958e-06
+    ],
+    "V2_L thigh": [
+      "open",
+      -5.141096835359349e-06
+    ],
+    "V2_L truck": [
+      "open",
+      0.0
+    ],
+    "V2_L upper arm": [
+      "open",
+      0.0
+    ],
+    "V2_L window": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 1": [
+      "open",
+      143.5842008045486
+    ],
+    "V2_motif bubble 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 3": [
+      "open",
+      -4.804736818186939e-06
+    ],
+    "V2_motif bubble 4": [
+      "open",
+      1.1762470270089883e-05
+    ],
+    "V2_motif bubble 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 6": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 1": [
+      "open",
+      -1.3227162526163742e-05
+    ],
+    "V2_motif gate 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 3": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 4": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 6": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 1": [
+      "open",
+      -2.974119638565753e-06
+    ],
+    "V2_motif in 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 3": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 4": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 6": [
+      "open",
+      -6.311564882584738e-06
+    ],
+    "V2_motif od0": [
+      "open",
+      153.2998390197754
+    ],
+    "V2_motif od1": [
+      "open",
+      153.29978561401367
+    ],
+    "V2_motif od2": [
+      "open",
+      1.66471969957153e-06
+    ],
+    "V2_motif od3": [
+      "open",
+      -3.7048012018203735e-06
+    ],
+    "V2_motif od4": [
+      "open",
+      153.299799601237
+    ],
+    "V2_motif od5": [
+      "open",
+      153.29983011881512
+    ],
+    "V2_motif panel": [
+      "open",
+      0.0
+    ],
+    "V2_neck": [
+      "open",
+      -5.620122658397027e-05
+    ],
+    "V2_no 06": [
+      "open",
+      0.0
+    ],
+    "V2_number plate": [
+      "open",
+      0.0
+    ],
+    "V2_R conductor": [
+      "open",
+      0.0
+    ],
+    "V2_R connector": [
+      "open",
+      -1.1966238162131049e-05
+    ],
+    "V2_R drive0 cap": [
+      "open",
+      0.0
+    ],
+    "V2_R drive0 rim": [
+      "open",
+      0.0
+    ],
+    "V2_R drive0 tyre": [
+      "open",
+      -2.1850072471352178e-06
+    ],
+    "V2_R drive1 cap": [
+      "open",
+      0.0
+    ],
+    "V2_R drive1 rim": [
+      "open",
+      0.0
+    ],
+    "V2_R drive1 tyre": [
+      "open",
+      0.0
+    ],
+    "V2_R drive2 cap": [
+      "open",
+      0.0
+    ],
+    "V2_R drive2 rim": [
+      "open",
+      0.0
+    ],
+    "V2_R drive2 tyre": [
+      "open",
+      0.0
+    ],
+    "V2_R driver0": [
+      "open",
+      2.7454234441393055e-09
+    ],
+    "V2_R driver1": [
+      "open",
+      -2.595285574595133e-07
+    ],
+    "V2_R driver-1": [
+      "open",
+      0.0
+    ],
+    "V2_R elbow": [
+      "open",
+      0.0
+    ],
+    "V2_R elbow cap": [
+      "open",
+      348.59963222779334
+    ],
+    "V2_R fin0": [
+      "open",
+      0.0
+    ],
+    "V2_R fin1": [
+      "open",
+      0.0
+    ],
+    "V2_R fin2": [
+      "open",
+      3.205170370298068e-05
+    ],
+    "V2_R fin3": [
+      "open",
+      0.0
+    ],
+    "V2_R fin4": [
+      "open",
+      -1.426863847579322e-05
+    ],
+    "V2_R fin5": [
+      "open",
+      0.0
+    ],
+    "V2_R heat sink": [
+      "open",
+      0.5619132070375296
+    ],
+    "V2_R hip": [
+      "open",
+      4.349556052337296e-05
+    ],
+    "V2_R hip cap": [
+      "open",
+      1.9402553637822468e-11
+    ],
+    "V2_R input0": [
+      "open",
+      0.00016405796744341689
+    ],
+    "V2_R input1": [
+      "open",
+      0.00011282190782443043
+    ],
+    "V2_R input2": [
+      "open",
+      -4.2954901194510356e-05
+    ],
+    "V2_R load0": [
+      "open",
+      1.156115104095079e-06
+    ],
+    "V2_R load1": [
+      "open",
+      0.0
+    ],
+    "V2_R load-1": [
+      "open",
+      0.0
+    ],
+    "V2_R motor ring0": [
+      "open",
+      0.0
+    ],
+    "V2_R motor ring1": [
+      "open",
+      0.0
+    ],
+    "V2_R motor ring2": [
+      "open",
+      0.0
+    ],
+    "V2_R mudguard": [
+      "open",
+      0.0
+    ],
+    "V2_R pin00": [
+      "open",
+      257.51774354775745
+    ],
+    "V2_R pin01": [
+      "open",
+      260.89672702550894
+    ],
+    "V2_R pin02": [
+      "open",
+      262.9050002992154
+    ],
+    "V2_R pin03": [
+      "open",
+      263.63360691815615
+    ],
+    "V2_R pin04": [
+      "open",
+      263.17047273367643
+    ],
+    "V2_R pin05": [
+      "open",
+      261.6007688865066
+    ],
+    "V2_R pin06": [
+      "open",
+      259.00816931948066
+    ],
+    "V2_R shoulder axle": [
+      "open",
+      0.0
+    ],
+    "V2_R thigh": [
+      "open",
+      2198.2258979777494
+    ],
+    "V2_R truck": [
+      "open",
+      0.0
+    ],
+    "V2_R upper arm": [
+      "open",
+      0.0
+    ],
+    "V2_R window": [
+      "open",
+      0.0
+    ],
+    "V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "V2_rail top A": [
+      "open",
+      0.0
+    ],
+    "V2_rail top B": [
+      "open",
+      0.30426925090390594
+    ],
+    "V2_state lamp": [
+      "open",
+      878.8554122049438
+    ],
+    "V2_vents1": [
+      "open",
+      0.0
+    ],
+    "V2_vents-1": [
+      "open",
+      0.0
+    ],
+    "V2_visor": [
+      "open",
+      -2.1743112383158327e-06
+    ]
+  },
+  "core": {
+    "center_mm": [
+      0.0,
+      0.0,
+      815.0
+    ],
+    "radius_mm": 174.54573430681927,
+    "diameter_mm": 349.09146861363854,
+    "kept_parts": 399,
+    "source_parts": 399,
+    "lti_parts": [
+      "LTI_V2_helmet A",
+      "LTI_V2_helmet B",
+      "LTI_V2_L fin5"
+    ],
+    "unchanged_parts_F1_max_mm": 2.412796021644681e-05,
+    "removed_tiny_triangles": 92,
+    "internal": {
+      "Armour back shell A Door A L": {
+        "original": 1822,
+        "final": 564,
+        "sampled_max_mm": 0.24698641896247864
+      },
+      "Armour back shell A Door A R": {
+        "original": 1828,
+        "final": 566,
+        "sampled_max_mm": 0.19626709818840027
+      },
+      "Armour back shell A Door B L": {
+        "original": 890,
+        "final": 274,
+        "sampled_max_mm": 0.11650796234607697
+      },
+      "Armour back shell A Door B R": {
+        "original": 896,
+        "final": 276,
+        "sampled_max_mm": 0.1080470159649849
+      },
+      "Armour helmet A Cheek L": {
+        "original": 666,
+        "final": 206,
+        "sampled_max_mm": 0.07869458943605423
+      },
+      "Armour helmet A Cheek R": {
+        "original": 626,
+        "final": 194,
+        "sampled_max_mm": 0.07280637323856354
+      },
+      "Armour L calf G089": {
+        "original": 1338,
+        "final": 410,
+        "sampled_max_mm": 0.49061426520347595
+      },
+      "Armour L cap Cap in L": {
+        "original": 1094,
+        "final": 338,
+        "sampled_max_mm": 0.09012418985366821
+      },
+      "Armour L cap G040": {
+        "original": 1148,
+        "final": 354,
+        "sampled_max_mm": 0.29552003741264343
+      },
+      "Armour L forearm Fore in L": {
+        "original": 548,
+        "final": 168,
+        "sampled_max_mm": 0.2102331966161728
+      },
+      "Armour L forearm G045": {
+        "original": 2660,
+        "final": 824,
+        "sampled_max_mm": 0.2996576130390167
+      },
+      "Armour L shin armour G088": {
+        "original": 2098,
+        "final": 1216,
+        "sampled_max_mm": 0.04947947338223457
+      },
+      "Armour pelvis G054": {
+        "original": 7130,
+        "final": 2210,
+        "sampled_max_mm": 0.07362046092748642
+      },
+      "Armour R calf G064": {
+        "original": 1506,
+        "final": 466,
+        "sampled_max_mm": 0.4993237853050232
+      },
+      "Armour R cap Cap in R": {
+        "original": 1052,
+        "final": 325,
+        "sampled_max_mm": 0.12046746909618378
+      },
+      "Armour R cap G025": {
+        "original": 1050,
+        "final": 324,
+        "sampled_max_mm": 0.08894156664609909
+      },
+      "Armour R forearm Fore in R": {
+        "original": 528,
+        "final": 162,
+        "sampled_max_mm": 0.3238631784915924
+      },
+      "Armour R forearm G030": {
+        "original": 2656,
+        "final": 822,
+        "sampled_max_mm": 0.30015450716018677
+      },
+      "Armour R shin armour G063": {
+        "original": 2040,
+        "final": 1182,
+        "sampled_max_mm": 0.042569663375616074
+      },
+      "Armour side shell1 G014": {
+        "original": 7882,
+        "final": 2443,
+        "sampled_max_mm": 0.13131999969482422
+      },
+      "Armour side shell-1 G012": {
+        "original": 7862,
+        "final": 2436,
+        "sampled_max_mm": 0.1194559633731842
+      },
+      "Cheek L | V2_ear1": {
+        "original": 1750,
+        "final": 540,
+        "sampled_max_mm": 0.49000608921051025
+      },
+      "Cheek L | V2_helmet B": {
+        "original": 1681,
+        "final": 517,
+        "sampled_max_mm": 0.23161892592906952
+      },
+      "Cheek R | V2_ear-1": {
+        "original": 1835,
+        "final": 561,
+        "sampled_max_mm": 0.3117416203022003
+      },
+      "Cheek R | V2_helmet A": {
+        "original": 1594,
+        "final": 490,
+        "sampled_max_mm": 0.2209000140428543
+      },
+      "Gate L | V2_rail bottom": {
+        "original": 838,
+        "final": 258,
+        "sampled_max_mm": 0.14296533167362213
+      },
+      "Gate R | V2_rail bottom": {
+        "original": 835,
+        "final": 256,
+        "sampled_max_mm": 0.14281655848026276
+      },
+      "Guard LF | V2_L mudguard": {
+        "original": 688,
+        "final": 208,
+        "sampled_max_mm": 0.15183797478675842
+      },
+      "Guard RF | V2_R mudguard": {
+        "original": 571,
+        "final": 171,
+        "sampled_max_mm": 0.22193723917007446
+      },
+      "V2_breast display": {
+        "original": 1201,
+        "final": 364,
+        "sampled_max_mm": 0.34375613927841187
+      },
+      "V2_core frame A": {
+        "original": 1611,
+        "final": 493,
+        "sampled_max_mm": 0.24850639700889587
+      },
+      "V2_core frame B": {
+        "original": 1991,
+        "final": 607,
+        "sampled_max_mm": 0.15384195744991302
+      },
+      "V2_door1": {
+        "original": 4547,
+        "final": 1378,
+        "sampled_max_mm": 0.19484469294548035
+      },
+      "V2_door-1": {
+        "original": 4707,
+        "final": 1426,
+        "sampled_max_mm": 0.1909884214401245
+      },
+      "V2_helmet A": {
+        "original": 35229,
+        "final": 10655,
+        "sampled_max_mm": 0.00965952593833208
+      },
+      "V2_helmet B": {
+        "original": 29981,
+        "final": 9150,
+        "sampled_max_mm": 0.010861082933843136
+      },
+      "V2_L conductor": {
+        "original": 1060,
+        "final": 318,
+        "sampled_max_mm": 0.4741668403148651
+      },
+      "V2_L connector": {
+        "original": 1195,
+        "final": 352,
+        "sampled_max_mm": 0.5758031010627747
+      },
+      "V2_L drive0 rim": {
+        "original": 2785,
+        "final": 1581,
+        "sampled_max_mm": 0.022314192727208138
+      },
+      "V2_L drive0 tyre": {
+        "original": 3936,
+        "final": 2278,
+        "sampled_max_mm": 0.022359361872076988
+      },
+      "V2_L drive1 rim": {
+        "original": 2683,
+        "final": 1512,
+        "sampled_max_mm": 0.023870984092354774
+      },
+      "V2_L drive1 tyre": {
+        "original": 4518,
+        "final": 2615,
+        "sampled_max_mm": 0.023754077032208443
+      },
+      "V2_L drive2 rim": {
+        "original": 2759,
+        "final": 1527,
+        "sampled_max_mm": 0.026626991108059883
+      },
+      "V2_L drive2 tyre": {
+        "original": 2464,
+        "final": 1429,
+        "sampled_max_mm": 0.09310446679592133
+      },
+      "V2_L driver0": {
+        "original": 1243,
+        "final": 697,
+        "sampled_max_mm": 0.12438835203647614
+      },
+      "V2_L driver1": {
+        "original": 1252,
+        "final": 689,
+        "sampled_max_mm": 0.03129720687866211
+      },
+      "V2_L driver-1": {
+        "original": 1283,
+        "final": 712,
+        "sampled_max_mm": 0.13717806339263916
+      },
+      "V2_L elbow": {
+        "original": 2254,
+        "final": 673,
+        "sampled_max_mm": 0.5889184474945068
+      },
+      "V2_L fin0": {
+        "original": 4554,
+        "final": 1292,
+        "sampled_max_mm": 0.2726392149925232
+      },
+      "V2_L fin1": {
+        "original": 4625,
+        "final": 1291,
+        "sampled_max_mm": 0.13243524730205536
+      },
+      "V2_L fin2": {
+        "original": 3911,
+        "final": 1113,
+        "sampled_max_mm": 0.18344591557979584
+      },
+      "V2_L fin3": {
+        "original": 2727,
+        "final": 786,
+        "sampled_max_mm": 0.17116455733776093
+      },
+      "V2_L fin4": {
+        "original": 1692,
+        "final": 496,
+        "sampled_max_mm": 0.39058199524879456
+      },
+      "V2_L fin5": {
+        "original": 2116,
+        "final": 643,
+        "sampled_max_mm": 0.48749804496765137
+      },
+      "V2_L heat sink": {
+        "original": 55849,
+        "final": 16943,
+        "sampled_max_mm": 0.024042166769504547
+      },
+      "V2_L hip": {
+        "original": 1558,
+        "final": 481,
+        "sampled_max_mm": 0.17627863585948944
+      },
+      "V2_L input0": {
+        "original": 538,
+        "final": 165,
+        "sampled_max_mm": 0.001262441510334611
+      },
+      "V2_L load0": {
+        "original": 1300,
+        "final": 726,
+        "sampled_max_mm": 0.02982393093407154
+      },
+      "V2_L load1": {
+        "original": 1234,
+        "final": 694,
+        "sampled_max_mm": 0.0187603197991848
+      },
+      "V2_L load-1": {
+        "original": 1467,
+        "final": 798,
+        "sampled_max_mm": 0.14402630925178528
+      },
+      "V2_L motor ring0": {
+        "original": 987,
+        "final": 295,
+        "sampled_max_mm": 0.4593530297279358
+      },
+      "V2_L motor ring1": {
+        "original": 513,
+        "final": 159,
+        "sampled_max_mm": 0.4867529571056366
+      },
+      "V2_L motor ring2": {
+        "original": 753,
+        "final": 231,
+        "sampled_max_mm": 0.4122900664806366
+      },
+      "V2_L mudguard": {
+        "original": 2782,
+        "final": 838,
+        "sampled_max_mm": 0.20856204628944397
+      },
+      "V2_L shoulder axle": {
+        "original": 1184,
+        "final": 684,
+        "sampled_max_mm": 0.011190339922904968
+      },
+      "V2_L thigh": {
+        "original": 780,
+        "final": 241,
+        "sampled_max_mm": 0.23654289543628693
+      },
+      "V2_L truck": {
+        "original": 2508,
+        "final": 1453,
+        "sampled_max_mm": 0.01452055387198925
+      },
+      "V2_L upper arm": {
+        "original": 1706,
+        "final": 526,
+        "sampled_max_mm": 0.2956967055797577
+      },
+      "V2_L window": {
+        "original": 3371,
+        "final": 1022,
+        "sampled_max_mm": 0.22910276055335999
+      },
+      "V2_motif panel": {
+        "original": 5808,
+        "final": 1711,
+        "sampled_max_mm": 0.42743197083473206
+      },
+      "V2_number plate": {
+        "original": 540,
+        "final": 167,
+        "sampled_max_mm": 0.637479305267334
+      },
+      "V2_R conductor": {
+        "original": 1025,
+        "final": 304,
+        "sampled_max_mm": 0.447909951210022
+      },
+      "V2_R connector": {
+        "original": 849,
+        "final": 261,
+        "sampled_max_mm": 0.40929868817329407
+      },
+      "V2_R drive0 rim": {
+        "original": 2545,
+        "final": 1449,
+        "sampled_max_mm": 0.021285278722643852
+      },
+      "V2_R drive0 tyre": {
+        "original": 3665,
+        "final": 2124,
+        "sampled_max_mm": 0.033655229955911636
+      },
+      "V2_R drive1 rim": {
+        "original": 2014,
+        "final": 1161,
+        "sampled_max_mm": 0.01432560570538044
+      },
+      "V2_R drive1 tyre": {
+        "original": 4274,
+        "final": 2474,
+        "sampled_max_mm": 0.02201288752257824
+      },
+      "V2_R drive2 rim": {
+        "original": 2743,
+        "final": 1524,
+        "sampled_max_mm": 0.022172240540385246
+      },
+      "V2_R drive2 tyre": {
+        "original": 2483,
+        "final": 1440,
+        "sampled_max_mm": 0.06759266555309296
+      },
+      "V2_R driver0": {
+        "original": 1456,
+        "final": 804,
+        "sampled_max_mm": 0.13091421127319336
+      },
+      "V2_R driver1": {
+        "original": 1159,
+        "final": 643,
+        "sampled_max_mm": 0.13650545477867126
+      },
+      "V2_R driver-1": {
+        "original": 1226,
+        "final": 691,
+        "sampled_max_mm": 0.1440652757883072
+      },
+      "V2_R elbow": {
+        "original": 2269,
+        "final": 672,
+        "sampled_max_mm": 0.44077068567276
+      },
+      "V2_R fin0": {
+        "original": 4612,
+        "final": 1317,
+        "sampled_max_mm": 0.26455533504486084
+      },
+      "V2_R fin1": {
+        "original": 4384,
+        "final": 1220,
+        "sampled_max_mm": 0.1682576835155487
+      },
+      "V2_R fin2": {
+        "original": 3945,
+        "final": 1130,
+        "sampled_max_mm": 0.07054058462381363
+      },
+      "V2_R fin3": {
+        "original": 2577,
+        "final": 736,
+        "sampled_max_mm": 0.21178892254829407
+      },
+      "V2_R fin4": {
+        "original": 1623,
+        "final": 475,
+        "sampled_max_mm": 0.429104208946228
+      },
+      "V2_R fin5": {
+        "original": 1586,
+        "final": 482,
+        "sampled_max_mm": 0.49564579129219055
+      },
+      "V2_R heat sink": {
+        "original": 32352,
+        "final": 9868,
+        "sampled_max_mm": 0.03583908453583717
+      },
+      "V2_R hip": {
+        "original": 1485,
+        "final": 459,
+        "sampled_max_mm": 0.17735084891319275
+      },
+      "V2_R load0": {
+        "original": 1397,
+        "final": 777,
+        "sampled_max_mm": 0.04605305194854736
+      },
+      "V2_R load1": {
+        "original": 1209,
+        "final": 673,
+        "sampled_max_mm": 0.062439385801553726
+      },
+      "V2_R load-1": {
+        "original": 1305,
+        "final": 741,
+        "sampled_max_mm": 0.027330247685313225
+      },
+      "V2_R motor ring0": {
+        "original": 1002,
+        "final": 302,
+        "sampled_max_mm": 0.5746962428092957
+      },
+      "V2_R motor ring1": {
+        "original": 544,
+        "final": 165,
+        "sampled_max_mm": 0.4607876241207123
+      },
+      "V2_R motor ring2": {
+        "original": 662,
+        "final": 204,
+        "sampled_max_mm": 0.4865909218788147
+      },
+      "V2_R mudguard": {
+        "original": 2750,
+        "final": 833,
+        "sampled_max_mm": 0.20400843024253845
+      },
+      "V2_R shoulder axle": {
+        "original": 1117,
+        "final": 643,
+        "sampled_max_mm": 0.01546475850045681
+      },
+      "V2_R thigh": {
+        "original": 680,
+        "final": 210,
+        "sampled_max_mm": 0.2130761295557022
+      },
+      "V2_R truck": {
+        "original": 2396,
+        "final": 1387,
+        "sampled_max_mm": 0.014626729302108288
+      },
+      "V2_R upper arm": {
+        "original": 1760,
+        "final": 544,
+        "sampled_max_mm": 0.25313708186149597
+      },
+      "V2_R window": {
+        "original": 3181,
+        "final": 973,
+        "sampled_max_mm": 0.2860388159751892
+      },
+      "V2_rail bottom": {
+        "original": 9011,
+        "final": 2715,
+        "sampled_max_mm": 0.450545072555542
+      },
+      "V2_rail top A": {
+        "original": 10297,
+        "final": 3113,
+        "sampled_max_mm": 0.012962274253368378
+      },
+      "V2_rail top B": {
+        "original": 12053,
+        "final": 3622,
+        "sampled_max_mm": 0.014493073336780071
+      },
+      "V2_vents1": {
+        "original": 1145,
+        "final": 354,
+        "sampled_max_mm": 0.023641617968678474
+      },
+      "V2_vents-1": {
+        "original": 1028,
+        "final": 317,
+        "sampled_max_mm": 0.14700554311275482
+      },
+      "V2_visor": {
+        "original": 1797,
+        "final": 527,
+        "sampled_max_mm": 0.36880964040756226
+      }
+    },
+    "source_radius_mm": 174.5457394167976,
+    "nearest_wall_mm": 181.0,
+    "wall_margin_mm": 6.45426569318073,
+    "bed_gap_mm": 28.24091911315918
+  },
+  "plates": {
+    "Armor | АМ-ЛГ 7274ИС06": {
+      "triangles": 2738,
+      "left": true
+    },
+    "Armor | 72-74 06": {
+      "triangles": 332,
+      "left": false
+    }
+  },
+  "lights": {
+    "expressions": 0,
+    "frames": 96,
+    "output_lamps": 0,
+    "keys": [],
+    "active_frames": [],
+    "max_sum": 0.0,
+    "end_delta": 0,
+    "mtoon_materials": 4,
+    "pair_count": 0,
+    "peak_linear": 1.0,
+    "peak_pair_crossfade": 0,
+    "peak_pair_full": 0
+  },
+  "fixed_body_surface_pairs": [
+    [
+      "Armor Side",
+      "Armor Hull"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Hull"
+    ],
+    [
+      "Armor Hull",
+      "Armor Fender"
+    ],
+    [
+      "Armor Hull",
+      "Armor Fender.001"
+    ],
+    [
+      "Armor Hull",
+      "Armor Fender.003"
+    ],
+    [
+      "Armor Hull",
+      "Armor Fender.004"
+    ],
+    [
+      "Armor Fender.003",
+      "Armor | АМ-ЛГ 7274ИС06"
+    ],
+    [
+      "Armor Fender",
+      "Armor | 72-74 06"
+    ],
+    [
+      "Armor Side",
+      "Armor Panel"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Panel"
+    ],
+    [
+      "Armor Hull",
+      "Armor Panel"
+    ],
+    [
+      "Armor Rear plate",
+      "Seat #1"
+    ],
+    [
+      "Armor Rear plate",
+      "Seat.001 #2"
+    ],
+    [
+      "Armor Side",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Seat.002 #4"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Seat.003 #5"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Rear crossbar"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Rear crossbar"
+    ],
+    [
+      "Armor Side",
+      "Armor Floor"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Floor"
+    ],
+    [
+      "Armor Hull",
+      "Armor Floor"
+    ],
+    [
+      "Armor Fender",
+      "Armor Floor"
+    ],
+    [
+      "Armor Fender.001",
+      "Armor Floor"
+    ],
+    [
+      "Armor Fender.002",
+      "Armor Floor"
+    ],
+    [
+      "Armor Fender.003",
+      "Armor Floor"
+    ],
+    [
+      "Armor Fender.004",
+      "Armor Floor"
+    ],
+    [
+      "Armor Fender.005",
+      "Armor Floor"
+    ],
+    [
+      "Armor Panel",
+      "Armor Floor"
+    ],
+    [
+      "Armor Panel.001",
+      "Armor Floor"
+    ],
+    [
+      "Armor Fender.002",
+      "Armor Vent well"
+    ],
+    [
+      "Armor Hull",
+      "Bezel.001 #8"
+    ],
+    [
+      "Armor Fin seat",
+      "Armor Recess"
+    ],
+    [
+      "Armor Fin seat",
+      "Insulator #14"
+    ],
+    [
+      "Armor Recess",
+      "Insulator #14"
+    ],
+    [
+      "Armor Fin seat",
+      "Insulator.001 #16"
+    ],
+    [
+      "Armor Recess",
+      "Insulator.001 #16"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Armor Recess.001"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Insulator.002 #21"
+    ],
+    [
+      "Armor Recess.001",
+      "Insulator.002 #21"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Insulator.003 #23"
+    ],
+    [
+      "Armor Recess.001",
+      "Insulator.003 #23"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Armor Recess.002"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Insulator.004 #28"
+    ],
+    [
+      "Armor Recess.002",
+      "Insulator.004 #28"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Insulator.005 #30"
+    ],
+    [
+      "Armor Recess.002",
+      "Insulator.005 #30"
+    ],
+    [
+      "Armor Fender.005",
+      "Armor Vent well.004"
+    ],
+    [
+      "Armor Hull",
+      "Bezel.002 #31"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Armor Recess.003"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Insulator.006 #37"
+    ],
+    [
+      "Armor Recess.003",
+      "Insulator.006 #37"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Insulator.007 #39"
+    ],
+    [
+      "Armor Recess.003",
+      "Insulator.007 #39"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Armor Recess.004"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Insulator.008 #44"
+    ],
+    [
+      "Armor Recess.004",
+      "Insulator.008 #44"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Insulator.009 #46"
+    ],
+    [
+      "Armor Recess.004",
+      "Insulator.009 #46"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Armor Recess.005"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Insulator.010 #51"
+    ],
+    [
+      "Armor Recess.005",
+      "Insulator.010 #51"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Insulator.011 #53"
+    ],
+    [
+      "Armor Recess.005",
+      "Insulator.011 #53"
+    ],
+    [
+      "Armor Side.001",
+      "Lift guide #55"
+    ],
+    [
+      "Armor Fender.003",
+      "Socket #74"
+    ],
+    [
+      "Armor Fender.003",
+      "Fender seam #76"
+    ],
+    [
+      "Armor Fender.003",
+      "Socket #79"
+    ],
+    [
+      "Armor Fender.003",
+      "Fender seam #81"
+    ],
+    [
+      "Armor Fender.004",
+      "Socket #93"
+    ],
+    [
+      "Armor Fender.004",
+      "Fender seam #95"
+    ],
+    [
+      "Armor Fender.004",
+      "Socket #98"
+    ],
+    [
+      "Armor Fender.004",
+      "Fender seam #100"
+    ],
+    [
+      "Armor Fender.005",
+      "Socket #112"
+    ],
+    [
+      "Armor Fender.005",
+      "Fender seam #114"
+    ],
+    [
+      "Armor Fender.005",
+      "Socket #117"
+    ],
+    [
+      "Armor Fender.005",
+      "Fender seam #119"
+    ],
+    [
+      "Armor Side",
+      "Lift guide #126"
+    ],
+    [
+      "Armor Fender",
+      "Socket #145"
+    ],
+    [
+      "Armor Fender",
+      "Fender seam #147"
+    ],
+    [
+      "Armor Fender",
+      "Socket #150"
+    ],
+    [
+      "Armor Fender",
+      "Fender seam #152"
+    ],
+    [
+      "Armor Fender.001",
+      "Socket #164"
+    ],
+    [
+      "Armor Fender.001",
+      "Fender seam #166"
+    ],
+    [
+      "Armor Fender.001",
+      "Socket #169"
+    ],
+    [
+      "Armor Fender.001",
+      "Fender seam #171"
+    ],
+    [
+      "Armor Fender.002",
+      "Socket #183"
+    ],
+    [
+      "Armor Fender.002",
+      "Fender seam #185"
+    ],
+    [
+      "Armor Fender.002",
+      "Socket #188"
+    ],
+    [
+      "Armor Fender.002",
+      "Fender seam #190"
+    ],
+    [
+      "Armor Side",
+      "Armor Cap"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Cap"
+    ],
+    [
+      "Armor Panel",
+      "Armor Cap"
+    ],
+    [
+      "Armor Panel.001",
+      "Armor Cap"
+    ],
+    [
+      "Armor Floor",
+      "Armor Cap"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Bolt"
+    ],
+    [
+      "Seat #1",
+      "Armor Bolt"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Bolt.001"
+    ],
+    [
+      "Seat.001 #2",
+      "Armor Bolt.001"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Cooling slot"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Cooling slot.001"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Cooling slot.002"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Cooling slot.003"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Bolt.002"
+    ],
+    [
+      "Seat.002 #4",
+      "Armor Bolt.002"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Bolt.003"
+    ],
+    [
+      "Seat.003 #5",
+      "Armor Bolt.003"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Cooling slot.004"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Cooling slot.005"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Cooling slot.006"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Cooling slot.007"
+    ],
+    [
+      "Armor Hull",
+      "Armor Plate seat"
+    ],
+    [
+      "Armor Blank nameplate",
+      "Armor Plate seat"
+    ],
+    [
+      "Armor Vent well",
+      "Armor Louvre"
+    ],
+    [
+      "Armor Vent well",
+      "Armor Louvre.001"
+    ],
+    [
+      "Armor Vent well",
+      "Armor Louvre.002"
+    ],
+    [
+      "Armor Vent well",
+      "Armor Louvre.003"
+    ],
+    [
+      "Armor Vent well",
+      "Armor Louvre.004"
+    ],
+    [
+      "Armor Vent well",
+      "Armor Louvre.005"
+    ],
+    [
+      "Armor Fender",
+      "Armor Gimbal"
+    ],
+    [
+      "Armor Vent well.001",
+      "Armor Louvre.006"
+    ],
+    [
+      "Armor Vent well.001",
+      "Armor Louvre.007"
+    ],
+    [
+      "Armor Vent well.001",
+      "Armor Louvre.008"
+    ],
+    [
+      "Armor Vent well.001",
+      "Armor Louvre.009"
+    ],
+    [
+      "Armor Fin seat",
+      "Armor Stack"
+    ],
+    [
+      "Armor Fin seat",
+      "Armor Stack.001"
+    ],
+    [
+      "Armor Fin seat",
+      "Armor Stack.002"
+    ],
+    [
+      "Armor Fin seat",
+      "Armor Stack.003"
+    ],
+    [
+      "Armor Fin seat",
+      "Armor Stack.004"
+    ],
+    [
+      "Armor Fin seat",
+      "Armor Stack.005"
+    ],
+    [
+      "Armor Fender.001",
+      "Armor Gimbal.001"
+    ],
+    [
+      "Armor Vent well.002",
+      "Armor Louvre.010"
+    ],
+    [
+      "Armor Vent well.002",
+      "Armor Louvre.011"
+    ],
+    [
+      "Armor Vent well.002",
+      "Armor Louvre.012"
+    ],
+    [
+      "Armor Vent well.002",
+      "Armor Louvre.013"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Armor Stack.006"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Armor Stack.007"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Armor Stack.008"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Armor Stack.009"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Armor Stack.010"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Armor Stack.011"
+    ],
+    [
+      "Armor Fender.002",
+      "Armor Gimbal.002"
+    ],
+    [
+      "Armor Vent well.003",
+      "Armor Louvre.014"
+    ],
+    [
+      "Armor Vent well.003",
+      "Armor Louvre.015"
+    ],
+    [
+      "Armor Vent well.003",
+      "Armor Louvre.016"
+    ],
+    [
+      "Armor Vent well.003",
+      "Armor Louvre.017"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Armor Stack.012"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Armor Stack.013"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Armor Stack.014"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Armor Stack.015"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Armor Stack.016"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Armor Stack.017"
+    ],
+    [
+      "Armor Vent well.004",
+      "Armor Louvre.018"
+    ],
+    [
+      "Armor Vent well.004",
+      "Armor Louvre.019"
+    ],
+    [
+      "Armor Vent well.004",
+      "Armor Louvre.020"
+    ],
+    [
+      "Armor Vent well.004",
+      "Armor Louvre.021"
+    ],
+    [
+      "Armor Vent well.004",
+      "Armor Louvre.022"
+    ],
+    [
+      "Armor Vent well.004",
+      "Armor Louvre.023"
+    ],
+    [
+      "Armor Fender.003",
+      "Armor Gimbal.003"
+    ],
+    [
+      "Armor Vent well.005",
+      "Armor Louvre.024"
+    ],
+    [
+      "Armor Vent well.005",
+      "Armor Louvre.025"
+    ],
+    [
+      "Armor Vent well.005",
+      "Armor Louvre.026"
+    ],
+    [
+      "Armor Vent well.005",
+      "Armor Louvre.027"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Armor Stack.018"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Armor Stack.019"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Armor Stack.020"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Armor Stack.021"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Armor Stack.022"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Armor Stack.023"
+    ],
+    [
+      "Armor Fender.004",
+      "Armor Gimbal.004"
+    ],
+    [
+      "Armor Vent well.006",
+      "Armor Louvre.028"
+    ],
+    [
+      "Armor Vent well.006",
+      "Armor Louvre.029"
+    ],
+    [
+      "Armor Vent well.006",
+      "Armor Louvre.030"
+    ],
+    [
+      "Armor Vent well.006",
+      "Armor Louvre.031"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Armor Stack.024"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Armor Stack.025"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Armor Stack.026"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Armor Stack.027"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Armor Stack.028"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Armor Stack.029"
+    ],
+    [
+      "Armor Fender.005",
+      "Armor Gimbal.005"
+    ],
+    [
+      "Armor Vent well.007",
+      "Armor Louvre.032"
+    ],
+    [
+      "Armor Vent well.007",
+      "Armor Louvre.033"
+    ],
+    [
+      "Armor Vent well.007",
+      "Armor Louvre.034"
+    ],
+    [
+      "Armor Vent well.007",
+      "Armor Louvre.035"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Armor Stack.030"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Armor Stack.031"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Armor Stack.032"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Armor Stack.033"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Armor Stack.034"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Armor Stack.035"
+    ],
+    [
+      "Armor Side.001",
+      "Anchor #56"
+    ],
+    [
+      "Lift guide #55",
+      "Anchor #56"
+    ],
+    [
+      "Armor Cap",
+      "Anchor #56"
+    ],
+    [
+      "Knuckle #61",
+      "Hinge shaft #60"
+    ],
+    [
+      "Knuckle #61",
+      "Bracket #62"
+    ],
+    [
+      "Hinge shaft #60",
+      "Bracket #62"
+    ],
+    [
+      "Socket #72",
+      "Hex #73"
+    ],
+    [
+      "Socket #74",
+      "Hex #75"
+    ],
+    [
+      "Socket #77",
+      "Hex #78"
+    ],
+    [
+      "Socket #79",
+      "Hex #80"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Housing rebate #82"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Housing rebate #83"
+    ],
+    [
+      "Socket #91",
+      "Hex #92"
+    ],
+    [
+      "Socket #93",
+      "Hex #94"
+    ],
+    [
+      "Socket #96",
+      "Hex #97"
+    ],
+    [
+      "Socket #98",
+      "Hex #99"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Housing rebate #101"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Housing rebate #102"
+    ],
+    [
+      "Socket #110",
+      "Hex #111"
+    ],
+    [
+      "Socket #112",
+      "Hex #113"
+    ],
+    [
+      "Socket #115",
+      "Hex #116"
+    ],
+    [
+      "Socket #117",
+      "Hex #118"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Housing rebate #120"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Housing rebate #121"
+    ],
+    [
+      "Armor Side",
+      "Anchor #127"
+    ],
+    [
+      "Lift guide #126",
+      "Anchor #127"
+    ],
+    [
+      "Armor Cap",
+      "Anchor #127"
+    ],
+    [
+      "Knuckle #132",
+      "Hinge shaft #131"
+    ],
+    [
+      "Knuckle #132",
+      "Bracket #133"
+    ],
+    [
+      "Hinge shaft #131",
+      "Bracket #133"
+    ],
+    [
+      "Socket #143",
+      "Hex #144"
+    ],
+    [
+      "Socket #145",
+      "Hex #146"
+    ],
+    [
+      "Socket #148",
+      "Hex #149"
+    ],
+    [
+      "Socket #150",
+      "Hex #151"
+    ],
+    [
+      "Armor Fin seat",
+      "Housing rebate #153"
+    ],
+    [
+      "Armor Fin seat",
+      "Housing rebate #154"
+    ],
+    [
+      "Socket #162",
+      "Hex #163"
+    ],
+    [
+      "Socket #164",
+      "Hex #165"
+    ],
+    [
+      "Socket #167",
+      "Hex #168"
+    ],
+    [
+      "Socket #169",
+      "Hex #170"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Housing rebate #172"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Housing rebate #173"
+    ],
+    [
+      "Socket #181",
+      "Hex #182"
+    ],
+    [
+      "Socket #183",
+      "Hex #184"
+    ],
+    [
+      "Socket #186",
+      "Hex #187"
+    ],
+    [
+      "Socket #188",
+      "Hex #189"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Housing rebate #191"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Housing rebate #192"
+    ],
+    [
+      "Armor Fender.001",
+      "Armor Engine"
+    ],
+    [
+      "Armor Fender.002",
+      "Armor Engine"
+    ],
+    [
+      "Armor Fender.004",
+      "Armor Engine"
+    ],
+    [
+      "Armor Fender.005",
+      "Armor Engine"
+    ],
+    [
+      "Armor Rear crossbar",
+      "Armor Engine"
+    ],
+    [
+      "Armor Floor",
+      "Armor Engine"
+    ],
+    [
+      "Armor Vent well",
+      "Armor Engine"
+    ],
+    [
+      "Armor Vent well.003",
+      "Armor Engine"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Armor Engine"
+    ],
+    [
+      "Armor Recess.002",
+      "Armor Engine"
+    ],
+    [
+      "Insulator.005 #30",
+      "Armor Engine"
+    ],
+    [
+      "Armor Vent well.004",
+      "Armor Engine"
+    ],
+    [
+      "Armor Vent well.007",
+      "Armor Engine"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Armor Engine"
+    ],
+    [
+      "Armor Recess.005",
+      "Armor Engine"
+    ],
+    [
+      "Insulator.011 #53",
+      "Armor Engine"
+    ],
+    [
+      "Armor Bolt",
+      "Armor Engine"
+    ],
+    [
+      "Armor Cooling slot",
+      "Armor Engine"
+    ],
+    [
+      "Armor Cooling slot.001",
+      "Armor Engine"
+    ],
+    [
+      "Armor Cooling slot.002",
+      "Armor Engine"
+    ],
+    [
+      "Armor Cooling slot.003",
+      "Armor Engine"
+    ],
+    [
+      "Armor Bolt.002",
+      "Armor Engine"
+    ],
+    [
+      "Armor Cooling slot.004",
+      "Armor Engine"
+    ],
+    [
+      "Armor Cooling slot.005",
+      "Armor Engine"
+    ],
+    [
+      "Armor Cooling slot.006",
+      "Armor Engine"
+    ],
+    [
+      "Armor Cooling slot.007",
+      "Armor Engine"
+    ],
+    [
+      "Armor Louvre.014",
+      "Armor Engine"
+    ],
+    [
+      "Armor Louvre.015",
+      "Armor Engine"
+    ],
+    [
+      "Armor Louvre.016",
+      "Armor Engine"
+    ],
+    [
+      "Armor Louvre.017",
+      "Armor Engine"
+    ],
+    [
+      "Armor Stack.017",
+      "Armor Engine"
+    ],
+    [
+      "Armor Louvre.032",
+      "Armor Engine"
+    ],
+    [
+      "Armor Louvre.033",
+      "Armor Engine"
+    ],
+    [
+      "Armor Louvre.034",
+      "Armor Engine"
+    ],
+    [
+      "Armor Louvre.035",
+      "Armor Engine"
+    ],
+    [
+      "Armor Stack.035",
+      "Armor Engine"
+    ],
+    [
+      "Bracket #62",
+      "Armor Engine"
+    ],
+    [
+      "Bracket #133",
+      "Armor Engine"
+    ],
+    [
+      "Armor Side",
+      "Armor Rounded head"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Rounded head"
+    ],
+    [
+      "Armor Hull",
+      "Armor Rounded head"
+    ],
+    [
+      "Armor Panel",
+      "Armor Rounded head"
+    ],
+    [
+      "Armor Hull",
+      "Armor Chin split"
+    ],
+    [
+      "Armor Rounded head",
+      "Armor Chin split"
+    ],
+    [
+      "Armor Hull",
+      "Armor Slot"
+    ],
+    [
+      "Armor Hull",
+      "Armor Slot.002"
+    ],
+    [
+      "Armor Rounded head",
+      "Armor Visor"
+    ],
+    [
+      "Armor Chin split",
+      "Armor Visor"
+    ],
+    [
+      "Bezel #6",
+      "Armor Visor"
+    ],
+    [
+      "Armor Rounded head",
+      "Armor Brow"
+    ],
+    [
+      "Bezel #6",
+      "Glass #7"
+    ],
+    [
+      "Armor Visor",
+      "Glass #7"
+    ],
+    [
+      "Armor Hull",
+      "Armor Ear"
+    ],
+    [
+      "Armor Rounded head",
+      "Armor Ear"
+    ],
+    [
+      "Armor Slot",
+      "Armor Ear"
+    ],
+    [
+      "Armor Slot.001",
+      "Armor Ear"
+    ],
+    [
+      "Armor Hull",
+      "Armor Ear.001"
+    ],
+    [
+      "Armor Rounded head",
+      "Armor Ear.001"
+    ],
+    [
+      "Armor Slot.002",
+      "Armor Ear.001"
+    ],
+    [
+      "Armor Slot.003",
+      "Armor Ear.001"
+    ],
+    [
+      "Armor Hull",
+      "Glass.001 #9"
+    ],
+    [
+      "Bezel.001 #8",
+      "Glass.001 #9"
+    ],
+    [
+      "Armor Hull",
+      "Glass.002 #32"
+    ],
+    [
+      "Bezel.002 #31",
+      "Glass.002 #32"
+    ],
+    [
+      "Armor Floor",
+      "Yoke #11"
+    ],
+    [
+      "Axle #10",
+      "Yoke #11"
+    ],
+    [
+      "Armor Floor",
+      "Yoke #18"
+    ],
+    [
+      "Axle #17",
+      "Yoke #18"
+    ],
+    [
+      "Armor Floor",
+      "Yoke #25"
+    ],
+    [
+      "Axle #24",
+      "Yoke #25"
+    ],
+    [
+      "Armor Floor",
+      "Yoke #34"
+    ],
+    [
+      "Axle #33",
+      "Yoke #34"
+    ],
+    [
+      "Armor Floor",
+      "Yoke #41"
+    ],
+    [
+      "Axle #40",
+      "Yoke #41"
+    ],
+    [
+      "Armor Floor",
+      "Yoke #48"
+    ],
+    [
+      "Axle #47",
+      "Yoke #48"
+    ],
+    [
+      "Armor Hull",
+      "Armor Pod"
+    ],
+    [
+      "Armor Vent well.001",
+      "Armor Pod"
+    ],
+    [
+      "Armor Fin seat",
+      "Armor Pod"
+    ],
+    [
+      "Insulator #14",
+      "Armor Pod"
+    ],
+    [
+      "Insulator.001 #16",
+      "Armor Pod"
+    ],
+    [
+      "Cuff #136",
+      "Armor Pod"
+    ],
+    [
+      "Socket #143",
+      "Armor Pod"
+    ],
+    [
+      "Socket #148",
+      "Armor Pod"
+    ],
+    [
+      "Armor Gimbal",
+      "Armor Pod"
+    ],
+    [
+      "Armor Stack",
+      "Armor Pod"
+    ],
+    [
+      "Armor Stack.001",
+      "Armor Pod"
+    ],
+    [
+      "Armor Stack.002",
+      "Armor Pod"
+    ],
+    [
+      "Armor Stack.003",
+      "Armor Pod"
+    ],
+    [
+      "Armor Stack.004",
+      "Armor Pod"
+    ],
+    [
+      "Armor Stack.005",
+      "Armor Pod"
+    ],
+    [
+      "Housing rebate #153",
+      "Armor Pod"
+    ],
+    [
+      "Housing rebate #154",
+      "Armor Pod"
+    ],
+    [
+      "Armor Recess",
+      "Armor Heater"
+    ],
+    [
+      "Insulator #14",
+      "Armor Heater"
+    ],
+    [
+      "Insulator.001 #16",
+      "Armor Heater"
+    ],
+    [
+      "Armor Recess.001",
+      "Armor Heater.001"
+    ],
+    [
+      "Insulator.002 #21",
+      "Armor Heater.001"
+    ],
+    [
+      "Insulator.003 #23",
+      "Armor Heater.001"
+    ],
+    [
+      "Armor Recess.002",
+      "Armor Heater.002"
+    ],
+    [
+      "Insulator.004 #28",
+      "Armor Heater.002"
+    ],
+    [
+      "Insulator.005 #30",
+      "Armor Heater.002"
+    ],
+    [
+      "Armor Engine",
+      "Armor Heater.002"
+    ],
+    [
+      "Armor Recess.003",
+      "Armor Heater.003"
+    ],
+    [
+      "Insulator.006 #37",
+      "Armor Heater.003"
+    ],
+    [
+      "Insulator.007 #39",
+      "Armor Heater.003"
+    ],
+    [
+      "Armor Recess.004",
+      "Armor Heater.004"
+    ],
+    [
+      "Insulator.008 #44",
+      "Armor Heater.004"
+    ],
+    [
+      "Insulator.009 #46",
+      "Armor Heater.004"
+    ],
+    [
+      "Armor Recess.005",
+      "Armor Heater.005"
+    ],
+    [
+      "Insulator.010 #51",
+      "Armor Heater.005"
+    ],
+    [
+      "Insulator.011 #53",
+      "Armor Heater.005"
+    ],
+    [
+      "Armor Engine",
+      "Armor Heater.005"
+    ],
+    [
+      "Armor Fin seat",
+      "Terminal #13"
+    ],
+    [
+      "Armor Recess",
+      "Terminal #13"
+    ],
+    [
+      "Insulator #14",
+      "Terminal #13"
+    ],
+    [
+      "Armor Stack",
+      "Terminal #13"
+    ],
+    [
+      "Armor Heater",
+      "Terminal #13"
+    ],
+    [
+      "Armor Fin seat",
+      "Terminal.001 #15"
+    ],
+    [
+      "Armor Recess",
+      "Terminal.001 #15"
+    ],
+    [
+      "Insulator.001 #16",
+      "Terminal.001 #15"
+    ],
+    [
+      "Armor Stack.005",
+      "Terminal.001 #15"
+    ],
+    [
+      "Armor Heater",
+      "Terminal.001 #15"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Terminal.002 #20"
+    ],
+    [
+      "Armor Recess.001",
+      "Terminal.002 #20"
+    ],
+    [
+      "Insulator.002 #21",
+      "Terminal.002 #20"
+    ],
+    [
+      "Armor Stack.006",
+      "Terminal.002 #20"
+    ],
+    [
+      "Armor Heater.001",
+      "Terminal.002 #20"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Terminal.003 #22"
+    ],
+    [
+      "Armor Recess.001",
+      "Terminal.003 #22"
+    ],
+    [
+      "Insulator.003 #23",
+      "Terminal.003 #22"
+    ],
+    [
+      "Armor Stack.011",
+      "Terminal.003 #22"
+    ],
+    [
+      "Armor Heater.001",
+      "Terminal.003 #22"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Terminal.004 #27"
+    ],
+    [
+      "Armor Recess.002",
+      "Terminal.004 #27"
+    ],
+    [
+      "Insulator.004 #28",
+      "Terminal.004 #27"
+    ],
+    [
+      "Armor Stack.012",
+      "Terminal.004 #27"
+    ],
+    [
+      "Armor Heater.002",
+      "Terminal.004 #27"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Terminal.005 #29"
+    ],
+    [
+      "Armor Recess.002",
+      "Terminal.005 #29"
+    ],
+    [
+      "Insulator.005 #30",
+      "Terminal.005 #29"
+    ],
+    [
+      "Armor Stack.017",
+      "Terminal.005 #29"
+    ],
+    [
+      "Armor Engine",
+      "Terminal.005 #29"
+    ],
+    [
+      "Armor Heater.002",
+      "Terminal.005 #29"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Terminal.006 #36"
+    ],
+    [
+      "Armor Recess.003",
+      "Terminal.006 #36"
+    ],
+    [
+      "Insulator.006 #37",
+      "Terminal.006 #36"
+    ],
+    [
+      "Armor Stack.018",
+      "Terminal.006 #36"
+    ],
+    [
+      "Armor Heater.003",
+      "Terminal.006 #36"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Terminal.007 #38"
+    ],
+    [
+      "Armor Recess.003",
+      "Terminal.007 #38"
+    ],
+    [
+      "Insulator.007 #39",
+      "Terminal.007 #38"
+    ],
+    [
+      "Armor Stack.023",
+      "Terminal.007 #38"
+    ],
+    [
+      "Armor Heater.003",
+      "Terminal.007 #38"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Terminal.008 #43"
+    ],
+    [
+      "Armor Recess.004",
+      "Terminal.008 #43"
+    ],
+    [
+      "Insulator.008 #44",
+      "Terminal.008 #43"
+    ],
+    [
+      "Armor Stack.024",
+      "Terminal.008 #43"
+    ],
+    [
+      "Armor Heater.004",
+      "Terminal.008 #43"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Terminal.009 #45"
+    ],
+    [
+      "Armor Recess.004",
+      "Terminal.009 #45"
+    ],
+    [
+      "Insulator.009 #46",
+      "Terminal.009 #45"
+    ],
+    [
+      "Armor Stack.029",
+      "Terminal.009 #45"
+    ],
+    [
+      "Armor Heater.004",
+      "Terminal.009 #45"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Terminal.010 #50"
+    ],
+    [
+      "Armor Recess.005",
+      "Terminal.010 #50"
+    ],
+    [
+      "Insulator.010 #51",
+      "Terminal.010 #50"
+    ],
+    [
+      "Armor Stack.030",
+      "Terminal.010 #50"
+    ],
+    [
+      "Armor Heater.005",
+      "Terminal.010 #50"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Terminal.011 #52"
+    ],
+    [
+      "Armor Recess.005",
+      "Terminal.011 #52"
+    ],
+    [
+      "Insulator.011 #53",
+      "Terminal.011 #52"
+    ],
+    [
+      "Armor Stack.035",
+      "Terminal.011 #52"
+    ],
+    [
+      "Armor Engine",
+      "Terminal.011 #52"
+    ],
+    [
+      "Armor Heater.005",
+      "Terminal.011 #52"
+    ],
+    [
+      "Armor Vent well.002",
+      "Armor Pod.001"
+    ],
+    [
+      "Armor Fin seat.001",
+      "Armor Pod.001"
+    ],
+    [
+      "Insulator.002 #21",
+      "Armor Pod.001"
+    ],
+    [
+      "Insulator.003 #23",
+      "Armor Pod.001"
+    ],
+    [
+      "Cuff #155",
+      "Armor Pod.001"
+    ],
+    [
+      "Socket #162",
+      "Armor Pod.001"
+    ],
+    [
+      "Socket #167",
+      "Armor Pod.001"
+    ],
+    [
+      "Armor Gimbal.001",
+      "Armor Pod.001"
+    ],
+    [
+      "Armor Stack.006",
+      "Armor Pod.001"
+    ],
+    [
+      "Armor Stack.007",
+      "Armor Pod.001"
+    ],
+    [
+      "Armor Stack.008",
+      "Armor Pod.001"
+    ],
+    [
+      "Armor Stack.009",
+      "Armor Pod.001"
+    ],
+    [
+      "Armor Stack.010",
+      "Armor Pod.001"
+    ],
+    [
+      "Armor Stack.011",
+      "Armor Pod.001"
+    ],
+    [
+      "Housing rebate #172",
+      "Armor Pod.001"
+    ],
+    [
+      "Housing rebate #173",
+      "Armor Pod.001"
+    ],
+    [
+      "Armor Vent well.003",
+      "Armor Pod.002"
+    ],
+    [
+      "Armor Fin seat.002",
+      "Armor Pod.002"
+    ],
+    [
+      "Insulator.004 #28",
+      "Armor Pod.002"
+    ],
+    [
+      "Insulator.005 #30",
+      "Armor Pod.002"
+    ],
+    [
+      "Cuff #174",
+      "Armor Pod.002"
+    ],
+    [
+      "Socket #181",
+      "Armor Pod.002"
+    ],
+    [
+      "Socket #186",
+      "Armor Pod.002"
+    ],
+    [
+      "Armor Gimbal.002",
+      "Armor Pod.002"
+    ],
+    [
+      "Armor Stack.012",
+      "Armor Pod.002"
+    ],
+    [
+      "Armor Stack.013",
+      "Armor Pod.002"
+    ],
+    [
+      "Armor Stack.014",
+      "Armor Pod.002"
+    ],
+    [
+      "Armor Stack.016",
+      "Armor Pod.002"
+    ],
+    [
+      "Housing rebate #191",
+      "Armor Pod.002"
+    ],
+    [
+      "Housing rebate #192",
+      "Armor Pod.002"
+    ],
+    [
+      "Armor Engine",
+      "Armor Pod.002"
+    ],
+    [
+      "Armor Hull",
+      "Armor Pod.003"
+    ],
+    [
+      "Armor Vent well.005",
+      "Armor Pod.003"
+    ],
+    [
+      "Armor Fin seat.003",
+      "Armor Pod.003"
+    ],
+    [
+      "Insulator.006 #37",
+      "Armor Pod.003"
+    ],
+    [
+      "Insulator.007 #39",
+      "Armor Pod.003"
+    ],
+    [
+      "Cuff #65",
+      "Armor Pod.003"
+    ],
+    [
+      "Socket #72",
+      "Armor Pod.003"
+    ],
+    [
+      "Socket #77",
+      "Armor Pod.003"
+    ],
+    [
+      "Armor Gimbal.003",
+      "Armor Pod.003"
+    ],
+    [
+      "Armor Stack.019",
+      "Armor Pod.003"
+    ],
+    [
+      "Armor Stack.020",
+      "Armor Pod.003"
+    ],
+    [
+      "Armor Stack.021",
+      "Armor Pod.003"
+    ],
+    [
+      "Armor Stack.022",
+      "Armor Pod.003"
+    ],
+    [
+      "Armor Stack.023",
+      "Armor Pod.003"
+    ],
+    [
+      "Housing rebate #82",
+      "Armor Pod.003"
+    ],
+    [
+      "Housing rebate #83",
+      "Armor Pod.003"
+    ],
+    [
+      "Armor Vent well.006",
+      "Armor Pod.004"
+    ],
+    [
+      "Armor Fin seat.004",
+      "Armor Pod.004"
+    ],
+    [
+      "Insulator.008 #44",
+      "Armor Pod.004"
+    ],
+    [
+      "Insulator.009 #46",
+      "Armor Pod.004"
+    ],
+    [
+      "Cuff #84",
+      "Armor Pod.004"
+    ],
+    [
+      "Socket #91",
+      "Armor Pod.004"
+    ],
+    [
+      "Socket #96",
+      "Armor Pod.004"
+    ],
+    [
+      "Armor Gimbal.004",
+      "Armor Pod.004"
+    ],
+    [
+      "Armor Stack.024",
+      "Armor Pod.004"
+    ],
+    [
+      "Armor Stack.026",
+      "Armor Pod.004"
+    ],
+    [
+      "Armor Stack.027",
+      "Armor Pod.004"
+    ],
+    [
+      "Armor Stack.028",
+      "Armor Pod.004"
+    ],
+    [
+      "Armor Stack.029",
+      "Armor Pod.004"
+    ],
+    [
+      "Housing rebate #101",
+      "Armor Pod.004"
+    ],
+    [
+      "Housing rebate #102",
+      "Armor Pod.004"
+    ],
+    [
+      "Armor Vent well.007",
+      "Armor Pod.005"
+    ],
+    [
+      "Armor Fin seat.005",
+      "Armor Pod.005"
+    ],
+    [
+      "Insulator.010 #51",
+      "Armor Pod.005"
+    ],
+    [
+      "Insulator.011 #53",
+      "Armor Pod.005"
+    ],
+    [
+      "Cuff #103",
+      "Armor Pod.005"
+    ],
+    [
+      "Socket #110",
+      "Armor Pod.005"
+    ],
+    [
+      "Socket #115",
+      "Armor Pod.005"
+    ],
+    [
+      "Armor Gimbal.005",
+      "Armor Pod.005"
+    ],
+    [
+      "Armor Stack.030",
+      "Armor Pod.005"
+    ],
+    [
+      "Armor Stack.032",
+      "Armor Pod.005"
+    ],
+    [
+      "Armor Stack.033",
+      "Armor Pod.005"
+    ],
+    [
+      "Armor Stack.034",
+      "Armor Pod.005"
+    ],
+    [
+      "Armor Stack.035",
+      "Armor Pod.005"
+    ],
+    [
+      "Housing rebate #120",
+      "Armor Pod.005"
+    ],
+    [
+      "Housing rebate #121",
+      "Armor Pod.005"
+    ],
+    [
+      "Armor Engine",
+      "Armor Pod.005"
+    ],
+    [
+      "Cuff #65",
+      "Inversion #66"
+    ],
+    [
+      "Cuff #84",
+      "Inversion #85"
+    ],
+    [
+      "Cuff #103",
+      "Inversion #104"
+    ],
+    [
+      "Cuff #136",
+      "Inversion #137"
+    ],
+    [
+      "Cuff #155",
+      "Inversion #156"
+    ],
+    [
+      "Cuff #174",
+      "Inversion #175"
+    ]
+  ],
+  "motion": {
+    "CoreTray": {
+      "frames": 205,
+      "channels": 3,
+      "vrm_blend_matrix_max": 5.960464477539063e-08,
+      "unity_track_max": 4.996185409833487e-10,
+      "height_range_mm": [
+        1459.9998550415023,
+        1983.608567145514
+      ],
+      "floor_abs_max_mm": 0.00018310547034161573,
+      "end_delta_mm": 0,
+      "tested_region_pairs_per_frame": 136,
+      "intersections_by_frame": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "region_pair_hit_frames": {},
+      "peak_triangles_by_part": {},
+      "hold_delta_mm": 0,
+      "reverse_delta_mm": 0,
+      "travel_mm": 559.9999389648438,
+      "open_angle_deg": 90.0000076981945,
+      "foot_order": [
+        "leftWheel0",
+        "rightWheel0",
+        "leftWheel1",
+        "rightWheel1",
+        "leftWheel2",
+        "rightWheel2"
+      ],
+      "foot_min_z_mm_by_frame": [
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ]
+      ],
+      "peak_lift_mm": [
+        0.00018310547034161573,
+        0.00018310547034161573,
+        0.00018310547034161573,
+        0.00018310547034161573,
+        0.00018310547034161573,
+        0.00018310547034161573
+      ],
+      "lowest_mm": 0.00018310547034161573,
+      "minimum_contacts": 6,
+      "part_pair_frames": {},
+      "moving_vs_central_housing_hits": 0,
+      "door_core_tray_slide_hits": 0
+    },
+    "ArmsCycle": {
+      "frames": 96,
+      "channels": 12,
+      "vrm_blend_matrix_max": 0,
+      "unity_track_max": 4.934387343169533e-10,
+      "height_range_mm": [
+        1459.9998088815269,
+        1459.999975065033
+      ],
+      "floor_abs_max_mm": 0.00022926544573920182,
+      "end_delta_mm": 0,
+      "tested_region_pairs_per_frame": 136,
+      "intersections_by_frame": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "region_pair_hit_frames": {},
+      "peak_triangles_by_part": {},
+      "twist_peak_deg": {
+        "leftWheel0": 178.1052703857422,
+        "leftWheel1": 178.1052703857422,
+        "leftWheel2": 178.1052703857422,
+        "rightWheel0": 178.1052703857422,
+        "rightWheel1": 178.1052703857422,
+        "rightWheel2": 178.1052703857422
+      },
+      "stroke_mm": {
+        "leftRecoil0": 29.0,
+        "leftRecoil1": 29.000001907348633,
+        "leftRecoil2": 29.000003814697266,
+        "rightRecoil0": 29.0,
+        "rightRecoil1": 29.000001907348633,
+        "rightRecoil2": 29.000001907348633
+      },
+      "wheel_turns": {
+        "leftWheel0": -2.000000238418579,
+        "leftWheel1": -2.000000238418579,
+        "leftWheel2": -2.000000238418579,
+        "rightWheel0": -2.000000238418579,
+        "rightWheel1": -2.000000238418579,
+        "rightWheel2": -2.000000238418579
+      },
+      "foot_order": [
+        "leftWheel0",
+        "rightWheel0",
+        "leftWheel1",
+        "rightWheel1",
+        "leftWheel2",
+        "rightWheel2"
+      ],
+      "foot_min_z_mm_by_frame": [
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.00016020489712609276,
+          0.00016020489712609276,
+          0.00016979454753318635,
+          0.00016979454753318635,
+          0.0001764361801104286,
+          0.0001764361801104286
+        ],
+        [
+          0.00016346332387673357,
+          0.00016346332387673357,
+          0.000168980248571593,
+          0.000168980248571593,
+          0.00018228988551971526,
+          0.00018228988551971526
+        ],
+        [
+          0.000159889831929938,
+          0.000159889831929938,
+          0.00018217790731522854,
+          0.00018217790731522854,
+          0.00018956482150667142,
+          0.00018956482150667142
+        ],
+        [
+          0.00018741052576487505,
+          0.00018741052576487505,
+          0.00018887735064865296,
+          0.00018887735064865296,
+          0.0002351896788432839,
+          0.0002351896788432839
+        ],
+        [
+          0.0001442102468551809,
+          0.0001442102468551809,
+          0.00018042808891394202,
+          0.00018042808891394202,
+          0.00019834096631754505,
+          0.00019834096631754505
+        ],
+        [
+          0.00013163100476276668,
+          0.00013163100476276668,
+          0.00018082317865264486,
+          0.00018082317865264486,
+          0.00022145995615119318,
+          0.00022145995615119318
+        ],
+        [
+          0.00014602099795979484,
+          0.00014602099795979484,
+          0.00017489745651744215,
+          0.00017489745651744215,
+          0.00025739389641898924,
+          0.00025739389641898924
+        ],
+        [
+          0.00011587469295193387,
+          0.00011587469295193387,
+          0.00018468285212236424,
+          0.00018468285212236424,
+          0.0002236886889050993,
+          0.0002236886889050993
+        ],
+        [
+          0.00011552778467205371,
+          0.00011552778467205371,
+          0.00016593662799380127,
+          0.00016593662799380127,
+          0.0002418892837141584,
+          0.0002418892837141584
+        ],
+        [
+          0.00014916646140505918,
+          0.00014916646140505918,
+          0.0002061579840173522,
+          0.0002061579840173522,
+          0.0003507325923024496,
+          0.0003507325923024496
+        ],
+        [
+          0.00013152253464099317,
+          0.00013152253464099317,
+          0.00019690143693296136,
+          0.00019690143693296136,
+          0.00023267741466881375,
+          0.00023267741466881375
+        ],
+        [
+          0.00012228154622206944,
+          0.00012228154622206944,
+          0.00019464021638881945,
+          0.00019464021638881945,
+          0.0002968012089432648,
+          0.0002968012089432648
+        ],
+        [
+          0.00010937684002954029,
+          0.00010937684002954029,
+          0.00016612900033408096,
+          0.00016612900033408096,
+          0.00025268348302631694,
+          0.00025268348302631694
+        ],
+        [
+          0.00020627473507062177,
+          0.00020627473507062177,
+          0.00020776662612576047,
+          0.00020776662612576047,
+          0.00023672157656307036,
+          0.00023672157656307036
+        ],
+        [
+          0.0001328302285941163,
+          0.0001328302285941163,
+          0.00019314118482327558,
+          0.00019314118482327558,
+          0.00025596228780955244,
+          0.00025596228780955244
+        ],
+        [
+          0.0001553531170372935,
+          0.0001553531170372935,
+          0.00021398055594090692,
+          0.00021398055594090692,
+          0.000287509156038368,
+          0.000287509156038368
+        ],
+        [
+          0.00016200900709861799,
+          0.00016200900709861799,
+          0.00018387505384964697,
+          0.00018387505384964697,
+          0.0002736569371108999,
+          0.0002736569371108999
+        ],
+        [
+          0.0001118845265324353,
+          0.0001118845265324353,
+          0.00012613805999706074,
+          0.00012613805999706074,
+          0.00011058927107399086,
+          0.00011058927107399086
+        ],
+        [
+          0.00010430473196265666,
+          0.00010430473196265666,
+          0.00013975446933045532,
+          0.00013975446933045532,
+          0.00014540188431055867,
+          0.00014540188431055867
+        ],
+        [
+          0.0001868370667068575,
+          0.0001868370667068575,
+          0.00019869674172667828,
+          0.00019869674172667828,
+          0.00019493842629003666,
+          0.00019493842629003666
+        ],
+        [
+          0.00021867568733568987,
+          0.00021867568733568987,
+          0.0002586882335009477,
+          0.0002586882335009477,
+          0.0002337943953989452,
+          0.0002337943953989452
+        ],
+        [
+          0.00019875225376608796,
+          0.00019875225376608796,
+          0.00020588616922445624,
+          0.00020588616922445624,
+          0.0002496597719670035,
+          0.0002496597719670035
+        ],
+        [
+          0.00011234405583593343,
+          0.00011234405583593343,
+          8.598791323422006e-05,
+          8.598791323422006e-05,
+          0.00011370180974523691,
+          0.00011370180974523691
+        ],
+        [
+          0.00019039370857676374,
+          0.00019039370857676374,
+          0.00018001788903987404,
+          0.00018001788903987404,
+          0.00023164851659096541,
+          0.00023164851659096541
+        ],
+        [
+          0.00017821606057566441,
+          0.00017821606057566441,
+          0.00018245222155321983,
+          0.00018245222155321983,
+          0.0001891410263965554,
+          0.0001891410263965554
+        ],
+        [
+          0.0001047634814455023,
+          0.0001047634814455023,
+          9.354195285027345e-05,
+          9.354195285027345e-05,
+          9.979948956129192e-05,
+          9.979948956129192e-05
+        ],
+        [
+          0.00010937414529621492,
+          0.00010937414529621492,
+          9.986090399038972e-05,
+          9.986090399038972e-05,
+          8.538747220399046e-05,
+          8.538747220399046e-05
+        ],
+        [
+          0.00025863944941306727,
+          0.00025863944941306727,
+          0.00021932724791895453,
+          0.00021932724791895453,
+          0.0002098173688125371,
+          0.0002098173688125371
+        ],
+        [
+          0.0003466414035813159,
+          0.0003466414035813159,
+          0.0002863513621775837,
+          0.0002863513621775837,
+          0.00021533154992425807,
+          0.00021533154992425807
+        ],
+        [
+          0.0002705332242669556,
+          0.0002705332242669556,
+          0.00021751706391626158,
+          0.00021751706391626158,
+          0.00017152602360681612,
+          0.00017152602360681612
+        ],
+        [
+          0.00020947436141227627,
+          0.00020947436141227627,
+          0.0002262699627664233,
+          0.0002262699627664233,
+          0.00021326324173287503,
+          0.00021326324173287503
+        ],
+        [
+          0.0002889193027044712,
+          0.0002889193027044712,
+          0.00021721173126820759,
+          0.00021721173126820759,
+          0.00014550415983194398,
+          0.00014550415983194398
+        ],
+        [
+          0.00030470284428929517,
+          0.00030470284428929517,
+          0.0002148110951338822,
+          0.0002148110951338822,
+          0.00016606558261855753,
+          0.00016606558261855753
+        ],
+        [
+          0.00023524207515279727,
+          0.00023524207515279727,
+          0.00022858778914169875,
+          0.00022858778914169875,
+          0.00020771818975973133,
+          0.00020771818975973133
+        ],
+        [
+          0.0002720808858214241,
+          0.0002720808858214241,
+          0.00026044999579255546,
+          0.00026044999579255546,
+          0.00018931625156426435,
+          0.00018931625156426435
+        ],
+        [
+          0.00026815720677308974,
+          0.00026815720677308974,
+          0.00027254360912554176,
+          0.00027254360912554176,
+          0.00021736202537869787,
+          0.00021736202537869787
+        ],
+        [
+          0.00022314998959771515,
+          0.00022314998959771515,
+          0.00019816200280686758,
+          0.00019816200280686758,
+          0.0001433716936283247,
+          0.0001433716936283247
+        ],
+        [
+          0.00025502440959002115,
+          0.00025502440959002115,
+          0.000234505555418707,
+          0.000234505555418707,
+          0.00015584068702167997,
+          0.00015584068702167997
+        ],
+        [
+          0.0002684299831301473,
+          0.0002684299831301473,
+          0.00020265420008769297,
+          0.00020265420008769297,
+          0.00010707609465754331,
+          0.00010707609465754331
+        ],
+        [
+          0.0002936489167382206,
+          0.0002936489167382206,
+          0.00020404959499842334,
+          0.00020404959499842334,
+          0.00019415160323887903,
+          0.00019415160323887903
+        ],
+        [
+          0.00019204016776797062,
+          0.00019204016776797062,
+          0.00017758969850234507,
+          0.00017758969850234507,
+          0.00014055756469844027,
+          0.00014055756469844027
+        ],
+        [
+          0.0002129029081920919,
+          0.0002129029081920919,
+          0.00015483388304815549,
+          0.00015483388304815549,
+          0.0001165841418959701,
+          0.0001165841418959701
+        ],
+        [
+          0.00019002168727411117,
+          0.00019002168727411117,
+          0.00019435458575856046,
+          0.00019435458575856046,
+          0.00019506856929751848,
+          0.00019506856929751848
+        ],
+        [
+          0.00020373007814100674,
+          0.00020373007814100674,
+          0.00018111738420145684,
+          0.00018111738420145684,
+          0.00015850469026190694,
+          0.00015850469026190694
+        ],
+        [
+          0.00016923228773890742,
+          0.00016923228773890742,
+          0.0001594452276876268,
+          0.0001594452276876268,
+          0.0001496581676363462,
+          0.0001496581676363462
+        ],
+        [
+          0.0001674613076263487,
+          0.0001674613076263487,
+          0.00016062726512777736,
+          0.00016062726512777736,
+          0.00014938730133473577,
+          0.00014938730133473577
+        ],
+        [
+          0.00020252843039442192,
+          0.00020252843039442192,
+          0.00020148256383439866,
+          0.00020148256383439866,
+          0.00019945187493958239,
+          0.00019945187493958239
+        ],
+        [
+          0.00019131718823756083,
+          0.00019131718823756083,
+          0.00019278162730756998,
+          0.00019278162730756998,
+          0.00019326123715940335,
+          0.00019326123715940335
+        ],
+        [
+          0.0001751051578735563,
+          0.0001751051578735563,
+          0.00018691135600379383,
+          0.00018691135600379383,
+          0.00019431164316463523,
+          0.00019431164316463523
+        ],
+        [
+          0.00016395904545163376,
+          0.00016395904545163376,
+          0.00017285204467754056,
+          0.00017285204467754056,
+          0.00018174504390344737,
+          0.00018174504390344737
+        ],
+        [
+          0.00011827114931861615,
+          0.00011827114931861615,
+          0.00015197030922564636,
+          0.00015197030922564636,
+          0.00018566946913267657,
+          0.00018566946913267657
+        ],
+        [
+          0.00017954260478347805,
+          0.00017954260478347805,
+          0.0002106575038851588,
+          0.0002106575038851588,
+          0.0002083511940753624,
+          0.0002083511940753624
+        ],
+        [
+          0.0001166737479962876,
+          0.0001166737479962876,
+          0.00016600994889870435,
+          0.00016600994889870435,
+          0.00023516542135837426,
+          0.00023516542135837426
+        ],
+        [
+          0.00012171189300858032,
+          0.00012171189300858032,
+          0.00017304913857429938,
+          0.00017304913857429938,
+          0.00017200240609582806,
+          0.00017200240609582806
+        ],
+        [
+          0.0001844413120011268,
+          0.0001844413120011268,
+          0.00020280316803678033,
+          0.00020280316803678033,
+          0.0003008663398418321,
+          0.0003008663398418321
+        ],
+        [
+          0.00011969694702074207,
+          0.00011969694702074207,
+          0.00017641282346048115,
+          0.00017641282346048115,
+          0.00020332637751252491,
+          0.00020332637751252491
+        ],
+        [
+          0.00019174270260435833,
+          0.00019174270260435833,
+          0.0002230814848402929,
+          0.0002230814848402929,
+          0.00019627424752144407,
+          0.00019627424752144407
+        ],
+        [
+          0.00011407427025211803,
+          0.00011407427025211803,
+          0.00019282564722722384,
+          0.00019282564722722384,
+          0.00030137934659002497,
+          0.00030137934659002497
+        ],
+        [
+          0.00016570913397018217,
+          0.00016570913397018217,
+          0.0002092082085347613,
+          0.0002092082085347613,
+          0.00025274393822272145,
+          0.00025274393822272145
+        ],
+        [
+          0.00020351699880905016,
+          0.00020351699880905016,
+          0.00027465074303734127,
+          0.00027465074303734127,
+          0.0003160839554539052,
+          0.0003160839554539052
+        ],
+        [
+          0.00015111211304486005,
+          0.00015111211304486005,
+          0.00023480500921380099,
+          0.00023480500921380099,
+          0.0002595791048776164,
+          0.0002595791048776164
+        ],
+        [
+          0.00012887261391369975,
+          0.00012887261391369975,
+          0.00012766942703024142,
+          0.00012766942703024142,
+          0.00018251365929700114,
+          0.00018251365929700114
+        ],
+        [
+          0.00012411105743126427,
+          0.00012411105743126427,
+          0.00019641467829956127,
+          0.00019641467829956127,
+          0.0002687182991678583,
+          0.0002687182991678583
+        ],
+        [
+          0.00021919708004247695,
+          0.00021919708004247695,
+          0.00023864109799376365,
+          0.00023864109799376365,
+          0.00025808511594505035,
+          0.00025808511594505035
+        ],
+        [
+          0.00020873902428775182,
+          0.00020873902428775182,
+          0.0002541340151651639,
+          0.0002541340151651639,
+          0.0003065541172020403,
+          0.0003065541172020403
+        ],
+        [
+          0.00017897278858924892,
+          0.00017897278858924892,
+          0.00021959422902284587,
+          0.00021959422902284587,
+          0.00027928821211276045,
+          0.00027928821211276045
+        ],
+        [
+          0.0002098173688125371,
+          0.0002098173688125371,
+          0.00021932724791895453,
+          0.00021932724791895453,
+          0.00025863944941306727,
+          0.00025863944941306727
+        ],
+        [
+          8.538747220399046e-05,
+          8.538747220399046e-05,
+          9.986090399038972e-05,
+          9.986090399038972e-05,
+          0.00010937414529621492,
+          0.00010937414529621492
+        ],
+        [
+          9.979948956129192e-05,
+          9.979948956129192e-05,
+          9.354195285027345e-05,
+          9.354195285027345e-05,
+          0.0001047634814455023,
+          0.0001047634814455023
+        ],
+        [
+          0.00022926544573920182,
+          0.00022926544573920182,
+          0.00023545123117862943,
+          0.00023545123117862943,
+          0.00024408966758926454,
+          0.00024408966758926454
+        ],
+        [
+          0.00021428066365736242,
+          0.00021428066365736242,
+          0.00017552462683312342,
+          0.00017552462683312342,
+          0.00019877507173582387,
+          0.00019877507173582387
+        ],
+        [
+          0.00019957866737030372,
+          0.00019957866737030372,
+          0.00023543311566953662,
+          0.00023543311566953662,
+          0.0002061483410642495,
+          0.0002061483410642495
+        ],
+        [
+          0.00017371161042945005,
+          0.00017371161042945005,
+          0.00016063441088398633,
+          0.00016063441088398633,
+          0.00015439456291233,
+          0.00015439456291233
+        ],
+        [
+          0.00019831713871099055,
+          0.00019831713871099055,
+          0.00021033637942480254,
+          0.00021033637942480254,
+          0.00015744922876592682,
+          0.00015744922876592682
+        ],
+        [
+          0.00022303816393787201,
+          0.00022303816393787201,
+          0.00017827828813210544,
+          0.00017827828813210544,
+          0.00017750507907976498,
+          0.00017750507907976498
+        ],
+        [
+          0.0001733664021230652,
+          0.0001733664021230652,
+          0.00014316186991436552,
+          0.00014316186991436552,
+          0.00011295733770566585,
+          0.00011295733770566585
+        ],
+        [
+          0.00011058927107399086,
+          0.00011058927107399086,
+          0.00012613805999706074,
+          0.00012613805999706074,
+          0.0001118845265324353,
+          0.0001118845265324353
+        ],
+        [
+          0.0002736569371108999,
+          0.0002736569371108999,
+          0.00018387505384964697,
+          0.00018387505384964697,
+          0.00016200900709861799,
+          0.00016200900709861799
+        ],
+        [
+          0.0002479387806175737,
+          0.0002479387806175737,
+          0.00021064980693097368,
+          0.00021064980693097368,
+          0.00018826199443822134,
+          0.00018826199443822134
+        ],
+        [
+          0.00024288526567772806,
+          0.00024288526567772806,
+          0.00019234271597667885,
+          0.00019234271597667885,
+          0.00014431031836181774,
+          0.00014431031836181774
+        ],
+        [
+          0.00021917537473825632,
+          0.00021917537473825632,
+          0.00011249596276741158,
+          0.00011249596276741158,
+          6.308193967186071e-05,
+          6.308193967186071e-05
+        ],
+        [
+          0.00024053421832093136,
+          0.00024053421832093136,
+          0.00020190187122182124,
+          0.00020190187122182124,
+          0.0001334672017350158,
+          0.0001334672017350158
+        ],
+        [
+          0.00026815160270032834,
+          0.00026815160270032834,
+          0.00019579293253357832,
+          0.00019579293253357832,
+          0.0001234342623668283,
+          0.0001234342623668283
+        ],
+        [
+          0.00022658511822370997,
+          0.00022658511822370997,
+          0.00021477020650806367,
+          0.00021477020650806367,
+          0.0001733523720126584,
+          0.0001733523720126584
+        ],
+        [
+          0.0002498561169073099,
+          0.0002498561169073099,
+          0.0002128082925434427,
+          0.0002128082925434427,
+          0.00020373890197156186,
+          0.00020373890197156186
+        ],
+        [
+          0.0002418892837141584,
+          0.0002418892837141584,
+          0.00016593662799380127,
+          0.00016593662799380127,
+          0.00011552778467205371,
+          0.00011552778467205371
+        ],
+        [
+          0.0002236886889050993,
+          0.0002236886889050993,
+          0.00018468285212236424,
+          0.00018468285212236424,
+          0.00011587469295193387,
+          0.00011587469295193387
+        ],
+        [
+          0.00025739389641898924,
+          0.00025739389641898924,
+          0.00017489745651744215,
+          0.00017489745651744215,
+          0.00014602099795979484,
+          0.00014602099795979484
+        ],
+        [
+          0.00022145995615119318,
+          0.00022145995615119318,
+          0.00018082317865264486,
+          0.00018082317865264486,
+          0.00013163100476276668,
+          0.00013163100476276668
+        ],
+        [
+          0.00018209944752101137,
+          0.00018209944752101137,
+          0.0001875515991400789,
+          0.0001875515991400789,
+          0.000174698778998561,
+          0.000174698778998561
+        ],
+        [
+          0.0002143939341614498,
+          0.0002143939341614498,
+          0.0001791680594998013,
+          0.0001791680594998013,
+          0.00012918305580811307,
+          0.00012918305580811307
+        ],
+        [
+          0.0002266637024739282,
+          0.0002266637024739282,
+          0.0001885803917467399,
+          0.0001885803917467399,
+          0.00016539824221339927,
+          0.00016539824221339927
+        ],
+        [
+          0.00018363199072446434,
+          0.00018363199072446434,
+          0.00016650764611547686,
+          0.00016650764611547686,
+          0.00015717602619425008,
+          0.00015717602619425008
+        ],
+        [
+          0.0001864114327343458,
+          0.0001864114327343458,
+          0.00017875652091881022,
+          0.00017875652091881022,
+          0.00016815359660249385,
+          0.00016815359660249385
+        ],
+        [
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ]
+      ],
+      "peak_lift_mm": [
+        0.0003466414035813159,
+        0.0003466414035813159,
+        0.0002863513621775837,
+        0.0002863513621775837,
+        0.0003507325923024496,
+        0.0003507325923024496
+      ],
+      "lowest_mm": 6.308193967186071e-05,
+      "minimum_contacts": 6,
+      "part_pair_frames": {},
+      "moving_vs_central_housing_hits": 0,
+      "door_core_tray_slide_hits": 0
+    }
+  },
+  "sweep": {
+    "door_samples": 361,
+    "door_hit_indices": [],
+    "path_samples": 1121,
+    "minimum_center_mm": {
+      "fixed": 181.0,
+      "open": 816.2769165039062,
+      "Slide": 201.53225708007812,
+      "Tray": 176.5
+    },
+    "radius_margin_lower_mm": {
+      "fixed": 6.20426569318073,
+      "open": 641.481182197087,
+      "Slide": 26.861522773258855,
+      "Tray": 1.95426569318073
+    }
+  },
+  "scope": "Per frame [part pairs, triangle pairs]. BVH surface overlap between regions, excluding fixed-fixed pairs. Includes mounting interfaces. No continuous or containment test.",
+  "reimport": {
+    "version": "1.0",
+    "bones": 35,
+    "humanoid": 19,
+    "custom": {},
+    "mtoon": 4
+  }
+}

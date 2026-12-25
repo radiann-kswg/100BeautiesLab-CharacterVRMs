@@ -1,0 +1,5531 @@
+{
+  "model": "7274IS14-Armored",
+  "bones": 37,
+  "parts": 152,
+  "humanoid": 19,
+  "materials": 26,
+  "triangles": 233232,
+  "fps": 24,
+  "sha256": {
+    "armedA.blend": "dcaafb8de892ac0434507550f44fe735c3d32c3b40a9995010a4525f33036231",
+    "7274IS14-WIP.vrm": "0020e57b664e53881fa40e103f16a487a3ae0b3ea6fd8571a838457513b64418",
+    "LogicheskiyRomantica_Industry.svg": "e517035f274f29439e700ff31bcb7eaa0c0d9e0dcd0e066f81b2271a2fab6157",
+    "armedA.py": "3d4b2ed687f0951d64265244db0a45a704312b01aca3df64cbed78caf03d2c34",
+    "7274IS14-Armored-cycle.json": "2cf4079cc2f8f9ab13a4768dd431c6881a6f5c3671d31d59c9754511d6c99137",
+    "7274IS14-Armored-jointed.blend": "dbf21a1a92b3d512571b5cf3c0ce128996637674e0f4324552cb513529b2aa16",
+    "7274IS14-Armored-lights.json": "37ea23bd22bd4863ca2224245ae22a9c53e42bc478bf7876add8ee1930aedaa6",
+    "7274IS14-Armored-tray.json": "02296b4118605c7efde262aed8e948d54db1fbd149cc097a24efd6bda9941202",
+    "7274IS14-Armored-WIP.vrm": "9b891a502f77d06508446def87b0246fe2bf759cc6218b618f662f744ea20c02"
+  },
+  "single_weight": true,
+  "scale_keys": 0,
+  "shape_keys": 0,
+  "exact_rest_triangles": true,
+  "armor_shells": {
+    "positive": 369,
+    "negative": 0,
+    "zero": 0,
+    "open": 0
+  },
+  "armor_issues": {},
+  "core_shells": {
+    "positive": 226,
+    "negative": 0,
+    "zero": 0,
+    "open": 4503
+  },
+  "core_issues": {
+    "Armour pelvis plate G047": [
+      "open",
+      64679.92167794819
+    ],
+    "Armour side shell1 G008": [
+      "open",
+      139541.0870743524
+    ],
+    "Cheek L | V2_helmet": [
+      "open",
+      4.558913608392079
+    ],
+    "Cheek L | V2_helmet.001": [
+      "open",
+      0.00026366114616394043
+    ],
+    "Cheek R | V2_helmet": [
+      "open",
+      0.0
+    ],
+    "Cheek R | V2_helmet.001": [
+      "open",
+      9.56231701374054
+    ],
+    "V2_door1": [
+      "open",
+      0.0
+    ],
+    "V2_door-1": [
+      "open",
+      0.0
+    ],
+    "V2_helmet": [
+      "open",
+      0.0
+    ],
+    "V2_L heel": [
+      "open",
+      6.387312593384802e-05
+    ],
+    "V2_L toe0": [
+      "open",
+      0.0
+    ],
+    "V2_L toe1": [
+      "open",
+      0.0
+    ],
+    "V2_L toe2": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 1": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 3": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 4": [
+      "open",
+      2.6937452952067056
+    ],
+    "V2_motif gate 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 6": [
+      "open",
+      -1.3163233537246317e-06
+    ],
+    "V2_R heel": [
+      "open",
+      -0.0006702024008215327
+    ],
+    "V2_R toe0": [
+      "open",
+      -3.214886419300457e-06
+    ],
+    "V2_R toe1": [
+      "open",
+      0.0
+    ],
+    "V2_R toe2": [
+      "open",
+      0.0
+    ],
+    "Cheek L | V2_ear slots1": [
+      "open",
+      324.7998241342333
+    ],
+    "Cheek R | V2_ear slots-1": [
+      "open",
+      0.0
+    ],
+    "V2_core frame A": [
+      "open",
+      0.0
+    ],
+    "V2_core frame B": [
+      "open",
+      0.0
+    ],
+    "V2_L thigh": [
+      "open",
+      0.0
+    ],
+    "V2_R thigh": [
+      "open",
+      0.00016857919867637372
+    ],
+    "Gate L | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "Gate R | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "V2_L elbow": [
+      "open",
+      0.0
+    ],
+    "V2_L hip": [
+      "open",
+      0.00010395592895899125
+    ],
+    "V2_L sole": [
+      "open",
+      0.0
+    ],
+    "V2_L upper arm": [
+      "open",
+      2.1251539389292397e-05
+    ],
+    "V2_L wheel arm": [
+      "open",
+      0.0
+    ],
+    "V2_lens ring0": [
+      "open",
+      0.0
+    ],
+    "V2_neck": [
+      "open",
+      0.0
+    ],
+    "V2_R elbow": [
+      "open",
+      0.0
+    ],
+    "V2_R hip": [
+      "open",
+      0.0
+    ],
+    "V2_R sole": [
+      "open",
+      0.0
+    ],
+    "V2_R upper arm": [
+      "open",
+      3.0850370724995926e-05
+    ],
+    "V2_R wheel arm": [
+      "open",
+      0.0
+    ],
+    "V2_rail bottom": [
+      "open",
+      -0.00029694661498069763
+    ],
+    "V2_rail top A": [
+      "open",
+      -5.139384317643514
+    ],
+    "V2_rail top B": [
+      "open",
+      0.0
+    ],
+    "V2_vents1": [
+      "open",
+      0.0
+    ],
+    "V2_vents-1": [
+      "open",
+      0.0
+    ],
+    "Cheek L | V2_ear1": [
+      "open",
+      0.00023240323328839924
+    ],
+    "Cheek R | V2_ear-1": [
+      "open",
+      0.0
+    ],
+    "V2_ear1": [
+      "open",
+      6.559993416750027
+    ],
+    "V2_ear-1": [
+      "open",
+      1.256748533034018
+    ],
+    "Flank L | V2_L output ring": [
+      "open",
+      0.0
+    ],
+    "Flank R | V2_R output ring": [
+      "open",
+      -8.685019565746188e-07
+    ],
+    "V2_eye": [
+      "open",
+      573.8542693178897
+    ],
+    "V2_L output ring": [
+      "open",
+      0.0
+    ],
+    "V2_L pin02": [
+      "open",
+      260.3542559435591
+    ],
+    "V2_L pin04": [
+      "open",
+      265.2983885010083
+    ],
+    "V2_L pin06": [
+      "open",
+      266.21046774337697
+    ],
+    "V2_L rise": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 1": [
+      "open",
+      140.0953339665818
+    ],
+    "V2_motif bubble 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 3": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 4": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 5": [
+      "open",
+      207.0849190223962
+    ],
+    "V2_motif bubble 6": [
+      "open",
+      153.91675924952136
+    ],
+    "V2_R output ring": [
+      "open",
+      0.0
+    ],
+    "V2_R pin01": [
+      "open",
+      270.81108369057375
+    ],
+    "V2_R pin03": [
+      "open",
+      273.96132350961375
+    ],
+    "V2_R pin05": [
+      "open",
+      271.9405688898016
+    ],
+    "V2_R rise": [
+      "open",
+      0.0
+    ],
+    "V2_state lamp": [
+      "open",
+      879.8755248493981
+    ],
+    "V2_threshold ring": [
+      "open",
+      -5308.091215344925
+    ],
+    "V2_L elbow cap": [
+      "open",
+      499.32358315555996
+    ],
+    "V2_L heel wheel rim": [
+      "open",
+      0.0
+    ],
+    "V2_L hip cap": [
+      "open",
+      0.0
+    ],
+    "V2_R elbow cap": [
+      "open",
+      353.70732225974405
+    ],
+    "V2_R heel wheel rim": [
+      "open",
+      0.0
+    ],
+    "V2_R hip cap": [
+      "open",
+      8.315691957250237e-08
+    ],
+    "V2_R pin06": [
+      "open",
+      269.2169374947747
+    ],
+    "LTI_V2_helmet": [
+      "open",
+      0.02145397985214004
+    ],
+    "LTI_V2_L cap step": [
+      "open",
+      0.2105104458532878
+    ],
+    "V2_L conductor": [
+      "open",
+      -2.6620303591092426e-07
+    ],
+    "V2_L fall": [
+      "open",
+      0.0
+    ],
+    "V2_L heel wheel cap": [
+      "open",
+      248.50313847354815
+    ],
+    "V2_L input0": [
+      "open",
+      -5.1404708301561186e-05
+    ],
+    "V2_L input1": [
+      "open",
+      -4.791654646396638e-07
+    ],
+    "V2_L input2": [
+      "open",
+      -1.1014037909262694e-05
+    ],
+    "V2_L pin01": [
+      "open",
+      256.3654495775699
+    ],
+    "V2_L pin03": [
+      "open",
+      263.3282873481512
+    ],
+    "V2_L pin05": [
+      "open",
+      266.26191878318787
+    ],
+    "V2_motif in 1": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 3": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 4": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 6": [
+      "open",
+      1.3283461157698184e-06
+    ],
+    "V2_R conductor": [
+      "open",
+      0.0
+    ],
+    "V2_R fall": [
+      "open",
+      0.0
+    ],
+    "V2_R heel wheel cap": [
+      "open",
+      0.0
+    ],
+    "V2_R input0": [
+      "open",
+      -0.00017286418753551896
+    ],
+    "V2_R input1": [
+      "open",
+      21.45926321454317
+    ],
+    "V2_R input2": [
+      "open",
+      5.4027757263005086e-05
+    ],
+    "V2_R pin00": [
+      "open",
+      267.0607050061226
+    ],
+    "V2_R pin02": [
+      "open",
+      273.0794784625371
+    ],
+    "V2_R pin04": [
+      "open",
+      273.55102517207456
+    ],
+    "V2_breast display": [
+      "open",
+      5.9501334609043015e-06
+    ],
+    "V2_L connector": [
+      "open",
+      0.0025508652130762735
+    ],
+    "V2_L heel wheel tyre": [
+      "open",
+      0.0
+    ],
+    "V2_L window": [
+      "open",
+      0.0
+    ],
+    "V2_lens glass": [
+      "open",
+      0.0
+    ],
+    "V2_lens ring1": [
+      "open",
+      0.0
+    ],
+    "V2_motif hys0": [
+      "open",
+      -1.9052155645719422e-06
+    ],
+    "V2_motif hys2": [
+      "open",
+      0.0
+    ],
+    "V2_motif hys3": [
+      "open",
+      89.54820026208955
+    ],
+    "V2_motif hys5": [
+      "open",
+      0.0
+    ],
+    "V2_motif panel": [
+      "open",
+      -3.5066817266245684e-06
+    ],
+    "V2_no 14": [
+      "open",
+      0.0
+    ],
+    "V2_R connector": [
+      "open",
+      -1.6222397486368816e-05
+    ],
+    "V2_R heel wheel tyre": [
+      "open",
+      0.0
+    ],
+    "V2_R window": [
+      "open",
+      0.6382236654559772
+    ],
+    "V2_L pin00": [
+      "open",
+      251.35443707307178
+    ]
+  },
+  "source_core_shells": {
+    "positive": 227,
+    "negative": 0,
+    "zero": 0,
+    "open": 5386
+  },
+  "source_core_issues": {
+    "Armour pelvis plate G047": [
+      "open",
+      64679.88756267299
+    ],
+    "Cheek L | V2_ear1": [
+      "open",
+      3.2361982808500534e-05
+    ],
+    "Cheek L | V2_ear slots1": [
+      "open",
+      324.8029293360305
+    ],
+    "Cheek L | V2_helmet": [
+      "open",
+      4.558829694986343
+    ],
+    "Cheek L | V2_helmet.001": [
+      "open",
+      0.0002703741192817688
+    ],
+    "Cheek R | V2_ear slots-1": [
+      "open",
+      0.0
+    ],
+    "Cheek R | V2_ear-1": [
+      "open",
+      0.0
+    ],
+    "Cheek R | V2_helmet": [
+      "open",
+      0.0
+    ],
+    "Cheek R | V2_helmet.001": [
+      "open",
+      9.56228756904602
+    ],
+    "Flank L | V2_L output ring": [
+      "open",
+      0.0
+    ],
+    "Flank R | V2_R output ring": [
+      "open",
+      -8.386534015395835e-07
+    ],
+    "Gate L | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "Gate R | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "LTI_V2_helmet": [
+      "open",
+      0.02148542982175172
+    ],
+    "LTI_V2_L cap step": [
+      "open",
+      0.21083894455523478
+    ],
+    "V2_breast display": [
+      "open",
+      5.955885740149824e-07
+    ],
+    "V2_core frame A": [
+      "open",
+      0.0
+    ],
+    "V2_core frame B": [
+      "open",
+      0.0
+    ],
+    "V2_door1": [
+      "open",
+      0.0
+    ],
+    "V2_door-1": [
+      "open",
+      0.0
+    ],
+    "V2_ear1": [
+      "open",
+      6.559843872382771
+    ],
+    "V2_ear-1": [
+      "open",
+      1.257048318523933
+    ],
+    "V2_eye": [
+      "open",
+      573.8562175924062
+    ],
+    "V2_helmet": [
+      "open",
+      -0.00016172051740189392
+    ],
+    "V2_L conductor": [
+      "open",
+      -2.877277438528836e-07
+    ],
+    "V2_L connector": [
+      "open",
+      8.493027038980472e-06
+    ],
+    "V2_L elbow": [
+      "open",
+      0.0
+    ],
+    "V2_L elbow cap": [
+      "open",
+      499.3230713574836
+    ],
+    "V2_L fall": [
+      "open",
+      0.0
+    ],
+    "V2_L heel": [
+      "open",
+      1.2134265522452855e-05
+    ],
+    "V2_L heel wheel cap": [
+      "open",
+      248.50396882739489
+    ],
+    "V2_L heel wheel rim": [
+      "open",
+      0.0
+    ],
+    "V2_L heel wheel tyre": [
+      "open",
+      0.0
+    ],
+    "V2_L hip": [
+      "open",
+      3.753055056184469e-05
+    ],
+    "V2_L hip cap": [
+      "open",
+      0.0
+    ],
+    "V2_L input0": [
+      "open",
+      -2.4645209236950905e-05
+    ],
+    "V2_L input1": [
+      "open",
+      -3.2111226270596183e-07
+    ],
+    "V2_L input2": [
+      "open",
+      -4.6097717737818075e-06
+    ],
+    "V2_L output ring": [
+      "open",
+      0.0
+    ],
+    "V2_L pin00": [
+      "open",
+      251.3552979429563
+    ],
+    "V2_L pin01": [
+      "open",
+      256.36515039205557
+    ],
+    "V2_L pin02": [
+      "open",
+      260.3549391515553
+    ],
+    "V2_L pin03": [
+      "open",
+      263.3278492291768
+    ],
+    "V2_L pin04": [
+      "open",
+      265.29809819658595
+    ],
+    "V2_L pin05": [
+      "open",
+      266.2621633609136
+    ],
+    "V2_L pin06": [
+      "open",
+      266.2105012113849
+    ],
+    "V2_L rise": [
+      "open",
+      0.0
+    ],
+    "V2_L sole": [
+      "open",
+      0.0
+    ],
+    "V2_L thigh": [
+      "open",
+      0.0
+    ],
+    "V2_L toe0": [
+      "open",
+      0.0
+    ],
+    "V2_L toe1": [
+      "open",
+      0.0
+    ],
+    "V2_L toe2": [
+      "open",
+      0.0
+    ],
+    "V2_L upper arm": [
+      "open",
+      1.8252680699030556e-05
+    ],
+    "V2_L wheel arm": [
+      "open",
+      0.0
+    ],
+    "V2_L window": [
+      "open",
+      0.0
+    ],
+    "V2_lens glass": [
+      "open",
+      0.0
+    ],
+    "V2_lens ring0": [
+      "open",
+      0.0
+    ],
+    "V2_lens ring1": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 1": [
+      "open",
+      140.09491145067528
+    ],
+    "V2_motif bubble 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 3": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 4": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 5": [
+      "open",
+      207.085011468269
+    ],
+    "V2_motif bubble 6": [
+      "open",
+      153.91618288742995
+    ],
+    "V2_motif gate 1": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 3": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 4": [
+      "open",
+      2.6939010620117188
+    ],
+    "V2_motif gate 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 6": [
+      "open",
+      -1.3174512218938617e-06
+    ],
+    "V2_motif hys0": [
+      "open",
+      -1.8051331001818958e-06
+    ],
+    "V2_motif hys2": [
+      "open",
+      0.0
+    ],
+    "V2_motif hys3": [
+      "open",
+      89.54762145721666
+    ],
+    "V2_motif hys5": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 1": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 3": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 4": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 6": [
+      "open",
+      7.964650649228133e-06
+    ],
+    "V2_motif panel": [
+      "open",
+      0.0
+    ],
+    "V2_neck": [
+      "open",
+      0.0
+    ],
+    "V2_no 14": [
+      "open",
+      0.0
+    ],
+    "V2_R conductor": [
+      "open",
+      0.0
+    ],
+    "V2_R connector": [
+      "open",
+      -1.8268823623657227e-05
+    ],
+    "V2_R elbow": [
+      "open",
+      0.0
+    ],
+    "V2_R elbow cap": [
+      "open",
+      353.70796279469494
+    ],
+    "V2_R fall": [
+      "open",
+      0.0
+    ],
+    "V2_R heel": [
+      "open",
+      -0.0003774267952394439
+    ],
+    "V2_R heel wheel cap": [
+      "open",
+      0.0
+    ],
+    "V2_R heel wheel rim": [
+      "open",
+      0.0
+    ],
+    "V2_R heel wheel tyre": [
+      "open",
+      -2.1445062733012796e-06
+    ],
+    "V2_R hip": [
+      "open",
+      0.0
+    ],
+    "V2_R hip cap": [
+      "open",
+      1.515096907193462e-08
+    ],
+    "V2_R input0": [
+      "open",
+      -0.00013569899917579656
+    ],
+    "V2_R input1": [
+      "open",
+      -0.00010830601301374068
+    ],
+    "V2_R input2": [
+      "open",
+      -2.667689174510694e-05
+    ],
+    "V2_R output ring": [
+      "open",
+      0.0
+    ],
+    "V2_R pin00": [
+      "open",
+      267.0606184601784
+    ],
+    "V2_R pin01": [
+      "open",
+      270.8104601018131
+    ],
+    "V2_R pin02": [
+      "open",
+      273.0796384414037
+    ],
+    "V2_R pin03": [
+      "open",
+      273.9618288973967
+    ],
+    "V2_R pin04": [
+      "open",
+      273.55066340168315
+    ],
+    "V2_R pin05": [
+      "open",
+      271.94084348902106
+    ],
+    "V2_R pin06": [
+      "open",
+      269.21681524068117
+    ],
+    "V2_R rise": [
+      "open",
+      0.0
+    ],
+    "V2_R sole": [
+      "open",
+      0.0
+    ],
+    "V2_R thigh": [
+      "open",
+      0.00012239136569528836
+    ],
+    "V2_R toe0": [
+      "open",
+      -3.2152571710260722e-06
+    ],
+    "V2_R toe1": [
+      "open",
+      0.0
+    ],
+    "V2_R toe2": [
+      "open",
+      0.0
+    ],
+    "V2_R upper arm": [
+      "open",
+      2.764662106831868e-05
+    ],
+    "V2_R wheel arm": [
+      "open",
+      0.0
+    ],
+    "V2_R window": [
+      "open",
+      0.6438203590611616
+    ],
+    "V2_rail bottom": [
+      "open",
+      0.07925933102766672
+    ],
+    "V2_rail top A": [
+      "open",
+      -5.100090178341517
+    ],
+    "V2_rail top B": [
+      "open",
+      0.0
+    ],
+    "V2_state lamp": [
+      "open",
+      879.8754765962369
+    ],
+    "V2_threshold ring": [
+      "open",
+      -5308.089842163033
+    ],
+    "V2_vents1": [
+      "open",
+      0.0
+    ],
+    "V2_vents-1": [
+      "open",
+      0.0
+    ]
+  },
+  "core": {
+    "center_mm": [
+      0.0,
+      0.0,
+      952.0
+    ],
+    "radius_mm": 174.9693182602706,
+    "diameter_mm": 349.9386365205412,
+    "kept_parts": 342,
+    "source_parts": 342,
+    "lti_parts": [
+      "LTI_V2_helmet",
+      "LTI_V2_L cap step"
+    ],
+    "unchanged_parts_F1_max_mm": 5.941390992347806e-05,
+    "removed_tiny_triangles": 85,
+    "internal": {
+      "Armour back shell A Door A L": {
+        "original": 1992,
+        "final": 1434,
+        "sampled_max_mm": 0.014232706278562546
+      },
+      "Armour back shell A Door A R": {
+        "original": 1990,
+        "final": 1432,
+        "sampled_max_mm": 0.013220531865954399
+      },
+      "Armour L cap G032": {
+        "original": 2752,
+        "final": 1980,
+        "sampled_max_mm": 0.10958989709615707
+      },
+      "Armour L cap step Cap in L 1": {
+        "original": 1698,
+        "final": 1222,
+        "sampled_max_mm": 0.03592773526906967
+      },
+      "Armour L cap step G032 1": {
+        "original": 2158,
+        "final": 1552,
+        "sampled_max_mm": 0.023314643651247025
+      },
+      "Armour L forearm G037": {
+        "original": 2570,
+        "final": 1850,
+        "sampled_max_mm": 0.015271815471351147
+      },
+      "Armour pelvis G046": {
+        "original": 8146,
+        "final": 5862,
+        "sampled_max_mm": 0.08042952418327332
+      },
+      "Armour R cap G018": {
+        "original": 2828,
+        "final": 2036,
+        "sampled_max_mm": 0.13152022659778595
+      },
+      "Armour R cap step Cap in R 1": {
+        "original": 1604,
+        "final": 1154,
+        "sampled_max_mm": 0.6187185049057007
+      },
+      "Armour R cap step G018 1": {
+        "original": 1608,
+        "final": 1156,
+        "sampled_max_mm": 0.07398293912410736
+      },
+      "Armour R forearm G023": {
+        "original": 2614,
+        "final": 1882,
+        "sampled_max_mm": 0.01286393590271473
+      },
+      "Armour side shell1 G008": {
+        "original": 7106,
+        "final": 5115,
+        "sampled_max_mm": 0.03434865549206734
+      },
+      "Armour side shell-1 G006": {
+        "original": 7896,
+        "final": 5684,
+        "sampled_max_mm": 0.04897887259721756
+      },
+      "Cheek L | V2_ear1": {
+        "original": 1836,
+        "final": 1297,
+        "sampled_max_mm": 0.010628546588122845
+      },
+      "Cheek R | V2_ear-1": {
+        "original": 1558,
+        "final": 1107,
+        "sampled_max_mm": 0.013442904688417912
+      },
+      "V2_core frame A": {
+        "original": 2409,
+        "final": 1714,
+        "sampled_max_mm": 0.08201814442873001
+      },
+      "V2_core frame B": {
+        "original": 1684,
+        "final": 1186,
+        "sampled_max_mm": 0.01670018397271633
+      },
+      "V2_door1": {
+        "original": 4472,
+        "final": 3147,
+        "sampled_max_mm": 0.012811340391635895
+      },
+      "V2_door-1": {
+        "original": 4420,
+        "final": 3118,
+        "sampled_max_mm": 0.010653897188603878
+      },
+      "V2_helmet": {
+        "original": 44539,
+        "final": 31715,
+        "sampled_max_mm": 0.011164081282913685
+      },
+      "V2_L connector": {
+        "original": 1325,
+        "final": 926,
+        "sampled_max_mm": 0.01376299187541008
+      },
+      "V2_L heel wheel tyre": {
+        "original": 1572,
+        "final": 1131,
+        "sampled_max_mm": 0.02004184015095234
+      },
+      "V2_L hip": {
+        "original": 1980,
+        "final": 1363,
+        "sampled_max_mm": 0.009302555583417416
+      },
+      "V2_L sole": {
+        "original": 3705,
+        "final": 2579,
+        "sampled_max_mm": 0.031384456902742386
+      },
+      "V2_L toe0": {
+        "original": 1239,
+        "final": 753,
+        "sampled_max_mm": 0.028585905209183693
+      },
+      "V2_L wheel arm": {
+        "original": 1374,
+        "final": 943,
+        "sampled_max_mm": 0.021447747945785522
+      },
+      "V2_L window": {
+        "original": 3263,
+        "final": 2322,
+        "sampled_max_mm": 0.024165695533156395
+      },
+      "V2_lens ring0": {
+        "original": 1813,
+        "final": 1298,
+        "sampled_max_mm": 0.027234766632318497
+      },
+      "V2_motif panel": {
+        "original": 4774,
+        "final": 3309,
+        "sampled_max_mm": 0.02469998225569725
+      },
+      "V2_R elbow": {
+        "original": 1302,
+        "final": 894,
+        "sampled_max_mm": 0.009030796587467194
+      },
+      "V2_R heel wheel tyre": {
+        "original": 1564,
+        "final": 1126,
+        "sampled_max_mm": 0.006662602536380291
+      },
+      "V2_R hip": {
+        "original": 1643,
+        "final": 1149,
+        "sampled_max_mm": 0.006612964905798435
+      },
+      "V2_R sole": {
+        "original": 3101,
+        "final": 2155,
+        "sampled_max_mm": 0.0245063416659832
+      },
+      "V2_R window": {
+        "original": 2590,
+        "final": 1852,
+        "sampled_max_mm": 0.013371467590332031
+      },
+      "V2_rail bottom": {
+        "original": 6661,
+        "final": 4692,
+        "sampled_max_mm": 0.007758161053061485
+      },
+      "V2_rail top A": {
+        "original": 8388,
+        "final": 5985,
+        "sampled_max_mm": 0.014131585136055946
+      },
+      "V2_rail top B": {
+        "original": 7527,
+        "final": 5358,
+        "sampled_max_mm": 0.018454307690262794
+      }
+    },
+    "source_radius_mm": 174.96919097956058,
+    "nearest_wall_mm": 181.0,
+    "wall_margin_mm": 6.030681739729403,
+    "bed_gap_mm": 18.530964851379395
+  },
+  "plates": {
+    "Armor | АМ-ЛГ 7274ИС14": {
+      "triangles": 2694,
+      "left": true
+    },
+    "Armor | 72-74 14": {
+      "triangles": 288,
+      "left": false
+    }
+  },
+  "lights": {
+    "expressions": 0,
+    "frames": 96,
+    "output_lamps": 0,
+    "keys": [],
+    "active_frames": [],
+    "max_sum": 0.0,
+    "end_delta": 0,
+    "mtoon_materials": 4,
+    "pair_count": 0,
+    "peak_linear": 1.0,
+    "peak_pair_crossfade": 0,
+    "peak_pair_full": 0
+  },
+  "fixed_body_surface_pairs": [
+    [
+      "Armor Side",
+      "Armor Spine"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Spine"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Spine.001"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Spine.001"
+    ],
+    [
+      "Armor Side",
+      "Armor Cap"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Cap"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Bolt"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Bolt.001"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Cooling slot"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Cooling slot.001"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Cooling slot.002"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Cooling slot.003"
+    ],
+    [
+      "Armor Side",
+      "Armor Cap.001"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Cap.001"
+    ],
+    [
+      "Armor Spine",
+      "Armor Cap.001"
+    ],
+    [
+      "Armor Spine.001",
+      "Armor Cap.001"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Bolt.002"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Bolt.003"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Cooling slot.004"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Cooling slot.005"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Cooling slot.006"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Cooling slot.007"
+    ],
+    [
+      "Armor Cap.001",
+      "Bracket #34"
+    ],
+    [
+      "Hinge shaft #32",
+      "Bracket #34"
+    ],
+    [
+      "Armor Cap.001",
+      "Bracket #54"
+    ],
+    [
+      "Hinge shaft #52",
+      "Bracket #54"
+    ],
+    [
+      "Armor Spine.001",
+      "Spine rebate #81"
+    ],
+    [
+      "Armor Spine.001",
+      "Spine rebate #82"
+    ],
+    [
+      "Armor Spine.001",
+      "Spine rebate #83"
+    ],
+    [
+      "Armor Spine",
+      "Spine rebate #103"
+    ],
+    [
+      "Armor Spine",
+      "Spine rebate #104"
+    ],
+    [
+      "Armor Spine",
+      "Spine rebate #105"
+    ],
+    [
+      "Armor Rear plate",
+      "Seat #1"
+    ],
+    [
+      "Armor Bolt",
+      "Seat #1"
+    ],
+    [
+      "Armor Rear plate",
+      "Seat.001 #2"
+    ],
+    [
+      "Armor Bolt.001",
+      "Seat.001 #2"
+    ],
+    [
+      "Armor Side",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Spine",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Spine.001",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Cap",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Cap.001",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Seat.002 #3"
+    ],
+    [
+      "Armor Bolt.002",
+      "Seat.002 #3"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Seat.003 #4"
+    ],
+    [
+      "Armor Bolt.003",
+      "Seat.003 #4"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Rear crossbar"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Rear crossbar"
+    ],
+    [
+      "Armor Spine",
+      "Armor Rear crossbar"
+    ],
+    [
+      "Armor Spine.001",
+      "Armor Rear crossbar"
+    ],
+    [
+      "Armor Side",
+      "Armor Spine vent"
+    ],
+    [
+      "Armor Spine",
+      "Armor Spine vent"
+    ],
+    [
+      "Armor Cap.001",
+      "Armor Spine vent"
+    ],
+    [
+      "Armor Spine",
+      "Armor Spine vent.001"
+    ],
+    [
+      "Armor Spine",
+      "Armor Spine vent.002"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Spine vent.003"
+    ],
+    [
+      "Armor Spine.001",
+      "Armor Spine vent.003"
+    ],
+    [
+      "Armor Cap.001",
+      "Armor Spine vent.003"
+    ],
+    [
+      "Armor Spine.001",
+      "Armor Spine vent.004"
+    ],
+    [
+      "Armor Spine.001",
+      "Armor Spine vent.005"
+    ],
+    [
+      "Armor Cap",
+      "Guide seat #27"
+    ],
+    [
+      "Hinge shaft #32",
+      "Knuckle #33"
+    ],
+    [
+      "Bracket #34",
+      "Knuckle #33"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Rear split #41"
+    ],
+    [
+      "Armor Bolt.002",
+      "Rear split #41"
+    ],
+    [
+      "Seat.002 #3",
+      "Rear split #41"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Rear split #42"
+    ],
+    [
+      "Seat.003 #4",
+      "Rear split #42"
+    ],
+    [
+      "Armor Cap",
+      "Guide seat #47"
+    ],
+    [
+      "Hinge shaft #52",
+      "Knuckle #53"
+    ],
+    [
+      "Bracket #54",
+      "Knuckle #53"
+    ],
+    [
+      "Armor Rear plate",
+      "Rear split #61"
+    ],
+    [
+      "Armor Bolt",
+      "Rear split #61"
+    ],
+    [
+      "Seat #1",
+      "Rear split #61"
+    ],
+    [
+      "Armor Rear plate",
+      "Rear split #62"
+    ],
+    [
+      "Seat.001 #2",
+      "Rear split #62"
+    ],
+    [
+      "Armor Side",
+      "Armor Joint"
+    ],
+    [
+      "Armor Cap",
+      "Armor Joint"
+    ],
+    [
+      "Armor Panel.001",
+      "Armor Joint"
+    ],
+    [
+      "Armor Side",
+      "Armor Bearing"
+    ],
+    [
+      "Armor Cap",
+      "Armor Bearing"
+    ],
+    [
+      "Armor Joint",
+      "Armor Bearing"
+    ],
+    [
+      "Armor Seat.004",
+      "Armor Bearing"
+    ],
+    [
+      "Armor Joint",
+      "Armor Bolt.004"
+    ],
+    [
+      "Armor Seat.004",
+      "Armor Bolt.004"
+    ],
+    [
+      "Armor Bearing",
+      "Armor Bolt.004"
+    ],
+    [
+      "Armor Side",
+      "Armor Thigh"
+    ],
+    [
+      "Armor Cap",
+      "Armor Thigh"
+    ],
+    [
+      "Armor Joint",
+      "Armor Thigh"
+    ],
+    [
+      "Intake #100",
+      "Armor Thigh"
+    ],
+    [
+      "Intake #101",
+      "Armor Thigh"
+    ],
+    [
+      "Intake #102",
+      "Armor Thigh"
+    ],
+    [
+      "Armor Bearing",
+      "Armor Thigh"
+    ],
+    [
+      "Armor Thigh",
+      "Armor Joint.001"
+    ],
+    [
+      "Armor Thigh",
+      "Armor Tendon"
+    ],
+    [
+      "Armor Joint.001",
+      "Armor Tendon"
+    ],
+    [
+      "Armor Thigh",
+      "Armor Bearing.001"
+    ],
+    [
+      "Armor Joint.001",
+      "Armor Bearing.001"
+    ],
+    [
+      "Armor Seat.005",
+      "Armor Bearing.001"
+    ],
+    [
+      "Armor Tendon",
+      "Armor Bearing.001"
+    ],
+    [
+      "Armor Joint.001",
+      "Armor Bolt.005"
+    ],
+    [
+      "Armor Seat.005",
+      "Armor Bolt.005"
+    ],
+    [
+      "Armor Bearing.001",
+      "Armor Bolt.005"
+    ],
+    [
+      "Armor Thigh",
+      "Armor Housing"
+    ],
+    [
+      "Armor Joint.001",
+      "Armor Housing"
+    ],
+    [
+      "Armor Seat.005",
+      "Armor Housing"
+    ],
+    [
+      "Armor Tendon",
+      "Armor Housing"
+    ],
+    [
+      "Armor Bearing.001",
+      "Armor Housing"
+    ],
+    [
+      "Armor Bolt.005",
+      "Armor Housing"
+    ],
+    [
+      "Piston end #14",
+      "Armor Housing"
+    ],
+    [
+      "Armor Tendon",
+      "Armor Seal"
+    ],
+    [
+      "Piston end #14",
+      "Armor Seal"
+    ],
+    [
+      "Armor Housing",
+      "Armor Seal"
+    ],
+    [
+      "Piston end #14",
+      "Ankle cheek #7"
+    ],
+    [
+      "Piston end #14",
+      "Ankle tie #9"
+    ],
+    [
+      "Ankle cheek #7",
+      "Ankle tie #9"
+    ],
+    [
+      "Ankle cheek #10",
+      "Ankle tie #12"
+    ],
+    [
+      "Piston end #14",
+      "Ankle bearing #8"
+    ],
+    [
+      "Ankle cheek #7",
+      "Ankle bearing #8"
+    ],
+    [
+      "Ankle cheek #10",
+      "Ankle bearing #11"
+    ],
+    [
+      "Piston end #14",
+      "Ankle bolt #13"
+    ],
+    [
+      "Ankle bearing #8",
+      "Ankle bolt #13"
+    ],
+    [
+      "Armor Tendon",
+      "Armor Ankle"
+    ],
+    [
+      "Ankle tie #9",
+      "Armor Ankle"
+    ],
+    [
+      "Ankle tie #12",
+      "Armor Ankle"
+    ],
+    [
+      "Toe notch #97",
+      "Armor Toe"
+    ],
+    [
+      "Toe notch #98",
+      "Armor Toe"
+    ],
+    [
+      "Toe notch #99",
+      "Armor Toe"
+    ],
+    [
+      "Armor Ankle",
+      "Armor Toe"
+    ],
+    [
+      "Armor Ankle",
+      "Armor Toe.001"
+    ],
+    [
+      "Armor Side",
+      "Armor Blade rack"
+    ],
+    [
+      "Armor Joint",
+      "Armor Blade rack"
+    ],
+    [
+      "Armor Bearing",
+      "Armor Blade rack"
+    ],
+    [
+      "Armor Thigh",
+      "Armor Blade rack"
+    ],
+    [
+      "Armor Joint",
+      "Armor Joint.003"
+    ],
+    [
+      "Armor Bearing",
+      "Armor Joint.003"
+    ],
+    [
+      "Armor Thigh",
+      "Armor Joint.003"
+    ],
+    [
+      "Armor Blade rack",
+      "Armor Joint.003"
+    ],
+    [
+      "Armor Joint",
+      "Armor Bearing.003"
+    ],
+    [
+      "Armor Bearing",
+      "Armor Bearing.003"
+    ],
+    [
+      "Armor Thigh",
+      "Armor Bearing.003"
+    ],
+    [
+      "Armor Blade rack",
+      "Armor Bearing.003"
+    ],
+    [
+      "Armor Joint.003",
+      "Armor Bearing.003"
+    ],
+    [
+      "Armor Seat.008",
+      "Armor Bearing.003"
+    ],
+    [
+      "Armor Joint.003",
+      "Armor Bolt.008"
+    ],
+    [
+      "Armor Seat.008",
+      "Armor Bolt.008"
+    ],
+    [
+      "Armor Bearing.003",
+      "Armor Bolt.008"
+    ],
+    [
+      "Armor Side",
+      "Armor Blade rack.001"
+    ],
+    [
+      "Armor Joint",
+      "Armor Blade rack.001"
+    ],
+    [
+      "Armor Seat.004",
+      "Armor Blade rack.001"
+    ],
+    [
+      "Armor Bearing",
+      "Armor Blade rack.001"
+    ],
+    [
+      "Armor Thigh",
+      "Armor Blade rack.001"
+    ],
+    [
+      "Armor Blade rack",
+      "Armor Blade rack.001"
+    ],
+    [
+      "Armor Joint.003",
+      "Armor Blade rack.001"
+    ],
+    [
+      "Armor Bearing.003",
+      "Armor Blade rack.001"
+    ],
+    [
+      "Armor Blade rack.001",
+      "Armor Joint.005"
+    ],
+    [
+      "Armor Blade rack.001",
+      "Armor Bearing.005"
+    ],
+    [
+      "Armor Joint.005",
+      "Armor Bearing.005"
+    ],
+    [
+      "Armor Seat.010",
+      "Armor Bearing.005"
+    ],
+    [
+      "Armor Joint.005",
+      "Armor Bolt.010"
+    ],
+    [
+      "Armor Seat.010",
+      "Armor Bolt.010"
+    ],
+    [
+      "Armor Bearing.005",
+      "Armor Bolt.010"
+    ],
+    [
+      "Armor Side",
+      "Armor Blade rack.002"
+    ],
+    [
+      "Armor Cap",
+      "Armor Blade rack.002"
+    ],
+    [
+      "Armor Joint",
+      "Armor Blade rack.002"
+    ],
+    [
+      "Armor Bearing",
+      "Armor Blade rack.002"
+    ],
+    [
+      "Armor Thigh",
+      "Armor Blade rack.002"
+    ],
+    [
+      "Armor Blade rack.001",
+      "Armor Blade rack.002"
+    ],
+    [
+      "Armor Joint.005",
+      "Armor Blade rack.002"
+    ],
+    [
+      "Armor Bearing.005",
+      "Armor Blade rack.002"
+    ],
+    [
+      "Armor Blade rack.002",
+      "Armor Joint.007"
+    ],
+    [
+      "Armor Blade rack.002",
+      "Armor Bearing.007"
+    ],
+    [
+      "Armor Joint.007",
+      "Armor Bearing.007"
+    ],
+    [
+      "Armor Seat.012",
+      "Armor Bearing.007"
+    ],
+    [
+      "Armor Joint.007",
+      "Armor Bolt.012"
+    ],
+    [
+      "Armor Seat.012",
+      "Armor Bolt.012"
+    ],
+    [
+      "Armor Bearing.007",
+      "Armor Bolt.012"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Joint.009"
+    ],
+    [
+      "Armor Cap",
+      "Armor Joint.009"
+    ],
+    [
+      "Armor Panel.001",
+      "Armor Joint.009"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Bearing.009"
+    ],
+    [
+      "Armor Cap",
+      "Armor Bearing.009"
+    ],
+    [
+      "Armor Joint.009",
+      "Armor Bearing.009"
+    ],
+    [
+      "Armor Seat.014",
+      "Armor Bearing.009"
+    ],
+    [
+      "Armor Joint.009",
+      "Armor Bolt.014"
+    ],
+    [
+      "Armor Seat.014",
+      "Armor Bolt.014"
+    ],
+    [
+      "Armor Bearing.009",
+      "Armor Bolt.014"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Thigh.001"
+    ],
+    [
+      "Armor Cap",
+      "Armor Thigh.001"
+    ],
+    [
+      "Armor Joint.009",
+      "Armor Thigh.001"
+    ],
+    [
+      "Intake #78",
+      "Armor Thigh.001"
+    ],
+    [
+      "Intake #79",
+      "Armor Thigh.001"
+    ],
+    [
+      "Intake #80",
+      "Armor Thigh.001"
+    ],
+    [
+      "Armor Bearing.009",
+      "Armor Thigh.001"
+    ],
+    [
+      "Armor Thigh.001",
+      "Armor Joint.010"
+    ],
+    [
+      "Armor Thigh.001",
+      "Armor Tendon.001"
+    ],
+    [
+      "Armor Joint.010",
+      "Armor Tendon.001"
+    ],
+    [
+      "Armor Thigh.001",
+      "Armor Bearing.010"
+    ],
+    [
+      "Armor Joint.010",
+      "Armor Bearing.010"
+    ],
+    [
+      "Armor Seat.015",
+      "Armor Bearing.010"
+    ],
+    [
+      "Armor Tendon.001",
+      "Armor Bearing.010"
+    ],
+    [
+      "Armor Joint.010",
+      "Armor Bolt.015"
+    ],
+    [
+      "Armor Seat.015",
+      "Armor Bolt.015"
+    ],
+    [
+      "Armor Bearing.010",
+      "Armor Bolt.015"
+    ],
+    [
+      "Armor Thigh.001",
+      "Armor Housing.001"
+    ],
+    [
+      "Armor Joint.010",
+      "Armor Housing.001"
+    ],
+    [
+      "Armor Seat.015",
+      "Armor Housing.001"
+    ],
+    [
+      "Armor Tendon.001",
+      "Armor Housing.001"
+    ],
+    [
+      "Armor Bearing.010",
+      "Armor Housing.001"
+    ],
+    [
+      "Armor Bolt.015",
+      "Armor Housing.001"
+    ],
+    [
+      "Piston end #23",
+      "Armor Housing.001"
+    ],
+    [
+      "Armor Tendon.001",
+      "Armor Seal.001"
+    ],
+    [
+      "Piston end #23",
+      "Armor Seal.001"
+    ],
+    [
+      "Armor Housing.001",
+      "Armor Seal.001"
+    ],
+    [
+      "Ankle cheek #16",
+      "Ankle tie #18"
+    ],
+    [
+      "Piston end #23",
+      "Ankle cheek #19"
+    ],
+    [
+      "Piston end #23",
+      "Ankle tie #21"
+    ],
+    [
+      "Ankle cheek #19",
+      "Ankle tie #21"
+    ],
+    [
+      "Ankle cheek #16",
+      "Ankle bearing #17"
+    ],
+    [
+      "Piston end #23",
+      "Ankle bearing #20"
+    ],
+    [
+      "Ankle cheek #19",
+      "Ankle bearing #20"
+    ],
+    [
+      "Piston end #23",
+      "Ankle bolt #22"
+    ],
+    [
+      "Ankle bearing #20",
+      "Ankle bolt #22"
+    ],
+    [
+      "Armor Tendon.001",
+      "Armor Ankle.001"
+    ],
+    [
+      "Ankle tie #18",
+      "Armor Ankle.001"
+    ],
+    [
+      "Ankle tie #21",
+      "Armor Ankle.001"
+    ],
+    [
+      "Armor Ankle.001",
+      "Armor Toe.002"
+    ],
+    [
+      "Toe notch #75",
+      "Armor Toe.003"
+    ],
+    [
+      "Toe notch #76",
+      "Armor Toe.003"
+    ],
+    [
+      "Toe notch #77",
+      "Armor Toe.003"
+    ],
+    [
+      "Armor Ankle.001",
+      "Armor Toe.003"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Blade rack.003"
+    ],
+    [
+      "Armor Joint.009",
+      "Armor Blade rack.003"
+    ],
+    [
+      "Armor Bearing.009",
+      "Armor Blade rack.003"
+    ],
+    [
+      "Armor Thigh.001",
+      "Armor Blade rack.003"
+    ],
+    [
+      "Armor Joint.009",
+      "Armor Joint.012"
+    ],
+    [
+      "Armor Bearing.009",
+      "Armor Joint.012"
+    ],
+    [
+      "Armor Thigh.001",
+      "Armor Joint.012"
+    ],
+    [
+      "Armor Blade rack.003",
+      "Armor Joint.012"
+    ],
+    [
+      "Armor Joint.009",
+      "Armor Bearing.012"
+    ],
+    [
+      "Armor Bearing.009",
+      "Armor Bearing.012"
+    ],
+    [
+      "Armor Thigh.001",
+      "Armor Bearing.012"
+    ],
+    [
+      "Armor Blade rack.003",
+      "Armor Bearing.012"
+    ],
+    [
+      "Armor Joint.012",
+      "Armor Bearing.012"
+    ],
+    [
+      "Armor Seat.018",
+      "Armor Bearing.012"
+    ],
+    [
+      "Armor Joint.012",
+      "Armor Bolt.018"
+    ],
+    [
+      "Armor Seat.018",
+      "Armor Bolt.018"
+    ],
+    [
+      "Armor Bearing.012",
+      "Armor Bolt.018"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Blade rack.004"
+    ],
+    [
+      "Armor Joint.009",
+      "Armor Blade rack.004"
+    ],
+    [
+      "Armor Seat.014",
+      "Armor Blade rack.004"
+    ],
+    [
+      "Armor Bearing.009",
+      "Armor Blade rack.004"
+    ],
+    [
+      "Armor Thigh.001",
+      "Armor Blade rack.004"
+    ],
+    [
+      "Armor Blade rack.003",
+      "Armor Blade rack.004"
+    ],
+    [
+      "Armor Joint.012",
+      "Armor Blade rack.004"
+    ],
+    [
+      "Armor Bearing.012",
+      "Armor Blade rack.004"
+    ],
+    [
+      "Armor Blade rack.004",
+      "Armor Joint.014"
+    ],
+    [
+      "Armor Blade rack.004",
+      "Armor Bearing.014"
+    ],
+    [
+      "Armor Joint.014",
+      "Armor Bearing.014"
+    ],
+    [
+      "Armor Seat.020",
+      "Armor Bearing.014"
+    ],
+    [
+      "Armor Joint.014",
+      "Armor Bolt.020"
+    ],
+    [
+      "Armor Seat.020",
+      "Armor Bolt.020"
+    ],
+    [
+      "Armor Bearing.014",
+      "Armor Bolt.020"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Blade rack.005"
+    ],
+    [
+      "Armor Cap",
+      "Armor Blade rack.005"
+    ],
+    [
+      "Armor Joint.009",
+      "Armor Blade rack.005"
+    ],
+    [
+      "Armor Bearing.009",
+      "Armor Blade rack.005"
+    ],
+    [
+      "Armor Thigh.001",
+      "Armor Blade rack.005"
+    ],
+    [
+      "Armor Blade rack.004",
+      "Armor Blade rack.005"
+    ],
+    [
+      "Armor Joint.014",
+      "Armor Blade rack.005"
+    ],
+    [
+      "Armor Bearing.014",
+      "Armor Blade rack.005"
+    ],
+    [
+      "Armor Blade rack.005",
+      "Armor Joint.016"
+    ],
+    [
+      "Armor Blade rack.005",
+      "Armor Bearing.016"
+    ],
+    [
+      "Armor Joint.016",
+      "Armor Bearing.016"
+    ],
+    [
+      "Armor Seat.022",
+      "Armor Bearing.016"
+    ],
+    [
+      "Armor Joint.016",
+      "Armor Bolt.022"
+    ],
+    [
+      "Armor Seat.022",
+      "Armor Bolt.022"
+    ],
+    [
+      "Armor Bearing.016",
+      "Armor Bolt.022"
+    ],
+    [
+      "Armor Joint.012",
+      "Bearing rim #86"
+    ],
+    [
+      "Armor Joint.014",
+      "Bearing rim #87"
+    ],
+    [
+      "Armor Joint.016",
+      "Bearing rim #88"
+    ],
+    [
+      "Armor Joint.003",
+      "Bearing rim #108"
+    ],
+    [
+      "Armor Joint.005",
+      "Bearing rim #109"
+    ],
+    [
+      "Armor Joint.007",
+      "Bearing rim #110"
+    ]
+  ],
+  "motion": {
+    "CoreTray": {
+      "frames": 205,
+      "channels": 3,
+      "vrm_blend_matrix_max": 2.384185791015625e-07,
+      "unity_track_max": 4.962158461907507e-10,
+      "height_range_mm": [
+        1450.0000476837158,
+        1911.3563386830529
+      ],
+      "floor_abs_max_mm": 0.0,
+      "end_delta_mm": 0,
+      "tested_region_pairs_per_frame": 171,
+      "intersections_by_frame": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "region_pair_hit_frames": {},
+      "peak_triangles_by_part": {},
+      "hold_delta_mm": 0,
+      "reverse_delta_mm": 0,
+      "travel_mm": 490.0,
+      "open_angle_deg": 90.0000076981945,
+      "foot_order": [
+        "rightFoot",
+        "leftFoot",
+        "leftWheel",
+        "rightWheel"
+      ],
+      "foot_min_z_mm_by_frame": [
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ]
+      ],
+      "peak_lift_mm": [
+        0.0,
+        0.0,
+        0.00018310547034161573,
+        0.00018310547034161573
+      ],
+      "lowest_mm": 0.0,
+      "minimum_contacts": 4,
+      "part_pair_frames": {},
+      "moving_vs_central_housing_hits": 0,
+      "door_core_tray_slide_hits": 0
+    },
+    "ArmsCycle": {
+      "frames": 96,
+      "channels": 14,
+      "vrm_blend_matrix_max": 1.4901161193847656e-07,
+      "unity_track_max": 4.976196399386623e-10,
+      "height_range_mm": [
+        1450.0000476837158,
+        1450.0000476837158
+      ],
+      "floor_abs_max_mm": 0.0,
+      "end_delta_mm": 0,
+      "tested_region_pairs_per_frame": 171,
+      "intersections_by_frame": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "region_pair_hit_frames": {},
+      "peak_triangles_by_part": {},
+      "twist_peak_deg": {
+        "leftWheel": 178.1052703857422,
+        "leftBlade0": 11.999999046325684,
+        "leftTip0": 24.0,
+        "leftBlade1": 11.999999046325684,
+        "leftTip1": 24.0,
+        "leftBlade2": 11.999999046325684,
+        "leftTip2": 24.0,
+        "rightWheel": 178.1052703857422,
+        "rightBlade0": 11.999999046325684,
+        "rightTip0": 24.0,
+        "rightBlade1": 11.999999046325684,
+        "rightTip1": 24.0,
+        "rightBlade2": 11.999999046325684,
+        "rightTip2": 24.0
+      },
+      "stroke_mm": {},
+      "wheel_turns": {
+        "leftWheel": -2.000000238418579,
+        "rightWheel": -2.000000238418579
+      },
+      "foot_order": [
+        "rightFoot",
+        "leftFoot",
+        "leftWheel",
+        "rightWheel"
+      ],
+      "foot_min_z_mm_by_frame": [
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018511075386418163,
+          0.00018511075386418163
+        ],
+        [
+          0.0,
+          0.0,
+          0.00019791247823919278,
+          0.00019791247823919278
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001904909777694641,
+          0.0001904909777694641
+        ],
+        [
+          0.0,
+          0.0,
+          0.00020014846846549972,
+          0.00020014846846549972
+        ],
+        [
+          0.0,
+          0.0,
+          0.00019851484900357264,
+          0.00019851484900357264
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018118440436865058,
+          0.00018118440436865058
+        ],
+        [
+          0.0,
+          0.0,
+          0.00016899669397218986,
+          0.00016899669397218986
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018827003778199014,
+          0.00018827003778199014
+        ],
+        [
+          0.0,
+          0.0,
+          0.00017112994399326453,
+          0.00017112994399326453
+        ],
+        [
+          0.0,
+          0.0,
+          0.00019455787825251036,
+          0.00019455787825251036
+        ],
+        [
+          0.0,
+          0.0,
+          0.000193950495441797,
+          0.000193950495441797
+        ],
+        [
+          0.0,
+          0.0,
+          0.00020833662994768076,
+          0.00020833662994768076
+        ],
+        [
+          0.0,
+          0.0,
+          0.00021118450388435406,
+          0.00021118450388435406
+        ],
+        [
+          0.0,
+          0.0,
+          0.00023125162762482887,
+          0.00023125162762482887
+        ],
+        [
+          0.0,
+          0.0,
+          0.00023016955275068085,
+          0.00023016955275068085
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018677431334879202,
+          0.00018677431334879202
+        ],
+        [
+          0.0,
+          0.0,
+          0.0002077202854167126,
+          0.0002077202854167126
+        ],
+        [
+          0.0,
+          0.0,
+          0.00013463740877739383,
+          0.00013463740877739383
+        ],
+        [
+          0.0,
+          0.0,
+          0.00016726583851323085,
+          0.00016726583851323085
+        ],
+        [
+          0.0,
+          0.0,
+          0.00023803281123946363,
+          0.00023803281123946363
+        ],
+        [
+          0.0,
+          0.0,
+          0.00020846875159463707,
+          0.00020846875159463707
+        ],
+        [
+          0.0,
+          0.0,
+          0.00022881828209975197,
+          0.00022881828209975197
+        ],
+        [
+          0.0,
+          0.0,
+          0.00016849895012605032,
+          0.00016849895012605032
+        ],
+        [
+          0.0,
+          0.0,
+          0.00021775684988512012,
+          0.00021775684988512012
+        ],
+        [
+          0.0,
+          0.0,
+          0.00020064722328072548,
+          0.00020064722328072548
+        ],
+        [
+          0.0,
+          0.0,
+          0.00013717643065902507,
+          0.00013717643065902507
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001053165159525804,
+          0.0001053165159525804
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001966062672664748,
+          0.0001966062672664748
+        ],
+        [
+          0.0,
+          0.0,
+          0.00020832146319094136,
+          0.00020832146319094136
+        ],
+        [
+          0.0,
+          0.0,
+          0.00020362327646239464,
+          0.00020362327646239464
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018017201863784749,
+          0.00018017201863784749
+        ],
+        [
+          0.0,
+          0.0,
+          0.00020094598163211685,
+          0.00020094598163211685
+        ],
+        [
+          0.0,
+          0.0,
+          0.00019787386928982187,
+          0.00019787386928982187
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001910556743922598,
+          0.0001910556743922598
+        ],
+        [
+          0.0,
+          0.0,
+          0.00017081260894613592,
+          0.00017081260894613592
+        ],
+        [
+          0.0,
+          0.0,
+          0.00016931252599938773,
+          0.00016931252599938773
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001896651573574104,
+          0.0001896651573574104
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001914854284024159,
+          0.0001914854284024159
+        ],
+        [
+          0.0,
+          0.0,
+          0.00020066589190292916,
+          0.00020066589190292916
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018446031724295153,
+          0.00018446031724295153
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001630622721293662,
+          0.0001630622721293662
+        ],
+        [
+          0.0,
+          0.0,
+          0.00016409770453584827,
+          0.00016409770453584827
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018826993120057978,
+          0.00018826993120057978
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018105978405458245,
+          0.00018105978405458245
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001725722310608191,
+          0.0001725722310608191
+        ],
+        [
+          0.0,
+          0.0,
+          0.00017585553384324992,
+          0.00017585553384324992
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001872039120109914,
+          0.0001872039120109914
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018333340476295312,
+          0.00018333340476295312
+        ],
+        [
+          0.0,
+          0.0,
+          0.00017698310775249304,
+          0.00017698310775249304
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001926871717738976,
+          0.0001926871717738976
+        ],
+        [
+          0.0,
+          0.0,
+          0.00019465642964178187,
+          0.00019465642964178187
+        ],
+        [
+          0.0,
+          0.0,
+          0.00019918509464034173,
+          0.00019918509464034173
+        ],
+        [
+          0.0,
+          0.0,
+          0.00019311600407689866,
+          0.00019311600407689866
+        ],
+        [
+          0.0,
+          0.0,
+          0.00016710853145696092,
+          0.00016710853145696092
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001904145268127877,
+          0.0001904145268127877
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018639273546838808,
+          0.00018639273546838808
+        ],
+        [
+          0.0,
+          0.0,
+          0.0002119528517141589,
+          0.0002119528517141589
+        ],
+        [
+          0.0,
+          0.0,
+          0.0002205622890993908,
+          0.0002205622890993908
+        ],
+        [
+          0.0,
+          0.0,
+          0.00019846485077579246,
+          0.00019846485077579246
+        ],
+        [
+          0.0,
+          0.0,
+          0.00023712845875767385,
+          0.00023712845875767385
+        ],
+        [
+          0.0,
+          0.0,
+          0.00022588855941307884,
+          0.00022588855941307884
+        ],
+        [
+          0.0,
+          0.0,
+          0.00017199336621587236,
+          0.00017199336621587236
+        ],
+        [
+          0.0,
+          0.0,
+          0.00022956609058155664,
+          0.00022956609058155664
+        ],
+        [
+          0.0,
+          0.0,
+          0.00024341220772328143,
+          0.00024341220772328143
+        ],
+        [
+          0.0,
+          0.0,
+          0.0002486126255973886,
+          0.0002486126255973886
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001984531490251129,
+          0.0001984531490251129
+        ],
+        [
+          0.0,
+          0.0,
+          0.00024176975799150568,
+          0.00024176975799150568
+        ],
+        [
+          0.0,
+          0.0,
+          0.00012590856179883758,
+          0.00012590856179883758
+        ],
+        [
+          0.0,
+          0.0,
+          0.00013645738938805607,
+          0.00013645738938805607
+        ],
+        [
+          0.0,
+          0.0,
+          0.0002288791396409806,
+          0.0002288791396409806
+        ],
+        [
+          0.0,
+          0.0,
+          0.00022714130831769097,
+          0.00022714130831769097
+        ],
+        [
+          0.0,
+          0.0,
+          0.0002110927943554941,
+          0.0002110927943554941
+        ],
+        [
+          0.0,
+          0.0,
+          0.00021316545750771354,
+          0.00021316545750771354
+        ],
+        [
+          0.0,
+          0.0,
+          0.00016550468728837586,
+          0.00016550468728837586
+        ],
+        [
+          0.0,
+          0.0,
+          0.00022108238262319446,
+          0.00022108238262319446
+        ],
+        [
+          0.0,
+          0.0,
+          0.00013929670217294188,
+          0.00013929670217294188
+        ],
+        [
+          0.0,
+          0.0,
+          0.00011285143486361449,
+          0.00011285143486361449
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018154067671360963,
+          0.00018154067671360963
+        ],
+        [
+          0.0,
+          0.0,
+          0.00020227628727553792,
+          0.00020227628727553792
+        ],
+        [
+          0.0,
+          0.0,
+          0.00020330007721724996,
+          0.00020330007721724996
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001451734803481486,
+          0.0001451734803481486
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018096143716839208,
+          0.00018096143716839208
+        ],
+        [
+          0.0,
+          0.0,
+          0.0002017492166661583,
+          0.0002017492166661583
+        ],
+        [
+          0.0,
+          0.0,
+          0.00016691556825598752,
+          0.00016691556825598752
+        ],
+        [
+          0.0,
+          0.0,
+          0.00019133550099859065,
+          0.00019133550099859065
+        ],
+        [
+          0.0,
+          0.0,
+          0.00016789431711572433,
+          0.00016789431711572433
+        ],
+        [
+          0.0,
+          0.0,
+          0.00017995840106976857,
+          0.00017995840106976857
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018140871915761636,
+          0.00018140871915761636
+        ],
+        [
+          0.0,
+          0.0,
+          0.00017958460674094567,
+          0.00017958460674094567
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018755078112775436,
+          0.00018755078112775436
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001817767891765243,
+          0.0001817767891765243
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018883429797611484,
+          0.00018883429797611484
+        ],
+        [
+          0.0,
+          0.0,
+          0.0001807352020266606,
+          0.0001807352020266606
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018873975141109334,
+          0.00018873975141109334
+        ],
+        [
+          0.0,
+          0.0,
+          0.00018310547034161573,
+          0.00018310547034161573
+        ]
+      ],
+      "peak_lift_mm": [
+        0.0,
+        0.0,
+        0.0002486126255973886,
+        0.0002486126255973886
+      ],
+      "lowest_mm": 0.0,
+      "minimum_contacts": 4,
+      "part_pair_frames": {},
+      "moving_vs_central_housing_hits": 0,
+      "door_core_tray_slide_hits": 0
+    }
+  },
+  "sweep": {
+    "door_samples": 361,
+    "door_hit_indices": [],
+    "path_samples": 981,
+    "minimum_center_mm": {
+      "fixed": 181.0,
+      "open": 220.0,
+      "Slide": 213.21585083007812,
+      "Tray": 176.5
+    },
+    "radius_margin_lower_mm": {
+      "fixed": 5.780681739729403,
+      "open": 44.7806817397294,
+      "Slide": 38.12153256980753,
+      "Tray": 1.5306817397294026
+    }
+  },
+  "scope": "Per frame [part pairs, triangle pairs]. BVH surface overlap between regions, excluding fixed-fixed pairs. Includes mounting interfaces. No continuous or containment test.",
+  "reimport": {
+    "version": "1.0",
+    "bones": 37,
+    "humanoid": 19,
+    "custom": {},
+    "mtoon": 4
+  }
+}

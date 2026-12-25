@@ -1,0 +1,5632 @@
+{
+  "model": "7274IS05-Armored",
+  "bones": 29,
+  "parts": 92,
+  "humanoid": 19,
+  "materials": 24,
+  "triangles": 238513,
+  "fps": 24,
+  "sha256": {
+    "armedA.blend": "dcaafb8de892ac0434507550f44fe735c3d32c3b40a9995010a4525f33036231",
+    "7274IS05-WIP.vrm": "7d325a020dea8e2ba428a192592f2f2c981592c44a2f01ec21be013158baca70",
+    "LogicheskiyRomantica_Industry.svg": "e517035f274f29439e700ff31bcb7eaa0c0d9e0dcd0e066f81b2271a2fab6157",
+    "armedA.py": "3d4b2ed687f0951d64265244db0a45a704312b01aca3df64cbed78caf03d2c34",
+    "7274IS05-Armored-cycle.json": "e999d6b66c96884cdbcc8da7ce59d2c0fbf7262eb4cbdf368623cf28ae7ee18b",
+    "7274IS05-Armored-jointed.blend": "adf08eb4346013919914033682364a877d063645c600aad2e77b7d6b13b7accc",
+    "7274IS05-Armored-lights.json": "21a3cd0a2c934dca72e1925792945425145ca9748bad32caf81f6edd9484e27f",
+    "7274IS05-Armored-tray.json": "b56192d6232bc72f2ec1c993749dc5f04e8adadb83f833836cfdd4b7f77ce280",
+    "7274IS05-Armored-WIP.vrm": "3c0a11d70f2a817b85d3f8572abe6f501fdf90b414b896b07574a4051f2049e4"
+  },
+  "single_weight": true,
+  "scale_keys": 0,
+  "shape_keys": 0,
+  "exact_rest_triangles": true,
+  "armor_shells": {
+    "positive": 376,
+    "negative": 0,
+    "zero": 0,
+    "open": 0
+  },
+  "armor_issues": {},
+  "core_shells": {
+    "positive": 191,
+    "negative": 0,
+    "zero": 0,
+    "open": 6413
+  },
+  "core_issues": {
+    "Armour back shell A Door A L": [
+      "open",
+      43884.54759570673
+    ],
+    "Armour back shell A Door A R": [
+      "open",
+      44030.83362087129
+    ],
+    "Armour side shell-1 G009": [
+      "open",
+      145135.38250677031
+    ],
+    "V2_door1": [
+      "open",
+      -6.54869746935262
+    ],
+    "V2_door-1": [
+      "open",
+      0.0
+    ],
+    "V2_helmet A": [
+      "open",
+      0.0
+    ],
+    "V2_helmet B": [
+      "open",
+      -8.143150868515174e-05
+    ],
+    "V2_L heel": [
+      "open",
+      -3.554120970269044e-05
+    ],
+    "V2_L toe0": [
+      "open",
+      0.0
+    ],
+    "V2_L toe1": [
+      "open",
+      0.0
+    ],
+    "V2_L toe2": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 1": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 3": [
+      "open",
+      1.734675898508916e-05
+    ],
+    "V2_motif gate 4": [
+      "open",
+      -1.4515855516113636e-06
+    ],
+    "V2_motif gate 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 6": [
+      "open",
+      0.0
+    ],
+    "V2_R heel": [
+      "open",
+      0.0
+    ],
+    "V2_R toe0": [
+      "open",
+      0.0
+    ],
+    "V2_R toe1": [
+      "open",
+      0.0
+    ],
+    "V2_R toe2": [
+      "open",
+      0.0
+    ],
+    "V2_core frame A": [
+      "open",
+      72.70824142196214
+    ],
+    "V2_core frame B": [
+      "open",
+      2.913177013397217e-06
+    ],
+    "V2_ear slots1": [
+      "open",
+      -1.4981643895832045e-07
+    ],
+    "V2_ear slots-1": [
+      "open",
+      0.0
+    ],
+    "V2_L thigh": [
+      "open",
+      1.1086463928222656e-05
+    ],
+    "V2_R thigh": [
+      "open",
+      -0.00034819360735127697
+    ],
+    "Armour pelvis G050": [
+      "open",
+      114774.3269394426
+    ],
+    "Gate L | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "Gate R | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "V2_frame foot1": [
+      "open",
+      29.233585935086012
+    ],
+    "V2_frame foot-1": [
+      "open",
+      0.0
+    ],
+    "V2_L elbow": [
+      "open",
+      0.0008239401504397392
+    ],
+    "V2_L hip": [
+      "open",
+      0.0
+    ],
+    "V2_L sole": [
+      "open",
+      0.0
+    ],
+    "V2_L spring seat": [
+      "open",
+      15.033381385643832
+    ],
+    "V2_L upper arm": [
+      "open",
+      2.124967674414317e-07
+    ],
+    "V2_neck": [
+      "open",
+      3.3577283223470053e-06
+    ],
+    "V2_R elbow": [
+      "open",
+      0.0
+    ],
+    "V2_R hip": [
+      "open",
+      0.0
+    ],
+    "V2_R sole": [
+      "open",
+      0.0
+    ],
+    "V2_R spring seat": [
+      "open",
+      0.4692053119069896
+    ],
+    "V2_R upper arm": [
+      "open",
+      -4.445308756354886e-06
+    ],
+    "V2_rail bottom": [
+      "open",
+      -0.05311316144555652
+    ],
+    "V2_rail top": [
+      "open",
+      -0.003922898073748608
+    ],
+    "V2_vents1": [
+      "open",
+      0.0
+    ],
+    "V2_vents-1": [
+      "open",
+      0.0
+    ],
+    "V2_L elbow cap": [
+      "open",
+      498.32329302902036
+    ],
+    "V2_L hip cap": [
+      "open",
+      6.20881716410319e-10
+    ],
+    "V2_L tendon0": [
+      "open",
+      0.0
+    ],
+    "V2_L tendon1": [
+      "open",
+      0.0
+    ],
+    "V2_L tendon-1": [
+      "open",
+      2.106232993052496e-06
+    ],
+    "V2_motif od0": [
+      "open",
+      133.3267110188802
+    ],
+    "V2_motif od1": [
+      "open",
+      0.0
+    ],
+    "V2_motif od2": [
+      "open",
+      306.8008731206258
+    ],
+    "V2_motif od3": [
+      "open",
+      304.5819638967514
+    ],
+    "V2_motif od4": [
+      "open",
+      133.32671229044595
+    ],
+    "V2_motif od5": [
+      "open",
+      133.32671101888022
+    ],
+    "V2_open frame1": [
+      "open",
+      0.0
+    ],
+    "V2_open frame-1": [
+      "open",
+      0.0
+    ],
+    "V2_R elbow cap": [
+      "open",
+      351.20557779508323
+    ],
+    "V2_R hip cap": [
+      "open",
+      0.0
+    ],
+    "V2_R pin06": [
+      "open",
+      258.9725660408537
+    ],
+    "V2_R tendon0": [
+      "open",
+      0.0
+    ],
+    "V2_R tendon1": [
+      "open",
+      0.0
+    ],
+    "V2_R tendon-1": [
+      "open",
+      0.0
+    ],
+    "LTI_V2_helmet A": [
+      "open",
+      0.022380610573842812
+    ],
+    "LTI_V2_helmet B": [
+      "open",
+      0.12410169335392615
+    ],
+    "LTI_V2_L cap": [
+      "open",
+      1.564585874817567
+    ],
+    "V2_L conductor": [
+      "open",
+      0.0
+    ],
+    "V2_L input0": [
+      "open",
+      -1.4742215474446613e-05
+    ],
+    "V2_L input1": [
+      "open",
+      -0.00012844297681150843
+    ],
+    "V2_L input2": [
+      "open",
+      -0.00010105620534280509
+    ],
+    "V2_L pin01": [
+      "open",
+      247.9583230117957
+    ],
+    "V2_L pin03": [
+      "open",
+      254.11445866028467
+    ],
+    "V2_L pin05": [
+      "open",
+      256.52149437367916
+    ],
+    "V2_motif in 1": [
+      "open",
+      3.3127403753496765e-07
+    ],
+    "V2_motif in 2": [
+      "open",
+      80.81626270288446
+    ],
+    "V2_motif in 3": [
+      "open",
+      176.53515612085658
+    ],
+    "V2_motif in 4": [
+      "open",
+      181.92386588950953
+    ],
+    "V2_motif in 5": [
+      "open",
+      80.81626270288446
+    ],
+    "V2_motif in 6": [
+      "open",
+      -6.80641581614812e-08
+    ],
+    "V2_R conductor": [
+      "open",
+      0.0
+    ],
+    "V2_R input0": [
+      "open",
+      -0.00014747652039659442
+    ],
+    "V2_R input1": [
+      "open",
+      7.241003633377356e-05
+    ],
+    "V2_R input2": [
+      "open",
+      0.00016305170576439804
+    ],
+    "V2_R pin00": [
+      "open",
+      257.31505783398944
+    ],
+    "V2_R pin02": [
+      "open",
+      262.74357894063
+    ],
+    "V2_R pin04": [
+      "open",
+      263.0692013551792
+    ],
+    "V2_breast display": [
+      "open",
+      0.0
+    ],
+    "V2_L connector": [
+      "open",
+      -0.0009590373762572805
+    ],
+    "V2_L window": [
+      "open",
+      0.010985582747404504
+    ],
+    "V2_motif panel": [
+      "open",
+      0.0
+    ],
+    "V2_number plate": [
+      "open",
+      0.0
+    ],
+    "V2_R connector": [
+      "open",
+      -1.978267088513045e-06
+    ],
+    "V2_R window": [
+      "open",
+      0.0
+    ],
+    "V2_visor": [
+      "open",
+      43500.75912315665
+    ],
+    "V2_ear1": [
+      "open",
+      0.0
+    ],
+    "V2_ear-1": [
+      "open",
+      0.0
+    ],
+    "V2_eye0": [
+      "open",
+      157.5855324168903
+    ],
+    "V2_L open end0": [
+      "open",
+      -5.193600524459423e-07
+    ],
+    "V2_L open end1": [
+      "open",
+      0.0
+    ],
+    "V2_L open end-1": [
+      "open",
+      0.0013900922446434076
+    ],
+    "V2_L output ring": [
+      "open",
+      0.0
+    ],
+    "V2_L pin02": [
+      "open",
+      251.5102533698082
+    ],
+    "V2_L pin04": [
+      "open",
+      255.78417924419045
+    ],
+    "V2_L pin06": [
+      "open",
+      256.3178290836513
+    ],
+    "V2_L pull-up spring": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 1": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 3": [
+      "open",
+      172.40765422161596
+    ],
+    "V2_motif bubble 4": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 6": [
+      "open",
+      104.83027788743493
+    ],
+    "V2_R open end0": [
+      "open",
+      -4.1671732731174416e-09
+    ],
+    "V2_R open end1": [
+      "open",
+      235.3151690450808
+    ],
+    "V2_R open end-1": [
+      "open",
+      0.0
+    ],
+    "V2_R output ring": [
+      "open",
+      0.0
+    ],
+    "V2_R pin01": [
+      "open",
+      260.7113994757334
+    ],
+    "V2_R pin03": [
+      "open",
+      263.50165286908543
+    ],
+    "V2_R pin05": [
+      "open",
+      261.53377358863753
+    ],
+    "V2_R pull-up spring": [
+      "open",
+      0.0
+    ],
+    "V2_state lamp": [
+      "open",
+      877.6834884293107
+    ],
+    "V2_L pin00": [
+      "open",
+      243.44461546341577
+    ],
+    "V2_no 05": [
+      "open",
+      0.0
+    ]
+  },
+  "source_core_shells": {
+    "positive": 193,
+    "negative": 0,
+    "zero": 0,
+    "open": 8373
+  },
+  "source_core_issues": {
+    "Armour back shell A Door A L": [
+      "open",
+      43884.5189787818
+    ],
+    "Armour back shell A Door A R": [
+      "open",
+      44030.80093695883
+    ],
+    "Gate L | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "Gate R | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "LTI_V2_helmet A": [
+      "open",
+      0.022485042825186007
+    ],
+    "LTI_V2_helmet B": [
+      "open",
+      0.12387753115035594
+    ],
+    "LTI_V2_L cap": [
+      "open",
+      1.5646882658281054
+    ],
+    "V2_breast display": [
+      "open",
+      0.0
+    ],
+    "V2_core frame A": [
+      "open",
+      72.69519805295084
+    ],
+    "V2_core frame B": [
+      "open",
+      0.0002992689051855753
+    ],
+    "V2_door1": [
+      "open",
+      0.0
+    ],
+    "V2_door-1": [
+      "open",
+      0.0
+    ],
+    "V2_ear1": [
+      "open",
+      0.0
+    ],
+    "V2_ear slots1": [
+      "open",
+      4.777095294154303e-07
+    ],
+    "V2_ear slots-1": [
+      "open",
+      0.0
+    ],
+    "V2_ear-1": [
+      "open",
+      0.0
+    ],
+    "V2_eye0": [
+      "open",
+      157.5856056352495
+    ],
+    "V2_frame foot1": [
+      "open",
+      29.23075966288646
+    ],
+    "V2_frame foot-1": [
+      "open",
+      0.0
+    ],
+    "V2_helmet A": [
+      "open",
+      2.8659900029500327e-06
+    ],
+    "V2_helmet B": [
+      "open",
+      8.830932282914244e-06
+    ],
+    "V2_L conductor": [
+      "open",
+      0.0
+    ],
+    "V2_L connector": [
+      "open",
+      5.789370337794253e-06
+    ],
+    "V2_L elbow": [
+      "open",
+      0.0
+    ],
+    "V2_L elbow cap": [
+      "open",
+      498.3229132151851
+    ],
+    "V2_L heel": [
+      "open",
+      -3.6810815799981356e-05
+    ],
+    "V2_L hip": [
+      "open",
+      0.0
+    ],
+    "V2_L hip cap": [
+      "open",
+      6.20881716410319e-10
+    ],
+    "V2_L input0": [
+      "open",
+      -1.3495484987894695e-05
+    ],
+    "V2_L input1": [
+      "open",
+      -8.675345391869388e-05
+    ],
+    "V2_L input2": [
+      "open",
+      -0.00010501588925156587
+    ],
+    "V2_L open end0": [
+      "open",
+      -3.6254277802072465e-07
+    ],
+    "V2_L open end1": [
+      "open",
+      0.0
+    ],
+    "V2_L open end-1": [
+      "open",
+      0.0013900276777955392
+    ],
+    "V2_L output ring": [
+      "open",
+      0.0
+    ],
+    "V2_L pin00": [
+      "open",
+      243.4446458021799
+    ],
+    "V2_L pin01": [
+      "open",
+      247.9583254655202
+    ],
+    "V2_L pin02": [
+      "open",
+      251.51023802161214
+    ],
+    "V2_L pin03": [
+      "open",
+      254.11415397624174
+    ],
+    "V2_L pin04": [
+      "open",
+      255.78420534357429
+    ],
+    "V2_L pin05": [
+      "open",
+      256.52126244828105
+    ],
+    "V2_L pin06": [
+      "open",
+      256.31809712573886
+    ],
+    "V2_L pull-up spring": [
+      "open",
+      0.0
+    ],
+    "V2_L sole": [
+      "open",
+      -3.5918522896712567e-08
+    ],
+    "V2_L spring seat": [
+      "open",
+      0.0
+    ],
+    "V2_L tendon0": [
+      "open",
+      0.0
+    ],
+    "V2_L tendon1": [
+      "open",
+      0.0
+    ],
+    "V2_L tendon-1": [
+      "open",
+      0.0
+    ],
+    "V2_L thigh": [
+      "open",
+      1.1583169301350912e-05
+    ],
+    "V2_L toe0": [
+      "open",
+      0.0
+    ],
+    "V2_L toe1": [
+      "open",
+      0.0
+    ],
+    "V2_L toe2": [
+      "open",
+      0.0
+    ],
+    "V2_L upper arm": [
+      "open",
+      1.7384688059488934e-07
+    ],
+    "V2_L window": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 1": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 3": [
+      "open",
+      172.40708683221604
+    ],
+    "V2_motif bubble 4": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif bubble 6": [
+      "open",
+      104.82990099144808
+    ],
+    "V2_motif gate 1": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 2": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 3": [
+      "open",
+      -7.023739281445765e-06
+    ],
+    "V2_motif gate 4": [
+      "open",
+      1.8910555645845761e-06
+    ],
+    "V2_motif gate 5": [
+      "open",
+      0.0
+    ],
+    "V2_motif gate 6": [
+      "open",
+      0.0
+    ],
+    "V2_motif in 1": [
+      "open",
+      1.0803933984486018e-07
+    ],
+    "V2_motif in 2": [
+      "open",
+      80.8162087262123
+    ],
+    "V2_motif in 3": [
+      "open",
+      176.53490208089352
+    ],
+    "V2_motif in 4": [
+      "open",
+      181.92484517395494
+    ],
+    "V2_motif in 5": [
+      "open",
+      80.8162087262123
+    ],
+    "V2_motif in 6": [
+      "open",
+      1.0380366196235022e-07
+    ],
+    "V2_motif od0": [
+      "open",
+      133.3269131978353
+    ],
+    "V2_motif od1": [
+      "open",
+      0.0
+    ],
+    "V2_motif od2": [
+      "open",
+      306.8004921277364
+    ],
+    "V2_motif od3": [
+      "open",
+      304.58180916309357
+    ],
+    "V2_motif od4": [
+      "open",
+      133.32691446940106
+    ],
+    "V2_motif od5": [
+      "open",
+      133.32691955566406
+    ],
+    "V2_motif panel": [
+      "open",
+      0.0
+    ],
+    "V2_neck": [
+      "open",
+      3.3577283223470053e-06
+    ],
+    "V2_no 05": [
+      "open",
+      0.0
+    ],
+    "V2_number plate": [
+      "open",
+      0.0
+    ],
+    "V2_open frame1": [
+      "open",
+      0.0
+    ],
+    "V2_open frame-1": [
+      "open",
+      0.0
+    ],
+    "V2_R conductor": [
+      "open",
+      0.0
+    ],
+    "V2_R connector": [
+      "open",
+      -5.410081409233196e-06
+    ],
+    "V2_R elbow": [
+      "open",
+      0.0
+    ],
+    "V2_R elbow cap": [
+      "open",
+      351.20569742284727
+    ],
+    "V2_R heel": [
+      "open",
+      0.0
+    ],
+    "V2_R hip": [
+      "open",
+      0.0
+    ],
+    "V2_R hip cap": [
+      "open",
+      0.0
+    ],
+    "V2_R input0": [
+      "open",
+      -3.4570643322240364e-05
+    ],
+    "V2_R input1": [
+      "open",
+      9.7750347284394e-05
+    ],
+    "V2_R input2": [
+      "open",
+      0.00013484909224340905
+    ],
+    "V2_R open end0": [
+      "open",
+      -4.861563744166612e-10
+    ],
+    "V2_R open end1": [
+      "open",
+      235.31498822445664
+    ],
+    "V2_R open end-1": [
+      "open",
+      0.0
+    ],
+    "V2_R output ring": [
+      "open",
+      0.0
+    ],
+    "V2_R pin00": [
+      "open",
+      257.31496099630994
+    ],
+    "V2_R pin01": [
+      "open",
+      260.71203629175824
+    ],
+    "V2_R pin02": [
+      "open",
+      262.7440388302008
+    ],
+    "V2_R pin03": [
+      "open",
+      263.50135738775134
+    ],
+    "V2_R pin04": [
+      "open",
+      263.0695798372228
+    ],
+    "V2_R pin05": [
+      "open",
+      261.5338126644492
+    ],
+    "V2_R pin06": [
+      "open",
+      258.9729377056162
+    ],
+    "V2_R pull-up spring": [
+      "open",
+      0.0
+    ],
+    "V2_R sole": [
+      "open",
+      0.0
+    ],
+    "V2_R spring seat": [
+      "open",
+      0.4674849077588683
+    ],
+    "V2_R tendon0": [
+      "open",
+      0.0
+    ],
+    "V2_R tendon1": [
+      "open",
+      0.0
+    ],
+    "V2_R tendon-1": [
+      "open",
+      0.0
+    ],
+    "V2_R thigh": [
+      "open",
+      -7.874809671193363e-05
+    ],
+    "V2_R toe0": [
+      "open",
+      0.0
+    ],
+    "V2_R toe1": [
+      "open",
+      0.0
+    ],
+    "V2_R toe2": [
+      "open",
+      0.0
+    ],
+    "V2_R upper arm": [
+      "open",
+      -5.166300790430493e-06
+    ],
+    "V2_R window": [
+      "open",
+      0.0
+    ],
+    "V2_rail bottom": [
+      "open",
+      -0.05260290339356288
+    ],
+    "V2_rail top": [
+      "open",
+      -0.00386393657223986
+    ],
+    "V2_state lamp": [
+      "open",
+      877.6791205951693
+    ],
+    "V2_vents1": [
+      "open",
+      0.0
+    ],
+    "V2_vents-1": [
+      "open",
+      0.0
+    ],
+    "V2_visor": [
+      "open",
+      43501.83015420041
+    ]
+  },
+  "core": {
+    "center_mm": [
+      0.0,
+      0.0,
+      955.0
+    ],
+    "radius_mm": 174.46798256933116,
+    "diameter_mm": 348.9359651386623,
+    "kept_parts": 305,
+    "source_parts": 305,
+    "lti_parts": [
+      "LTI_V2_helmet A",
+      "LTI_V2_helmet B",
+      "LTI_V2_L cap"
+    ],
+    "unchanged_parts_F1_max_mm": 5.3334236156388215e-05,
+    "removed_tiny_triangles": 79,
+    "internal": {
+      "Armour L cap G036": {
+        "original": 3938,
+        "final": 2992,
+        "sampled_max_mm": 0.005848658736795187
+      },
+      "Armour L forearm G041": {
+        "original": 2616,
+        "final": 1988,
+        "sampled_max_mm": 0.006626383401453495
+      },
+      "Armour pelvis G050": {
+        "original": 9268,
+        "final": 7041,
+        "sampled_max_mm": 0.07071912288665771
+      },
+      "Armour R cap G021": {
+        "original": 3136,
+        "final": 2382,
+        "sampled_max_mm": 0.014061696827411652
+      },
+      "Armour R forearm G026": {
+        "original": 2656,
+        "final": 2018,
+        "sampled_max_mm": 0.007042694836854935
+      },
+      "Armour side shell1 G011": {
+        "original": 7896,
+        "final": 6000,
+        "sampled_max_mm": 0.024623708799481392
+      },
+      "Armour side shell-1 G009": {
+        "original": 8430,
+        "final": 6403,
+        "sampled_max_mm": 0.05485888943076134
+      },
+      "V2_core frame A": {
+        "original": 1593,
+        "final": 1195,
+        "sampled_max_mm": 0.010811024345457554
+      },
+      "V2_core frame B": {
+        "original": 1543,
+        "final": 1153,
+        "sampled_max_mm": 0.01062984112650156
+      },
+      "V2_door1": {
+        "original": 4083,
+        "final": 3023,
+        "sampled_max_mm": 0.0080988435074687
+      },
+      "V2_door-1": {
+        "original": 4010,
+        "final": 2976,
+        "sampled_max_mm": 0.009187120012938976
+      },
+      "V2_ear1": {
+        "original": 2770,
+        "final": 2066,
+        "sampled_max_mm": 0.00903109461069107
+      },
+      "V2_ear-1": {
+        "original": 1551,
+        "final": 1164,
+        "sampled_max_mm": 0.007831364870071411
+      },
+      "V2_helmet A": {
+        "original": 8263,
+        "final": 6228,
+        "sampled_max_mm": 0.018278319388628006
+      },
+      "V2_helmet B": {
+        "original": 8476,
+        "final": 6415,
+        "sampled_max_mm": 0.011986836791038513
+      },
+      "V2_L connector": {
+        "original": 1213,
+        "final": 886,
+        "sampled_max_mm": 0.007132203783839941
+      },
+      "V2_L elbow": {
+        "original": 1444,
+        "final": 1019,
+        "sampled_max_mm": 0.006186623591929674
+      },
+      "V2_L hip": {
+        "original": 1570,
+        "final": 1170,
+        "sampled_max_mm": 0.00948598887771368
+      },
+      "V2_L output ring": {
+        "original": 1289,
+        "final": 972,
+        "sampled_max_mm": 0.0023127379827201366
+      },
+      "V2_L pull-up spring": {
+        "original": 6131,
+        "final": 4471,
+        "sampled_max_mm": 0.021386444568634033
+      },
+      "V2_L sole": {
+        "original": 6717,
+        "final": 4722,
+        "sampled_max_mm": 0.05645372346043587
+      },
+      "V2_L spring seat": {
+        "original": 1573,
+        "final": 1176,
+        "sampled_max_mm": 0.01098908856511116
+      },
+      "V2_L tendon0": {
+        "original": 4945,
+        "final": 3702,
+        "sampled_max_mm": 0.014596601016819477
+      },
+      "V2_L tendon1": {
+        "original": 5041,
+        "final": 3765,
+        "sampled_max_mm": 0.01820817030966282
+      },
+      "V2_L tendon-1": {
+        "original": 3806,
+        "final": 2889,
+        "sampled_max_mm": 0.015641197562217712
+      },
+      "V2_L toe0": {
+        "original": 1281,
+        "final": 790,
+        "sampled_max_mm": 0.022415565326809883
+      },
+      "V2_L window": {
+        "original": 4412,
+        "final": 3250,
+        "sampled_max_mm": 0.015322414226830006
+      },
+      "V2_motif panel": {
+        "original": 4127,
+        "final": 3049,
+        "sampled_max_mm": 0.05360478535294533
+      },
+      "V2_open frame1": {
+        "original": 1212,
+        "final": 911,
+        "sampled_max_mm": 0.02598324976861477
+      },
+      "V2_open frame-1": {
+        "original": 1261,
+        "final": 955,
+        "sampled_max_mm": 0.015491853468120098
+      },
+      "V2_R elbow": {
+        "original": 1339,
+        "final": 980,
+        "sampled_max_mm": 0.0049378336407244205
+      },
+      "V2_R hip": {
+        "original": 1440,
+        "final": 1086,
+        "sampled_max_mm": 0.006764650344848633
+      },
+      "V2_R output ring": {
+        "original": 1326,
+        "final": 999,
+        "sampled_max_mm": 0.006786839570850134
+      },
+      "V2_R pull-up spring": {
+        "original": 4762,
+        "final": 3595,
+        "sampled_max_mm": 0.04286062717437744
+      },
+      "V2_R sole": {
+        "original": 5730,
+        "final": 3967,
+        "sampled_max_mm": 0.022010216489434242
+      },
+      "V2_R spring seat": {
+        "original": 1247,
+        "final": 942,
+        "sampled_max_mm": 0.009743517264723778
+      },
+      "V2_R tendon0": {
+        "original": 3610,
+        "final": 2708,
+        "sampled_max_mm": 0.016880318522453308
+      },
+      "V2_R tendon1": {
+        "original": 3483,
+        "final": 2642,
+        "sampled_max_mm": 0.014713482931256294
+      },
+      "V2_R tendon-1": {
+        "original": 3977,
+        "final": 2982,
+        "sampled_max_mm": 0.020533597096800804
+      },
+      "V2_R window": {
+        "original": 4226,
+        "final": 3163,
+        "sampled_max_mm": 0.01248182449489832
+      },
+      "V2_rail bottom": {
+        "original": 5537,
+        "final": 4160,
+        "sampled_max_mm": 0.00912752840667963
+      },
+      "V2_rail top": {
+        "original": 16333,
+        "final": 12129,
+        "sampled_max_mm": 0.01580004394054413
+      },
+      "V2_visor": {
+        "original": 1348,
+        "final": 1024,
+        "sampled_max_mm": 0.006129354704171419
+      }
+    },
+    "source_radius_mm": 174.4679861668609,
+    "nearest_wall_mm": 181.0,
+    "wall_margin_mm": 6.532017430668844,
+    "bed_gap_mm": 19.09095048904419
+  },
+  "plates": {
+    "Armor | АМ-ЛГ 7274ИС05": {
+      "triangles": 2738,
+      "left": true
+    },
+    "Armor | 72-74 05": {
+      "triangles": 332,
+      "left": false
+    }
+  },
+  "lights": {
+    "expressions": 0,
+    "frames": 96,
+    "output_lamps": 0,
+    "keys": [],
+    "active_frames": [],
+    "max_sum": 0.0,
+    "end_delta": 0,
+    "mtoon_materials": 4,
+    "pair_count": 0,
+    "peak_linear": 1.0,
+    "peak_pair_crossfade": 0,
+    "peak_pair_full": 0
+  },
+  "fixed_body_surface_pairs": [
+    [
+      "Armor Side.001",
+      "Armor | АМ-ЛГ 7274ИС05"
+    ],
+    [
+      "Armor Side",
+      "Armor | 72-74 05"
+    ],
+    [
+      "Armor Side",
+      "Armor Cap"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Cap"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Bolt"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Bolt.001"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Cooling slot"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Cooling slot.001"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Cooling slot.002"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Cooling slot.003"
+    ],
+    [
+      "Armor Side",
+      "Armor Cap.001"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Cap.001"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Bolt.002"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Bolt.003"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Cooling slot.004"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Cooling slot.005"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Cooling slot.006"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Cooling slot.007"
+    ],
+    [
+      "Armor Side",
+      "Armor Spar"
+    ],
+    [
+      "Armor Spar",
+      "Armor Bearing.003"
+    ],
+    [
+      "Armor Bearing.003",
+      "Armor Bolt.007"
+    ],
+    [
+      "Armor Side",
+      "Armor Spar.001"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Spar.001"
+    ],
+    [
+      "Armor Spar",
+      "Armor Spar.001"
+    ],
+    [
+      "Armor Bearing.003",
+      "Armor Spar.001"
+    ],
+    [
+      "Armor Spar.001",
+      "Armor Bearing.004"
+    ],
+    [
+      "Armor Spar.001",
+      "Armor Bolt.008"
+    ],
+    [
+      "Armor Bearing.004",
+      "Armor Bolt.008"
+    ],
+    [
+      "Armor Side",
+      "Armor Spar.002"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Spar.002"
+    ],
+    [
+      "Armor Spar",
+      "Armor Spar.002"
+    ],
+    [
+      "Armor Spar.001",
+      "Armor Spar.002"
+    ],
+    [
+      "Armor Bearing.004",
+      "Armor Spar.002"
+    ],
+    [
+      "Armor Spar.002",
+      "Armor Bearing.005"
+    ],
+    [
+      "Armor Spar.002",
+      "Armor Bolt.009"
+    ],
+    [
+      "Armor Bearing.005",
+      "Armor Bolt.009"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Spar.003"
+    ],
+    [
+      "Armor Spar.003",
+      "Armor Bearing.009"
+    ],
+    [
+      "Armor Bearing.009",
+      "Armor Bolt.013"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Spar.004"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Spar.004"
+    ],
+    [
+      "Armor Spar.003",
+      "Armor Spar.004"
+    ],
+    [
+      "Armor Bearing.009",
+      "Armor Spar.004"
+    ],
+    [
+      "Armor Spar.004",
+      "Armor Bearing.010"
+    ],
+    [
+      "Armor Spar.004",
+      "Armor Bolt.014"
+    ],
+    [
+      "Armor Bearing.010",
+      "Armor Bolt.014"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Spar.005"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Spar.005"
+    ],
+    [
+      "Armor Spar.003",
+      "Armor Spar.005"
+    ],
+    [
+      "Armor Spar.004",
+      "Armor Spar.005"
+    ],
+    [
+      "Armor Bearing.010",
+      "Armor Spar.005"
+    ],
+    [
+      "Armor Spar.005",
+      "Armor Bearing.011"
+    ],
+    [
+      "Armor Spar.005",
+      "Armor Bolt.015"
+    ],
+    [
+      "Armor Bearing.011",
+      "Armor Bolt.015"
+    ],
+    [
+      "Armor Cap.001",
+      "Bracket #16"
+    ],
+    [
+      "Hinge shaft #14",
+      "Bracket #16"
+    ],
+    [
+      "Armor Cap.001",
+      "Bracket #36"
+    ],
+    [
+      "Hinge shaft #34",
+      "Bracket #36"
+    ],
+    [
+      "Armor Spar.003",
+      "Pivot face #69"
+    ],
+    [
+      "Armor Bearing.009",
+      "Pivot face #69"
+    ],
+    [
+      "Armor Spar.003",
+      "Hex #71"
+    ],
+    [
+      "Armor Spar.003",
+      "Pivot face #72"
+    ],
+    [
+      "Armor Bearing.009",
+      "Pivot face #72"
+    ],
+    [
+      "Armor Spar.004",
+      "Pivot face #77"
+    ],
+    [
+      "Armor Bearing.010",
+      "Pivot face #77"
+    ],
+    [
+      "Armor Bearing.010",
+      "Pivot face #80"
+    ],
+    [
+      "Armor Spar.005",
+      "Pivot face #85"
+    ],
+    [
+      "Armor Bearing.011",
+      "Pivot face #85"
+    ],
+    [
+      "Armor Bearing.011",
+      "Pivot face #88"
+    ],
+    [
+      "Armor Spar",
+      "Pivot face #111"
+    ],
+    [
+      "Armor Bearing.003",
+      "Pivot face #111"
+    ],
+    [
+      "Armor Spar",
+      "Hex #113"
+    ],
+    [
+      "Armor Spar",
+      "Pivot face #114"
+    ],
+    [
+      "Armor Bearing.003",
+      "Pivot face #114"
+    ],
+    [
+      "Armor Spar.001",
+      "Pivot face #119"
+    ],
+    [
+      "Armor Bearing.004",
+      "Pivot face #119"
+    ],
+    [
+      "Armor Bearing.004",
+      "Pivot face #122"
+    ],
+    [
+      "Armor Spar.002",
+      "Pivot face #127"
+    ],
+    [
+      "Armor Bearing.005",
+      "Pivot face #127"
+    ],
+    [
+      "Armor Bearing.005",
+      "Pivot face #130"
+    ],
+    [
+      "Armor Rear plate",
+      "Seat #1"
+    ],
+    [
+      "Armor Bolt",
+      "Seat #1"
+    ],
+    [
+      "Armor Rear plate",
+      "Seat.001 #2"
+    ],
+    [
+      "Armor Bolt.001",
+      "Seat.001 #2"
+    ],
+    [
+      "Armor Side",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Cap",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Cap.001",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Spar",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Spar.001",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Spar.002",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Spar.003",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Spar.004",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Spar.005",
+      "Armor Panel.001"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Seat.002 #3"
+    ],
+    [
+      "Armor Bolt.002",
+      "Seat.002 #3"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Seat.003 #4"
+    ],
+    [
+      "Armor Bolt.003",
+      "Seat.003 #4"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Rear crossbar"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Rear crossbar"
+    ],
+    [
+      "Armor Side",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Rear plate",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Cooling slot.003",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Cap.001",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Cooling slot.007",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Spar",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Bearing.003",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Spar.001",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Bearing.004",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Spar.002",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Spar.003",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Bearing.009",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Spar.004",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Bearing.010",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Spar.005",
+      "Armor Yoke"
+    ],
+    [
+      "Pivot face #72",
+      "Armor Yoke"
+    ],
+    [
+      "Pivot face #77",
+      "Armor Yoke"
+    ],
+    [
+      "Pivot face #114",
+      "Armor Yoke"
+    ],
+    [
+      "Pivot face #119",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Panel.001",
+      "Armor Yoke"
+    ],
+    [
+      "Armor Louvre",
+      "Armor Vent well"
+    ],
+    [
+      "Armor Louvre.001",
+      "Armor Vent well"
+    ],
+    [
+      "Armor Louvre.002",
+      "Armor Vent well"
+    ],
+    [
+      "Armor Louvre.003",
+      "Armor Vent well"
+    ],
+    [
+      "Armor Yoke",
+      "Armor Vent well"
+    ],
+    [
+      "Armor Spar",
+      "Armor Joint.003"
+    ],
+    [
+      "Armor Bearing.003",
+      "Armor Joint.003"
+    ],
+    [
+      "Armor Bolt.007",
+      "Armor Joint.003"
+    ],
+    [
+      "Armor Spar.001",
+      "Armor Joint.003"
+    ],
+    [
+      "Armor Spar.002",
+      "Armor Joint.003"
+    ],
+    [
+      "Pivot face #111",
+      "Armor Joint.003"
+    ],
+    [
+      "Pivot face #114",
+      "Armor Joint.003"
+    ],
+    [
+      "Armor Yoke",
+      "Armor Joint.003"
+    ],
+    [
+      "Armor Bearing.003",
+      "Armor Seat.007"
+    ],
+    [
+      "Armor Bolt.007",
+      "Armor Seat.007"
+    ],
+    [
+      "Armor Spar.001",
+      "Armor Joint.004"
+    ],
+    [
+      "Armor Bearing.004",
+      "Armor Joint.004"
+    ],
+    [
+      "Armor Bolt.008",
+      "Armor Joint.004"
+    ],
+    [
+      "Armor Spar.002",
+      "Armor Joint.004"
+    ],
+    [
+      "Pivot face #119",
+      "Armor Joint.004"
+    ],
+    [
+      "Pivot face #122",
+      "Armor Joint.004"
+    ],
+    [
+      "Armor Yoke",
+      "Armor Joint.004"
+    ],
+    [
+      "Armor Joint.003",
+      "Armor Joint.004"
+    ],
+    [
+      "Armor Spar.001",
+      "Armor Seat.008"
+    ],
+    [
+      "Armor Bearing.004",
+      "Armor Seat.008"
+    ],
+    [
+      "Armor Bolt.008",
+      "Armor Seat.008"
+    ],
+    [
+      "Armor Spar.002",
+      "Armor Joint.005"
+    ],
+    [
+      "Armor Bearing.005",
+      "Armor Joint.005"
+    ],
+    [
+      "Armor Bolt.009",
+      "Armor Joint.005"
+    ],
+    [
+      "Pivot face #127",
+      "Armor Joint.005"
+    ],
+    [
+      "Pivot face #130",
+      "Armor Joint.005"
+    ],
+    [
+      "Armor Joint.004",
+      "Armor Joint.005"
+    ],
+    [
+      "Armor Spar.002",
+      "Armor Seat.009"
+    ],
+    [
+      "Armor Bearing.005",
+      "Armor Seat.009"
+    ],
+    [
+      "Armor Bolt.009",
+      "Armor Seat.009"
+    ],
+    [
+      "Armor Spar.003",
+      "Armor Joint.009"
+    ],
+    [
+      "Armor Bearing.009",
+      "Armor Joint.009"
+    ],
+    [
+      "Armor Bolt.013",
+      "Armor Joint.009"
+    ],
+    [
+      "Armor Spar.004",
+      "Armor Joint.009"
+    ],
+    [
+      "Armor Spar.005",
+      "Armor Joint.009"
+    ],
+    [
+      "Pivot face #69",
+      "Armor Joint.009"
+    ],
+    [
+      "Pivot face #72",
+      "Armor Joint.009"
+    ],
+    [
+      "Armor Yoke",
+      "Armor Joint.009"
+    ],
+    [
+      "Armor Bearing.009",
+      "Armor Seat.013"
+    ],
+    [
+      "Armor Bolt.013",
+      "Armor Seat.013"
+    ],
+    [
+      "Armor Spar.004",
+      "Armor Joint.010"
+    ],
+    [
+      "Armor Bearing.010",
+      "Armor Joint.010"
+    ],
+    [
+      "Armor Bolt.014",
+      "Armor Joint.010"
+    ],
+    [
+      "Armor Spar.005",
+      "Armor Joint.010"
+    ],
+    [
+      "Pivot face #77",
+      "Armor Joint.010"
+    ],
+    [
+      "Pivot face #80",
+      "Armor Joint.010"
+    ],
+    [
+      "Armor Yoke",
+      "Armor Joint.010"
+    ],
+    [
+      "Armor Joint.009",
+      "Armor Joint.010"
+    ],
+    [
+      "Armor Spar.004",
+      "Armor Seat.014"
+    ],
+    [
+      "Armor Bearing.010",
+      "Armor Seat.014"
+    ],
+    [
+      "Armor Bolt.014",
+      "Armor Seat.014"
+    ],
+    [
+      "Armor Spar.005",
+      "Armor Joint.011"
+    ],
+    [
+      "Armor Bearing.011",
+      "Armor Joint.011"
+    ],
+    [
+      "Armor Bolt.015",
+      "Armor Joint.011"
+    ],
+    [
+      "Pivot face #85",
+      "Armor Joint.011"
+    ],
+    [
+      "Pivot face #88",
+      "Armor Joint.011"
+    ],
+    [
+      "Armor Joint.010",
+      "Armor Joint.011"
+    ],
+    [
+      "Armor Spar.005",
+      "Armor Seat.015"
+    ],
+    [
+      "Armor Bearing.011",
+      "Armor Seat.015"
+    ],
+    [
+      "Armor Bolt.015",
+      "Armor Seat.015"
+    ],
+    [
+      "Armor Cap",
+      "Guide seat #9"
+    ],
+    [
+      "Hinge shaft #14",
+      "Knuckle #15"
+    ],
+    [
+      "Bracket #16",
+      "Knuckle #15"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Rear split #23"
+    ],
+    [
+      "Armor Bolt.002",
+      "Rear split #23"
+    ],
+    [
+      "Seat.002 #3",
+      "Rear split #23"
+    ],
+    [
+      "Armor Rear plate.001",
+      "Rear split #24"
+    ],
+    [
+      "Seat.003 #4",
+      "Rear split #24"
+    ],
+    [
+      "Armor Cap",
+      "Guide seat #29"
+    ],
+    [
+      "Hinge shaft #34",
+      "Knuckle #35"
+    ],
+    [
+      "Bracket #36",
+      "Knuckle #35"
+    ],
+    [
+      "Armor Rear plate",
+      "Rear split #43"
+    ],
+    [
+      "Armor Bolt",
+      "Rear split #43"
+    ],
+    [
+      "Seat #1",
+      "Rear split #43"
+    ],
+    [
+      "Armor Rear plate",
+      "Rear split #44"
+    ],
+    [
+      "Seat.001 #2",
+      "Rear split #44"
+    ],
+    [
+      "Armor Spar.003",
+      "Root coupling #68"
+    ],
+    [
+      "Pivot face #69",
+      "Root coupling #68"
+    ],
+    [
+      "Pivot face #72",
+      "Root coupling #68"
+    ],
+    [
+      "Armor Yoke",
+      "Root coupling #68"
+    ],
+    [
+      "Armor Spar.003",
+      "Socket #70"
+    ],
+    [
+      "Pivot face #69",
+      "Socket #70"
+    ],
+    [
+      "Hex #71",
+      "Socket #70"
+    ],
+    [
+      "Pivot face #72",
+      "Socket #73"
+    ],
+    [
+      "Hex #74",
+      "Socket #73"
+    ],
+    [
+      "Armor Yoke",
+      "Socket #73"
+    ],
+    [
+      "Armor Spar.004",
+      "Root coupling #76"
+    ],
+    [
+      "Armor Spar.005",
+      "Root coupling #76"
+    ],
+    [
+      "Pivot face #77",
+      "Root coupling #76"
+    ],
+    [
+      "Pivot face #80",
+      "Root coupling #76"
+    ],
+    [
+      "Armor Yoke",
+      "Root coupling #76"
+    ],
+    [
+      "Pivot face #77",
+      "Socket #78"
+    ],
+    [
+      "Hex #79",
+      "Socket #78"
+    ],
+    [
+      "Armor Yoke",
+      "Socket #78"
+    ],
+    [
+      "Pivot face #80",
+      "Socket #81"
+    ],
+    [
+      "Hex #82",
+      "Socket #81"
+    ],
+    [
+      "Armor Spar.005",
+      "Root coupling #84"
+    ],
+    [
+      "Pivot face #85",
+      "Root coupling #84"
+    ],
+    [
+      "Pivot face #88",
+      "Root coupling #84"
+    ],
+    [
+      "Pivot face #85",
+      "Socket #86"
+    ],
+    [
+      "Hex #87",
+      "Socket #86"
+    ],
+    [
+      "Pivot face #88",
+      "Socket #89"
+    ],
+    [
+      "Hex #90",
+      "Socket #89"
+    ],
+    [
+      "Armor Spar",
+      "Root coupling #110"
+    ],
+    [
+      "Pivot face #111",
+      "Root coupling #110"
+    ],
+    [
+      "Pivot face #114",
+      "Root coupling #110"
+    ],
+    [
+      "Armor Yoke",
+      "Root coupling #110"
+    ],
+    [
+      "Armor Spar",
+      "Socket #112"
+    ],
+    [
+      "Pivot face #111",
+      "Socket #112"
+    ],
+    [
+      "Hex #113",
+      "Socket #112"
+    ],
+    [
+      "Pivot face #114",
+      "Socket #115"
+    ],
+    [
+      "Hex #116",
+      "Socket #115"
+    ],
+    [
+      "Armor Yoke",
+      "Socket #115"
+    ],
+    [
+      "Armor Spar.001",
+      "Root coupling #118"
+    ],
+    [
+      "Armor Spar.002",
+      "Root coupling #118"
+    ],
+    [
+      "Pivot face #119",
+      "Root coupling #118"
+    ],
+    [
+      "Pivot face #122",
+      "Root coupling #118"
+    ],
+    [
+      "Armor Yoke",
+      "Root coupling #118"
+    ],
+    [
+      "Pivot face #119",
+      "Socket #120"
+    ],
+    [
+      "Hex #121",
+      "Socket #120"
+    ],
+    [
+      "Armor Yoke",
+      "Socket #120"
+    ],
+    [
+      "Pivot face #122",
+      "Socket #123"
+    ],
+    [
+      "Hex #124",
+      "Socket #123"
+    ],
+    [
+      "Armor Spar.002",
+      "Root coupling #126"
+    ],
+    [
+      "Pivot face #127",
+      "Root coupling #126"
+    ],
+    [
+      "Pivot face #130",
+      "Root coupling #126"
+    ],
+    [
+      "Pivot face #127",
+      "Socket #128"
+    ],
+    [
+      "Hex #129",
+      "Socket #128"
+    ],
+    [
+      "Pivot face #130",
+      "Socket #131"
+    ],
+    [
+      "Hex #132",
+      "Socket #131"
+    ],
+    [
+      "Armor Cap.001",
+      "Armor Neck socket"
+    ],
+    [
+      "Armor Side",
+      "Armor Joint"
+    ],
+    [
+      "Armor Cap",
+      "Armor Joint"
+    ],
+    [
+      "Armor Side",
+      "Armor Upper leg"
+    ],
+    [
+      "Armor Cap",
+      "Armor Upper leg"
+    ],
+    [
+      "Armor Joint",
+      "Armor Upper leg"
+    ],
+    [
+      "Armor Joint",
+      "Vent #102"
+    ],
+    [
+      "Armor Side",
+      "Armor Bearing"
+    ],
+    [
+      "Armor Cap",
+      "Armor Bearing"
+    ],
+    [
+      "Armor Joint",
+      "Armor Bearing"
+    ],
+    [
+      "Armor Seat.004",
+      "Armor Bearing"
+    ],
+    [
+      "Armor Upper leg",
+      "Armor Bearing"
+    ],
+    [
+      "Vent #103",
+      "Armor Bearing"
+    ],
+    [
+      "Armor Joint",
+      "Armor Bolt.004"
+    ],
+    [
+      "Armor Seat.004",
+      "Armor Bolt.004"
+    ],
+    [
+      "Armor Bearing",
+      "Armor Bolt.004"
+    ],
+    [
+      "Armor Side",
+      "Armor Haunch"
+    ],
+    [
+      "Armor Cap",
+      "Armor Haunch"
+    ],
+    [
+      "Armor Joint",
+      "Armor Haunch"
+    ],
+    [
+      "Armor Upper leg",
+      "Armor Haunch"
+    ],
+    [
+      "Vent #102",
+      "Armor Haunch"
+    ],
+    [
+      "Vent #103",
+      "Armor Haunch"
+    ],
+    [
+      "Vent #104",
+      "Armor Haunch"
+    ],
+    [
+      "Armor Bearing",
+      "Armor Haunch"
+    ],
+    [
+      "Armor Upper leg",
+      "Armor Joint.001"
+    ],
+    [
+      "Armor Haunch",
+      "Armor Joint.001"
+    ],
+    [
+      "Armor Upper leg",
+      "Armor Bearing.001"
+    ],
+    [
+      "Armor Haunch",
+      "Armor Bearing.001"
+    ],
+    [
+      "Armor Joint.001",
+      "Armor Bearing.001"
+    ],
+    [
+      "Armor Seat.005",
+      "Armor Bearing.001"
+    ],
+    [
+      "Armor Joint.001",
+      "Armor Bolt.005"
+    ],
+    [
+      "Armor Seat.005",
+      "Armor Bolt.005"
+    ],
+    [
+      "Armor Bearing.001",
+      "Armor Bolt.005"
+    ],
+    [
+      "Armor Upper leg",
+      "Armor Shank"
+    ],
+    [
+      "Armor Haunch",
+      "Armor Shank"
+    ],
+    [
+      "Armor Joint.001",
+      "Armor Shank"
+    ],
+    [
+      "Armor Bearing.001",
+      "Armor Shank"
+    ],
+    [
+      "Armor Upper leg",
+      "Armor Rod"
+    ],
+    [
+      "Armor Joint.001",
+      "Armor Rod"
+    ],
+    [
+      "Armor Bearing.001",
+      "Armor Rod"
+    ],
+    [
+      "Armor Shank",
+      "Armor Rod"
+    ],
+    [
+      "Armor Upper leg",
+      "Armor Housing"
+    ],
+    [
+      "Armor Haunch",
+      "Armor Housing"
+    ],
+    [
+      "Armor Joint.001",
+      "Armor Housing"
+    ],
+    [
+      "Armor Bearing.001",
+      "Armor Housing"
+    ],
+    [
+      "Armor Shank",
+      "Armor Housing"
+    ],
+    [
+      "Armor Rod",
+      "Armor Housing"
+    ],
+    [
+      "Armor Shank",
+      "Armor Gaiter"
+    ],
+    [
+      "Armor Rod",
+      "Armor Gaiter"
+    ],
+    [
+      "Armor Housing",
+      "Armor Gaiter"
+    ],
+    [
+      "Armor Shank",
+      "Armor Seal"
+    ],
+    [
+      "Armor Rod",
+      "Armor Seal"
+    ],
+    [
+      "Armor Housing",
+      "Armor Seal"
+    ],
+    [
+      "Armor Gaiter",
+      "Armor Seal"
+    ],
+    [
+      "Armor Shank",
+      "Armor Joint.002"
+    ],
+    [
+      "Armor Rod",
+      "Armor Joint.002"
+    ],
+    [
+      "Armor Gaiter",
+      "Armor Joint.002"
+    ],
+    [
+      "Armor Sole",
+      "Armor Sole.002"
+    ],
+    [
+      "Armor Sole.001",
+      "Armor Sole.002"
+    ],
+    [
+      "Armor Shank",
+      "Armor Bearing.002"
+    ],
+    [
+      "Armor Rod",
+      "Armor Bearing.002"
+    ],
+    [
+      "Armor Gaiter",
+      "Armor Bearing.002"
+    ],
+    [
+      "Armor Joint.002",
+      "Armor Bearing.002"
+    ],
+    [
+      "Armor Seat.006",
+      "Armor Bearing.002"
+    ],
+    [
+      "Armor Joint.002",
+      "Armor Bolt.006"
+    ],
+    [
+      "Armor Seat.006",
+      "Armor Bolt.006"
+    ],
+    [
+      "Armor Bearing.002",
+      "Armor Bolt.006"
+    ],
+    [
+      "Armor Sole",
+      "Armor Toe split"
+    ],
+    [
+      "Armor Sole",
+      "Armor Toe split.001"
+    ],
+    [
+      "Armor Sole.001",
+      "Armor Toe split.002"
+    ],
+    [
+      "Armor Sole.001",
+      "Armor Toe split.003"
+    ],
+    [
+      "Armor Sole",
+      "Armor Toe split.004"
+    ],
+    [
+      "Armor Sole.002",
+      "Armor Toe split.004"
+    ],
+    [
+      "Armor Sole.001",
+      "Armor Toe split.005"
+    ],
+    [
+      "Armor Sole.002",
+      "Armor Toe split.005"
+    ],
+    [
+      "Armor Gaiter",
+      "Armor Foot"
+    ],
+    [
+      "Armor Joint.002",
+      "Armor Foot"
+    ],
+    [
+      "Armor Sole",
+      "Armor Foot"
+    ],
+    [
+      "Armor Sole.002",
+      "Armor Foot"
+    ],
+    [
+      "Armor Bearing.002",
+      "Armor Foot"
+    ],
+    [
+      "Armor Toe split",
+      "Armor Foot"
+    ],
+    [
+      "Armor Toe split.001",
+      "Armor Foot"
+    ],
+    [
+      "Armor Toe split.004",
+      "Armor Foot"
+    ],
+    [
+      "Armor Gaiter",
+      "Armor Foot.001"
+    ],
+    [
+      "Armor Joint.002",
+      "Armor Foot.001"
+    ],
+    [
+      "Armor Sole.001",
+      "Armor Foot.001"
+    ],
+    [
+      "Armor Sole.002",
+      "Armor Foot.001"
+    ],
+    [
+      "Armor Bearing.002",
+      "Armor Foot.001"
+    ],
+    [
+      "Armor Toe split.002",
+      "Armor Foot.001"
+    ],
+    [
+      "Armor Toe split.003",
+      "Armor Foot.001"
+    ],
+    [
+      "Armor Toe split.005",
+      "Armor Foot.001"
+    ],
+    [
+      "Armor Sole",
+      "Armor Foot.002"
+    ],
+    [
+      "Armor Sole.001",
+      "Armor Foot.002"
+    ],
+    [
+      "Armor Sole.002",
+      "Armor Foot.002"
+    ],
+    [
+      "Armor Toe split.004",
+      "Armor Foot.002"
+    ],
+    [
+      "Armor Toe split.005",
+      "Armor Foot.002"
+    ],
+    [
+      "Armor Foot",
+      "Armor Foot.002"
+    ],
+    [
+      "Armor Foot.001",
+      "Armor Foot.002"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Joint.006"
+    ],
+    [
+      "Armor Cap",
+      "Armor Joint.006"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Upper leg.001"
+    ],
+    [
+      "Armor Cap",
+      "Armor Upper leg.001"
+    ],
+    [
+      "Armor Joint.006",
+      "Armor Upper leg.001"
+    ],
+    [
+      "Armor Joint.006",
+      "Vent #60"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Bearing.006"
+    ],
+    [
+      "Armor Cap",
+      "Armor Bearing.006"
+    ],
+    [
+      "Armor Joint.006",
+      "Armor Bearing.006"
+    ],
+    [
+      "Armor Seat.010",
+      "Armor Bearing.006"
+    ],
+    [
+      "Armor Upper leg.001",
+      "Armor Bearing.006"
+    ],
+    [
+      "Vent #61",
+      "Armor Bearing.006"
+    ],
+    [
+      "Armor Joint.006",
+      "Armor Bolt.010"
+    ],
+    [
+      "Armor Seat.010",
+      "Armor Bolt.010"
+    ],
+    [
+      "Armor Bearing.006",
+      "Armor Bolt.010"
+    ],
+    [
+      "Armor Side.001",
+      "Armor Haunch.001"
+    ],
+    [
+      "Armor Cap",
+      "Armor Haunch.001"
+    ],
+    [
+      "Armor Joint.006",
+      "Armor Haunch.001"
+    ],
+    [
+      "Armor Upper leg.001",
+      "Armor Haunch.001"
+    ],
+    [
+      "Vent #60",
+      "Armor Haunch.001"
+    ],
+    [
+      "Vent #61",
+      "Armor Haunch.001"
+    ],
+    [
+      "Vent #62",
+      "Armor Haunch.001"
+    ],
+    [
+      "Armor Bearing.006",
+      "Armor Haunch.001"
+    ],
+    [
+      "Armor Upper leg.001",
+      "Armor Joint.007"
+    ],
+    [
+      "Armor Haunch.001",
+      "Armor Joint.007"
+    ],
+    [
+      "Armor Upper leg.001",
+      "Armor Bearing.007"
+    ],
+    [
+      "Armor Haunch.001",
+      "Armor Bearing.007"
+    ],
+    [
+      "Armor Joint.007",
+      "Armor Bearing.007"
+    ],
+    [
+      "Armor Seat.011",
+      "Armor Bearing.007"
+    ],
+    [
+      "Armor Joint.007",
+      "Armor Bolt.011"
+    ],
+    [
+      "Armor Seat.011",
+      "Armor Bolt.011"
+    ],
+    [
+      "Armor Bearing.007",
+      "Armor Bolt.011"
+    ],
+    [
+      "Armor Upper leg.001",
+      "Armor Shank.001"
+    ],
+    [
+      "Armor Haunch.001",
+      "Armor Shank.001"
+    ],
+    [
+      "Armor Joint.007",
+      "Armor Shank.001"
+    ],
+    [
+      "Armor Bearing.007",
+      "Armor Shank.001"
+    ],
+    [
+      "Armor Upper leg.001",
+      "Armor Rod.001"
+    ],
+    [
+      "Armor Joint.007",
+      "Armor Rod.001"
+    ],
+    [
+      "Armor Bearing.007",
+      "Armor Rod.001"
+    ],
+    [
+      "Armor Shank.001",
+      "Armor Rod.001"
+    ],
+    [
+      "Armor Upper leg.001",
+      "Armor Housing.001"
+    ],
+    [
+      "Armor Haunch.001",
+      "Armor Housing.001"
+    ],
+    [
+      "Armor Joint.007",
+      "Armor Housing.001"
+    ],
+    [
+      "Armor Bearing.007",
+      "Armor Housing.001"
+    ],
+    [
+      "Armor Shank.001",
+      "Armor Housing.001"
+    ],
+    [
+      "Armor Rod.001",
+      "Armor Housing.001"
+    ],
+    [
+      "Armor Shank.001",
+      "Armor Gaiter.001"
+    ],
+    [
+      "Armor Rod.001",
+      "Armor Gaiter.001"
+    ],
+    [
+      "Armor Housing.001",
+      "Armor Gaiter.001"
+    ],
+    [
+      "Armor Shank.001",
+      "Armor Seal.001"
+    ],
+    [
+      "Armor Rod.001",
+      "Armor Seal.001"
+    ],
+    [
+      "Armor Housing.001",
+      "Armor Seal.001"
+    ],
+    [
+      "Armor Gaiter.001",
+      "Armor Seal.001"
+    ],
+    [
+      "Armor Shank.001",
+      "Armor Joint.008"
+    ],
+    [
+      "Armor Rod.001",
+      "Armor Joint.008"
+    ],
+    [
+      "Armor Gaiter.001",
+      "Armor Joint.008"
+    ],
+    [
+      "Armor Sole.003",
+      "Armor Sole.005"
+    ],
+    [
+      "Armor Sole.004",
+      "Armor Sole.005"
+    ],
+    [
+      "Armor Shank.001",
+      "Armor Bearing.008"
+    ],
+    [
+      "Armor Rod.001",
+      "Armor Bearing.008"
+    ],
+    [
+      "Armor Gaiter.001",
+      "Armor Bearing.008"
+    ],
+    [
+      "Armor Joint.008",
+      "Armor Bearing.008"
+    ],
+    [
+      "Armor Seat.012",
+      "Armor Bearing.008"
+    ],
+    [
+      "Armor Joint.008",
+      "Armor Bolt.012"
+    ],
+    [
+      "Armor Seat.012",
+      "Armor Bolt.012"
+    ],
+    [
+      "Armor Bearing.008",
+      "Armor Bolt.012"
+    ],
+    [
+      "Armor Sole.003",
+      "Armor Toe split.006"
+    ],
+    [
+      "Armor Sole.003",
+      "Armor Toe split.007"
+    ],
+    [
+      "Armor Sole.004",
+      "Armor Toe split.008"
+    ],
+    [
+      "Armor Sole.004",
+      "Armor Toe split.009"
+    ],
+    [
+      "Armor Sole.003",
+      "Armor Toe split.010"
+    ],
+    [
+      "Armor Sole.005",
+      "Armor Toe split.010"
+    ],
+    [
+      "Armor Sole.004",
+      "Armor Toe split.011"
+    ],
+    [
+      "Armor Sole.005",
+      "Armor Toe split.011"
+    ],
+    [
+      "Armor Gaiter.001",
+      "Armor Foot.003"
+    ],
+    [
+      "Armor Joint.008",
+      "Armor Foot.003"
+    ],
+    [
+      "Armor Sole.003",
+      "Armor Foot.003"
+    ],
+    [
+      "Armor Sole.005",
+      "Armor Foot.003"
+    ],
+    [
+      "Armor Bearing.008",
+      "Armor Foot.003"
+    ],
+    [
+      "Armor Toe split.006",
+      "Armor Foot.003"
+    ],
+    [
+      "Armor Toe split.007",
+      "Armor Foot.003"
+    ],
+    [
+      "Armor Toe split.010",
+      "Armor Foot.003"
+    ],
+    [
+      "Armor Gaiter.001",
+      "Armor Foot.004"
+    ],
+    [
+      "Armor Joint.008",
+      "Armor Foot.004"
+    ],
+    [
+      "Armor Sole.004",
+      "Armor Foot.004"
+    ],
+    [
+      "Armor Sole.005",
+      "Armor Foot.004"
+    ],
+    [
+      "Armor Bearing.008",
+      "Armor Foot.004"
+    ],
+    [
+      "Armor Toe split.008",
+      "Armor Foot.004"
+    ],
+    [
+      "Armor Toe split.009",
+      "Armor Foot.004"
+    ],
+    [
+      "Armor Toe split.011",
+      "Armor Foot.004"
+    ],
+    [
+      "Armor Sole.003",
+      "Armor Foot.005"
+    ],
+    [
+      "Armor Sole.004",
+      "Armor Foot.005"
+    ],
+    [
+      "Armor Sole.005",
+      "Armor Foot.005"
+    ],
+    [
+      "Armor Toe split.010",
+      "Armor Foot.005"
+    ],
+    [
+      "Armor Toe split.011",
+      "Armor Foot.005"
+    ],
+    [
+      "Armor Foot.003",
+      "Armor Foot.005"
+    ],
+    [
+      "Armor Foot.004",
+      "Armor Foot.005"
+    ]
+  ],
+  "motion": {
+    "CoreTray": {
+      "frames": 205,
+      "channels": 3,
+      "vrm_blend_matrix_max": 1.1920928955078125e-07,
+      "unity_track_max": 4.962158461907507e-10,
+      "height_range_mm": [
+        1500.0,
+        1672.1877036845099
+      ],
+      "floor_abs_max_mm": 0.0,
+      "end_delta_mm": 0,
+      "tested_region_pairs_per_frame": 55,
+      "intersections_by_frame": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "region_pair_hit_frames": {},
+      "peak_triangles_by_part": {},
+      "hold_delta_mm": 0,
+      "reverse_delta_mm": 0,
+      "travel_mm": 490.0,
+      "open_angle_deg": 90.0000076981945,
+      "foot_order": [
+        "rightFoot",
+        "leftFoot"
+      ],
+      "foot_min_z_mm_by_frame": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_lift_mm": [
+        0.0,
+        0.0
+      ],
+      "lowest_mm": 0.0,
+      "minimum_contacts": 2,
+      "part_pair_frames": {},
+      "moving_vs_central_housing_hits": 0,
+      "door_core_tray_slide_hits": 0
+    },
+    "ArmsCycle": {
+      "frames": 96,
+      "channels": 6,
+      "vrm_blend_matrix_max": 9.313225746154785e-09,
+      "unity_track_max": 4.985046819783179e-10,
+      "height_range_mm": [
+        1454.026945649736,
+        1500.0
+      ],
+      "floor_abs_max_mm": 0.0,
+      "end_delta_mm": 0,
+      "tested_region_pairs_per_frame": 55,
+      "intersections_by_frame": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "region_pair_hit_frames": {},
+      "peak_triangles_by_part": {},
+      "twist_peak_deg": {
+        "leftWing0": 22.999990463256836,
+        "leftWing1": 16.000003814697266,
+        "leftWing2": 16.999998092651367,
+        "rightWing0": 22.999990463256836,
+        "rightWing1": 16.000003814697266,
+        "rightWing2": 16.999998092651367
+      },
+      "stroke_mm": {},
+      "foot_order": [
+        "rightFoot",
+        "leftFoot"
+      ],
+      "foot_min_z_mm_by_frame": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "peak_lift_mm": [
+        0.0,
+        0.0
+      ],
+      "lowest_mm": 0.0,
+      "minimum_contacts": 2,
+      "part_pair_frames": {},
+      "moving_vs_central_housing_hits": 0,
+      "door_core_tray_slide_hits": 0
+    }
+  },
+  "sweep": {
+    "door_samples": 361,
+    "door_hit_indices": [],
+    "path_samples": 981,
+    "minimum_center_mm": {
+      "fixed": 181.0,
+      "open": 220.0,
+      "Slide": 213.21585083007812,
+      "Tray": 176.5
+    },
+    "radius_margin_lower_mm": {
+      "fixed": 6.282017430668844,
+      "open": 45.282017430668844,
+      "Slide": 38.62286826074697,
+      "Tray": 2.0320174306688443
+    }
+  },
+  "scope": "Per frame [part pairs, triangle pairs]. BVH surface overlap between regions, excluding fixed-fixed pairs. Includes mounting interfaces. No continuous or containment test.",
+  "reimport": {
+    "version": "1.0",
+    "bones": 29,
+    "humanoid": 19,
+    "custom": {},
+    "mtoon": 4
+  }
+}
