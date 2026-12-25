@@ -179,74 +179,82 @@ patterns=[
     [(x,y,18) for y in (-46,0,46) for x in (-52,0,52)]
 ]
 lengths=[281,306,285,274,315,324,292,309,300,271]
-units=[]
-for row in range(5):
-    y=-1092+389*row
-    level=674+90*row
-    slab(h,'tier',(0,y,(level+614)/2),986,388,level-626,58,A,10)
-    slab(h,'waterline',(0,y,level-13),1004,384,26,53,D,5)
-    for side in signs:
-        i=row*2+int(side>0)
-        x=side*182
-        h.box('well',(x,y,level+8),(313,346,24),A,10)
+# IN-12, from bow to stern. The two half-decks alternate at half pitch.
+order=(3,8,9,4,0,5,7,2,6,1)
+pitch=380
+units=[None]*10  # indexed by digit, independent of deck position
+for layer,i in enumerate(order):
+    side=signs[layer%2]
+    x=side*182
+    y=-1263+layer*pitch/2
+    level=674+40*layer
+    slab(h,'tier',(side*252,y,(level+614)/2),482,pitch-2,level-626,58,A,10)
+    slab(h,'waterline',(side*252,y,level-13),500,pitch-6,26,53,D,5)
+    h.box('well',(x,y,level+8),(313,346,24),A,10)
+    # Give the long parked No. 5 muzzle room above the No. 4 cradle.
+    hinge=y+112
+    for k in signs:
+        h.box('hinge block',(x+k*124,hinge,level+58),(51,100,123),D,9)
+        h.pin('pivot',(x+k*147,hinge,level+97),37,21,A,X)
+        h.bolt((x+k*160,hinge,level+97),k*X,15)
+        h.box('runner',(x+124*k,y-53,level+27),(22,225,23),D,6)
+    center=V((x,hinge,level+97))
+    h.pin('pin',center,33,280,D,X)
+    gun=Carrier('Rocker'+str(i))
+    gun.box('cradle',Z*48,(199,108,128),A,18)
+    gun.box('thermal bus',Z*108,(194,146,34),P,8)
+    for k in signs:
+        gun.box('cheek',(k*92,0,52),(19,112,137),D,6)
+        gun.bolt((k*102,0,68),k*X,18,A)
+    length=lengths[i]
+    if i==0:
+        gun.lathe('bell',O,[(107,79),(135,92),(175,85),(220,70)],D,N=12)
+    elif i in (1,7):
         for k in signs:
-            h.box('hinge block',(x+k*124,y+132,level+58),(51,100,123),D,9)
-            h.pin('pivot',(x+k*147,y+132,level+97),37,21,A,X)
-            h.bolt((x+k*160,y+132,level+97),k*X,15)
-            h.box('runner',(x+124*k,y-45,level+27),(22,225,23),D,6)
-        center=V((x,y+132,level+97))
-        h.pin('pin',center,33,280,D,X)
-        gun=Carrier('Rocker'+str(i))
-        gun.box('cradle',Z*48,(199,108,128),A,18)
-        gun.box('thermal bus',Z*108,(194,146,34),P,8)
-        for k in signs:
-            gun.box('cheek',(k*92,0,52),(19,112,137),D,6)
-            gun.bolt((k*102,0,68),k*X,18,A)
-        length=lengths[i]
-        if i==0:
-            gun.lathe('bell',O,[(107,79),(135,92),(175,85),(220,70)],D,N=12)
-        elif i in (1,7):
-            for k in signs:
-                gun.box('fin',(k*85,0,171),(18,95,145),D,6)
-                gun.box('fin line',(k*95,0,174),(7,19,122),B,3)
-        elif i in (2,6):
-            for z in (145,226):
-                gun.ring('cage',Z*z,92,14,26,D,Z,12 if i==6 else 6)
-        elif i in (3,8,9):
-            gun.box('manifold',Z*157,(187,150 if i!=8 else 85,90),D,12)
-            for k in range(3):
-                gun.box('stripe',Z*(130+22*k),(193,154 if i!=8 else 89,9),B,3)
-        else:
-            for z in range(140,252,26):
-                gun.ring('radiator',Z*z,78 if i==5 else 64,27,13,D,Z,8)
-                gun.ring('coil',Z*(z+12),65 if i==5 else 58,19,10,B,Z,8)
-        for dx,dy,radius in patterns[i]:
-            v=V((dx,dy,0))
-            top=length-(36 if i in (4,5) and dx else 0)
-            gun.pin('tube',v+Z*((top+88)/2),radius*.87,top-114,A,Z,24)
-            gun.ring('lip',v+Z*(top-11),radius,max(5,radius*.25),24,D,Z,24)
-            gun.pin('heat',v+Z*(top-10),radius*.72,5,B,Z,20)
-            gun.ring('heat band',v+Z*(top-41),radius,radius*.3,21,B,Z,24)
-        # The fixed console remains readable even when the rocker is down.
-        panel=Carrier('Console'+str(i))
-        u=side*421
-        panel.box('housing',(u,y,level+35),(155,332,89),A,13)
-        q=rot(Z,side*22)@rot(X,-57)
-        v=V((u,y-28,level+103))
-        normal=q@(-Y)
-        panel.box('rim',v,(161,39,160),D,5,q)
-        panel.box('enamel',v+normal*17,(145,18,145),A,4,q)
-        textmesh(panel,str(i),115,120,lambda a,b,z:v+q@V((a,-26-z,b)),D)
-        p0=V((u,y+112,level+96))
-        panel.pin('lamp well',p0,53,49,D)
-        panel.ring('lip',p0+Z*22,48,9,18,A)
-        panel.pin('lamp',p0+Z*34,38,18,T)
-        panel.box('repeater',(side*499,y,level+35),(11,165,35),T,5)
-        # Horizontal vents break up the tall steps on the aft tiers.
-        for z in range(686,level-35,44):
-            h.box('louver',(side*494,y,z),(19,269,14),D,3)
-        units.append((gun,panel,center))
-assert len(units)==10
+            gun.box('fin',(k*85,0,171),(18,95,145),D,6)
+            gun.box('fin line',(k*95,0,174),(7,19,122),B,3)
+    elif i in (2,6):
+        for z in (145,226):
+            gun.ring('cage',Z*z,92,14,26,D,Z,12 if i==6 else 6)
+    elif i in (3,8,9):
+        gun.box('manifold',Z*157,(187,150 if i!=8 else 85,90),D,12)
+        for k in range(3):
+            gun.box('stripe',Z*(130+22*k),(193,154 if i!=8 else 89,9),B,3)
+    else:
+        for z in range(140,252,26):
+            gun.ring('radiator',Z*z,78 if i==5 else 64,27,13,D,Z,8)
+            gun.ring('coil',Z*(z+12),65 if i==5 else 58,19,10,B,Z,8)
+    for dx,dy,radius in patterns[i]:
+        v=V((dx,dy,0))
+        top=length-(36 if i in (4,5) and dx else 0)
+        gun.pin('tube',v+Z*((top+88)/2),radius*.87,top-114,A,Z,24)
+        gun.ring('lip',v+Z*(top-11),radius,max(5,radius*.25),24,D,Z,24)
+        gun.pin('heat',v+Z*(top-10),radius*.72,5,B,Z,20)
+        gun.ring('heat band',v+Z*(top-41),radius,radius*.3,21,B,Z,24)
+    # The fixed console remains readable even when the rocker is down.
+    panel=Carrier('Console'+str(i))
+    u=side*421
+    panel.box('housing',(u,y,level+35),(155,332,89),A,13)
+    q=rot(Z,side*22)@rot(X,-57)
+    v=V((u,y-28,level+103))
+    normal=q@(-Y)
+    panel.box('rim',v,(161,39,160),D,5,q)
+    panel.box('enamel',v+normal*17,(145,18,145),A,4,q)
+    textmesh(panel,str(i),115,120,lambda a,b,z:v+q@V((a,-26-z,b)),D)
+    p0=V((u,y+112,level+96))
+    panel.pin('lamp well',p0,53,49,D)
+    panel.ring('lip',p0+Z*22,48,9,18,A)
+    panel.pin('lamp',p0+Z*34,38,18,T)
+    panel.box('repeater',(side*499,y,level+35),(11,165,35),T,5)
+    # Horizontal vents break up the tall steps on the aft tiers.
+    for z in range(686,level-35,44):
+        h.box('louver',(side*488,y,z),(19,269,14),D,3)
+    units[i]=(gun,panel,center)
+bow_to_stern=sorted(range(10),key=lambda i:units[i][2].y)
+assert bow_to_stern==[3,8,9,4,0,5,7,2,6,1]
+for a,b in zip(bow_to_stern,bow_to_stern[1:]):
+    pa,pb=units[a][2],units[b][2]
+    assert pb.y-pa.y==pitch/2 and pb.z>pa.z and pa.x==-pb.x
 # Assemble with Blender matrices in metres. Keep the same mesh for each state.
 def link_parts(c):
     result=[]
@@ -298,7 +306,7 @@ def select(index):
     return points
 
 def view(key,vector,w,h,points=None,focus=None,scale=None):
-    q=V(vector).to_track_quat('Z','Y')
+    q=I if vector==(0,0,1) else V(vector).to_track_quat('Z','Y')
     if points:
         pts=np.array([q.inverted()@v for v in points])
         focus=q@V((pts.max(0)+pts.min(0))/2)
@@ -319,5 +327,6 @@ target,scale=view('stand',angle,1000,1200,points)
 view('front',(0,-1,.24),800,1000,points)
 view('back',(-.80,1,.71),1000,1200,points)
 view('gun',(.58,-1,1.12),1600,900,focus=(.14,-.22,1.045),scale=1.45)
+view('top',(0,0,1),900,1600,points)
 select(1)
 view('switch',angle,1000,1200,focus=target,scale=scale)
