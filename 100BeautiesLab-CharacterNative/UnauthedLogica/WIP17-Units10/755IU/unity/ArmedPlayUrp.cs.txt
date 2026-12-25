@@ -1,0 +1,16 @@
+#if UNITY_EDITOR
+// 本番のプロジェクトと同じ URP で ArmedPlay を走らせる。隔離した .cache/units10/UnityURP 専用
+using UnityEditor;using UnityEngine;using UnityEngine.Rendering;using UnityEngine.Rendering.Universal;
+public static class ArmedPlayUrp{
+    public static void Begin(){
+        if(!Application.isBatchMode||!Application.dataPath.EndsWith("/.cache/units10/UnityURP/Assets"))throw new System.Exception("isolated project only");
+        PlayerSettings.colorSpace=ColorSpace.Linear;
+        var data=ScriptableObject.CreateInstance<UniversalRendererData>();AssetDatabase.CreateAsset(data,"Assets/Renderer.asset");
+        var urp=UniversalRenderPipelineAsset.Create(data);urp.msaaSampleCount=4;AssetDatabase.CreateAsset(urp,"Assets/URP.asset");
+        GraphicsSettings.defaultRenderPipeline=urp;for(int i=0;i<QualitySettings.names.Length;i++){QualitySettings.SetQualityLevel(i);QualitySettings.renderPipeline=urp;}
+        AssetDatabase.SaveAssets();
+        AssetDatabase.ImportAsset("Assets/Units/755IU-ID1-Armored-WIP.vrm",ImportAssetOptions.ForceUpdate|ImportAssetOptions.ForceSynchronousImport);
+        ArmedPlay.Begin();
+    }
+}
+#endif
