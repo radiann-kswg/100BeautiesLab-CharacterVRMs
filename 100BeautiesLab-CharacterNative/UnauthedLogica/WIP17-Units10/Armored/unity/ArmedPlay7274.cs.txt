@@ -1,12 +1,12 @@
 #if UNITY_EDITOR
 // 武装姿 VRM の Unity 検査。隔離した .cache/units10/Unity の Assets 直下に .cs として置き、
-//   Unity.exe -batchmode -force-d3d11 -projectPath <隔離プロジェクト> -executeMethod ArmedPlay7274.Begin（環境変数 UNIT=181 または 381）
+//   Unity.exe -batchmode -force-d3d11 -projectPath <隔離プロジェクト> -executeMethod ArmedPlay7274.Begin（環境変数 UNIT=181・381・182・382）
 using System;using System.IO;using System.Linq;using System.Collections.Generic;
 using UnityEngine;using UnityEditor;using UnityEditor.Media;using UnityEngine.Rendering;using UniVRM10;
 using Object=UnityEngine.Object;
 [DefaultExecutionOrder(30000)]
 public sealed class ArmedPlay7274:MonoBehaviour{
-    const string Flag="Armed.Play7274";const float Tall=1500;static string Unit=>Environment.GetEnvironmentVariable("UNIT");static string Tag=>"7274IS"+Unit+"-Armored";static int Sel=>Unit=="381"?8:0;
+    const string Flag="Armed.Play7274";static float Tall=>Unit.EndsWith("82")?1380:1500;static string Unit=>Environment.GetEnvironmentVariable("UNIT");static string Tag=>"7274IS"+Unit+"-Armored";static string[] Names=>Unit=="381"?new[]{"sel0","sel1","sel2","sel3","sel4","sel5","sel6","sel7"}:Unit=="382"?new[]{"carry0","carry1","carry2","carry3","cn4","ovr"}:new string[0];static int Sel=>Names.Length;
     static string Out=>Path.GetFullPath("ArmedPlay7274/"+Unit);
     public static void Begin(){
         if(!Application.isBatchMode||!Application.dataPath.Contains("/.cache/units10/Unity"))throw new Exception("isolated project only");
@@ -27,16 +27,16 @@ public sealed class ArmedPlay7274:MonoBehaviour{
     [Serializable]class Report{
         public string unity,device,shader,pipeline;public bool avatar,ok;public int trayFrames,cycleFrames,expressions,videoFrames;
         public float heightMm,floorMm,trayMoveMm,trayReturnMm,trayHoldMm,cycleReturnMm,scaleError,offEmission,oneDigitPeak,cyclePeak;
-        public int sel0Noise;public bool lampsOk=true;public string lampPixels="";
+        public int sel0Noise,overlap;public bool lampsOk=true;public string lampPixels="";
     }
     Report rep=new();GameObject root;Vrm10Instance vrm;Dictionary<string,Transform> map;SkinnedMeshRenderer[] rs;Transform[] bones;
-    Motion tray,cycle;float[][] lights;Vector3[] start,hold;Camera cam;RenderTexture rt;Texture2D pic;MediaEncoder video;Bounds box;int n=-8;
+    Motion tray,cycle;float[][] lights;Vector3[] start,hold;Vector3 tray0;Camera cam;RenderTexture rt;Texture2D pic;MediaEncoder video;Bounds box;int n=-8;
     Motion Load(string s)=>JsonUtility.FromJson<Motion>(Text(s));
     string Text(string s)=>AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Units/"+Tag+"-"+s+".json").text;
     void Pose(Motion m,int f){foreach(var t in m.tracks){var b=map[t.bone];var d=t.data;
         if(t.rotation)b.localRotation=new Quaternion(d[4*f],d[4*f+1],d[4*f+2],d[4*f+3]).normalized;else b.localPosition=new Vector3(d[3*f],d[3*f+1],d[3*f+2]);}}
-    void Light(float[] w){for(int i=0;i<Sel;i++)vrm.Runtime.Expression.SetWeight(ExpressionKey.CreateCustom("sel"+i),w[i]);vrm.Runtime.Process();}
-    float[] One(int i){var w=new float[8];if(i>=0)w[i]=1;return w;}
+    void Light(float[] w){for(int i=0;i<Sel;i++)vrm.Runtime.Expression.SetWeight(ExpressionKey.CreateCustom(Names[i]),w[i]);vrm.Runtime.Process();}
+    float[] One(int i){var w=new float[Math.Max(1,Sel)];if(i>=0)w[i]=1;return w;}
     (float,int) Emission(){float p=0;int c=0;foreach(var m in rs.SelectMany(r=>r.sharedMaterials).Distinct())foreach(var name in new[]{"_EmissionColor","_EmissionFactor"})if(m.HasProperty(name)){var e=m.GetColor(name).maxColorComponent;p=Math.Max(p,e);if(e>.01f)c++;}return(p,c);}
     Vector3[] Points()=>bones.Select(b=>b.position).ToArray();
     // 骨の原点は回転で動かないので、骨から1m離れた点でも比べる
@@ -49,7 +49,9 @@ public sealed class ArmedPlay7274:MonoBehaviour{
     }
     // 材質の値だけでは、シェーダーが発光を描いたか分からない。灯を消した絵と比べて変わった画素を数える
     Color32[] Face(){Shot(null,new Vector3(box.center.x,1.38f,box.center.z),new Vector3(0,.05f,1),.5f);return pic.GetPixels32();}
-    int Changed(Color32[] a,Color32[] b){int c=0;for(int i=0;i<a.Length;i++)if(Math.Abs(a[i].r-b[i].r)+Math.Abs(a[i].g-b[i].g)+Math.Abs(a[i].b-b[i].b)>60)c++;return c;}
+    int[] lit;static bool Off(Color32 a,Color32 b)=>Math.Abs(a.r-b.r)+Math.Abs(a.g-b.g)+Math.Abs(a.b-b.b)>60;
+    Color32[] Two(){var l=new List<Color32>();foreach(var e in new[]{new Vector3(-.5f,.05f,1),new Vector3(.5f,.05f,-1)}){Shot(null,box.center,e,1.7f);l.AddRange(pic.GetPixels32());}return l.ToArray();}
+    int Changed(Color32[] a,Color32[] b){int c=0;for(int i=0;i<a.Length;i++)if(Off(a[i],b[i]))c++;return c;}
     int[] px=new int[8];Color32[] dark;
     void Setup(){
         Directory.CreateDirectory(Out);rep.unity=Application.unityVersion;rep.pipeline=GraphicsSettings.currentRenderPipeline?GraphicsSettings.currentRenderPipeline.GetType().Name:"Built-in";rep.device=SystemInfo.graphicsDeviceName;
@@ -64,7 +66,7 @@ public sealed class ArmedPlay7274:MonoBehaviour{
         // JsonUtility は二重配列を読めない
         var s=Text("lights");s=s.Substring(s.IndexOf("\"weights\"")+9);s=s.Substring(s.IndexOf('['));int depth=0,end=0;for(int i=0;i<s.Length;i++){if(s[i]=='[')depth++;if(s[i]==']'&&--depth==0){end=i;break;}}
         lights=s.Substring(1,end-1).Split(']').Select(x=>x.Trim(' ','\n','\r',',','[')).Where(x=>x.Length>0).Select(x=>x.Split(',').Select(v=>float.Parse(v,System.Globalization.CultureInfo.InvariantCulture)).ToArray()).ToArray();
-        if(Sel>0&&(lights.Length!=96||lights.Any(x=>x.Length!=8)))throw new Exception("lights "+lights.Length);
+        if(Sel>0&&(lights.Length!=96||lights.Any(x=>x.Length!=Sel)))throw new Exception("lights "+lights.Length);
         rep.expressions=vrm.Runtime.Expression.ExpressionKeys.Count(k=>k.Preset==ExpressionPreset.custom);
         foreach(var c in Camera.allCameras)c.enabled=false;foreach(var l in Object.FindObjectsByType<Light>())l.enabled=false;
         RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.50f,.53f,.58f);RenderSettings.fog=false;
@@ -81,12 +83,17 @@ public sealed class ArmedPlay7274:MonoBehaviour{
         if(n<0){if(n==-8)Setup();n++;return;}
         foreach(var b in bones)rep.scaleError=Math.Max(rep.scaleError,(b.lossyScale-Vector3.one).magnitude);
         if(n<205){
-            Pose(tray,n);if(n==0){Light(One(-1));rep.offEmission=Emission().Item1;start=Points();q0=Turns();Measure();Shot("stand.png",box.center,new Vector3(-.5f,.25f,1),1.9f);}
-            if(n==87){hold=Points();qh=Turns();rep.trayMoveMm=Diff(start,q0);Shot("tray.png",box.center+new Vector3(0,0,0),new Vector3(-.6f,.3f,1),2f);}
+            Pose(tray,n);if(n==0){tray0=map["Tray"].position;Light(One(-1));rep.offEmission=Emission().Item1;start=Points();q0=Turns();Measure();Shot("stand.png",box.center,new Vector3(-.5f,.25f,1),1.9f);}
+            if(n==87){hold=Points();qh=Turns();rep.trayMoveMm=1000*Vector3.Distance(tray0,map["Tray"].position);Shot("tray.png",box.center+new Vector3(0,0,0),new Vector3(-.6f,.3f,1),2f);}
             if(n>87&&n<=117)rep.trayHoldMm=Math.Max(rep.trayHoldMm,Diff(hold,qh));
             if(n==204)rep.trayReturnMm=Diff(start,q0);
         }else if(n<215){
-            int d=n-205;if(Sel>0){
+            int d=n-205;if(Unit=="382"){
+                // 1つずつ点け、前と後ろの2枚で変わった画素を数える。どの灯も見え、ほかの灯と重ならないこと
+                if(d==0){Light(One(-1));dark=Two();rep.sel0Noise=Changed(dark,Two());rep.lampsOk=rep.sel0Noise==0;lit=new int[dark.Length];}
+                else if(d<=Sel){Light(One(d-1));var c=Two();int q=0;for(int i=0;i<c.Length;i++)if(Off(dark[i],c[i])){q++;if(lit[i]++>0)rep.overlap++;}rep.lampPixels+=Names[d-1]+":"+q+" ";rep.lampsOk&=q>40;}
+                else if(d==Sel+1)rep.lampsOk&=rep.overlap==0;
+            }else if(Sel>0){
                 if(d==0){Light(One(-1));dark=Face();Light(One(0));rep.sel0Noise=Changed(dark,Face());}
                 else if(d<8){Light(One(d));px[d]=Changed(dark,Face());rep.lampPixels+=d+":"+px[d]+" ";if(d==5||d==7)File.WriteAllBytes(Path.Combine(Out,"sel"+d+".png"),pic.EncodeToPNG());}
                 else if(d==8){foreach(int q in new[]{1,2,4})rep.lampsOk&=px[q]>300;for(int q=1;q<8;q++){int sum=((q&1)>0?px[1]:0)+((q&2)>0?px[2]:0)+((q&4)>0?px[4]:0);rep.lampsOk&=Math.Abs(px[q]-sum)<=sum*.05f;}rep.lampsOk&=rep.sel0Noise==0;}
@@ -100,7 +107,7 @@ public sealed class ArmedPlay7274:MonoBehaviour{
             if(f==95)rep.cycleReturnMm=Diff(start,q0);
         }else{
             video.Dispose();video=null;
-            rep.ok=rep.avatar&&rep.expressions==Sel&&rep.trayFrames==205&&rep.cycleFrames==96&&Math.Abs(rep.heightMm-Tall)<.01f&&Math.Abs(rep.floorMm)<.01f&&rep.trayMoveMm>500&&rep.trayReturnMm<.01f&&rep.trayHoldMm<.01f&&rep.cycleReturnMm<.01f&&rep.scaleError<2e-5f&&rep.lampsOk&&rep.cyclePeak<=1.001f&&rep.videoFrames==96;
+            rep.ok=rep.avatar&&rep.expressions==Sel&&rep.trayFrames==205&&rep.cycleFrames==96&&Math.Abs(rep.heightMm-Tall)<.01f&&Math.Abs(rep.floorMm)<.01f&&Math.Abs(rep.trayMoveMm-490)<.01f&&rep.trayReturnMm<.01f&&rep.trayHoldMm<.01f&&rep.cycleReturnMm<.01f&&rep.scaleError<2e-5f&&rep.lampsOk&&rep.cyclePeak<=1.001f&&rep.videoFrames==96;
             File.WriteAllText(Path.Combine(Out,"play.json"),JsonUtility.ToJson(rep,true));Debug.Log("ARMED "+JsonUtility.ToJson(rep));enabled=false;EditorApplication.Exit(rep.ok?0:1);
         }
         n++;
