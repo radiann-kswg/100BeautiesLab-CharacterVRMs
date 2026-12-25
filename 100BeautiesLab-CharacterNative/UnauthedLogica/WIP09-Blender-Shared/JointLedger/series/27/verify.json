@@ -1,0 +1,134 @@
+{
+ "unit": "27",
+ "standing_diff_mm": 4.0682680506165525e-05,
+ "mirror_err_mm": 0.0,
+ "bbox_src": [
+  487.4,
+  391.4,
+  744.0
+ ],
+ "bbox_new": [
+  487.4,
+  391.1,
+  744.0
+ ],
+ "old_surface_missing_share_over_6mm": 0.1326,
+ "new_surface_added_share_over_6mm": 0.0851,
+ "lowest_min_mm": 10.31,
+ "lowest_max_mm": 16.0,
+ "core_radius_src": 174.4,
+ "core_radius_new": 174.7,
+ "bones": 187,
+ "bodies": 152,
+ "scale_keys": 0,
+ "triangles_src": 270695,
+ "triangles_new": 434823,
+ "clash_source": {
+  "pairs": 524,
+  "pair_frames": 5007,
+  "depth_sum": 29714,
+  "core": 0,
+  "standing": 96,
+  "core_max": 0,
+  "standing_max": 11.8,
+  "worst": [
+   [
+    21.7,
+    14,
+    "f58",
+    "V2_gate2 hover dom",
+    "V2_gate3 hover dom"
+   ],
+   [
+    20.9,
+    14,
+    "f16",
+    "V2_gate1 calf",
+    "V2_gate1 hover dom"
+   ],
+   [
+    20.8,
+    14,
+    "f19",
+    "V2_gate2 calf",
+    "V2_gate2 hover dom"
+   ],
+   [
+    20.4,
+    14,
+    "f28",
+    "V2_gate3 calf",
+    "V2_gate3 hover dom"
+   ],
+   [
+    19.8,
+    9,
+    "f16",
+    "V2_gate1 input0",
+    "V2_gate1 hover dom"
+   ],
+   [
+    19.8,
+    25,
+    "f43",
+    "V2_gate3 shin armo",
+    "V2_gate3 hover dom"
+   ]
+  ]
+ },
+ "clash_jointed": {
+  "pairs": 422,
+  "pair_frames": 3942,
+  "depth_sum": 34976,
+  "core": 220,
+  "standing": 95,
+  "core_max": 73.3,
+  "standing_max": 16.8,
+  "worst": [
+   [
+    73.3,
+    20,
+    "f7",
+    "Armour gate1 shin ",
+    "Armour gate1 calf "
+   ],
+   [
+    60.4,
+    30,
+    "f55",
+    "Armour skirt5 G115",
+    "Armour skirt6 G116"
+   ],
+   [
+    58.8,
+    30,
+    "f55",
+    "Armour skirt3 G113",
+    "Armour skirt4 G114"
+   ],
+   [
+    57.5,
+    1,
+    "f22",
+    "Armour gate2 shin ",
+    "Armour skirt0 G110"
+   ],
+   [
+    55.3,
+    1,
+    "f13",
+    "Armour skirt3 G113",
+    "Armour skirt6 G116"
+   ],
+   [
+    53.3,
+    1,
+    "f22",
+    "Armour gate2 shin ",
+    "Armour skirt4 G114"
+   ]
+  ]
+ },
+ "pieces_max": 1,
+ "pieces": {}
+}

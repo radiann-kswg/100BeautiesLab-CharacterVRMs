@@ -1,0 +1,24 @@
+--- a/prepare.py
++++ b/prepare.py
+@@ -27,6 +27,21 @@
+             w=wheel.vert_properties[wheel.tri_verts]
+             mask=np.repeat(np.array(wheel.run_original_id).astype('i'),np.diff(wheel.run_index).astype('i')//3)
+             for i in ids:exposed[i]=w[mask==i+1]
++    # Author, 2026-12-24: drop the old seven-segment numbers. In the union their back faces lie on
++    # the plates and leave segment-shaped openings, so the parts they touch are taken from a second
++    # union without them. Every other surface stays exactly as before. The remaining number tracks
++    # keep their full size for fit_brand. The black shoulder plates go as a whole, digits included
++    # (author, 2026-12-24 16:10 JST).
++    old=[i for i,n in enumerate(parts) if re.match(r"no |[LR] (badge )?no$|temple no|[LR] shoulder badge$",n)]
++    clean=m.Manifold.batch_boolean([b for i,b in enumerate(bodies) if i not in old],m.OpType.Add).to_mesh64()
++    w=clean.vert_properties[clean.tri_verts]
++    mask=np.repeat(np.array(clean.run_original_id).astype('i'),np.diff(clean.run_index).astype('i')//3)
++    names=list(parts)
++    for i in range(len(names)):
++        if i in old:
++            v,f,_=parts[names[i]]
++            exposed[i]=v[f][:0] if 'badge' in names[i] else v[f]
++        elif i not in exposed and any(bodies[i].min_gap(bodies[j],1.)<1e-3 for j in old):exposed[i]=w[mask==i+1]
+     out={}
+     sub={}
+     for i,n in enumerate(parts):

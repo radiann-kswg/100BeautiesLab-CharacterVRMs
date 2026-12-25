@@ -1,0 +1,134 @@
+{
+ "unit": "11",
+ "standing_diff_mm": 3.68135579265072e-05,
+ "mirror_err_mm": 0.0,
+ "bbox_src": [
+  481.4,
+  324.6,
+  729.8
+ ],
+ "bbox_new": [
+  481.4,
+  324.6,
+  729.9
+ ],
+ "old_surface_missing_share_over_6mm": 0.0833,
+ "new_surface_added_share_over_6mm": 0.0906,
+ "lowest_min_mm": -0.0,
+ "lowest_max_mm": 11.35,
+ "core_radius_src": 173.9,
+ "core_radius_new": 174.6,
+ "bones": 151,
+ "bodies": 127,
+ "scale_keys": 0,
+ "triangles_src": 170579,
+ "triangles_new": 224098,
+ "clash_source": {
+  "pairs": 382,
+  "pair_frames": 3735,
+  "depth_sum": 18690,
+  "core": 0,
+  "standing": 66,
+  "core_max": 0,
+  "standing_max": 12.9,
+  "worst": [
+   [
+    15.2,
+    4,
+    "f52",
+    "V2_core frame B",
+    "V2_gate1 input0"
+   ],
+   [
+    14.8,
+    7,
+    "f37",
+    "V2_side shell-1",
+    "Seat R pin00"
+   ],
+   [
+    13.7,
+    25,
+    "f22",
+    "V2_rail top",
+    "V2_door1"
+   ],
+   [
+    13.6,
+    6,
+    "f28",
+    "V2_side shell1",
+    "V2_gate2 fork"
+   ],
+   [
+    13.5,
+    14,
+    "f61",
+    "V2_back shell B",
+    "V2_rail top"
+   ],
+   [
+    13.5,
+    11,
+    "f16",
+    "V2_rail bottom",
+    "V2_gate1 shin armo"
+   ]
+  ]
+ },
+ "clash_jointed": {
+  "pairs": 252,
+  "pair_frames": 3112,
+  "depth_sum": 25604,
+  "core": 182,
+  "standing": 83,
+  "core_max": 80.4,
+  "standing_max": 18.0,
+  "worst": [
+   [
+    80.4,
+    20,
+    "f43",
+    "Armour gate3 shin ",
+    "Armour gate3 calf "
+   ],
+   [
+    32.7,
+    30,
+    "f49",
+    "Armour gate1 shin ",
+    "Armour gate1 calf "
+   ],
+   [
+    32.6,
+    3,
+    "f4",
+    "Armour helmet A Ch",
+    "Armour gate3 calf "
+   ],
+   [
+    30.3,
+    3,
+    "f4",
+    "Armour helmet A Ch",
+    "Armour gate2 calf "
+   ],
+   [
+    28.0,
+    21,
+    "f49",
+    "Armour gate2 shin ",
+    "Armour gate2 calf "
+   ],
+   [
+    28.0,
+    21,
+    "f49",
+    "Armour gate3 shin ",
+    "Armour gate3 calf "
+   ]
+  ]
+ },
+ "pieces_max": 1,
+ "pieces": {}
+}
