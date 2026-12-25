@@ -1,7 +1,6 @@
 from factory import *
 pilot = n == 'ID1'
-if pilot:
-    import clearance_id1 as fit
+import clearance_id1 as fit
 sides=(-1,1)
 quad=n in ('ID1','LR3')
 base=350
@@ -32,20 +31,14 @@ def arms(root):
         return
     for s,a,side in [(1,0,'left'),(-1,180,'right')]:
         p=point(a,42,112)
-        c=Carrier(side+'Shoulder',p,(s*147,0,61),t=(6,40),parent='chest')
+        c=Carrier(side+'Shoulder',p,(s*147,0,61),t=(1,29),parent='chest')
         axis=point(a,42,1)
         c.plate('pauldron',(a-30.6,a+30.6),(24.3,59.7))
         for e in (25.7,56.5):
             c.plate('rim',(a-30,a+30),(e,e+1.65),D,167.5,5)
-        origin = O
-        c.lathe('cup',O,[(-6,42),(-3,54),(3,55),(14,52),(26,44),(39,29),(44,15),(44,9),(34,22),(21,39),(0,49),(-6,38)],A,axis,40,True)
+        origin = fit.shoulder(c,s,axis)
         for angle in (-19,0,19):
-            c.plate('lining',(a+angle-9.3,a+angle+9.3),(26,57),A,163,13)
-        c.pin('knuckle',O,29,52,D,Y)
-        c.ring('pivot',-Y*25,22,6,7,B,Y)
-        c.bolt(-Y*29,-Y,9)
-        c.pin('shoulder axle',X*(-s*20),15,54,D,X)
-        for i in range(5):c.ring('bellows',X*(-s*(11+6*i)),19,6,4,D,X)
+            c.plate('lining',(a+angle-9.3,a+angle+9.3),(20 if angle else 26,57),A,163,13)
         for d in sides:
             for e in (30,52):
                 r=point(a+d*26,e);c.bolt(r-p,r.normalized(),3.6)
@@ -58,7 +51,7 @@ def arms(root):
         if s==1:
             textmesh(c,'AM-LG 755IU.'+n,69,9,lambda x,y,z:point(-12+x*.43,40+y*.34,166.3+z)-p)
         w=Carrier(side+'Hand',point(a,-26,140),(s*(197 if quad else 186),-29,-96),
-                  rot(Z,s*90)@rot(X,26),I,(9,55),parent=side+'LowerArm')
+                  rot(Z,s*90)@rot(X,26),I,(4,37),parent=side+'LowerArm')
         for d in sides:w.plate('hand guard',sorted([a+d*10.1,a+d*12.75]),(-42.7,-10.3),D)
         w.plate('cuff',(a-10.2,a+10.2),(-16,-10.3),D)
         w.plate('heel',(a-10.2,a+10.2),(-42.7,-39),D)
@@ -90,13 +83,13 @@ def arms(root):
                 poses.append(tr(l if j==0 else r,Z.rotation_difference(v)))
             rod=Carrier(side+('UpperArm' if j==0 else 'LowerArm'),poses=poses,parent=c.key if j==0 else side+'UpperArm')
             if not j:
-                rod.ring('sleeve',39*Z,11,3,78,B)
-                for d in range(6):rod.ring('flex boot',Z*((13)+5*d),14,4,3.7,D)
+                rod.ring('sleeve',45*Z,11,3,66,B)
+                for d in range(6):rod.ring('flex boot',Z*(20+5*d),13,4,3.7,D)
                 rod.ring('stop',74*Z,13,4,7,D)
             else:
                 rod.pin('piston',-37*Z,7,74,B)
                 rod.ring('socket',-9*Z,11,5,12,D)
-        link('Yoke'+side,root,(s*85,0,54),c,O,38,Y,7)
+        fit.split_link('Yoke'+side,root,(s*97,38,54),c,origin+Y*23,37,Y+Z*.4,4.5,D)
 
 
 def legs(root):
@@ -105,7 +98,6 @@ def legs(root):
             side=('left' if s>0 else 'right')+('Rear' if j>0 else '')
             x=s*(80 if not quad else 87 if j<0 else 153)
             y=j*89
-            p=V((s*(40 if not quad else 42),j*42,-99 if quad else -108))
             foot=V((x,y,-base))
             hip=V((s*72,j*43,-73))
             if pilot:
@@ -114,8 +106,9 @@ def legs(root):
                 hip=V((s*61,j*56,-118))
                 upper=Carrier(side+'UpperLeg',(s*48,j*40,-26),hip,t=(16,72))
             else:
-                upper=Carrier(side+'UpperLeg',(s*61,j*37,-72),hip,t=(27,54))
-            upper.pin('bearing',O,19 if pilot else 26,51,D,X)
+                p=V((s*42,j*42,-105)) if quad else V((s*58,0,-112))
+                upper=Carrier(side+'UpperLeg',(s*61,j*37,-24) if quad else (s*71,0,-40),hip,t=(23,85))
+            upper.pin('bearing',O,19,51,D,X)
             upper.ring('cap',X*s*26,21,6,7,A,X)
             upper.bolt(X*s*29,X*s,9,B)
             if pilot:
@@ -128,33 +121,10 @@ def legs(root):
                 # Drop the folded feet through the bottom before spreading them.
                 for i,m in enumerate(lower.frames):
                     m.translation.z=p.z+(-base+83-p.z)*smooth(i+1,16,72)
-                fit.shin(lower,s)
-            else:
-                lower.pin('carrier',O,22,49,D)
-                for a0 in (0,180):
-                    d=1 if not a0 else -1
-                    lower.lathe('inner leaf',O,[(-44,6,9,d*15,0),(-13,11,21,d*23,0),(32,12,25,d*25,0),
-                        (60,10,22,d*30,0),(87,6,15,d*34,0),(105,1,2,d*35,0)],A,N=20)
-                lower.ring('seal',-Z*15,24,5,5,B)
+            fit.shin(lower,s)
             for k in range(4):
-                if pilot:
-                    fit.slide(side,k,upper,lower)
-                    continue
-                plans=[]
-                for i in range(88):
-                    l,r=upper.at(i),lower.at(i)
-                    v=r-l
-                    assert v.length<223
-                    plans.append(tr(l+v*(.13+.245*k),Z.rotation_difference(v)))
-                sleeve=Carrier(side+'Slide'+str(k),poses=plans,parent=upper.key)
-                r=31-5*k
-                sleeve.ring('runner',O,r,3.4,58,A if k<2 else D)
-                sleeve.ring('shoulder',Z*23,r+1.4,4,7,D)
-                if not k:
-                    sleeve.lathe('thigh',O,[(-28,27),(-17,33),(12,36),(26,34),(30,32),(27,30),(-25,29)],A,loop=True)
-                if k==2:
-                    for i in range(6):sleeve.ring('boot',Z*(i*7-19),24,6,4,D)
-            toe=Carrier(side+'Foot',p+V((0,0,-31 if pilot else -25)),foot,t=(23,85),parent=lower.key)
+                fit.slide(side,k,upper,lower)
+            toe=Carrier(side+'Foot',p+V((0,0,-31)),foot,t=(23,85),parent=lower.key)
             if pilot:
                 for i,m in enumerate(toe.frames):
                     m.translation=lower.at(i)-Z*(31+52*smooth(i+1,35,85))
@@ -174,7 +144,7 @@ def legs(root):
                 pivot=foot+Z*73+polar(heading)*(52 if pilot else 39 if quad else 48)
                 q=rot(Z,heading)@rot(Y,-54)@rot(Z,-a)
                 pet=Carrier(side+'Leaf'+str(k),bearing,pivot,I,q,(27,84),parent=lower.key)
-                if pilot:fit.fan(pet,lower,heading)
+                fit.fan(pet,lower,heading)
                 pet.plate('petal',(a-14.72,a+14.72),(-89.94,-43.28))
                 pet.plate('edging',(a-14.5,a+14.5),(-46,-43.5),D,166.8,4)
                 pet.plate('return',(a-14.5,a-12.6),(-78,-46.2),D,166.27,4)
@@ -184,22 +154,23 @@ def legs(root):
                 pet.pin('hinge',O,5 if pilot else 8,17 if pilot else 23,D,polar(a+90))
                 pet.box('lug',point(a,-66.5,157)-bearing,(9,15,9) if pilot else (13,21,12),D,2,rot(Z,a))
                 anchor=polar(heading)*(24 if pilot else 19)
-                if pilot:
-                    fit.split_link(side+'Tie'+str(k),lower,anchor,pet,O,26,Z+polar(heading)*.55,2.4,B)
-                else:
-                    link(side+'Tie'+str(k),lower,anchor,pet,O,36 if not quad else 32,Z,2.8,B)
+                length = 26 if pilot else 35
+                guide = Z + polar(heading)*(.55 if pilot else .8)
+                fit.split_link(side+'Tie'+str(k),lower,anchor,pet,O,length,guide,2.4,B)
 
 
 def helmet(root):
     top=H-base
-    cap=Carrier('head',Z*166,Z*top,t=(12,51) if pilot else (1,52),parent='neck')
+    cap=Carrier('head',Z*166,Z*top,t=(12,51) if pilot else (1,43),parent='neck')
     cap.lathe('crown',O,[(-23,77),(-22,83)]+[(-166+166*cos(rad(a)),166*sin(rad(a))) for a in range(30,0,-2)]+[(0,.1)],A,N=64)
     cap.ring('lower return',-Z*23,82,8,5,D,Z,64)
     textmesh(cap,number,60,27,lambda x,y,z:(x,y-28,sqrt(166**2-x*x-(y-28)**2)-165.83+z),D,True)
+    from crown_logo import emboss
+    emboss(cap)
     for a in range(0,360,60):
         v=point(a,65);cap.bolt(v-166*Z,v.normalized(),3.1)
     depth=top-119
-    face=Carrier('neck',Z*(166-depth),Z*119,t=(12,51) if pilot else (1,52),parent='chest')
+    face=Carrier('neck',Z*(166-depth),Z*119,t=(12,51) if pilot else (1,43),parent='chest')
     face.lathe('chin',O,[(0,68),(2,80),(6,87),(15,88),(17,86),(17,69)],A,N=56,loop=True)
     face.pin('mast socket',Z*5,70,12,D)
     face.pin('visor',Z*29,85,29,A,Z,64)
@@ -236,11 +207,11 @@ def helmet(root):
         cap.ring('storm seal',Z*(72-depth),81.5,3,3,D,Z,56)
         for s in sides:cap.box('strap',(s*79,0,-depth/2+18),(6,19,depth-85),D,2)
     for j in range(4):
-        c=Carrier('Mast'+str(j),Z*(166-depth-20-j*3),Z*(101-(13 if n=='LD1' else 27)*j),t=(12,51) if pilot else (1,52),parent='chest')
-        r=27-j*5 if pilot else 39-j*6
-        c.ring('tube',O,r,2.6 if pilot else 4,41,D)
-        c.ring('lip',14*Z,r+1 if pilot else r+2,4 if pilot else 5,6,A)
-        for i in (-1,0,1):c.ring('bellows',Z*(i*6-4),r+1.5 if pilot else r+3,4 if pilot else 6,3.6,D)
+        c=Carrier('Mast'+str(j),Z*(166-depth-20-j*3),Z*(101-(13 if n=='LD1' else 27)*j),t=(12,51) if pilot else (1,43),parent='chest')
+        r=27-j*5
+        c.ring('tube',O,r,2.6,41,D)
+        c.ring('lip',14*Z,r+1,4,6,A)
+        for i in (-1,0,1):c.ring('bellows',Z*(i*6-4),r+1.5,4,3.6,D)
 
 def body(root):
     if pilot:
@@ -249,15 +220,15 @@ def body(root):
     if n!='LD1':
         root.ring('hub',-Z*24,56,14,39,D)
         root.pin('turntable',-Z*11,62,11,D)
-        root.pin('mast guide',-Z*10,17,74,D)
+        root.pin('mast guide',-Z*10,9,74,D)
     else:
         root.box('header',(0,0,62),(149,21,24),D,5)
-        root.pin('mast guide',Z*66,17,34,D)
+        root.pin('mast guide',Z*66,9,34,D)
     for s in sides:
         root.pin('trunnion',(s*66,0,6),23,59,D,X)
-        root.box('spar',(s*76,0,-12),(17,30,149),D,6)
-        root.ring('shoulder seat',(s*88,0,54),24,7,41,B,X)
-        for j in sides:root.box('guide',(s*61,j*(55),-9),(20,106,21),D,4)
+        root.box('spar',(s*87,26,6),(15,25,113),D,5)
+        root.ring('shoulder seat',(s*94,38,54),11,6,22,B,X)
+        for j in sides:root.box('guide',(s*61,j*57,-9),(20,65,21),D,4)
     for front,a in [(True,-90),(False,90)]:
         z=-1 if front else 1
         c=Carrier('Breast' if front else 'SpineCase',O,-z*Y*41,t=(42,79),parent='chest')
@@ -300,7 +271,7 @@ def body(root):
         m=Carrier('Bib' if front else 'Cowl',h,h-z*Y*41,finish=rot(X,z*23),t=(42,79),parent=c.key)
         for s in sides:
             az=sorted([a+s*.35,a+s*58.7])
-            m.plate('collar',az,(24.3,59.7),A,thick=3.6)
+            m.plate('collar',az,(24.3,59.7),A,thick=2.3)
             m.plate('overlap',az,(25,26.3),D,167.3,3)
             m.plate('neck lip',az,(56.8,59.5),D,167,4)
             for e in (30,51):
@@ -310,10 +281,16 @@ def body(root):
             m.pin('hinge',V((s*40,-z*3,0)),6,42,D,X)
             c.pin('hinge seat',h+X*s*39,7,26,B,X)
     for s,a in [(1,0),(-1,180)]:
-        c=Carrier('Flank'+str(s),O,-s*X*45,t=(45,80),parent='chest')
-        c.plate('side shell',(a-34.6,a+34.6),(-9.7,23.7),D,thick=3.6)
+        c=Carrier('Flank'+str(s),O,-s*X*45,t=(17,42),parent='chest')
+        c.plate('side shell',(a-34.6,a+34.6),(-9.7,23.7),D,thick=2.4)
         for j in sides:c.plate('skirt',sorted([a+j*13.4,a+j*34.6]),(-42.7,-10.3),D)
-        c.pin('lateral rail',s*X*(127),13,86,D,X)
+        # Taper the upper return under the low corners of the collars.
+        shell = c.parts[0]
+        for vertex in shell.vertices:
+            v = vertex.co
+            v.z -= 11 * smooth(v.z,38,64) * smooth(abs(v.y),30,56)
+        shell.update()
+        c.pin('lateral rail',s*X*132.5,9,75,D,X)
         c.ring('side bearing',X*s*162,23,6,9,A,X)
         c.bolt(X*s*166,s*X,8,B)
 

@@ -81,9 +81,10 @@ def interference(pair):
 
 def compare(before,after):
     rows = []
+    model = '755IU-'+after.parent.name
     for stage,path in [('修正前',before),('修正後',after)]:
         report = json.loads(path.read_text(encoding='utf8'))
-        assert report['model']=='755IU-ID1'
+        assert report['model']==model
         for f in ('1','43','88'):
             entry = report['overlap'][f]
             counts = Counter()
@@ -102,5 +103,6 @@ def compare(before,after):
 
 
 if __name__=='__main__':
-    compare(Path(sys.argv[1]),Path(__file__).resolve().parents[1]/'ID1/check.json')
+    unit = sys.argv[2] if len(sys.argv)>2 else 'ID1'
+    compare(Path(sys.argv[1]),Path(__file__).resolve().parents[1]/unit/'check.json')
 

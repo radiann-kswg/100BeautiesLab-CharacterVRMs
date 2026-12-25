@@ -33,11 +33,25 @@ if n=='ID1':
     assert arms.issubset(rig.data.bones.keys())
     assert not arms.intersection(x.nodes[i]['name'] for i in x.bind.values())
     assert all((rig.data.bones[k].head_local-rig.data.bones['chest'].head_local).length<.07 for k in arms)
-    for part,number in [('Foot sole',4),('neck tube',4),('chest BCD input',4),('chest output lamp',10)]:
-        assert sum(part in k for k in objs)==number,part
-    for part,mat in [('neck visor',A),('neck lens',T),('chest output lamp',T)]:
-        assert all(x.color[k][:3]==palette[mat][:3] for k in objs if k.startswith(part))
-    assert next(m for m in doc['materials'] if m['name']==T)['emissiveFactor']==list(palette[T][:3])
+    for part,expected in [('Foot sole',4),('neck tube',4),('chest BCD input',4),('chest output lamp',10)]:
+        assert sum(part in k for k in objs)==expected,part
+for part,mat in [('neck visor',A),('neck lens',T),('head logo ',D),
+                 ('chest output lamp' if n=='ID1' else 'lamp bezel',T)]:
+    selected=[k for k in objs if part in k]
+    assert selected and all(x.color[k][:3]==palette[mat][:3] for k in selected)
+for key, strength in emission.items():
+    assert next(m for m in doc['materials'] if m['name']==key)['emissiveFactor']==[c*strength for c in palette[key][:3]]
+logos=[k for k in objs if k.startswith('head logo ')]
+assert len(logos)==7
+for k in logos:
+    bm=bmesh.new()
+    bm.from_mesh(objs[k].data)
+    assert all(e.is_manifold and e.is_contiguous for e in bm.edges) and bm.calc_volume(signed=True)>0,k
+    bm.free()
+logo=np.vstack([x.rest[k] for k in logos])*1000
+gap=float(logo[:,1].min()-x.rest['head mark '+number][:,1].max()*1000)
+width=float(np.ptp(logo[:,0]))
+assert gap>0 and abs(width-60)<.01
 motion=json.loads((out/(tag+'-motion.json')).read_text())
 assert (motion['fps'],motion['frames'])==(24,205)
 anim,=doc['animations']
@@ -137,7 +151,7 @@ for f in sample:
     else:checks[f]=contact(f)
     if f in (1,43,88):print('sample',f,checks[f]['part_pairs'],checks[f]['triangle_pairs'],checks[f]['no_path_within_3mm'],flush=True)
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
-report=dict(model=tag,sha256={p.name:digest(p) for p in out.iterdir() if p.suffix in ('.json','.vrm','.blend') and p.name!='check.json'},
+report=dict(model=tag,logo=dict(width_mm=width,number_gap_y_mm=gap,closed_paths=7),sha256={p.name:digest(p) for p in out.iterdir() if p.suffix in ('.json','.vrm','.blend') and p.name!='check.json'},
     fps=24,frames=205,pose=poses,parts=len(names),bones=len(rig.data.bones),triangles=sum(map(len,x.F.values())),
     single_weight=True,scale_keys=0,shape_keys=0,vrm_vs_blend_matrix_max=err,
     reverse_max_mm=delta,hold_max_mm=hold,floor_error_max_mm=floorerr,

@@ -72,8 +72,20 @@ def place(f):
     return cap,pivot
 
 
+if '--logo' in sys.argv:
+    cap, pivot = place(1)
+    # Look down on the stored crown with the front at the bottom.
+    cam.location = (0,.010,2)
+    cam.rotation_euler = (0,0,0)
+    cam.data.ortho_scale = .117
+    s.render.resolution_x = s.render.resolution_y = 1000
+    s.cycles.samples = 32
+    s.render.filepath = str(out/'logo.png')
+    assert bpy.ops.render.render(write_still=True) == {'FINISHED'}
+    sys.exit(0)
+
+
 if '--movie' in sys.argv:
-    assert n == 'ID1'
     cap, pivot = place(1)
     pivot.rotation_euler.z = math.radians(-24)
     cam.data.ortho_scale = .79
@@ -105,6 +117,27 @@ if '--movie' in sys.argv:
     r.fps = 24
     r.use_persistent_data = True
     s.cycles.samples = 12
+    # The saved clip has an exact hold and reverse. Render each unique
+    # pose just once, then sequence the lossless frames without a second look.
+    import json
+    report = json.loads((out/'check.json').read_text())
+    assert report['sha256'][tag+'-WIP.vrm'] == cap.source
+    assert report['hold_max_mm'] == report['reverse_max_mm'] == 0
+    frames = Path('.cache/units10/finish755', n).resolve()
+    frames.mkdir(parents=True, exist_ok=True)
+    r.filepath = str(frames/'frame')
+    r.image_settings.color_mode = 'RGB'
+    r.image_settings.compression = 12
+    s.frame_end = 88
+    assert bpy.ops.render.render(animation=True) == {'FINISHED'}
+    s.frame_end = 205
+    s.view_settings.look = 'None'
+    s.view_settings.view_transform = 'Standard'
+    seq = s.sequence_editor_create()
+    for f in range(1,206):
+        path = frames/('frame%04d.png'%min(f,206-f,88))
+        assert path.is_file()
+        seq.strips.new_image(str(f),str(path),1,f)
     r.image_settings.media_type = 'VIDEO'
     r.image_settings.file_format = 'FFMPEG'
     r.ffmpeg.format = 'MPEG4'

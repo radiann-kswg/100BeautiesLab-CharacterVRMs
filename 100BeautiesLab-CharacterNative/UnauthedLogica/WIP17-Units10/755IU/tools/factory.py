@@ -31,8 +31,8 @@ A,D,B,P,T,G='Ivory','Graphite','Brass','Logic','Signal','Glass'
 # DESIGN.md 16:40, linear RGB, metallic, roughness. Keep legacy slot names.
 palette={A:(.034,.044,.070,.75,.32), D:(.584,.738,.823,.60,.27),
          B:(1,.195,.014,.35,.30), P:(.451,.014,.023,.40,.32),
-         T:(1,.087,.008,.10,.20), G:(.584,.738,.823,.10,.13)}
-emission={T:1.,B:.10}
+         T:(1,.050,.003,.10,.20), G:(.584,.738,.823,.10,.13)}
+emission={T:.35,B:.10}
 def material(key):
     if key in bpy.data.materials:return bpy.data.materials[key]
     r,g,b,metal,rough=palette[key]
