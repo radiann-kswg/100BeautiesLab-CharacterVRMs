@@ -28,20 +28,23 @@ def polar(a):return rot(Z,a)@X
 def point(a,e,r=166):
     return r*(polar(a)*cos(rad(e))+Z*sin(rad(e)))
 A,D,B,P,T,G='Ivory','Graphite','Brass','Logic','Signal','Glass'
-palette={A:(.74,.755,.77,.18,.31),D:(.021,.029,.043,.37,.37),B:(.85,.43,.067,.55,.28),
-         P:(.32,.103,.66,.23,.33),T:(.008,.55,.53,.22,.23),G:(.74,.755,.77,.1,.13)}
+# DESIGN.md 16:40, linear RGB, metallic, roughness. Keep legacy slot names.
+palette={A:(.034,.044,.070,.75,.32), D:(.584,.738,.823,.60,.27),
+         B:(1,.195,.014,.35,.30), P:(.451,.014,.023,.40,.32),
+         T:(1,.087,.008,.10,.20), G:(.584,.738,.823,.10,.13)}
+emission={T:1.,B:.10}
 def material(key):
     if key in bpy.data.materials:return bpy.data.materials[key]
     r,g,b,metal,rough=palette[key]
     m=bpy.data.materials.new(key);m.use_nodes=True
     bs=m.node_tree.nodes.get('Principled BSDF').inputs
-    m.diffuse_color=(r,g,b,.17 if key==G else 1)
+    m.diffuse_color=(r,g,b,.085 if key==G else 1)
     bs['Base Color'].default_value=m.diffuse_color
     bs['Alpha'].default_value=m.diffuse_color[3]
     bs['Metallic'].default_value=metal;bs['Roughness'].default_value=rough
     if key in (T,B):
         bs['Emission Color'].default_value=m.diffuse_color
-        bs['Emission Strength'].default_value=.48 if key==T else .065
+        bs['Emission Strength'].default_value=emission[key]
     return m
 
 class Carrier:

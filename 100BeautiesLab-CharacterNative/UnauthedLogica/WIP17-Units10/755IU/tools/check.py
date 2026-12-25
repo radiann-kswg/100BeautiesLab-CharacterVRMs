@@ -28,6 +28,16 @@ assert not any(fc.data_path.endswith('scale') for layer in action.layers for str
 doc,get=decode(out/(tag+'-WIP.vrm'))
 assert doc['extensions']['VRMC_vrm']['specVersion']=='1.0'
 assert not any('targets' in p for m in doc['meshes'] for p in m['primitives'])
+if n=='ID1':
+    arms={s+k for s in ('left','right') for k in ('Shoulder','UpperArm','LowerArm','Hand')}
+    assert arms.issubset(rig.data.bones.keys())
+    assert not arms.intersection(x.nodes[i]['name'] for i in x.bind.values())
+    assert all((rig.data.bones[k].head_local-rig.data.bones['chest'].head_local).length<.07 for k in arms)
+    for part,number in [('Foot sole',4),('neck tube',4),('chest BCD input',4),('chest output lamp',10)]:
+        assert sum(part in k for k in objs)==number,part
+    for part,mat in [('neck visor',A),('neck lens',T),('chest output lamp',T)]:
+        assert all(x.color[k][:3]==palette[mat][:3] for k in objs if k.startswith(part))
+    assert next(m for m in doc['materials'] if m['name']==T)['emissiveFactor']==list(palette[T][:3])
 motion=json.loads((out/(tag+'-motion.json')).read_text())
 assert (motion['fps'],motion['frames'])==(24,205)
 anim,=doc['animations']

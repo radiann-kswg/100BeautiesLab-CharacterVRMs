@@ -18,6 +18,10 @@ def intended(pair):
         if u == 'neck' and v == 'Mast0' and (x,y) == ('mast socket','tube'):
             return '首の上端受け'
         if u == 'chest':
+            if x == 'collar seat' and v.startswith('Collar') and y == 'hinge':
+                return '襟の蝶番'
+            if x == 'hip socket' and v.endswith('Drive0') and y == 'slide':
+                return '脚の駆動筒の付け根'
             if x == 'mast guide' and v == 'Mast3' and y in ('tube','lip'):
                 return '首の下端案内'
             if x == 'guide' and v in ('Breast','SpineCase') and y == 'slider':
@@ -31,10 +35,10 @@ def intended(pair):
         if u.startswith('Mast') and v.startswith('Mast') and int(v[-1]) == int(u[-1])+1:
             if x == 'tube' and y in ('tube','lip'):
                 return '隣接する首の筒と端環'
-        if re.fullmatch(r'(?:Yoke(?:left|right)|(?:left|right)Tie[0-5])0',u):
+        if re.fullmatch(r'(?:Yoke(?:left|right)|(?:left|right)(?:Rear)?Tie[0-5])0',u):
             if v == u[:-1]+'1' and (first,second)==('clevis.001','clevis'):
                 return '同じ二節リンクの肘耳'
-        for side in ('left','right'):
+        for side in ('left','right','leftRear','rightRear'):
             if u == 'Yoke'+side+'1' and v == side+'Shoulder' and first == 'clevis.001' and y == 'knuckle':
                 return '肩側の末端耳'
             if not (u.startswith(side) and v.startswith(side)):
@@ -44,6 +48,8 @@ def intended(pair):
                 return '上腕の回転受け'
             if (i,j)==('Hand','LowerArm') and x=='wrist' and y in ('piston','socket'):
                 return '手首のピン受け'
+            if (i,j)==('UpperLeg','Drive2') and x=='coupling' and y=='slide':
+                return '脚の駆動筒の末端'
             if (i,j)==('UpperLeg','Slide0') and x=='bearing' and y in ('thigh','runner'):
                 return '脚柱の上端受け'
             if (i,j)==('LowerLeg','Slide3') and x=='carrier' and y in ('runner','shoulder'):

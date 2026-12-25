@@ -16,10 +16,10 @@ def export(bones):
         raw.extend(a.tobytes());acc.append(info)
         return len(acc)-1
     for k,(r,g,b,metal,rough) in palette.items():
-        material=dict(name=k,pbrMetallicRoughness=dict(baseColorFactor=[r,g,b,.17 if k==G else 1],
+        material=dict(name=k,pbrMetallicRoughness=dict(baseColorFactor=[r,g,b,.085 if k==G else 1],
             metallicFactor=metal,roughnessFactor=rough))
         if k==G:material.update(alphaMode='BLEND',doubleSided=True)
-        if k==T:material.update(emissiveFactor=[r*.48,g*.48,b*.48])
+        if k in emission:material.update(emissiveFactor=[c*emission[k] for c in (r,g,b)])
         materials.append(material)
     def v(p):return [p.x,p.z,-p.y]
     def q(r):return [r.x,r.z,-r.y,r.w]
