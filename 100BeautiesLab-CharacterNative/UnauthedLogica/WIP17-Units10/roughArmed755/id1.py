@@ -1,4 +1,6 @@
-"""ID1 deck study in mm. Blender --background --python id1.py -- [test|movie|stills|front|check] ID1
+"""ID1 deck study in mm. Blender --background --python id1.py -- [hull|leak|check|stills|front|test|movie] ID1
+
+'hull' checks the sweep and renders just stand/back/top/lamp/leak/front in sequence.
 
 Run 'test' before 'movie'. The latter resumes the PNG sequence for this design.
 Use a fresh frames directory after a scene/camera change. Encode from repo root:
@@ -27,9 +29,9 @@ assert devices
 print('OPTIX',devices,flush=True)
 s.cycles.device='GPU'
 mode=sys.argv[-2] if sys.argv[-2]!='--' else 'stills'
-cache=folder.parents[3]/'.cache/units10/id1deck'
+cache=folder.parents[3]/'.cache/units10/id1hull'
 cache.mkdir(exist_ok=True,parents=True)
-s.cycles.samples=6 if mode in ('test','movie') else 40
+s.cycles.samples=6 if mode in ('test','movie') else 1024
 s.cycles.use_animated_seed=False
 s.cycles.use_adaptive_sampling=False
 s.render.use_persistent_data=True
@@ -38,7 +40,9 @@ s.render.fps=24
 s.cycles.max_bounces=3
 s.cycles.transparent_max_bounces=40
 s.cycles.use_denoising=True
-s.cycles.denoiser='OPTIX'
+s.cycles.denoiser='OPTIX' if mode in ('test','movie') else 'OPENIMAGEDENOISE'
+s.cycles.denoising_use_gpu=True
+s.cycles.denoising_prefilter='ACCURATE'
 s.render.resolution_percentage=100
 s.render.film_transparent=True
 s.render.image_settings.file_format='PNG'
@@ -63,7 +67,7 @@ cam.data.type='ORTHO'
 cam.data.clip_start=.01
 emission[B]=.09
 palette[B]=(.48,.072,.005,.52,.36)
-palette.update({'Leak':(.08,.023,.006,.38,.45),'Spill':(.044,.039,.053,.6,.42)})
+palette['Spill']=(.044,.039,.053,.6,.42)
 leaks={}
 order=(3,8,9,4,0,5,7,2,6,1)
 h=Carrier('Hull')
@@ -228,24 +232,35 @@ def indicator():
     slab(tube,'plug flange',(0,-410,782),478,694,26,43,D,4)
     slab(tube,'insulator',(0,-410,798),442,664,20,40,A,4)
     slab(tube,'liner',(0,-410,807),404,616,9,34,DARK,2)
+    # The flange turns down over a recessed source. Cut all four notches
+    # into one edge so even the unlit positions read as gaps in the joint.
+    profile=[(-196,771),(-196,756.6)]
+    for x in (-132,-44,44,132):
+        profile.extend([(x-23,756.6),(x-19,762.5),(x+19,762.5),(x+23,756.6)])
+    profile.extend([(196,756.6),(196,771)])
+    count=len(profile)
+    tube.mesh('drip edge',[(x,y,z) for y in (-759,-755) for x,z in profile],
+              [tuple(range(count)),tuple(range(count,2*count))]+
+              [(j,k,k+count,j+count) for j in range(count) for k in [(j+1)%count]],D,.9)
+    tube.box('soffit',(0,-746,768.5),(390,18,2.4),DARK,.6)
+    tube.box('bevelled sill',(0,-754,753),(394,21,8),'Spill',1.4)
     for j in range(-2,3):
-        tube.box('land',(j*88,-747,762.5),(36,22,14),A,2)
+        tube.box('land',(j*88,-746.5,759.4),(43,17,5.2),A,.85)
+        tube.box('partition',(j*88,-746,764.5),(48,18,7),DARK,.6)
     for j,bit in enumerate((8,4,2,1)):
         x=(j-1.5)*88
         slot=Carrier('Slot'+str(bit))
-        # Recessed reflector, illuminated lip and source shielded by the overhang.
-        slot.box('return',(x,-747,761),(52,2,11),'Leak',.8)
-        slot.box('sill',(x,-752,756),(52,12,1.3),'Spill',.45)
-        slot.box('rim',(x,-757,754),(51,3,6),'Spill',1)
-        slot.box('baffle',(x,-746,767),(52,16,4),A,1)
-        lamp=bpy.data.lights.new('Recess '+str(bit),'POINT')
+        slot.box('return',(x,-745,761.5),(40,3,11.8),'Spill',.8)
+        lamp=bpy.data.lights.new('Recess '+str(bit),'AREA')
+        lamp.shape='RECTANGLE'
+        lamp.size=.018
+        lamp.size_y=.0015
         lamp.color=(1,.19,.012)
-        lamp.shadow_soft_size=.012
         lamp.energy=0
         ob=bpy.data.objects.new(lamp.name,lamp)
         s.collection.objects.link(ob)
-        ob.location=(x*.001,-.751,.765)
-        leaks[bit]=lamp
+        ob.location=(x*.001,-.752,.7645)
+        leaks[bit]=ob
     # Rounded rectangular bottle with a rolled shoulder and continuous highlights.
     rows=[(800,12),(818,2),(838,0),(1394,0)]
     rows.extend((1394+62*sin(a),62*(1-cos(a))) for a in np.linspace(.12,pi/2,12))
@@ -451,6 +466,73 @@ patterns=[
 ]
 lengths=[281,306,285,274,315,324,292,309,300,271]
 pitch=426
+
+def spine():
+    c=Carrier('Spine')
+    # Waterline plates start at |X|=342. Leave a 16 mm reveal along
+    # their straight edges. The socket foot ends at |X|=254.
+    outer,inner=326,262
+    mid=(outer+inner)/2
+    width=outer-inner
+    def plate(label,x,y0,y1,bottom,top,w,cut,mat=A,edge=5):
+        slab(c,label,(x,(y0+y1)/2,(top+bottom)/2),w,y1-y0,top-bottom,cut,mat,edge)
+
+    # Bow glacis. Keep a low sight line through the centre to the four slots.
+    plate('bow bed',0,-1300,-880,652,674,652,62,A,5)
+    plate('fore collar',0,-874,-777,652,706,520,22)
+    plate('collar lip',0,-869,-782,705,715,508,22,D,3)
+    plate('collar cover',0,-862,-789,714,721,482,20,A,3)
+    plate('logo surround',0,-1282,-890,670,687,408,55)
+    plate('logo trim',0,-1266,-907,686,694,381,47,D,3)
+    plate('blank logo face',0,-1259,-914,693,705,367,43,A,4)
+    for side in signs:
+        for y in (-1196,-976):
+            c.bolt((side*158,y,705),Z,8)
+        c.bolt((side*211,-825,721),Z,8)
+        x=side*mid
+        plate('bow shoulder',side*266,-1256,-885,673,693,112,30)
+        plate('intake',side*266,-1196,-952,692,696,81,14,DARK,1)
+        for j in range(7):
+            c.box('intake vane',(side*266,-1171+j*32,698),(68,16,10),A,3,rot(X,-18))
+        c.box('bow seam',(side*217,-1081,694),(7,243,5),P,2)
+        c.bolt((side*266,-920,693),Z,9)
+        # The rails step with rows 2/3 and 4/5. Keep their inside
+        # faces clear of the socket, including the chamfered corners.
+        for row in (1,2):
+            y=-1090+pitch*row
+            top=674+74*row
+            a,b=y-pitch/2+3,y+pitch/2-3
+            plate('socket cheek',x,a,b,652,top-14,width-5,15)
+            plate('cheek trim',x,a,b,top-22,top,width,16,D,4)
+            plate('rail',x,a+8,b-8,top-1,top+8,width-10,12,A,3)
+            c.box('rail seam',(x,y,top+8),(7,246,4),P,1.5)
+            for k in signs:c.bolt((x,y+k*164,top+8),Z,8)
+
+    # Two aft steps connect the socket to the closed front wall of the
+    # bridge. Split the covers along a raised centre rib.
+    for row,end in ((3,398),(4,676)):
+        start=-1090+pitch*(row-.5)+3
+        top=674+74*row
+        y=(start+end)/2
+        plate('aft step',0,start,end,652,top-14,642,35,A,10)
+        plate('aft trim',0,start,end,top-26,top,652,38,D,5)
+        plate('aft rib',0,start+8,end-5,top-1,top+29,121,21)
+        for side in signs:
+            x=side*190
+            plate('aft panel',x,start+10,end-9,top-1,top+15,242,29)
+            c.box('aft seam',(side*292,y,top+15),(8,end-start-102,4),P,1.6)
+            for k in signs:
+                c.bolt((side*102,y+k*((end-start)/2-46),top+15),Z,9)
+            if row==3:
+                plate('radiator recess',x,y-124,y+124,top+14,top+18,155,18,DARK,1)
+                for j in range(8):
+                    c.box('radiator vane',(x,y-105+j*30,top+19),(138,15,11),A,3,rot(X,-20))
+            else:
+                for k in range(3):
+                    c.box('riser vent',(x,start,top-89+22*k),(154,13,10),D,3)
+        for k in signs:c.bolt((0,y+k*((end-start)/2-41),top+29),Z,10)
+
+spine()
 units=[]
 for i in range(10):
     side=signs[i%2]
@@ -529,6 +611,15 @@ objects={k:link_parts(c) for k,c in factory.bones.items()}
 for k,c in factory.bones.items():
     for ob,key in objects[k]:ob.location=c.at(0)*.001
 
+# Keep the tiny concealed lights local to the joint, even in the glossy
+# bow cover. A separate, unlinked collection does not duplicate geometry.
+receivers=bpy.data.collections.new('Socket interior')
+for group,parts in objects.items():
+    for ob,key in parts:
+        if group.startswith('Slot') or ob.name.startswith(('Readout drip','Readout bevelled','Readout land','Readout socket mouth')):
+            receivers.objects.link(ob)
+for lamp in leaks.values():lamp.light_linking.receiver_collection=receivers
+
 
 sequence=order+tuple(range(10))
 
@@ -550,11 +641,7 @@ def variant(key,value):
         mat=material(key).copy()
         mat.name=name
         nt=mat.node_tree
-        if key in ('Spill','Leak'):
-            bs=nt.nodes.get('Principled BSDF')
-            bs.inputs['Emission Color'].default_value=(1,.183,.003,1)
-            bs.inputs['Emission Strength'].default_value=value*(1.32 if key=='Leak' else .79)
-        elif key==ION:
+        if key==ION:
             nt.nodes.get('Emission').inputs[1].default_value*=value
         elif key==GAS:
             next(n for n in nt.nodes if n.type=='MATH' and n.operation=='MULTIPLY').inputs[1].default_value*=value
@@ -567,16 +654,18 @@ def light_up(parts,value):
             ob.hide_render=not value
             if value:ob.data.materials[0]=variant(GAS,value)
 
+leak_power=.021
+
+def elevation(value):return rad(90-74*value)
+
 def pose(frame,update=True):
     digits,guns,pilots,bits=state(frame)
     for bit,value in bits.items():
-        leaks[bit].energy=.019*value
-        for ob,key in objects['Slot'+str(bit)]:
-            if key in ('Leak','Spill'):ob.data.materials[0]=variant(key,value)
+        leaks[bit].data.energy=leak_power*value
     for i,(gun,panel,pivot) in enumerate(units):
         for ob,key in objects[gun.key]:
             ob.location=pivot*.001
-            ob.rotation_euler.x=rad(90-74*guns[i])
+            ob.rotation_euler.x=elevation(guns[i])
             if key==B:ob.data.materials[0]=material(B if pilots[i] else A)
         light_up(objects[panel.key],pilots[i])
         light_up(objects['Digit'+str(i)],digits[i])
@@ -586,6 +675,72 @@ def hold(i):pose(sequence.index(i)*24+23)
 
 def bounds():
     return [ob.matrix_world@V(v) for group in objects.values() for ob,key in group for v in ob.bound_box]
+
+def triangles(parts,local=False):
+    verts,faces=[],[]
+    for ob,_ in parts:
+        mesh=ob.data
+        mesh.calc_loop_triangles()
+        offset=len(verts)
+        verts.extend(v.co.copy() if local else ob.matrix_world@v.co for v in mesh.vertices)
+        faces.extend(tuple(offset+i for i in t.vertices) for t in mesh.loop_triangles)
+    return verts,faces
+
+def check_spine():
+    for ob in [o for o,_ in objects['Spine']]+list(receivers.objects):
+        bm=bmesh.new()
+        bm.from_mesh(ob.data)
+        assert all(e.is_manifold and e.is_contiguous for e in bm.edges),ob.name
+        assert bm.calc_volume(signed=True)>0,ob.name
+        bm.free()
+    verts,faces=triangles(objects['Spine'])
+    hull=BVHTree.FromPolygons(verts,faces,all_triangles=True)
+    outer=max(abs(v.x) for v in verts)
+    inside=min(abs(v.co.x) for ob,_ in objects['Hull'] if ob.name.startswith('Hull waterline')
+               for v in ob.data.vertices)
+    assert .010<inside-outer<.020
+    print('Spine triangles',len(faces),'tier side gap mm',round(1000*(inside-outer),3),flush=True)
+    fixed=[part for k,group in objects.items() if k.startswith(('Readout','Digit','Slot','Pod','Console'))
+           for part in group]
+    fixed.extend((ob,key) for ob,key in objects['Hull'] if ob.name.split()[1].split('.')[0] in
+                 ('strut','piston','sleeve','boot','knee','bearing','lock','ankle','tier','waterline','well','hinge','pivot','runner','pin'))
+    assert not hull.overlap(BVHTree.FromPolygons(*triangles(fixed),all_triangles=True))
+
+    # Trace from the area light corners and centre toward front and elevated
+    # cameras, including the oblique isolated readout. Test real metal only.
+    shield=BVHTree.FromPolygons(*triangles(objects['Readout']),all_triangles=True)
+    rays=0
+    for lamp in leaks.values():
+        for dx in (-.5,0,.5):
+            for dy in (-.5,0,.5):
+                src=lamp.location+V((dx*lamp.data.size,dy*lamp.data.size_y,0))
+                for direction in [(0,-1,0),(0,-1,.29),(0,-1,.42),(.28,-1,.65),(.74,-1,.28)]:
+                    hit=shield.ray_cast(src,V(direction).normalized(),.015)
+                    assert hit[0] is not None,(lamp.name,src,direction)
+                    rays+=1
+    print('Fixed parts clear. Shield blocked',rays,'of',rays,'rays',flush=True)
+
+    # Each rocker is rigid. Reuse its transformed triangle tree only for
+    # identical transforms. Run the overlap query for every frame and gun.
+    queries=hits=0
+    clearance=1.
+    for i,(gun,_,pivot) in enumerate(units):
+        local,indices=triangles(objects[gun.key],local=True)
+        trees={}
+        for f in range(480):
+            angle=elevation(state(f)[1][i])
+            if angle not in trees:
+                transform=M.Translation(pivot*.001)@M.Rotation(angle,4,'X')
+                moved=[transform@v for v in local]
+                clearance=min(clearance,min(abs(v.x) for v in moved)-outer)
+                trees[angle]=BVHTree.FromPolygons(moved,indices,all_triangles=True)
+            pairs=hull.overlap(trees[angle])
+            queries+=1
+            hits+=len(pairs)
+            assert not pairs,(f,i,pairs[:3])
+    print('480 frames, rocker/spine queries',queries,'triangle intersections',hits,
+          'X clearance lower bound mm',round(1000*clearance,3),flush=True)
+    assert queries==4800 and hits==0 and clearance>0
 
 def check():
     assert state(479)==state(480)==state(0)
@@ -599,6 +754,7 @@ def check():
         assert min(depths)-last>.015 and max(depths)<-.11
         last=max(depths)
     hold(5)
+    check_spine()
     points=bounds()
     lo,hi=min(v.z for v in points),max(v.z for v in points)
     assert abs(lo)<.00001 and abs(hi-1.510)<.00001,(lo,hi)
@@ -629,7 +785,7 @@ def check():
             assert digits[i]==guns[i]==pilots[i]==1 and sum(k*v for k,v in bits.items())==i
         for i,box in enumerate(boxes):
             assert not pilots[i] or guns[i]==1
-            a=rad(90-74*guns[i])
+            a=elevation(guns[i])
             y=cos(a)*box[:,1]-sin(a)*box[:,2]
             near=min(near,y.min())
             far=max(far,y.max())
@@ -639,7 +795,8 @@ def check():
     # Check the actual materials and visibility flags, including both fades.
     for f in range(480):
         pose(f,update=False)
-        digits,_,pilots,_=state(f)
+        digits,_,pilots,bits=state(f)
+        assert all(abs(leaks[k].data.energy-leak_power*v)<1e-7 for k,v in bits.items())
         for i,(_,panel,_) in enumerate(units):
             for name,value in [('Digit'+str(i),digits[i]),(panel.key,pilots[i])]:
                 targets=objects[name]
@@ -683,10 +840,19 @@ def chart():
                 dup.material_slots[0].link='OBJECT'
                 mat=material(key)
                 if key==WIRE and group=='Digit'+str(i):mat=variant(ION,1)
-                if key in ('Leak','Spill'):mat=variant(key,int(bool(i&int(group[4:]))))
                 dup.material_slots[0].material=mat
                 s.collection.objects.link(dup)
-    for lamp in leaks.values():lamp.energy=0
+        for bit,lamp in leaks.items():
+            if i&bit:
+                dup=lamp.copy()
+                # The chart has its own translated copies of the socket.
+                dup.light_linking.receiver_collection=None
+                dup.data=lamp.data.copy()
+                dup.data.energy=leak_power
+                dup.location.x+=(i%5-2)*.555
+                dup.location.z-=i//5*.85
+                s.collection.objects.link(dup)
+    for lamp in leaks.values():lamp.data.energy=0
     view('digits',(0,-1,.04),2200,1400,focus=(0,-.41,.63),scale=2.8)
 
 def front(points):
@@ -700,18 +866,25 @@ def stills(points):
     angle=(.28,-1,.65)
     target,scale=view('stand',angle,1000,1200,points)
     view('back',(-.80,1,.71),1000,1200,points)
-    view('gun',(.58,-1,1.12),1600,900,focus=(.47,-.22,1.045),scale=1.29)
+    if mode=='stills':
+        view('gun',(.58,-1,1.12),1600,900,focus=(.47,-.22,1.045),scale=1.29)
     view('top',(0,0,1),900,1600,points)
+    closeups()
+    hold(1)
+    front(points)
+    if mode=='hull':return
+    view('switch',angle,1000,1200,focus=target,scale=scale)
+    chart()
+
+def closeups():
     # Remove the foreground gun bays for the isolated socket close-up.
     surround=[ob for k,parts in objects.items() if not k.startswith(('Readout','Digit','Slot'))
               for ob,_ in parts if not ob.hide_render]
     for ob in surround:ob.hide_render=True
-    view('lamp',(.74,-1,.28),1400,1400,focus=(0,-.41,1.046),scale=1.07)
+    if mode!='leak':
+        view('lamp',(.74,-1,.28),1400,1400,focus=(0,-.41,1.046),scale=1.07)
+    view('leak',(0,-1,.29),1400,900,focus=(0,-.754,.769),scale=.552)
     for ob in surround:ob.hide_render=False
-    hold(1)
-    front(points)
-    view('switch',angle,1000,1200,focus=target,scale=scale)
-    chart()
 
 def movie(points):
     # Orthographic studio backdrop, camera rays only.
@@ -743,7 +916,8 @@ def movie(points):
 
 points=check()
 if mode in ('movie','test'):movie(points)
-elif mode=='stills':stills(points)
+elif mode in ('stills','hull'):stills(points)
+elif mode=='leak':closeups()
 elif mode=='front':
     hold(1)
     front(points)
