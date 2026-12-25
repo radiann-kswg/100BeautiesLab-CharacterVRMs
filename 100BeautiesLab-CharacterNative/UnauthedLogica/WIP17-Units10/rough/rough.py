@@ -12,7 +12,7 @@ out = Path(__file__).resolve().parent
 spec = json.loads((out.parents[1]/'WIP09/Source/design-spec.json').read_text('utf8'))['models']
 bases = {60:'20',82:'07',89:'112',93:'11',124:'14',189:'273',225:'30',280:'27',381:'181',382:'182'}
 bases.update({23:'07',50:'20',53:'00'})
-heights = {60:620,82:620,89:600,93:610,124:740,189:600,225:620,280:620,
+heights = {60:620,82:620,89:600,93:610,124:780,189:600,225:620,280:620,
            381:580,382:520,23:620,50:620,53:620}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.preferences.filepaths.save_version = 0
