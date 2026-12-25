@@ -1,4 +1,12 @@
-"""Static ID1 deck study in millimetres. Blender --background --python ... -- ID1"""
+"""ID1 deck study in mm. Blender --background --python id1.py -- [test|movie|stills|front|check] ID1
+
+Run 'test' before 'movie'. The latter resumes the PNG sequence for this design.
+Use a fresh frames directory after a scene/camera change. Encode from repo root:
+ffmpeg -framerate 24 -i .cache/units10/id1deck/frames/%04d.png -frames:v 480
+       -c:v libx264 -preset medium -crf 15 -pix_fmt yuv420p -movflags +faststart
+       -an <roughArmed755>/ID1-cycle.mp4
+"""
+import time, shutil
 import sys
 from pathlib import Path
 sys.dont_write_bytecode=True
@@ -18,8 +26,16 @@ devices=[d.name for d in p.devices if d.use]
 assert devices
 print('OPTIX',devices,flush=True)
 s.cycles.device='GPU'
-s.cycles.samples=48
-s.cycles.max_bounces=5
+mode=sys.argv[-2] if sys.argv[-2]!='--' else 'stills'
+cache=folder.parents[3]/'.cache/units10/id1deck'
+cache.mkdir(exist_ok=True,parents=True)
+s.cycles.samples=6 if mode in ('test','movie') else 40
+s.cycles.use_animated_seed=False
+s.cycles.use_adaptive_sampling=False
+s.render.use_persistent_data=True
+s.render.image_settings.compression=12
+s.render.fps=24
+s.cycles.max_bounces=3
 s.cycles.transparent_max_bounces=40
 s.cycles.use_denoising=True
 s.cycles.denoiser='OPTIX'
@@ -45,7 +61,10 @@ bpy.ops.object.camera_add()
 cam=s.camera=bpy.context.object
 cam.data.type='ORTHO'
 cam.data.clip_start=.01
-emission[B]=.35
+emission[B]=.09
+palette[B]=(.48,.072,.005,.52,.36)
+palette.update({'Leak':(.08,.023,.006,.38,.45),'Spill':(.044,.039,.053,.6,.42)})
+leaks={}
 order=(3,8,9,4,0,5,7,2,6,1)
 h=Carrier('Hull')
 signs=(-1,1)
@@ -56,15 +75,26 @@ palette.update({WIRE:(.19,.21,.24,.86,.43),GRID:(.17,.19,.21,.85,.48),
                 DARK:(.004,.006,.011,.22,.58),LENS:(.42,.61,.78,.3,.14)})
 
 def optics():
-    for key,alpha in [(WIRE,.20),(GRID,.63),(G,.016),(LENS,.04)]:
+    for key,alpha in [(WIRE,.23),(GRID,.48),(G,.016),(LENS,.04)]:
         nt=material(key).node_tree
         bs=nt.nodes.get('Principled BSDF')
         bs.inputs['Alpha'].default_value=alpha
         if key in (LENS,G):
             # Keep the front clear and catch the studio lights at the rolled edge.
             rim=nt.nodes.new('ShaderNodeFresnel')
-            rim.inputs['IOR'].default_value=1.32 if key==G else 1.49
-            nt.links.new(rim.outputs[0],bs.inputs['Alpha'])
+            rim.inputs['IOR'].default_value=1.32 if key==G else 1.42
+            node,link=nt.nodes.new,nt.links.new
+            back=node('ShaderNodeNewGeometry')
+            gain=node('ShaderNodeMath')
+            gain.operation='MULTIPLY_ADD'
+            link(back.outputs['Backfacing'],gain.inputs[0])
+            gain.inputs[1].default_value=-.88
+            gain.inputs[2].default_value=1
+            alpha=node('ShaderNodeMath')
+            alpha.operation='MULTIPLY'
+            link(rim.outputs[0],alpha.inputs[0])
+            link(gain.outputs[0],alpha.inputs[1])
+            link(alpha.outputs[0],bs.inputs['Alpha'])
     for key in (ION,GAS):
         m=bpy.data.materials.new(key)
         m.use_nodes=True
@@ -73,8 +103,8 @@ def optics():
         node=nt.nodes.new
         link=nt.links.new
         light=node('ShaderNodeEmission')
-        light.inputs[0].default_value=(1,.162,.003,1)
-        light.inputs[1].default_value=2.8
+        light.inputs[0].default_value=(1,.173,.001,1)
+        light.inputs[1].default_value=3.5
         surface=light.outputs[0]
         if key==GAS:
             # Both surfaces add light, tapering to zero at grazing incidence.
@@ -85,8 +115,12 @@ def optics():
             link(geom.outputs['Incoming'],dot.inputs[1])
             gain=node('ShaderNodeMath')
             gain.operation='MULTIPLY'
-            gain.inputs[1].default_value=.95
-            link(dot.outputs['Value'],gain.inputs[0])
+            gain.inputs[1].default_value=.76
+            falloff=node('ShaderNodeMath')
+            falloff.operation='POWER'
+            falloff.inputs[1].default_value=3
+            link(dot.outputs['Value'],falloff.inputs[0])
+            link(falloff.outputs[0],gain.inputs[0])
             link(gain.outputs[0],light.inputs[1])
             add=node('ShaderNodeAddShader')
             link(node('ShaderNodeBsdfTransparent').outputs[0],add.inputs[0])
@@ -97,7 +131,7 @@ def optics():
 optics()
 
 # PenchantManufacture stroke centres, in 1/10 cap-height units (one stem = 2).
-# One common mapping for the OTF stamps and their bent-wire equivalents.
+# Shared between the round graver and the bent-wire cathodes.
 def glyph(i):
     return {0:('O',1,1),5:('2',1,-1),6:('9',-1,-1)}.get(i,(str(i),1,1))
 
@@ -139,7 +173,7 @@ def discharge(c,label,paths,r):
                 k=(j+1)%N
                 faces.append((a+j,a+k,b+k,b+j))
         if not closed:faces.extend([tuple(range(N)),tuple(range((count-1)*N,count*N))])
-        for mat,radius in ((WIRE,r*.21),(GAS,r)):
+        for mat,radius in ((WIRE,r*.37),(GAS,r)):
             verts=[]
             for i,p in enumerate(arc):
                 u=arc[i-1] if i or closed else p
@@ -158,120 +192,133 @@ def neon(c,p,q,length,r):
     for side in signs:
         c.pin('ferrule',at(side*a),r*1.09,3.6,D,axis)
         c.pin('lead',at(side*(a-3)),r*.16,6,A,axis)
-    discharge(c,'pilot',[[at(5-a),at(a-5)]],r*.59)
+    discharge(c,'pilot',[[at(5-a),at(a-5)]],r*.76)
 
 def anode(c):
     # Flat-top hexagonal cells, sharing a single strand along each edge.
     edges=set()
-    radius=4.7
-    for row in range(-9,10):
-        for col in range(-7,8):
+    radius=10.5
+    for row in range(-14,15):
+        for col in range(-10,11):
             x=1.5*radius*col
             z=sqrt(3)*radius*(row+.5*(col%2))
             corners=[(round(x+radius*cos(k*pi/3),4),round(z+radius*sin(k*pi/3),4)) for k in range(6)]
             for a,b in zip(corners,corners[1:]+corners[:1]):
-                if all(abs(u)<51 and abs(v)<72 for u,v in (a,b)):
+                if all(abs(u)<156 and abs(v)<265 for u,v in (a,b)):
                     edges.add(tuple(sorted((a,b))))
     verts,faces=[],[]
     for a,b in sorted(edges):
-        u,v=[V((x,767,1383+z)) for x,z in (a,b)]
+        u,v=[V((x,-682,1121+z)) for x,z in (a,b)]
         across=(v-u).normalized().cross(Y)
         k=len(verts)
-        verts.extend(pt+.13*(sx*across+sy*Y) for pt in (u.lerp(v,.005),v.lerp(u,.005))
+        verts.extend(pt+.48*(sx*across+sy*Y) for pt in (u.lerp(v,.005),v.lerp(u,.005))
                      for sx,sy in ((1,0),(0,1),(-1,0),(0,-1)))
         faces.extend([(k+j,k+(j+1)%4,k+4+(j+1)%4,k+4+j) for j in range(4)])
         faces.extend([tuple(range(k,k+4)),tuple(range(k+4,k+8))])
     c.mesh('honeycomb',verts,faces,GRID)
 
-def window(c,label,w,h,y,z,depth,corner,mat,edge):
-    contour=[(sx*(w/2-corner)+corner*cos(a),sz*(h/2-corner)+corner*sin(a))
-             for j,(sx,sz) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1)))
-             for a in np.linspace(j*pi/2,(j+1)*pi/2,9)]
-    count=len(contour)
-    c.mesh(label,[(x,y+side*depth/2,z+t) for side in signs for x,t in contour],
-           [tuple(range(count)),tuple(range(count,2*count))]+
-           [(j,(j+1)%count,count+(j+1)%count,count+j) for j in range(count)],mat,edge)
 
 def indicator():
-    # Anchor the four inputs and the socket on a common insulated backplate.
-    board=Carrier('Board')
-    board.box('instrument board',(0,849,1383),(430,14,160),A,6)
-    board.box('socket mount',(0,836,1383),(110,14,135),DARK,3)
-    for side in signs:
-        for z in (1324,1442):board.bolt((side*190,842,z),-Y,5,D)
     tube=Carrier('Readout')
-    window(tube,'socket',128,160,823,1383,16,23,A,2)
-    window(tube,'back',116,150,814,1383,5,19,DARK,1)
-    window(tube,'front glass',120,154,787,1383,54,21,LENS,4)
+    # Front of the seated plug is split into five lands, leaving four open slots.
+    slab(tube,'socket foot',(0,-410,682),508,718,64,49,A,9)
+    slab(tube,'socket band',(0,-410,714),494,704,17,46,D,4)
+    slab(tube,'socket mouth',(0,-410,737),482,696,38,44,A,5)
+    slab(tube,'plug neck',(0,-410,764),428,656,26,38,DARK,4)
+    slab(tube,'plug flange',(0,-410,782),478,694,26,43,D,4)
+    slab(tube,'insulator',(0,-410,798),442,664,20,40,A,4)
+    slab(tube,'liner',(0,-410,807),404,616,9,34,DARK,2)
+    for j in range(-2,3):
+        tube.box('land',(j*88,-747,762.5),(36,22,14),A,2)
+    for j,bit in enumerate((8,4,2,1)):
+        x=(j-1.5)*88
+        slot=Carrier('Slot'+str(bit))
+        # Recessed reflector, illuminated lip and source shielded by the overhang.
+        slot.box('return',(x,-747,761),(52,2,11),'Leak',.8)
+        slot.box('sill',(x,-752,756),(52,12,1.3),'Spill',.45)
+        slot.box('rim',(x,-757,754),(51,3,6),'Spill',1)
+        slot.box('baffle',(x,-746,767),(52,16,4),A,1)
+        lamp=bpy.data.lights.new('Recess '+str(bit),'POINT')
+        lamp.color=(1,.19,.012)
+        lamp.shadow_soft_size=.012
+        lamp.energy=0
+        ob=bpy.data.objects.new(lamp.name,lamp)
+        s.collection.objects.link(ob)
+        ob.location=(x*.001,-.751,.765)
+        leaks[bit]=lamp
+    # Rounded rectangular bottle with a rolled shoulder and continuous highlights.
+    rows=[(800,12),(818,2),(838,0),(1394,0)]
+    rows.extend((1394+62*sin(a),62*(1-cos(a))) for a in np.linspace(.12,pi/2,12))
+    verts=[]
+    for z,inset in rows:
+        r=72-inset
+        for j,(sx,sy) in enumerate(((1,1),(-1,1),(-1,-1),(1,-1))):
+            for a in np.linspace(j*pi/2,(j+1)*pi/2,17):
+                verts.append((sx*138+r*cos(a),-410+sy*234+r*sin(a),z))
+    N=68
+    tube.mesh('glass',verts,[tuple(range(N)),tuple(range(len(verts)-N,len(verts)))]+
+              [(a+j,a+k,a+k+N,a+j+N) for a in range(0,len(verts)-N,N)
+               for j in range(N) for k in [(j+1)%N]],LENS)
     anode(tube)
     for side in signs:
-        tube.pin('rail',(side*53,786,1383),1.8,125,D)
+        tube.pin('anode support',(side*155,-682,1111),3,602,D)
         for end in signs:
-            tube.pin('mount',(side*53,786,1383+end*59),3.7,8,A)
+            tube.pin('anode mount',(side*155,-682,1111+end*277),6,32,A)
+        tube.pin('brace',(side*169,-411,1384),3,550,D,Y)
+        for j in range(3):
+            tube.bolt((side*225,-410+(j-1)*268,755),Z,7,D)
     for layer,i in enumerate(order):
-        ch,sx,sz=glyph(i)
-        depth=770+4.3*layer
+        depth=-651+54*layer
         wire=Carrier('Digit'+str(i))
-        paths=[[(sx*x*13.8,depth,1377+sz*z*13.8) for x,z in path] for path in strokes[ch]]
-        discharge(wire,'digit '+str(i),paths,2)
-    for bit,x in enumerate((-158,-103,103,158)):
-        label='ABCD'[bit]
-        lamp=Carrier('Input'+label)
-        lamp.box('base',(x,814,1383),(48,57,142),A,6)
-        lamp.box('well',(x,785.5,1397),(29,3,87),DARK,1)
-        # Plain markings keep B distinct from R and C distinct from G.
-        data=bpy.data.curves.new('input','FONT')
-        data.body=label
-        data.extrude=.012
-        temp=bpy.data.objects.new('input',data)
-        s.collection.objects.link(temp)
-        bpy.context.view_layer.update()
-        mesh=temp.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
-        pts=np.array([v.co[:] for v in mesh.vertices])
-        pts=(pts-(pts.min(0)+pts.max(0))/2)*23/np.ptp(pts[:,1])
-        lamp.mesh('label '+label,[(x+a,785.3-t,1336+b) for a,b,t in pts],
-                  [tuple(f.vertices) for f in mesh.polygons],D)
-        bpy.data.objects.remove(temp,do_unlink=True)
-        bpy.data.curves.remove(data)
+        paths=lines(i,53,depth,1121)
+        discharge(wire,'digit '+str(i),paths,10)
+        # Each plane is indexed by a ceramic standoff and a pair of nickel rods.
         for side in signs:
-            lamp.box('clip',(x,780,1397+side*39),(23,19,6),D,1)
-        neon(lamp,V((x,774,1397)),I,72,8)
+            x=side*169
+            tube.pin('support',(x,depth,1101),1.75,568,A)
+            tube.pin('ceramic',(x,depth,835),9,46,D)
+            tube.pin('collar',(x,depth,859),6,6,A)
+            tube.pin('spacer',(x,depth,1384),5,13,A,Y)
+            tube.pin('eyelet',(x,depth,1384),3.5,15,D)
+        foot=min((pt for path in paths for pt in path),key=lambda v:v[2])
+        tube.pin('stem',(foot[0],depth,(foot[2]+812)/2),2,foot[2]-812,WIRE)
+        tube.pin('feedthrough',(foot[0],depth,829),7,35,D)
+
+def lines(i,unit,y,z):
+    ch,sx,sz=glyph(i)
+    return [[(sx*x*unit,y,z+sz*t*unit) for x,t in path] for path in strokes[ch]]
 
 def engrave(panel,i,v,q):
-    # Extrude the original font through the face, then recess its metal inlay.
+    # Use a round graver on the same stroke paths. Transfer pale cut-metal faces.
     face=panel.parts[-1]
-    ch,sx,sz=glyph(i)
-    textmesh(panel,ch,115,120,lambda x,y,z:v+q@V((x*sx,-26-8*z,y*sz)),D)
-    mark=panel.parts[-1]
-    mark.name=panel.key+' mark '+str(i)
-    # Carrier.mesh recalculates winding after reflection.
-    bm=bmesh.new()
-    bm.from_mesh(mark)
-    assert all(e.is_manifold for e in bm.edges) and bm.calc_volume(signed=True)>0
-    bm.free()
+    face.materials.append(material(D))
     plate=bpy.data.objects.new('plate',face)
-    cutter=bpy.data.objects.new('stamp',mark)
-    for ob in (plate,cutter):s.collection.objects.link(ob)
-    mod=plate.modifiers.new('engraving','BOOLEAN')
-    mod.operation='DIFFERENCE'
-    mod.solver='EXACT'
-    mod.object=cutter
-    bpy.context.view_layer.update()
-    cut=bpy.data.meshes.new_from_object(plate.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-    assert len(cut.vertices)>len(face.vertices)
+    s.collection.objects.link(plate)
+    for path in lines(i,6.5,-27.6,0):
+        panel.line('graver',[v+q@V(pt) for pt in path],3.4,D)
+        tool=panel.parts.pop()
+        cutter=bpy.data.objects.new('stamp',tool)
+        s.collection.objects.link(cutter)
+        mod=plate.modifiers.new('engraving','BOOLEAN')
+        mod.operation='DIFFERENCE'
+        mod.solver='EXACT'
+        mod.use_self=True
+        mod.material_mode='TRANSFER'
+        mod.object=cutter
+        bpy.context.view_layer.update()
+        cut=bpy.data.meshes.new_from_object(plate.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        assert any(f.material_index==1 for f in cut.polygons),i
+        plate.modifiers.clear()
+        bpy.data.objects.remove(cutter,do_unlink=True)
+        bpy.data.meshes.remove(tool)
+        plate.data=cut
+        bpy.data.meshes.remove(face)
+        face=cut
     cut.set_sharp_from_angle(angle=.58)
     for f in cut.polygons:
         if abs(f.normal.dot(q@Y))>.9999:f.use_smooth=False
-    for ob in (plate,cutter):bpy.data.objects.remove(ob,do_unlink=True)
-    panel.parts[-2]=cut
-    bpy.data.meshes.remove(face)
-    # The exposed surface is 1 mm below the enamel.
-    for vertex in mark.vertices:
-        local=q.inverted()@(vertex.co-v)
-        local.y=-24.5+(local.y+26)*.28
-        vertex.co=v+q@local
-    mark.update()
-
+    panel.parts[-1]=cut
+    bpy.data.objects.remove(plate,do_unlink=True)
 
 def slab(c,key,center,w,l,depth,cut,mat,edge=6,q=I):
     # Eight-sided plate with chamfered shoulders.
@@ -287,10 +334,10 @@ def beam(c,p,r,a,b,mat):
     c.box('strut',p+u*.5,(a,b,u.length),mat,8,Z.rotation_difference(u))
 
 # Central keel, faceted bow and a continuous red seam below the gun decks.
-slab(h,'keel',(0,5,455),815,2300,188,210,A,28)
-slab(h,'lower belt',(0,-20,521),944,2500,85,200,D,14)
-slab(h,'gasket',(0,-20,568),983,2540,33,207,P,7)
-slab(h,'deck',(0,-20,614),1020,2600,81,210,A,14)
+slab(h,'keel',(0,5,455),1080,2300,188,210,A,28)
+slab(h,'lower belt',(0,-20,521),1490,2500,85,200,D,14)
+slab(h,'gasket',(0,-20,568),1650,2540,33,207,P,7)
+slab(h,'deck',(0,-20,614),1760,2600,81,170,A,14)
 slab(h,'prow',(0,-1270,559),482,200,216,60,A,14)
 h.box('blank bow plate',(0,-1372,559),(350,20,119),D,8)
 for side in signs:
@@ -378,6 +425,13 @@ for j in signs:
     for k in range(4):
         h.box('slots',(j*322,854+k*48,1211),(8,22,59),D,3)
 slab(h,'canopy',(0,931,1390),568,350,190,80,G,22)
+for x in (-183,-61,61,183):
+    v=V((x,931,1303))
+    h.pin('base',v,57,39,A)
+    h.pin('tube',v+Z*88,48,170,G)
+    h.ring('rim',v+Z*23,51,9,18,D)
+    h.pin('cathode',v+Z*89,10,139,P)
+    h.line('loop',[v+V((31*cos(k*pi/12),-19,88+58*sin(k*pi/12))) for k in range(25)],5,D)
 indicator()
 for side in signs:
     h.box('pillar',(side*279,931,1390),(38,110,205),A,10)
@@ -396,18 +450,16 @@ patterns=[
     [(x,y,18) for y in (-46,0,46) for x in (-52,0,52)]
 ]
 lengths=[281,306,285,274,315,324,292,309,300,271]
-# IN-12, from bow to stern. The two half-decks alternate at half pitch.
-pitch=380
-units=[None]*10  # indexed by digit, independent of deck position
-for layer,i in enumerate(order):
-    side=signs[layer%2]
-    x=side*182
-    y=-1263+layer*pitch/2
-    level=674+40*layer
-    slab(h,'tier',(side*252,y,(level+614)/2),482,pitch-2,level-626,58,A,10)
-    slab(h,'waterline',(side*252,y,level-13),500,pitch-6,26,53,D,5)
+pitch=426
+units=[]
+for i in range(10):
+    side=signs[i%2]
+    x=side*551
+    y=-1090+(i//2)*pitch
+    level=674+74*(i//2)
+    slab(h,'tier',(side*602,y,(level+614)/2),508,pitch-2,level-626,58,A,10)
+    slab(h,'waterline',(side*602,y,level-13),520,pitch-6,26,53,D,5)
     h.box('well',(x,y,level+8),(313,346,24),A,10)
-    # Give the long parked No. 5 muzzle room above the No. 4 cradle.
     hinge=y+112
     for k in signs:
         h.box('hinge block',(x+k*124,hinge,level+58),(51,100,123),D,9)
@@ -428,51 +480,41 @@ for layer,i in enumerate(order):
     elif i in (1,7):
         for k in signs:
             gun.box('fin',(k*85,0,171),(18,95,145),D,6)
-            gun.box('fin line',(k*95,0,174),(7,19,122),B,3)
     elif i in (2,6):
         for z in (145,226):
             gun.ring('cage',Z*z,92,14,26,D,Z,12 if i==6 else 6)
     elif i in (3,8,9):
         gun.box('manifold',Z*157,(187,150 if i!=8 else 85,90),D,12)
-        for k in range(3):
-            gun.box('stripe',Z*(130+22*k),(193,154 if i!=8 else 89,9),B,3)
     else:
         for z in range(140,252,26):
             gun.ring('radiator',Z*z,78 if i==5 else 64,27,13,D,Z,8)
-            gun.ring('coil',Z*(z+12),65 if i==5 else 58,19,10,B,Z,8)
     for dx,dy,radius in patterns[i]:
         v=V((dx,dy,0))
         top=length-(36 if i in (4,5) and dx else 0)
         gun.pin('tube',v+Z*((top+88)/2),radius*.87,top-114,A,Z,24)
         gun.ring('lip',v+Z*(top-11),radius,max(5,radius*.25),24,D,Z,24)
         gun.pin('heat',v+Z*(top-10),radius*.72,5,B,Z,20)
-        gun.ring('heat band',v+Z*(top-41),radius,radius*.3,21,B,Z,24)
     # The fixed console remains readable even when the rocker is down.
     panel=Carrier('Console'+str(i))
-    u=side*421
+    u=side*786
     panel.box('housing',(u,y,level+35),(155,332,89),A,13)
     q=rot(Z,side*22)@rot(X,-57)
-    v=V((u,y-28,level+103))
+    v=V((u,y-26,level+88))
     normal=q@(-Y)
-    panel.box('rim',v,(161,39,160),D,5,q)
-    panel.box('enamel',v+normal*17,(145,18,145),A,4,q)
+    panel.box('rim',v,(103,39,103),D,5,q)
+    panel.box('enamel',v+normal*17,(91,18,91),A,4,q)
     engrave(panel,i,v,q)
-    p0=V((u,y+112,level+96))
+    p0=V((u,y+103,level+87))
     panel.pin('lamp well',p0,53,49,D)
     panel.ring('lip',p0+Z*22,48,9,18,A)
     panel.pin('lamp recess',p0+Z*25,38,3,DARK)
     for k in signs:panel.box('holder',p0+Z*33+X*(k*33),(7,23,18),D,2)
     neon(panel,p0+Z*40,rot(Y,90),62,12)
-    panel.box('repeater',(side*499,y,level+35),(11,165,35),D,5)
     # Horizontal vents break up the tall steps on the aft tiers.
     for z in range(686,level-35,44):
-        h.box('louver',(side*488,y,z),(19,269,14),D,3)
-    units[i]=(gun,panel,center)
-bow_to_stern=sorted(range(10),key=lambda i:units[i][2].y)
-assert bow_to_stern==[3,8,9,4,0,5,7,2,6,1]
-for a,b in zip(bow_to_stern,bow_to_stern[1:]):
-    pa,pb=units[a][2],units[b][2]
-    assert pb.y-pa.y==pitch/2 and pb.z>pa.z and pa.x==-pb.x
+        h.box('louver',(side*854,y,z),(19,269,14),D,3)
+    units.append((gun,panel,center))
+
 # Assemble with Blender matrices in metres. Keep the same mesh for each state.
 def link_parts(c):
     result=[]
@@ -487,55 +529,127 @@ objects={k:link_parts(c) for k,c in factory.bones.items()}
 for k,c in factory.bones.items():
     for ob,key in objects[k]:ob.location=c.at(0)*.001
 
-def light_up(parts,on):
+
+sequence=order+tuple(range(10))
+
+def state(frame):
+    step,t=divmod(frame,24)
+    prev,nxt=sequence[step-1],sequence[step%20]
+    def fade(i,a,b,c,d):
+        return (i==prev)*(1-smooth(t,a,b))+(i==nxt)*smooth(t,c,d)
+    digits=[fade(i,1,2,3,7) for i in range(10)]
+    guns=[fade(i,2,10,6,18) for i in range(10)]
+    pilots=[fade(i,0,2,18,21) for i in range(10)]
+    bits={k:float(bool(prev&k))*(1-smooth(t,0,2))+float(bool(nxt&k))*smooth(t,0,2)
+          for k in leaks}
+    return digits,guns,pilots,bits
+
+def variant(key,value):
+    name=f'{key}.{value:.5f}'
+    if name not in bpy.data.materials:
+        mat=material(key).copy()
+        mat.name=name
+        nt=mat.node_tree
+        if key in ('Spill','Leak'):
+            bs=nt.nodes.get('Principled BSDF')
+            bs.inputs['Emission Color'].default_value=(1,.183,.003,1)
+            bs.inputs['Emission Strength'].default_value=value*(1.32 if key=='Leak' else .79)
+        elif key==ION:
+            nt.nodes.get('Emission').inputs[1].default_value*=value
+        elif key==GAS:
+            next(n for n in nt.nodes if n.type=='MATH' and n.operation=='MULTIPLY').inputs[1].default_value*=value
+    return bpy.data.materials[name]
+
+def light_up(parts,value):
     for ob,key in parts:
-        if key==WIRE:ob.data.materials[0]=material(ION if on else WIRE)
-        if key==GAS:ob.hide_render=not on
+        if key==WIRE:ob.data.materials[0]=variant(ION,value) if value else material(WIRE)
+        if key==GAS:
+            ob.hide_render=not value
+            if value:ob.data.materials[0]=variant(GAS,value)
 
-def is_lit(parts):
-    metal=[ob.data.materials[0].name==ION for ob,key in parts if key==WIRE]
-    gas=[not ob.hide_render for ob,key in parts if key==GAS]
-    assert metal and metal==gas and len(set(metal))==1
-    return metal[0]
-
-def select(index):
-    assert index in range(10)
-    for bit,label in enumerate('ABCD'):
-        light_up(objects['Input'+label],bool(index & (1<<bit)))
+def pose(frame,update=True):
+    digits,guns,pilots,bits=state(frame)
+    for bit,value in bits.items():
+        leaks[bit].energy=.019*value
+        for ob,key in objects['Slot'+str(bit)]:
+            if key in ('Leak','Spill'):ob.data.materials[0]=variant(key,value)
     for i,(gun,panel,pivot) in enumerate(units):
-        active=i==index
         for ob,key in objects[gun.key]:
             ob.location=pivot*.001
-            ob.rotation_euler.x=rad(16 if active else 90)
-            if key==B:ob.data.materials[0]=material(B if active else A)
-        light_up(objects[panel.key],active)
-        light_up(objects['Digit'+str(i)],active)
-    bpy.context.view_layer.update()
-    lit=[i for i,(_,panel,_) in enumerate(units) if is_lit(objects[panel.key])]
-    glowing=[i for i in order if is_lit(objects['Digit'+str(i)])]
-    bits=sum(1<<j for j,k in enumerate('ABCD') if is_lit(objects['Input'+k]))
-    hot=[i for i,(gun,_,_) in enumerate(units) if any(ob.data.materials[0].name==B for ob,key in objects[gun.key])]
-    assert bits==index and lit==hot==glowing==[index]
-    # The selected gun and all parked guns must stay in their own bay.
-    for gun,_,pivot in units:
-        for ob,_ in objects[gun.key]:
-            for pt in ob.bound_box:
-                v=ob.matrix_world@V(pt)-pivot*.001
-                assert -.326<v.y<.060 and abs(v.x)<.12,(ob.name,v[:])
-    meshes=[ob for group in objects.values() for ob,key in group]
-    points=[ob.matrix_world@V(v) for ob in meshes for v in ob.bound_box]
+            ob.rotation_euler.x=rad(90-74*guns[i])
+            if key==B:ob.data.materials[0]=material(B if pilots[i] else A)
+        light_up(objects[panel.key],pilots[i])
+        light_up(objects['Digit'+str(i)],digits[i])
+    if update:bpy.context.view_layer.update()
+
+def hold(i):pose(sequence.index(i)*24+23)
+
+def bounds():
+    return [ob.matrix_world@V(v) for group in objects.values() for ob,key in group for v in ob.bound_box]
+
+def check():
+    assert state(479)==state(480)==state(0)
+    for row in range(5):
+        a,b=[units[2*row+j][2] for j in range(2)]
+        assert a.x==-b.x<0 and a.y==b.y and a.z==b.z
+        if row:assert units[2*row-2][2].y<a.y and units[2*row-2][2].z<a.z
+    last=-.682
+    for i in order:
+        depths=[v.co.y for ob,_ in objects['Digit'+str(i)] for v in ob.data.vertices]
+        assert min(depths)-last>.015 and max(depths)<-.11
+        last=max(depths)
+    hold(5)
+    points=bounds()
     lo,hi=min(v.z for v in points),max(v.z for v in points)
     assert abs(lo)<.00001 and abs(hi-1.510)<.00001,(lo,hi)
     center=V((0,.931,.868))
     gap=1.
-    for ob in meshes:
-        world=[ob.matrix_world@V(v) for v in ob.bound_box]
-        if any(min(v[i] for v in world)>center[i]+.23 or max(v[i] for v in world)<center[i]-.23 for i in range(3)):continue
-        verts=[ob.matrix_world@v.co for v in ob.data.vertices]
-        tree=BVHTree.FromPolygons(verts,[tuple(f.vertices) for f in ob.data.polygons])
-        gap=min(gap,tree.find_nearest(center)[3])
-    print('active',index,'height',hi-lo,'core nearest surface',gap,'m',flush=True)
+    for group in objects.values():
+        for ob,key in group:
+            world=[ob.matrix_world@V(v) for v in ob.bound_box]
+            if any(min(v[i] for v in world)>center[i]+.23 or max(v[i] for v in world)<center[i]-.23 for i in range(3)):continue
+            verts=[ob.matrix_world@v.co for v in ob.data.vertices]
+            tree=BVHTree.FromPolygons(verts,[tuple(f.vertices) for f in ob.data.polygons])
+            gap=min(gap,tree.find_nearest(center)[3])
+    print('height',hi-lo,'core nearest surface',gap,'m',flush=True)
     assert .175<gap<.23
+    # Project each rigid mesh's eight bounding corners onto the deck axes.
+    # Sweep all poses; X is invariant. Independent extrema also bound unlike phases.
+    width=max(abs(v[0]) for k in objects if k.startswith(('Readout','Digit','Slot'))
+              for ob,_ in objects[k] for v in ob.bound_box)
+    boxes=[np.array([v for ob,_ in objects[g.key] for v in ob.bound_box])*1000 for g,_,_ in units]
+    side_gap=min(abs(p.x)-np.abs(box[:,0]).max() for box,(_,_,p) in zip(boxes,units))-width*1000
+    near=far=high=lit=0
+    for f in range(480):
+        digits,guns,pilots,bits=state(f)
+        lit=max(lit,sum(v>0 for v in digits))
+        assert lit<=1 and sum(v>0 for v in pilots)<=1
+        if f%24>=21:
+            i=sequence[f//24]
+            assert digits[i]==guns[i]==pilots[i]==1 and sum(k*v for k,v in bits.items())==i
+        for i,box in enumerate(boxes):
+            assert not pilots[i] or guns[i]==1
+            a=rad(90-74*guns[i])
+            y=cos(a)*box[:,1]-sin(a)*box[:,2]
+            near=min(near,y.min())
+            far=max(far,y.max())
+            high=max(high,units[i][2].z+(sin(a)*box[:,1]+cos(a)*box[:,2]).max())
+    print('480 frames: max simultaneous digits',lit,'gun height',high,'row clearance',pitch+near-far,'tube clearance',side_gap,'mm',flush=True)
+    assert high<1456 and pitch+near>far and side_gap>0
+    # Check the actual materials and visibility flags, including both fades.
+    for f in range(480):
+        pose(f,update=False)
+        digits,_,pilots,_=state(f)
+        for i,(_,panel,_) in enumerate(units):
+            for name,value in [('Digit'+str(i),digits[i]),(panel.key,pilots[i])]:
+                targets=objects[name]
+                core=[ob.data.materials[0] for ob,k in targets if k==WIRE]
+                gas=[ob for ob,k in targets if k==GAS]
+                assert core and len(core)==len(gas)
+                assert all(m==(variant(ION,value) if value else material(WIRE)) for m in core)
+                assert all(ob.hide_render==(not value) for ob in gas)
+    hold(5)
+    print('Verified 480 material states',flush=True)
     return points
 
 def view(key,vector,w,h,points=None,focus=None,scale=None):
@@ -544,59 +658,93 @@ def view(key,vector,w,h,points=None,focus=None,scale=None):
         pts=np.array([q.inverted()@v for v in points])
         focus=q@V((pts.max(0)+pts.min(0))/2)
         dx,dy,_=np.ptp(pts,axis=0)
-        scale=max(dx*h/w,dy)*1.09
+        scale=max(dx/w,dy/h)*max(w,h)*1.065
     cam.location=V(focus)+q@Z*8
     cam.rotation_euler=q.to_euler()
     cam.data.ortho_scale=scale
     s.render.resolution_x=w
     s.render.resolution_y=h
-    s.render.filepath=str(folder/('ID1-'+key+'.png'))
+    s.render.filepath=str(key if isinstance(key,Path) else folder/('ID1-'+key+'.png'))
     assert bpy.ops.render.render(write_still=True)=={'FINISHED'}
     return focus,scale
 
+
 def chart():
-    # Temporary instances of the actual tube for a straight-on comparison.
     for group in objects.values():
         for ob,_ in group:ob.hide_render=True
-    copies=[]
     for i in range(10):
-        for group in ['Readout']+['Digit'+str(j) for j in order]:
+        for group in ['Readout']+['Digit'+str(j) for j in order]+['Slot'+str(k) for k in leaks]:
             for ob,key in objects[group]:
                 if key==GAS and group!='Digit'+str(i):continue
                 dup=ob.copy()
-                dup.location.x+=(i-4.5)*.136
+                dup.location.x+=(i%5-2)*.555
+                dup.location.z-=i//5*.85
                 dup.hide_render=False
-                if key==WIRE:
-                    dup.material_slots[0].link='OBJECT'
-                    dup.material_slots[0].material=material(ION if group=='Digit'+str(i) else WIRE)
+                dup.material_slots[0].link='OBJECT'
+                mat=material(key)
+                if key==WIRE and group=='Digit'+str(i):mat=variant(ION,1)
+                if key in ('Leak','Spill'):mat=variant(key,int(bool(i&int(group[4:]))))
+                dup.material_slots[0].material=mat
                 s.collection.objects.link(dup)
-                copies.append(dup)
-    view('digits',(0,-1,0),2000,400,focus=(0,.79,1.383),scale=1.38)
-    for ob in copies:bpy.data.objects.remove(ob,do_unlink=True)
-    for group in objects.values():
-        for ob,_ in group:ob.hide_render=False
+    for lamp in leaks.values():lamp.energy=0
+    view('digits',(0,-1,.04),2200,1400,focus=(0,-.41,.63),scale=2.8)
 
-last=.7672
-for i in order:
-    depths=[v.co.y for ob,_ in objects['Digit'+str(i)] for v in ob.data.vertices]
-    assert min(depths)-last>.00029 and max(depths)<.8115
-    last=max(depths)
-    select(i)
-points=select(5)
-# Isolate the instrument assembly so the close-up also has a transparent margin.
-surround=[ob for group,parts in objects.items()
-          if not group.startswith(('Readout','Board','Digit','Input')) for ob,_ in parts if not ob.hide_render]
-for ob in surround:ob.hide_render=True
-view('lamp',(0,-1,.05),1400,900,focus=(0,.78,1.383),scale=.46)
-for ob in surround:ob.hide_render=False
-# View from port so the raised No. 1 barrels clear the bottom of the display.
-angle=(-.52,-1,.29)
-target,scale=view('stand',angle,1000,1200,points)
-view('front',(0,-1,.24),800,1000,points)
-view('back',(-.80,1,.71),1000,1200,points)
-view('gun',(.58,-1,1.12),1600,900,focus=(.14,-.22,1.045),scale=1.45)
-view('top',(0,0,1),900,1600,points)
-select(1)
-view('switch',angle,1000,1200,focus=target,scale=scale)
-chart()
-select(5)
+def front(points):
+    # Flag the aft softbox in this view so the shoulder does not wash out the 1.
+    aft=next(ob for ob in s.objects if ob.type=='LIGHT' and ob.location.y>3)
+    aft.visible_glossy=False
+    view('front',(0,-1,.42),900,1000,points)
+    aft.visible_glossy=True
+
+def stills(points):
+    angle=(.28,-1,.65)
+    target,scale=view('stand',angle,1000,1200,points)
+    view('back',(-.80,1,.71),1000,1200,points)
+    view('gun',(.58,-1,1.12),1600,900,focus=(.47,-.22,1.045),scale=1.29)
+    view('top',(0,0,1),900,1600,points)
+    # Remove the foreground gun bays for the isolated socket close-up.
+    surround=[ob for k,parts in objects.items() if not k.startswith(('Readout','Digit','Slot'))
+              for ob,_ in parts if not ob.hide_render]
+    for ob in surround:ob.hide_render=True
+    view('lamp',(.74,-1,.28),1400,1400,focus=(0,-.41,1.046),scale=1.07)
+    for ob in surround:ob.hide_render=False
+    hold(1)
+    front(points)
+    view('switch',angle,1000,1200,focus=target,scale=scale)
+    chart()
+
+def movie(points):
+    # Orthographic studio backdrop, camera rays only.
+    s.render.film_transparent=False
+    nt=s.world.node_tree
+    mix=nt.nodes.new('ShaderNodeMixRGB')
+    mix.inputs[1].default_value=(.69,.80,1,1)
+    mix.inputs[2].default_value=(.044,.068,.112,1)
+    nt.links.new(nt.nodes.new('ShaderNodeLightPath').outputs['Is Camera Ray'],mix.inputs[0])
+    nt.links.new(mix.outputs[0],sky[0])
+    angle=(.29,-1,.76)
+    frames=cache/('trial' if mode=='test' else 'frames')
+    frames.mkdir(exist_ok=True)
+    known={}
+    for f in ([239,240,242,246,251,252,253,262,143,47] if mode=='test' else range(480)):
+        path=frames/f'{f:04}.png'
+        key=str(state(f))
+        if path.exists() and path.read_bytes()[-8:]==b'IEND\xaeB`\x82' and mode=='movie':
+            known[key]=path
+            continue
+        if key in known:
+            shutil.copyfile(known[key],path)
+            continue
+        start_time=time.perf_counter()
+        pose(f)
+        view(path,angle,960,960,points)
+        print(f'frame {f}: {time.perf_counter()-start_time:.3f}s',flush=True)
+        known[key]=path
+
+points=check()
+if mode in ('movie','test'):movie(points)
+elif mode=='stills':stills(points)
+elif mode=='front':
+    hold(1)
+    front(points)
+else:assert mode=='check'
