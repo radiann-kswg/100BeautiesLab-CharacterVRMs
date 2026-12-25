@@ -56,8 +56,7 @@ def label(x,y,txt,size,align='CENTER',teal=False):
     em=tree.nodes.new('ShaderNodeEmission')
     em.inputs[0].default_value=(.007,.17,.20,1) if teal else (.012,.035,.06,1)
     tree.links.new(em.outputs[0],tree.nodes['Material Output'].inputs[0]);font.materials.append(m)
-folder=out
-for f,x,angle,tilt,title in [(88,-.67,-17,0,'FRONT   /   088'),(88,0,152,0,'REAR   /   088'),(1,.66,-14,30,'CORE   /   001')]:
+def place(f):
     cap=load()
     pivot=bpy.data.objects.new('Studio turn',None);s.collection.objects.link(pivot)
     cap.create(s,pivot);cap.pose(f)
@@ -70,6 +69,57 @@ for f,x,angle,tilt,title in [(88,-.67,-17,0,'FRONT   /   088'),(88,0,152,0,'REAR
         m.set_sharp_from_angle(angle=.58)
         key=G if cap.color[name][3]<.5 else next(k for k,c in palette.items() if np.allclose(c[:3],cap.color[name][:3]))
         m.materials[0]=material(key)
+    return cap,pivot
+
+
+if '--movie' in sys.argv:
+    assert n == 'ID1'
+    cap, pivot = place(1)
+    pivot.rotation_euler.z = math.radians(-24)
+    cam.data.ortho_scale = .79
+    cam.location = (0,-8,2.45)
+    cam.rotation_euler = (Vector((0,0,.315))-cam.location).to_track_quat('-Z','Y').to_euler()
+    # Evaluate the exported clip at each frame. Only the carrier transforms move.
+    carriers = {}
+    for key, ob in cap.objects.items():
+        i = cap.bind[key]
+        if i not in carriers:
+            obj = bpy.data.objects.new(cap.nodes[i]['name'], None)
+            s.collection.objects.link(obj)
+            obj.parent = pivot
+            obj.rotation_mode = 'QUATERNION'
+            carriers[i] = obj
+        ob.parent = carriers[i]
+        ob.matrix_basis = M.Identity(4)
+    R = cap.conversion
+    for f in range(1,206):
+        for i,matrix in cap.mats(f-1).items():
+            if i in carriers:
+                obj = carriers[i]
+                obj.matrix_basis = R @ M(matrix.tolist()) @ R.transposed()
+                obj.keyframe_insert('location',frame=f)
+                obj.keyframe_insert('rotation_quaternion',frame=f)
+    s.frame_start,s.frame_end = 1,205
+    r = s.render
+    r.resolution_x = r.resolution_y = 960
+    r.fps = 24
+    r.use_persistent_data = True
+    s.cycles.samples = 12
+    r.image_settings.media_type = 'VIDEO'
+    r.image_settings.file_format = 'FFMPEG'
+    r.ffmpeg.format = 'MPEG4'
+    r.ffmpeg.codec = 'H264'
+    r.ffmpeg.constant_rate_factor = 'PERC_LOSSLESS'
+    r.ffmpeg.audio_codec = 'NONE'
+    r.use_file_extension = False
+    r.filepath = str(out/'deploy.mp4')
+    assert bpy.ops.render.render(animation=True) == {'FINISHED'}
+    sys.exit(0)
+
+
+folder=out
+for f,x,angle,tilt,title in [(88,-.67,-17,0,'FRONT   /   088'),(88,0,152,0,'REAR   /   088'),(1,.66,-14,30,'CORE   /   001')]:
+    cap,pivot=place(f)
     pivot.rotation_euler.z=math.radians(angle)
     pivot.rotation_euler.x=math.radians(tilt)
     bpy.context.view_layer.update()
