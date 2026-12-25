@@ -1,5 +1,5 @@
 """Blender --background --factory-startup --python rough.py [-- 60 82 ...]
-Build all ten pairs. Optional numbers limit only the PNGs to refresh.
+Build all thirteen pairs. Optional numbers limit only the PNGs to refresh.
 Coordinates in mm, looking down +Y. Core blocks are independent volume studies.
 """
 import json, sys, math
@@ -11,6 +11,9 @@ from mathutils import Vector as V
 out = Path(__file__).resolve().parent
 spec = json.loads((out.parents[1]/'WIP09/Source/design-spec.json').read_text('utf8'))['models']
 bases = {60:'20',82:'07',89:'112',93:'11',124:'14',189:'273',225:'30',280:'27',381:'181',382:'182'}
+bases.update({23:'07',50:'20',53:'00'})
+heights = {60:620,82:620,89:600,93:610,124:740,189:600,225:620,280:620,
+           381:580,382:520,23:620,50:620,53:620}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.preferences.filepaths.save_version = 0
 sc = bpy.context.scene
@@ -186,6 +189,9 @@ def body():
             box('Hand',(x,-12,high-reach+39),(77,106,88),A,16)
         if n==280:
             cyl('Parity',(x,-75,high),26,20,T,Y)
+        if n in (23,50) and j==-1:  # Machine right, viewer left
+            for dz in (-24,24):
+                socket((x,-73,high-reach+39+dz))
         if n==60:
             for dz in (-24,24):
                 socket((x,-73,high-reach+57+dz))
@@ -194,6 +200,33 @@ def body():
                 line('Input',[(xx,0,top-9),(xx,-78,top+5),(xx,-98,top-16),
                               (xx,-98,c-33),(xx,-83,c-58)],7,B)
             box('Term',(94*j,-88,c-58),(77,21,41),P)
+    if n==23:
+        box('Gate bed',(0,-100,c),(271,27,183),D)
+        for j in sides:
+            for i in range(4):
+                x=j*(28+i*28)
+                line('Input',[(x,-78,top-8),(x,-123,c+76),(x,-123,c-75)],8,B)
+            box('Strobe post',(j*126,-126,c),(22,46,148),P)
+            cyl('Pivot',(j*126,-151,c),15,16,A,Y)
+        box('Strobe beam',(0,-139,c),(248,27,39),P)
+        box('Latch',(0,-154,c),(32,20,62),A)
+    if n==50:
+        for j in sides:
+            x=j*70
+            box('Branch bed',(x,-96,c),(128,24,185),D)
+            for arm in sides:
+                for pair in sides:
+                    u=x+arm*39+pair*10
+                    line('Input pair',[(u,-81,c+99),(u,-121,c+70),
+                         (u,-121,c+42),(x+pair*8,-121,c-6)],8,B)
+            cyl('Merge',(x,-121,c-6),22,40,P,Y)
+            cyl('Stem',(x,-121,c-42),14,78,P)
+            box('End',(x,-110,c-81),(61,43,21),A)
+    if n==53:
+        cyl('Collector',(0,-105,c),84,40,D,Y)
+        cyl('Confluence',(0,-132,c),60,44,P,Y)
+        for j in sides:
+            socket((26*j,-161,c))
     if n in (89,189,280):
         count=3 if n==280 else 4
         pitch=50 if count==3 else 38
@@ -272,6 +305,9 @@ def undercarriage():
     joints=[]
     for i,leg in enumerate(s['legs'].values()):
         hip,knee,ankle=[V(leg[k]) for k in ('hip','knee','ankle')]
+        # Move the torso intact. Keep the feet and scale joint heights above the ankle.
+        knee.z-=drop*(knee.z-ankle.z)/(hip.z-ankle.z)
+        hip.z-=drop
         x,y,z=ankle
         if n==60:
             x*=1.29
@@ -279,6 +315,19 @@ def undercarriage():
             knee.x=x*.91
         if n==225:
             knee.x*=.84
+        if n==53:
+            knee.x*=1.36
+            ankle.x*=1.44
+            x=ankle.x
+            j=1 if x>0 else -1
+            for q in (-9,9):
+                if y>0:
+                    path=[(j*(162+q),y,177),(j*(162+q),-111,c+50),
+                          (j*(118+q),-133,c+65),(j*(33+q),-133,c+20)]
+                else:
+                    path=[(j*(103+q),-147,175),(j*(103+q),-133,c-71),
+                          (j*(33+q),-133,c-20)]
+                line('Leg input',[knee+V((q,0,0))]+path,8,B)
         if n==382:
             hip.x*=.73
             hip.y*=.7
@@ -286,11 +335,11 @@ def undercarriage():
         bar('Thigh',hip,knee,62 if n!=82 else 82)
         if n==280:
             bar('Strut',knee,ankle,68,A)
-            cyl('Pod',(x,y,68),72,96,A,Z,14)
-            cyl('Hover',(x,y,25),63,18,T)
-            box('Inlet bed',(x,y-64,72),(94,24,59),D)
+            cyl('Pod',(x,y,52),72,96,A,Z,14)
+            cyl('Hover',(x,y,9),63,18,T)
+            box('Inlet bed',(x,y-64,56),(94,24,59),D)
             for j in (-1,0,1):
-                cyl('Intake',(x+29*j,y-78,72),11,16,B,Y)
+                cyl('Intake',(x+29*j,y-78,56),11,16,B,Y)
         elif n==93:
             for k in range(3):
                 start=knee.lerp(ankle,k*.31)
@@ -299,10 +348,13 @@ def undercarriage():
             cyl('Omni',ankle,42,33,D,s['wheels'][i]['axis'])
             box('Output',knee.lerp(ankle,.78)+V((0,-53,0)),(38,22,20),T)
             joints.append(knee)
-        elif n in (89,189):
+        elif n in (53,89,189):
             bar('Shin',knee,ankle,s['shin_w'],A)
             sign=1 if y>0 else -1
-            if n==89:
+            if n==53:
+                box('Foot',(x,y,21),(112,120,42),D)
+                cyl('Knee',knee,46,95,P,Y)
+            elif n==89:
                 box('Foot',(x,y,21),(103,118,42),D)
                 ring('Open end',(x,y+sign*51,98),29,9,T,Y,281)
             else:
@@ -322,12 +374,12 @@ def undercarriage():
             else:
                 box('Foot',(x,-13,21),(131,157,42),D)
             if n==82:
-                box('Slide',(x,-54,137),(83,21,183),D)
-                box('Piston',(x,-67,137),(43,18,149),A)
+                box('Slide',(x,-54,95),(83,21,100),D)
+                box('Piston',(x,-67,95),(43,18,79),A)
             if n==60:
-                box('Leg rail',(x,-59,136),(55,22,146),D)
+                box('Leg rail',(x,-59,94),(55,22,94),D)
     if n==93:
-        line('Ripple',[joints[1],(88,-43,237),joints[0],(-88,-43,237),joints[2]],11,P)
+        line('Ripple',[joints[1],(88,-43,156),joints[0],(-88,-43,156),joints[2]],11,P)
     if n==382:
         # Front left to rear left, rear right, then front right (machine coordinates).
         line('Carry',[joints[1],(175,-159,172),(216,-122,172),(216,122,172),
@@ -374,7 +426,8 @@ def core():
     wedge('Chin',-36,36,22,27,A)
     for j in sides:
         a,b=sorted((48*j,125*j))
-        wedge('Wheel' if n==381 else 'Arm' if n!=382 else 'Flank',a,b,-24,22,A)
+        wedge('Wheel' if n==381 else 'Arm' if n!=382 else 'Flank',a,b,-24,22,A,
+              160 if n in (23,50) and j==-1 else 175)
         a,b=sorted((125*j,180*j))
         wedge('Back',a,b,-24,22,D if n in (225,381) else A)
     if n in (89,189,280):
@@ -389,6 +442,29 @@ def core():
             wedge('Adder',-30,30,z1,z2,P)
             wedge('AB',30,48,z1,z2,B)
         wedge('Carry',-48,-30,-24,22,P)
+    elif n in (23,50,53):
+        for j in sides:
+            a,b=sorted((0,48*j))
+            if n==23:
+                for k in range(4):
+                    for low,high in [(-24,-7),(5,22)]:
+                        wedge('Input',a+12*k,a+12*(k+1),low,high,B)
+                wedge('Strobe',a,b,-7,5,P)
+            elif n==50:
+                for k in range(2):
+                    wedge('Branch',a+24*k,a+24*(k+1),-1,22,B)
+                wedge('Merge',a,b,-24,-1,P)
+            else:
+                for low,high in [(-24,-1),(-1,22)]:
+                    wedge('Leg input',*sorted((19*j,48*j)),low,high,B)
+                wedge('Collector',*sorted((0,19*j)),-24,22,P,160)
+            if n==53 or j==-1:
+                lon=radians(j*9 if n==53 else -64)
+                for lat in ([-1] if n==53 else [-11,9]):
+                    lat=radians(lat)
+                    axis=V((sin(lon)*cos(lat),-cos(lon)*cos(lat),sin(lat)))
+                    cyl('Socket',axis*163,19,16,D,axis,1)
+                    ring('Output',axis*171,12,3,T,axis)
     else:
         patterns={60:[T,B,P,D,P,B,T],93:[B,P,A,P,P,P],124:[A,P,B,B,P,A],
                   225:[P]*5,381:[B]*4+[P]+[B]*4,382:[B,P,P,T,T]}
@@ -417,14 +493,16 @@ def core():
 pairs={}
 for i,(n,base) in enumerate(bases.items()):
     s=spec['7274IS'+base]
-    h,w,th,depth=[s[k] for k in ('height','torso_w','torso_h','torso_d')]
-    c=s['core_centre'][2]
+    h=heights[n]
+    drop=s['height']-h
+    w,th,depth=[s[k] for k in ('torso_w','torso_h','torso_d')]
+    c=s['core_centre'][2]-drop
     lo,top=c-th/2,c+th/2
     root=group('IS'+str(n))
     root['base']=base
     root['height_mm']=h
     for mode in ('stand','core'):
-        offset=V(((i-4.5)*1100,0,0 if mode=='stand' else -337))
+        offset=V(((i-6)*1100,0,0 if mode=='stand' else -337))
         col=group(str(n)+' '+mode,root)
         pairs[n,mode]=(col,offset)
         if mode=='stand':
@@ -434,18 +512,82 @@ for i,(n,base) in enumerate(bases.items()):
             core()
         print(n,mode,len(col.objects),flush=True)
 
+# Silhouette studies only. Negative X points towards the viewer at the muzzle.
+def weapon(split,side=0):
+    rear=400 if split else 550
+    nose=-rear
+    hub=-16 if split else -35
+    radius=64 if split else 112
+    cyl('Hip', (hub,0,0),radius+6,110,D,X,10)
+    cyl('Cuff',(hub-47,0,0),radius+10,34,P,X,6)
+    for index in range(4 if split else 8):
+        angle=(index+.5)*pi/(2 if split else 4)
+        y,z=[v*(35 if split else 78) for v in (sin(angle),cos(angle))]
+        cyl('Input barrel',((nose+hub)/2,y,z),21,hub-nose-4,B,X)
+        cyl('Tip',(nose+26,y,z),24,48,D,X,4)
+        cyl('Lip',(nose+5,y,z),21,8,B,X,2)
+        cyl('Inset',(nose+1,y,z),15,2,D,X,0)
+    for x in (nose+95,hub-124):
+        cyl('Band',(x,0,0),radius,34,D,X,5)
+        cyl('Stripe',(x,0,0),radius+2,16,A,X)
+    if not split:
+        cyl('Shaft',((nose+hub+68)/2,0,0),38,hub-nose-68,D,X)
+    # Reuse the white shins, inset rails and violet terminals of 60.
+    for j in sides:
+        y=j*(53 if split else 93)
+        box('Shin',(105,y,0),(249,49,99 if split else 147),A,17)
+        box('Leg rail',(126,y+j*25,0),(150,14,40 if split else 83),D)
+        box('Term',(36,y+j*29,0),(39,24,76),P)
+        for i in range(4 if not split else 2):
+            dz=(i-(.5 if split else 1.5))*20
+            box('Input',(120,y+j*34,dz),(97,10,10),B)
+    box('Spine',((rear+hub-10)/2,0,0),(rear-hub-10,112,112),D,15)
+    if split:
+        box('Shoulder',(rear-88,0,9),(176,123,121),A,22)
+        box('Half visor',(rear-72,side*59,12),(130,19,38),D)
+        bar('Bank',(228,0,-36),(288,0,-166),72,A,88)
+        box('Hand',(286,0,-163),(102,98,63),D,12)
+        for j in sides:
+            socket((286+j*23,-side*58,-162),(0,side,0))
+    else:
+        box('Head',(rear-90,0,16),(180,150,150),A,30)
+        box('Visor',(rear-90,-73,11),(166,22,45),D,9)
+        cyl('Eye',(rear-90,-87,11),15,11,T,Y)
+        for j in sides:
+            box('Bank',(334+j*106,0,-124),(78,104,210),A,16)
+        box('Bridge',(334,0,-216),(245,94,42),D)
+        box('Hand',(441,-51,-127),(79,46,119),D)
+        for j in sides:
+            socket((441,-81,-127+j*25))
+
+n=60
+root=bpy.data.collections['IS60']
+for mode,center in [('gatling',(-850,0,-1000)),('twin',(850,0,-1000))]:
+    offset=V(center)
+    col=group('60 '+mode,root)
+    pairs[n,mode]=(col,offset.copy())
+    if mode=='gatling':
+        weapon(False)
+    else:
+        for side in sides:
+            offset=V(center)+V((0,side*490,0))
+            weapon(True,side)
+
 def frame(n,view):
     is_core=view=='core'
-    target,origin=pairs[n,'core' if is_core else 'stand']
+    armed=view in ('gatling','twin')
+    target,origin=pairs[n,'stand' if view=='front' else view]
     for g,pos in pairs.values(): g.hide_render=g!=target
-    width,height={'core':(700,700),'stand':(1000,1200),'front':(800,1000)}[view]
+    width,height=(1500,900) if armed else {'core':(700,700),'stand':(1000,1200),'front':(800,1000)}[view]
     r.resolution_x,r.resolution_y=width,height
     yaw,pitch=(0,0) if view=='front' else (radians(30),radians(10))
+    if armed: pitch=radians(20)
     look=V((-sin(yaw)*cos(pitch),-cos(yaw)*cos(pitch),sin(pitch)))
     q=look.to_track_quat('Z','Y')
     cam.rotation_euler=q.to_euler()
-    cam.data.ortho_scale=404 if is_core else height/1.15
-    cam.location=origin+look*2600+(q@V((0,0 if is_core else (height/2-65)/1.15,0)))
+    cam.data.ortho_scale=404 if is_core else max(width,height)/1.15
+    center_y={'core':0,'twin':-46,'gatling':-37}.get(view,(height/2-65)/1.15)
+    cam.location=origin+look*2600+(q@V((0,center_y,0)))
     r.filepath='//'+str(n)+'-'+view+'.png'
 
 frame(60,'stand')
@@ -455,13 +597,13 @@ for area in bpy.context.screen.areas:
         space.clip_end=30000
         space.shading.color_type='MATERIAL'
         space.overlay.show_overlays=False
-        space.region_3d.view_distance=7600
+        space.region_3d.view_distance=10200
         space.region_3d.view_rotation=V((0,-1,.1)).to_track_quat('Z','Y')
         space.region_3d.view_perspective='ORTHO'
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'rough.blend'),compress=True)
 wanted=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 for n in bases:
     if wanted and str(n) not in wanted: continue
-    for view in ('stand','front','core'):
+    for view in (('stand','front','core','gatling','twin') if n==60 else ('stand','front','core')):
         frame(n,view)
         bpy.ops.render.render(write_still=True)
