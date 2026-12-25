@@ -129,7 +129,7 @@ class Quad(Bip):
             for b in e['hip']: D[b]=H
             L=H@X(0,0,c['S'][i]*u('shin'));Ca=L@X(0,c['N'][i]*u('calf'),0);co=X(0,0,-c['col']*u('collar'));fl=X(-c['w']*u('flank'),0,0)
             D[e['arm']]=L;D[e['calf']]=Ca;D['Collar '+q]=L@co;D['Calf collar '+q]=Ca@co;D['Flank '+q]=L@fl;D['Calf flank '+q]=Ca@fl
-            for b in e['cd']: D[b]=Ca
+            for b in e['cd']: D[b]=Ca@co if c.get('kneecol') else Ca
             for b in e['dec']: D[b]=L@X(0,-s.depth(b)*u('win'),0)
             Fo=L@X(c.get('da',0.)*u('foot'),c['d'][i]*u('foot'),0)
             for b in e['foot']: D[b]=Fo

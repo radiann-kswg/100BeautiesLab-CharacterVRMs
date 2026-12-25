@@ -12,17 +12,17 @@
   391.1,
   744.0
  ],
- "old_surface_missing_share_over_6mm": 0.1303,
- "new_surface_added_share_over_6mm": 0.0849,
- "lowest_min_mm": 10.26,
+ "old_surface_missing_share_over_6mm": 0.1326,
+ "new_surface_added_share_over_6mm": 0.0851,
+ "lowest_min_mm": 10.31,
  "lowest_max_mm": 16.0,
  "core_radius_src": 174.4,
  "core_radius_new": 174.7,
  "bones": 187,
- "bodies": 154,
+ "bodies": 152,
  "scale_keys": 0,
  "triangles_src": 270695,
- "triangles_new": 436000,
+ "triangles_new": 434823,
  "clash_source": {
   "pairs": 524,
   "pair_frames": 5007,
@@ -77,18 +77,18 @@
   ]
  },
  "clash_jointed": {
-  "pairs": 430,
-  "pair_frames": 3878,
-  "depth_sum": 35006,
-  "core": 216,
-  "standing": 94,
+  "pairs": 422,
+  "pair_frames": 3942,
+  "depth_sum": 34976,
+  "core": 220,
+  "standing": 95,
   "core_max": 73.3,
   "standing_max": 16.8,
   "worst": [
    [
     73.3,
     20,
-    "f16",
+    "f7",
     "Armour gate1 shin ",
     "Armour gate1 calf "
    ],
@@ -129,82 +129,6 @@
    ]
   ]
  },
- "pieces_max": 5,
- "pieces": {
-  "5": [
-   [
-    13.4,
-    "R shoulder axle",
-    "Armour helmet A G001"
-   ],
-   [
-    13.9,
-    "L shoulder axle",
-    "Armour gate2 hover dome Fan LH0"
-   ]
-  ],
-  "13": [
-   [
-    3.7,
-    "vents1",
-    "Armour core frame B G008"
-   ],
-   [
-    3.7,
-    "vents-1",
-    "Armour core frame A G007"
-   ],
-   [
-    11.3,
-    "L shoulder axle",
-    "Armour rail top B G016"
-   ],
-   [
-    11.6,
-    "R shoulder axle",
-    "Armour rail top A G015"
-   ]
-  ],
-  "45": [
-   [
-    3.8,
-    "gate1 input0",
-    "Armour pelvis plate G052"
-   ],
-   [
-    7.0,
-    "gate3 knee",
-    "Armour gate3 shin armour Flank RH"
-   ],
-   [
-    7.2,
-    "gate1 knee",
-    "Armour gate1 shin armour Flank LF"
-   ],
-   [
-    7.2,
-    "gate2 knee",
-    "Armour gate2 shin armour Flank LH"
-   ]
-  ],
-  "53": [
-   [
-    3.3,
-    "gate3 knee",
-    "gate3 input2"
-   ],
-   [
-    3.6,
-    "gate2 knee",
-    "gate2 input1"
-   ]
-  ],
-  "61": [
-   [
-    10.2,
-    "Shoe hip lug LF",
-    "Armour pelvis plate G052"
-   ]
-  ]
- }
+ "pieces_max": 1,
+ "pieces": {}
 }

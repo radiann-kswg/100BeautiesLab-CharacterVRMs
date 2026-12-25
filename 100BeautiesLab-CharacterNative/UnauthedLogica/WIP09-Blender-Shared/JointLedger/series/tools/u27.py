@@ -5,7 +5,7 @@ GAT=dict(LF=(2,0.),LH=(2,-28.),RH=(2,-28.))      # the quarter on which the othe
 LV={2:0,1:1,3:2,0:3}          # the order in which the four quarters of a hover foot nest (0 = outermost)
 class U(Quad):
     hover=16.   # as in the source: the three domes float 16 mm
-    def __init__(s): super().__init__('27',dict(legs=L3,dz=43.,psi=dict(LF=0.,LH=60.,RH=60.),xm=dict(LF=0.,LH=51.4,RH=51.4),S=(98.,88.),col=50.,w=14.,N=(12.,12.),V={'input':26.,'':11.},sw=1,hiptrim=1,d=(0.,0.),tb=0.,yH=(60.,60.),th=(4.,1.),bR=(98.,98.),bH=108.,pz=3.,sa=1.,neckz=35.,HZ=606.,nape=60.,hy=-121.,hz=530.,zl=95.,px=133.,nx=(-74,-60,60,74),nsh=(-67,67),ZZ=(383,473),
+    def __init__(s): super().__init__('27',dict(kneecol=1,legs=L3,dz=43.,psi=dict(LF=0.,LH=60.,RH=60.),xm=dict(LF=0.,LH=51.4,RH=51.4),S=(98.,88.),col=50.,w=14.,N=(12.,12.),V={'input':26.,'':11.},sw=1,hiptrim=1,d=(0.,0.),tb=0.,yH=(60.,60.),th=(4.,1.),bR=(98.,98.),bH=108.,pz=3.,sa=1.,neckz=35.,HZ=606.,nape=60.,hy=-121.,hz=530.,zl=95.,px=133.,nx=(-74,-60,60,74),nsh=(-67,67),ZZ=(383,473),
         fy=(28.,28.),cb=138.5,ank=12.,lv=4.,sink=36.,topcut=0,kp=3.,kt=2.7,kH=(119.4,333.2,10.,137.),kn=(-16.,5.),t=dict(fan=(58,70),ankle=(66,74),chin=(30,42),kdownL=(9,17),kturnL=(15,26),kdownR=(1,9),kturnR=(7,20),kspread=(54,66),kset=(62,72),dip=(10,22))))
     def regroup(s):
         g=s.g;s.sk=[b for b in g['pelvis'] if 'skirt' in s.lab[b]];g['pelvis']=[b for b in g['pelvis'] if b not in s.sk]

@@ -149,6 +149,6 @@ class U(Quad):
                 Q=s.loc(e,b);o=Q.mean(0);add(b,'post '+s.lab[b][-6:],cy((o[0],Q[:,1].min()-12,o[2]),(o[0],Q[:,1].mean(),o[2]),3.),'Pin')
             sl(*[(x,y) for x in legs for y in legs if x<y],(bar,pr_),(bar,hp),(bar,G),(bar,A),(bar,HB),(hp,pr_))
 T182=dict(fold=(14,40),legin=(14,40),legup=(10,44),yaw=(20,44),calf=(30,42),collar=(34,46),win=(60,70),foot=(26,44),hip=(20,44),block=(30,44),prow=(28,42),head=(1,26),neck=(10,26),chest=(8,20),torso=(4,28),chin=(24,36),pack=(8,20),wide=(24,38),sit=(4,28),cheek=(26,40),podin=(20,36),ext=(36,56),hand=(20,36),wrist=(54,68))
-CORE.update(shp=(225.,40.),shr=90.,hs=60.,shz=46.)
+CORE.update(shp=(225.,40.),shr=88.,hs=60.,shz=46.)
 CORE.update(pr=(39.0, 0),**{'azc': 46.7, 'lat': -33.7, 'tilt': -38.2, 'rb': 127.9, 'headz': -162.9, 'up': -127.7, 'low': -76.3, 'fx': 20.2, 'lx': 16.4, 'cheek': 52.1, 'chy': 12.3, 'chz': -98.2, 'cht': 8.0, 'chin': 20, 'pky': 6.4, 'pkz': -129.7, 'pkt': -8.1, 'pkl': 70.0, 'podx': -49.3, 'podz': -143.8, 'pody': 6.1, 'hx': 3.8, 'hz': 30.4, 'fbz': 0.8, 'fby': -8.8, 'ring': 41.4, 'ringz': 1.7, 'spz': -50.7, 'spx': 25.1, 'stz': -22.1, 'fore': 105.7, 'prz': 26.0})
 CORE.update(headz=-164.5)

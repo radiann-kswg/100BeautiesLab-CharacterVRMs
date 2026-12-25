@@ -15,14 +15,14 @@
  "old_surface_missing_share_over_6mm": 0.0993,
  "new_surface_added_share_over_6mm": 0.0877,
  "lowest_min_mm": -0.0,
- "lowest_max_mm": 12.0,
+ "lowest_max_mm": 15.99,
  "core_radius_src": 174.4,
- "core_radius_new": 174.4,
+ "core_radius_new": 174.3,
  "bones": 181,
  "bodies": 155,
  "scale_keys": 0,
  "triangles_src": 238144,
- "triangles_new": 284229,
+ "triangles_new": 284897,
  "clash_source": {
   "pairs": 677,
   "pair_frames": 6201,
@@ -78,8 +78,8 @@
  },
  "clash_jointed": {
   "pairs": 329,
-  "pair_frames": 3233,
-  "depth_sum": 22009,
+  "pair_frames": 3230,
+  "depth_sum": 22077,
   "core": 228,
   "standing": 71,
   "core_max": 69.8,
@@ -117,19 +117,19 @@
     25.9,
     30,
     "f52",
-    "Armour RF shin arm",
-    "V2_RF bit0 cap"
+    "Armour LF shin arm",
+    "V2_LF bit1 cap"
    ],
    [
     25.9,
     30,
     "f52",
-    "Armour LF shin arm",
-    "V2_LF bit1 cap"
+    "Armour RF shin arm",
+    "V2_RF bit0 cap"
    ]
   ]
  },
- "pieces_max": 8,
+ "pieces_max": 2,
  "pieces": {
   "1": [
    [
@@ -213,26 +213,6 @@
     3.2,
     "LH D0",
     "LH window"
-   ],
-   [
-    6.4,
-    "apron-2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    6.4,
-    "apron2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    15.3,
-    "apron-21",
-    "Armour RH shin armour G096"
-   ],
-   [
-    15.3,
-    "apron21",
-    "Armour LH shin armour G113"
    ]
   ],
   "49": [
@@ -240,26 +220,6 @@
     3.2,
     "LH D0",
     "LH window"
-   ],
-   [
-    6.4,
-    "apron-2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    6.4,
-    "apron2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    20.9,
-    "apron21",
-    "Armour pelvis G055"
-   ],
-   [
-    21.1,
-    "apron-21",
-    "Armour pelvis G055"
    ]
   ],
   "53": [
@@ -267,26 +227,6 @@
     3.2,
     "LH D0",
     "LH window"
-   ],
-   [
-    6.4,
-    "apron-2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    6.4,
-    "apron2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    20.9,
-    "apron21",
-    "Armour pelvis G055"
-   ],
-   [
-    21.1,
-    "apron-21",
-    "Armour pelvis G055"
    ]
   ],
   "57": [
@@ -294,26 +234,6 @@
     3.2,
     "LH D0",
     "LH window"
-   ],
-   [
-    6.4,
-    "apron-2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    6.4,
-    "apron2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    20.7,
-    "apron21",
-    "Armour LH hip G108"
-   ],
-   [
-    20.7,
-    "apron-21",
-    "Armour RH hip G091"
    ]
   ],
   "61": [
@@ -321,26 +241,6 @@
     3.2,
     "LH D0",
     "LH window"
-   ],
-   [
-    6.4,
-    "apron-2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    6.4,
-    "apron2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    7.7,
-    "apron-21",
-    "Shoe hip lug RH"
-   ],
-   [
-    7.7,
-    "apron21",
-    "Shoe hip lug LH"
    ]
   ],
   "65": [
@@ -348,36 +248,6 @@
     3.2,
     "LH D0",
     "LH window"
-   ],
-   [
-    3.9,
-    "apron-21",
-    "Gate R | rail bottom"
-   ],
-   [
-    3.9,
-    "apron21",
-    "Gate L | rail bottom"
-   ],
-   [
-    4.3,
-    "Lid lid R1",
-    "Armour core frame A G008"
-   ],
-   [
-    4.4,
-    "Lid lid L1",
-    "Armour core frame B G009"
-   ],
-   [
-    6.4,
-    "apron-2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    6.4,
-    "apron2-1",
-    "Armour pelvis G055"
    ]
   ],
   "69": [
@@ -385,36 +255,6 @@
     3.2,
     "LH D0",
     "LH window"
-   ],
-   [
-    3.9,
-    "Lid lid L1",
-    "Armour core frame B G009"
-   ],
-   [
-    4.1,
-    "Lid lid R1",
-    "Armour core frame A G008"
-   ],
-   [
-    6.4,
-    "apron-2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    6.5,
-    "apron2-1",
-    "Armour pelvis G055"
-   ],
-   [
-    10.2,
-    "apron21",
-    "LH input0"
-   ],
-   [
-    10.2,
-    "apron-21",
-    "RH input0"
    ]
   ],
   "73": [
@@ -422,36 +262,6 @@
     3.2,
     "LH D0",
     "LH window"
-   ],
-   [
-    3.6,
-    "apron-21",
-    "RH input0"
-   ],
-   [
-    3.6,
-    "apron-2-1",
-    "RF input0"
-   ],
-   [
-    3.7,
-    "apron2-1",
-    "LF input0"
-   ],
-   [
-    3.7,
-    "apron21",
-    "LH input0"
-   ],
-   [
-    3.9,
-    "Lid lid L1",
-    "Armour core frame B G009"
-   ],
-   [
-    4.1,
-    "Lid lid R1",
-    "Armour core frame A G008"
    ]
   ],
   "77": [
@@ -459,16 +269,6 @@
     3.2,
     "LH D0",
     "LH window"
-   ],
-   [
-    3.9,
-    "Lid lid L1",
-    "Armour core frame B G009"
-   ],
-   [
-    4.1,
-    "Lid lid R1",
-    "Armour core frame A G008"
    ]
   ],
   "81": [
@@ -476,16 +276,6 @@
     3.2,
     "LH D0",
     "LH window"
-   ],
-   [
-    3.9,
-    "Lid lid L1",
-    "Armour core frame B G009"
-   ],
-   [
-    4.1,
-    "Lid lid R1",
-    "Armour core frame A G008"
    ]
   ],
   "85": [
@@ -493,16 +283,6 @@
     3.2,
     "LH D0",
     "LH window"
-   ],
-   [
-    3.9,
-    "Lid lid L1",
-    "Armour core frame B G009"
-   ],
-   [
-    4.1,
-    "Lid lid R1",
-    "Armour core frame A G008"
    ]
   ],
   "88": [
@@ -510,16 +290,6 @@
     3.2,
     "LH D0",
     "LH window"
-   ],
-   [
-    3.9,
-    "Lid lid L1",
-    "Armour core frame B G009"
-   ],
-   [
-    4.1,
-    "Lid lid R1",
-    "Armour core frame A G008"
    ]
   ]
  }

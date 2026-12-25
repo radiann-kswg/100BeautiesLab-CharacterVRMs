@@ -1,6 +1,6 @@
 # rep.py <unit>: core pose / standing pose: radius, floor, clashes that the standing pose does not have
 import sys,importlib;sys.path[:0]=['bl','bl/bi'];from model import *
-u=sys.argv[1];m=importlib.import_module('u'+u).U();m.members();m.cm();nm=lambda b:m.lab.get(b.rstrip('#'),b.rstrip('#'))[:15]+('#' if b[-1]=='#' else '')
+u=sys.argv[1];from mend import build;m=build(u);m.cm();nm=lambda b:m.lab.get(b.rstrip('#'),b.rstrip('#'))[:15]+('#' if b[-1]=='#' else '')
 D,lo=m.world(1);core=[0,0,175-m.tz];R=sorted([(round(float(np.linalg.norm(ap(D[b],t.reshape(-1,3))-core,axis=1).max()),1),nm(b),n[-14:]) for b,l in m.obj.items() for n,t in l],reverse=True)
 print('core radius',R[0][0],'floor',round(float(lo+m.tz),1),'over 175.5:',[r for r in R if r[0]>175.5][:14]);print('miss',[nm(b) for b in getattr(m,'miss',[])])
 B=m.hits(m.D(88),.3);per=collections.defaultdict(lambda:[0,0.,99,0]);n=int(sys.argv[2]) if len(sys.argv)>2 else 30
