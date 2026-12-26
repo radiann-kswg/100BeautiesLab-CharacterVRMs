@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7274　コア格納経路の検討</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2f4;color:#173341;margin:0;font:15px/1.55 "Yu Gothic UI",Meiryo,sans-serif}main{max-width:1020px;margin:auto;padding:20px 22px}header,nav,.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header,.line{justify-content:space-between}small{font:600 12px monospace;letter-spacing:.09em;color:#277678}h1{font-size:clamp(20px,3.1vw,28px);margin:2px 0 12px}button{cursor:pointer;color:#173341;background:white;border:1px solid #c5d2d6;padding:8px 14px;border-radius:8px;font:inherit}button:hover{background:#f2fafb}button[aria-pressed=true]{background:#173341;color:white}article{border-radius:14px;background:#fff;border:1px solid #cad8dd;padding:12px 18px}svg{display:block;width:100%;height:clamp(235px,50vh,535px);margin:4px auto}output{font:600 15px monospace}input{width:100%;accent-color:#007877;margin:14px 0 8px}label{font-size:13px}#note{font-weight:600;margin:8px 0}footer{color:#496574;font-size:13px;margin-top:10px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.legend b:before{content:"";display:inline-block;width:10px;height:10px;background:var(--sw);margin-right:5px;border-radius:2px}a{color:#146a75}svg text{font:600 23px "Yu Gothic UI",sans-serif;fill:#516977}polygon{stroke-linejoin:round;stroke-width:1.65}button:focus-visible{outline:3px solid #c87634}footer p{margin:6px 0}
+</style>
+<main><header><div><small>7274　 /　WIP 17　 /　可動範囲の試算</small><h1>武装胴からコアを引き出す</h1></div>
+<nav id="units" aria-label="機番"><button>181</button><button>182</button><button>381</button><button>382</button></nav></header>
+<article>
+<div class="line"><div class="legend"><b style="--sw:#9cb0bb">固定部</b><b style="--sw:#159490">前面ユニット</b><b style="--sw:#e98936">F1のコア</b></div><output id="read"></output></div>
+<svg viewBox="-750 -625 1280 1110" role="img" aria-label="横から見た計測図。前方は左。上の支点を中心に開いた後でコアを手前へ出す。">
+<defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 100V0H100" fill="none" stroke="#dce6e9" stroke-width="2"/></pattern></defs>
+<rect x="-730" y="-590" width="1240" height="1050" rx="12" fill="url(#grid)"/>
+<text x="-700" y="-526">← 前方</text>
+<path d="M -490 -175 H0 A175 175 0 0 1 0 175 H-490 A175 175 0 0 1 -490 -175Z" stroke="#d89551" stroke-width="2" fill="#fff5e5" stroke-dasharray="11 8"/>
+<path d="M-490 0H0" stroke="#a47b55" stroke-dasharray="8 7" stroke-width="2"/>
+<g id="fixed" fill="#b9cad3" stroke="#516c7b"></g>
+<g id="front" fill="#77ccc3" stroke="#0d6a70"></g>
+<g id="core"><circle r="175" fill="none" stroke="#b8672b" stroke-width="2.5" stroke-dasharray="7 5"/><polygon id="shape" fill="#f7bc77" stroke="#b46723"/><circle r="8" fill="#704321"/><text id="num" y="51" text-anchor="middle"></text></g>
+<circle cx="-214" cy="-220" r="12" fill="white" stroke="#0d4a56" stroke-width="5"/>
+<g transform="translate(-694,393)"><path d="M0 -8V8M0 0H100M100 -8V8" stroke="#516c7b" stroke-width="4"/><text x="0" y="39">100 mm</text></g>
+</svg>
+<div class="line"><nav aria-label="格納状態" id="preset"><button value="0">収納</button><button value="50">全開</button><button value="100">引き出し</button></nav><label for="pos">前面を開く → コアを水平移動</label></div>
+<input type="range" id="pos" value="79" aria-label="開閉と引き出し" min="0" max="100" step=".25">
+<p id="note"></p>
+</article>
+<footer><p>コアは通常VRMのF1を等倍で投影。破線は直径350 mmの通過範囲。灰色と緑の部品は武装ラフの中央付近を横から見た概略で、奥行きの異なる部品も重なって見えるよ。</p><p>試案では前面の取付位置を36 mm前へ移動。白丸は仮の回転軸。支持金具、扉の受け、トレイの厚みは未設計。<a href="README.md">計測条件と残る課題</a></p></footer></main>
+<script src="profiles.js"></script>
+<script>
+const byId=id=>document.getElementById(id),slider=byId("pos");
+const pts=v=>v.map(p=>p.join(",")).join(" ");
+function display(){
+ const t=Number(slider.value),angle=Math.min(50,t)*1.8,travel=Math.max(0,t-50)*9.8;
+ byId("front").setAttribute("transform","rotate("+angle+" -214 -220)");
+ byId("core").setAttribute("transform","translate("+(-travel)+",0)");
+ byId("read").textContent=angle.toFixed(1)+"°  /  "+travel.toFixed(1)+" mm";
+ for(const b of byId("preset").children)b.setAttribute("aria-pressed",String(+b.value===t));
+}
+function select(n){
+ const plan=profiles[n];
+ for(const b of byId("units").children)b.setAttribute("aria-pressed",String(b.textContent===n));
+ for(const k of ["fixed","front"]){
+ const g=byId(k);g.replaceChildren();
+ for(const [name,v] of Object.entries(plan[k])){
+ const poly=document.createElementNS(g.namespaceURI,"polygon");
+ poly.setAttribute("points",pts(v));const title=document.createElementNS(g.namespaceURI,"title");
+ title.textContent=name;poly.appendChild(title);g.appendChild(poly);
+ }}
+ byId("shape").setAttribute("points",pts(plan.core));byId("num").textContent=n;
+ byId("note").textContent=n==="382"?"382　電熱線の端子と表示灯を固定側へ残し、表示灯の位置を44 mm下げた案。":n==="182"?"182　突出した頭部と胸を一緒に持ち上げ、後部の高い装甲を固定。":n+"　頭は固定したまま、胸の帯と前掛けを一緒に開く案。";
+ display();
+}
+for(const b of byId("units").children)b.onclick=()=>select(b.textContent);
+for(const b of byId("preset").children)b.onclick=()=>{slider.value=b.value;display()};
+slider.oninput=display;select("382");
+</script>
+</html>
