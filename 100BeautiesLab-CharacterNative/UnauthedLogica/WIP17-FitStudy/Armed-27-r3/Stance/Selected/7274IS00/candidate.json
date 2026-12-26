@@ -1,0 +1,91 @@
+{
+  "model": "7274IS00",
+  "variant": "C",
+  "source": "4fc7aeb29b89c006590e3fa59f20507798a108975725d42bcd58843008f75907",
+  "endMm": 697.0,
+  "yMm": 631.5,
+  "hMm": 10.0,
+  "sections": [
+    {
+      "name": "Service chest 224",
+      "material": "IS Frame",
+      "triangles": [
+        60
+      ]
+    },
+    {
+      "name": "Service chest 225",
+      "material": "IS Armor",
+      "triangles": [
+        60,
+        60
+      ]
+    },
+    {
+      "name": "Service chest 226",
+      "material": "IS Plate",
+      "triangles": [
+        60,
+        60
+      ]
+    },
+    {
+      "name": "Service chest 227",
+      "material": "IS Steel",
+      "triangles": [
+        44
+      ]
+    }
+  ],
+  "motion": {
+    "cycle": "f2463a8cba6ecdf05eb8c9409f58081af02c1005cbf891b4c7c338e385a5ef92",
+    "lights": "599641a8591d3beca121808410e650e43e2f7b93130efbf1ae9e895ed1e98dc7",
+    "tray": "81946180962b98c2eed7b89eab70b4895d05b486e5d9d21c58112dacb3f85760"
+  },
+  "output": "a2d2b4aca1cf2a7569b62829744143d70d11bc7493f33f93c128abad73919308",
+  "triangles": 245370,
+  "addedTriangles": 344,
+  "boundsMm": [
+    [
+      -911.5,
+      0.0,
+      -784.992
+    ],
+    [
+      911.5,
+      1450.0,
+      784.992
+    ]
+  ],
+  "lipBoundsMm": [
+    [
+      -216.0,
+      583.5,
+      351.0
+    ],
+    [
+      216.0,
+      790.0,
+      697.0
+    ]
+  ],
+  "forwardMm": 346.0,
+  "bones": 40,
+  "materials": 23,
+  "boxChecks": {
+    "CoreTray": {
+      "frames": 205,
+      "bones": 34,
+      "overlap": [],
+      "minBoxGapMm": 14.195,
+      "closest": "leftLowerArm"
+    },
+    "ArmsCycle": {
+      "frames": 96,
+      "bones": 34,
+      "overlap": [],
+      "minBoxGapMm": 14.195,
+      "closest": "leftLowerArm"
+    }
+  }
+}
