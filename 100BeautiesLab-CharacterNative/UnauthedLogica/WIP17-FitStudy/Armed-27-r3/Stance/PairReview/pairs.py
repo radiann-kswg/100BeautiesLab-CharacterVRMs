@@ -201,9 +201,10 @@ class Capture:
         if self.armed:
             # Keep the full paired stance in the same fixed camera. Prefer an
             # active light or unobscured station when geometry alone is ambiguous.
-            f={'ID1':187,'LR3':70,'280':5,'89':93}.get(n,review[n]['selected'])
+            f={'ID1':187,'LR3':70,'280':5,'89':93,'14':80}.get(n,review[n]['selected'])
             angle={'06':(0,20),'27':(35,20),'280':(0,9),'LR3':(30,14),
-                   'ID1':(15,20),'LD1':(25,20),'82':(37,14)}.get(n,(30,15))
+                   '00':(45,0),'07':(68,7),'124':(60,20),'14':(135,15),
+                   'ID1':(15,20),'LD1':(25,20),'82':(-45,20)}.get(n,(30,15))
             shots=[(1,angle),(f,angle)]
             size=(789,634)
         else:

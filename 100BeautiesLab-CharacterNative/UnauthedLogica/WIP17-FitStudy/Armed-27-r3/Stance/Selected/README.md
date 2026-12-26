@@ -1,4 +1,10 @@
-# 武装8機の試作とUnity再生
+# 武装12機の試作とUnity再生
+
+[00・07・124・14・82の選定版とURP検査](SupportBuild.md) ／ [4機の形状比較](../Supports/index.html)
+
+00・07・124・14を追加し、82は一体刃を残して支持部を更新した。最初の8機の表と3,371コマの再生記録は、82の更新前の版を含む。
+
+## 最初の8機
 
 [通常27機と武装27機の比較へ](../PairReview/index.html) ／ [Unityの検査記録](Validation/Unity.json) ／ [ID1 走行動画](Validation/ID1-drive.mp4)
 
@@ -10,7 +16,7 @@
 | [189](7274IS189/) | A | 4段の受け、短い頬、前輪と腹下の空間 | [側板と車輪](Validation/189-ArmsCycle.png) |
 | [LE2](755IU-LE2/) | B | 門の両肩の窓を残し、肩裏のストッパーを支持 | [受領姿勢](Validation/LE2-GuestDock.png) |
 | [LR1](755IU-LR1/) | A | 逆膝の前後と二股を開け、肩裏を16 mm引く | [受領姿勢](Validation/LR1-GuestDock.png) |
-| [82](7274IS82/) | A | 830 mmの一体刃、胸の間隔60 mm | [待機](Validation/82-ArmsCycle.png)・[振り下ろし](Validation/82-ArmsCycle-69.png) |
+| [82](../Supports/82/BaseA/) | A | 830 mmの一体刃、胸の間隔60 mm | [待機](Validation/82-ArmsCycle.png)・[振り下ろし](Validation/82-ArmsCycle-69.png) |
 | [225](7274IS225/) | A | 幅970 mm、送り台31枚の端栓とループを調整 | [5列の出口](Validation/225-ArmsCycle.png) |
 | [06](7274IS06/) | A | 六輪を保ち、中列と後列へ向けて台座の高さを変更 | [6基と脚](Validation/06-ArmsCycle.png) |
 | [ID1](755IU-ID1/README.md) | B＋長履帯 | 四脚の通常姿と分け、武装姿を戦車型に変更 | [表示5](Validation/ID1-ArmsCycle-144.png)・[履帯](Validation/ID1-TrackDrive.png) |

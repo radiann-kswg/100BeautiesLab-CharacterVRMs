@@ -26,7 +26,7 @@ aside{padding-top:7px} #caption,footer{font-size:13px;color:#526670}footer{line-
 </style></head>
 <body><header><b>7274 / 755IU</b><h1>機体比較帳</h1><span>27機　通常・武装　／　設計検討用</span></header>
 <main>
-<div class="toolbar"><select id="filter" aria-label="機体の絞り込み"><option value="">全27機</option><option value="選定">武装を試作した8機</option><option value="7274">7274 系</option><option value="755">755IU 系</option></select>
+<div class="toolbar"><select id="filter" aria-label="機体の絞り込み"><option value="">全27機</option><option value="選定">武装を試作した12機</option><option value="7274">7274 系</option><option value="755">755IU 系</option></select>
 <span>橙の線は今回の武装試作</span><button id="prev" aria-label="前の機体">←</button><button id="next" aria-label="次の機体">→</button></div>
 <nav id="units" aria-label="機番"></nav>
 <div id="layout"><section><a id="large" target="_blank" rel="noopener"><img id="sheet" alt=""></a><video controls id="movie" muted loop playsinline hidden></video>
@@ -37,14 +37,14 @@ aside{padding-top:7px} #caption,footer{font-size:13px;color:#526670}footer{line-
 <h3>比較方法</h3><p>実際のVRMを読み戻し、同じ行の中で縮尺と照明を揃えた。上下の縮尺は図の寸法線を参照。発光と透過は簡易表示。Unityの写真は別に掲載した。</p>
 </aside></div>
 <footer>2026.12.26　機番ごとの先行事例は機構の観察用。参考作品の形状・画像は使用していない。試作の採否と完成判定は別に管理する。<br>
-<a href="../Selected/README.md">機体別の制作記録</a>　<a href="../Selected/Validation/Unity.json">Unityの全検査値</a>　<a href="angles.png">7機の可動部を拡大</a>　<a href="../Front00/00-angles.png">武装00の方向比較</a>　<a href="../NormalFront/normal.png">通常3機の試案</a></footer>
+<a href="../Selected/README.md">機体別の制作記録</a>　<a href="../Selected/SupportBuild.md">武装5機の再生検査</a>　<a href="angles.png">7機の可動部を拡大</a>　<a href="../Supports/00/00-C.png">武装00の方向比較</a>　<a href="../CoreRoll/overview.png">181・381の接地比較</a>　<a href="../NormalFront/normal.png">通常3機の試案</a></footer>
 </main><script>
 const units=[
  [
   "00",
   "保留",
   "00通常は胸下の黒い縁が残る角度が狭い。頬と扉の順を優先。",
-  "現行4環を保つ。前縁静止案は水平15°で胸への付き方、45°で前脚との重なりを確認。Bは長く低く、Aは腹下に余裕。",
+  "前縁はAとBの中間のC。4環と前脚の配置を維持した。水平15°で胸への付き方、45°で前脚との重なりを確認。",
   "閉止",
   "https://southco.com/en_us_int/resources/New-Lever-Latch-Features-Visual-Access-Indicator"
  ],
@@ -116,7 +116,7 @@ const units=[
   "82",
   "選定",
   "管と表示器の移動が重なる時に、片方の端が隠れない角度を残す。",
-  "A案。左の刃はF69で62°、右継手の上昇はF33で81 mm。機体の左右を逆から見た拡大図で、違うタイミングを比較する。",
+  "一体刃のAに短い鍔と右後方の二股を組み合わせた。左の刃はF69で62°、右継手の上昇はF33で81 mm。機体の左右を逆から見た拡大図で、違うタイミングを比較する。",
   "終端",
   "https://www.festo.com/gb/en/c/products/sensors/cylinder-sensors-id_pim128"
  ],
@@ -259,7 +259,7 @@ const units=[
 ];
 const by=id=>document.getElementById(id);
 const media='../Selected/Validation/';
-const selected={ID1:'B ＋ 左右各1条',LE2:'B',LR1:'A','06':'A','82':'A','89':'B','189':'A','225':'A'};
+const selected={ID1:'B ＋ 左右各1条',LE2:'B',LR1:'A','00':'C','06':'A','07':'案2','14':'案2','82':'折衷','89':'B','124':'案2','189':'A','225':'A'};
 let id=location.hash.substring(1),active=[];
 function link(text,path){
  const a=document.createElement('a');a.href=path;a.textContent=text;
@@ -273,7 +273,8 @@ function select(n){
  const current=by('units').querySelector('[aria-pressed=true]');
  if(current&&by('units').scrollWidth>by('units').clientWidth)current.scrollIntoView({inline:'nearest',block:'nearest'});
  by('unit').textContent=code;
- by('status').textContent=trial?'武装試作　'+trial+'　／　Unity 再生済み':'配置版　／　検討区分　'+state;
+ const revised=['07','124','14','82'].includes(id);
+ by('status').textContent=trial?'武装試作　'+trial+'　／　'+(revised||id==='00'?'Unity URP 再生済み':'Unity 再生済み'):'配置版　／　検討区分　'+state;
  by('regular').textContent=normal;by('armed').textContent=arm;
  by('tabs').replaceChildren();by('links').replaceChildren();
  function tab(text,path,desc){
@@ -289,21 +290,30 @@ function select(n){
  }
  tab('5姿勢',id+'.png','GPUで実VRMを投影。画像を開くと原寸で比較できる。');
  if(trial){
+  if(revised){
+   tab('支持部の比較','../Supports/'+id+'/'+id+'-motion.png','検討時の基準と案1・案2。5姿勢と可動部は選定後のVRMから撮影。');
+   if(id==='82')tab('折衷の比較','../Supports/82/82-arms.png','最下段が折衷案。右の継手と左の刃を比較。');
+   link('可動部の交差検査','../Selected/'+code+'/pairs.json');
+  }else if(id==='00'){
+   tab('武装','../Selected/7274IS00/Unity/00-ArmsCycle-F006.png','Unity 6.7　装備動作 F6');
+   tab('コア台','../Selected/7274IS00/Unity/00-CoreTray-F088.png','Unity 6.7　コア台 F88');
+  }else{
   tab('武装',media+id+'-ArmsCycle.png','Unity 6.7　装備動作 F31');
   tab('コア台',media+id+'-CoreTray.png','Unity 6.7　コア台を引き出した F88');
-  if(id==='82')tab('左刃',media+'82-ArmsCycle-69.png','Unity 6.7　左刃の振り下ろし F69');
   if(['LE2','LR1'].includes(id))tab('受領',media+id+'-GuestDock.png','Unity 6.7　受け側のみ F125');
   if(id==='ID1'){
    tab('走行',media+'ID1-drive.mp4','Unity 6.7　踏板が1周する12秒。車体はその場で固定。');
    tab('数字5',media+'ID1-ArmsCycle-144.png','Unity 6.7　F144　5 = 4 + 1');
    tab('4入力','../TankID1/ID1-input.png','発光面を上35°から見た検討図。');
   }
+  }
   const base='../Selected/'+code+'/'+code+'-Armored-';
   link('試作VRM',base+'WIP.vrm');link('編集用Blender原本',base+'jointed.blend');
  }
  if(['07','14','82','89','124','182','382'].includes(id))tab('可動部','angles.png','動きの異なる部分を同じ角度で拡大。横の符号はカメラの方向を表す。');
- if(id==='00')tab('前縁案','../Front00/00-angles.png','武装姿を水平15°と45°から比較。');
+ if(id==='00')tab('前縁案','../Supports/00/00-C.png','選定した前縁CとA・Bを比較。');
  if(['00','112','273'].includes(id))tab('通常試案','../NormalFront/normal.png','形状の一部を切り取った静止検討。採用保留。');
+ if(['181','381'].includes(id))tab('接地の比較','../CoreRoll/overview.png','通常機への仮の接地点。変形機構と走行は未確定。');
  link('視点・コマと入力の記録',id+'.json');link('参考にした機構　'+label,url);
  by('tabs').firstElementChild.click();
 }

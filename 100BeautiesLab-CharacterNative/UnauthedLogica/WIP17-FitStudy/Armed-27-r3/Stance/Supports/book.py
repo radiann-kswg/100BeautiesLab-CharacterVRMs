@@ -104,7 +104,7 @@ page=f"""<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewpo
 <header><small>UNAUTHED LOGICA　 /　 7274</small><h1>武装姿の支えと構え</h1>
 <p>00の中間案と、4機の追加案を比較。画像を開くと原寸で確認できるよ。</p></header>
 <main><nav aria-label="機番">{nav}</nav>{''.join(book)}</main>
-<footer><p>00は前縁の形状が決まった試作VRM。Unity本体への配置と完成判定は別工程。07・124・14・82の追加9案は、基準VRMに追加部品を仮置きし、実際の骨と動作から撮影した比較図。この9案の採用と配置は保留。各機の図内は同じ縮尺で、拡大図の倍率は別。124の先端図ではAが案1、Bが案2。</p>
+<footer><p>00は前縁Cの試作VRM。07・124・14・82の追加9案は、基準VRMに追加部品を仮置きし、実際の骨と動作から撮影した比較図。07・124・14は案2、82は折衷を選定し、<a href="../PairReview/index.html">新版VRMを撮影した比較帳</a>に収録。各機の図内は同じ縮尺で、拡大図の倍率は別。124の先端図ではAが案1、Bが案2。</p>
 <p>全9案で格納205コマと武装96コマを調べ、追加部品と相対運動する部品の表面交差は0組。完全な内包、同一平面での接触、コマ間の連続検査、強度は対象外。<a href="README.md">検査範囲と資料</a></p></footer></html>"""
 class Check(HTMLParser):
     def handle_starttag(self,tag,attrs):
