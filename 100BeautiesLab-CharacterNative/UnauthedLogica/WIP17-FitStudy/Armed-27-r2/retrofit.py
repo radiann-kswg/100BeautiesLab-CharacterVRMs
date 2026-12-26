@@ -53,6 +53,20 @@ def repair(data,add):
             cloud=np.vstack([(pts-center)@np.array(rot(Y,a*i).to_matrix()).T+center for a in (-4,-2,0)])
             # Separate the front shoulder and back collector, retaining both faces.
             cutters.append(Solid.hull_points(np.vstack([cloud+d for d in [np.array([1,1,1])*s for s in ((-2,-2,-2),(-2,2,-2),(2,-2,-2),(2,2,-2),(-2,-2,2),(-2,2,2),(2,-2,2),(2,2,2))]])))
+    if unit=='112':
+        pockets={}
+        for side,i in src.sides:
+            pivot=V((391*i,318,1324))
+            shapes=[]
+            for k,mat,label,v,_ in rows:
+                if i*v[:,0].mean()<=0:continue
+                if k==side+'Scythe' and any(label.startswith('Armor '+s) for s in ('Long arm','Clamp','Cheek plate','Sleeve','Piston')):
+                    if v[:,1].max()<-150:continue
+                    poses=np.vstack([(v-pivot)@np.array(rot(X,a).to_matrix()).T+pivot for a in np.linspace(-23,16.5,12)])
+                    shapes.append(Solid.hull_points(poses).minkowski_sum(Solid.cube([3]*3,center=True)))
+            cut=cylinder(pivot,X,256,99,36)
+            for shape in shapes:cut=cut+shape
+            pockets[i]=cut
     for key,mat,label,v,f in rows:
         if key=='Core' or ' | ' in label:
             add(key,mat,label,v,f)
@@ -62,6 +76,14 @@ def repair(data,add):
         x,y,z=c
         i=1 if x>0 else -1
         side='left' if i>0 else 'right'
+        if unit=='112':
+            if part in ('Seat','Bolt','Lock','Trunnion','Thrust plate') and z>1200 and y>200:
+                key=side+'Scythe'
+            # Through-bore on the rotor. The stationary spar abuts the rear of the rotor.
+            if key==side+'Scythe' and part in ('Long arm','Sleeve','Piston','Trunnion','Thrust plate','Lock'):
+                v,f=geom(solid(v,f)-cylinder((391*i,318,1324),X,368,23.5))
+            if key=='chest' and part in ('Upper arm','Piston') and z>890:
+                v,f=geom(solid(v,f)-pockets[i])
         if unit=='280' and key==side+'Fan' and part in ('Root','Radiator','Heat pipe','Fin channel','Clevis') and abs(abs(x)-390)<126:
             hole=cylinder((i*390,67,843),Y,230,19)
             v,f=geom(solid(v,f)-hole)
