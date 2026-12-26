@@ -1,0 +1,7 @@
+*.json text eol=lf
+*.py text eol=lf
+*.cs text eol=lf
+*.vrm lfs
+*.blend lfs
+*.mp4 lfs
+Models/**/*-Armored-*.json -text !eol whitespace=cr-at-eol
