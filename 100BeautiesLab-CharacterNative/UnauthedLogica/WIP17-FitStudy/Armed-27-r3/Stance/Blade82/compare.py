@@ -6,7 +6,7 @@ sys.path.insert(0,str(here.parent))
 from review import (File,assets,poses,ctx,gl,Image,ImageDraw,ImageFont,np,basis,Rotation)
 scratch=Path('.cache/stance-blade82')
 scratch.mkdir(parents=True,exist_ok=True)
-p,=assets.glob('*/Armed/7274IS82/*.vrm')
+p,=(here.parents[1]/'Axis/7274IS82').glob('*.vrm')
 m=File(p); bones=[m.nodes[j]['name'] for j in m.joints]
 clips={c['name']:poses(m,c) for c in m.doc['animations']}
 def prims():

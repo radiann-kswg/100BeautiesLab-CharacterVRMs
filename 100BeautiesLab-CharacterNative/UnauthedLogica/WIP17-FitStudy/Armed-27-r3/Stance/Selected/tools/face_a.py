@@ -94,9 +94,12 @@ def patch(m,n,rows):
     return ranges,edits
 
 def write(n):
-    base,=assets.glob('*/Armed/'+tag(n)+'/*.vrm')
+    if n=='82':
+        base,=(out.parents[1]/'Axis'/tag(n)).glob('*.vrm')
+    else:
+        base,=assets.glob('*/Armed/'+tag(n)+'/*.vrm')
     assert digest(base)==digest(next((out.parents[1]/'Axis'/tag(n)).glob('*.vrm')))
-    target=out/tag(n)
+    target=out.parent/'Supports/82/BaseA' if n=='82' else out/tag(n)
     target.mkdir(exist_ok=True)
     path=target/base.name
     m=File(base)
