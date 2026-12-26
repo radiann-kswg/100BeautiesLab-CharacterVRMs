@@ -103,7 +103,7 @@ public sealed class ArmedPlayAll:MonoBehaviour{
         }else if(clip<Clips.Length){
             // 追加の動き。変形は終わりの25コマが止まり、dock は戸が閉じて始めの姿へ戻ること
             if(one==null){one=Load(Clips[clip]);cf=0;video.Dispose();video=New(Clips[clip]);rep.clipHoldMm=Math.Max(rep.clipHoldMm,0);}
-            Pose(one,cf);if(Clips[clip]=="dock"){if(cf==0){hold=Points();qh=Turns();}if(cf==one.frames-1)rep.clipHoldMm=Math.Max(rep.clipHoldMm,Diff(hold,qh));}else{if(cf==120){hold=Points();qh=Turns();}if(cf>120)rep.clipHoldMm=Math.Max(rep.clipHoldMm,Diff(hold,qh));}
+            Pose(one,cf);if((Clips[clip]=="dock"||Clips[clip]=="drive")){if(cf==0){hold=Points();qh=Turns();}if(cf==one.frames-1)rep.clipHoldMm=Math.Max(rep.clipHoldMm,Diff(hold,qh));}else{if(cf==120){hold=Points();qh=Turns();}if(cf>120)rep.clipHoldMm=Math.Max(rep.clipHoldMm,Diff(hold,qh));}
             Shot(cf==60||cf==one.frames-1?Clips[clip]+cf+".png":null,box.center,new Vector3(-.7f,.35f,Clips[clip]=="dock"?-1:1),1.9f);if(!video.AddFrame(pic))throw new Exception("video");
             if(++cf==one.frames){one=null;clip++;rep.clips++;}
         }else{
