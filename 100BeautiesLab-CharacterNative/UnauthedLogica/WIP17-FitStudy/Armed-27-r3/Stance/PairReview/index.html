@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7274 ・ 755IU　機体比較帳</title>
+<style>
+:root{font-family:"Yu Gothic UI","Meiryo",sans-serif;color:#182e3d;background:#eef3f5;--line:#c4d3d9;--teal:#006665;--dark:#142e41}
+*{box-sizing:border-box}body{margin:0}header{display:flex;align-items:center;gap:20px;padding:18px max(4vw,20px);background:var(--dark);color:white}
+header b{font:600 13px/1.5 Consolas,monospace;letter-spacing:.12em;color:#94e8dc}header span{margin-left:auto;color:#d4e1e6;font-size:13px}
+h1{font-size:18px;margin:0}main{max-width:1530px;margin:0 auto;padding:22px 4vw 45px}
+#layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(277px,29%);gap:28px;align-items:start}
+button,select{color:inherit;font:inherit;cursor:pointer;border:1px solid var(--line);background:white;border-radius:5px;transition:background-color .14s,transform .14s;min-height:40px}
+button{font:bold 15px Consolas,monospace;padding:0 10px}select{padding:0 12px;font-size:14px}
+button:active{transform:scale(.97)}:focus-visible{outline:3px solid #e78827;outline-offset:3px}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+@media(hover:hover){button:hover{background:#dcebec}a:hover{color:#a14005}}
+a{color:var(--teal);text-underline-offset:4px}nav,#tabs,.toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+nav{margin:0 0 20px}nav button{min-width:44px;flex:1;position:relative}
+nav button[data-selected=true]:before{content:"";position:absolute;left:5px;right:5px;bottom:3px;height:2px;background:#e59441}
+.toolbar{margin-bottom:14px}.toolbar span{margin-right:auto;font-size:13px}#tabs{margin:10px 0}#tabs button{font-family:inherit;font-size:14px;padding:0 14px}
+#sheet{width:100%;display:block;background:white;border:1px solid var(--line);border-radius:7px}#movie{width:100%;background:var(--dark)}
+h2{font:bold clamp(25px,2.6vw,44px) Consolas,monospace;margin:0 0 10px;color:var(--dark)}
+h3{font-size:14px;margin:22px 0 4px;color:var(--teal);border-top:1px solid var(--line);padding-top:14px}
+p,aside a{font-size:15px;line-height:1.8;margin:5px 0}#status{font-weight:600;font-size:14px}
+aside{padding-top:7px} #caption,footer{font-size:13px;color:#526670}footer{line-height:1.9;margin:22px 0 0}
+@media(max-width:880px){#layout{grid-template-columns:1fr;gap:10px}header span{display:none}header{gap:12px}nav{flex-wrap:nowrap;overflow:auto;padding:5px 1px}button{min-height:44px}#tabs{gap:4px}#tabs button{padding:0 9px}h2{font-size:30px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+</style></head>
+<body><header><b>7274 / 755IU</b><h1>機体比較帳</h1><span>27機　通常・武装　／　設計検討用</span></header>
+<main>
+<div class="toolbar"><select id="filter" aria-label="機体の絞り込み"><option value="">全27機</option><option value="選定">武装を試作した8機</option><option value="7274">7274 系</option><option value="755">755IU 系</option></select>
+<span>橙の線は今回の武装試作</span><button id="prev" aria-label="前の機体">←</button><button id="next" aria-label="次の機体">→</button></div>
+<nav id="units" aria-label="機番"></nav>
+<div id="layout"><section><a id="large" target="_blank" rel="noopener"><img id="sheet" alt=""></a><video controls id="movie" muted loop playsinline hidden></video>
+<p id="caption"></p></section>
+<aside><h2 id="unit" aria-live="polite"></h2><div id="status"></div><div id="tabs"></div>
+<h3>通常姿から収納へ</h3><p id="regular"></p><h3>武装姿で見るところ</h3><p id="armed"></p>
+<h3>関連資料</h3><div id="links"></div>
+<h3>比較方法</h3><p>実際のVRMを読み戻し、同じ行の中で縮尺と照明を揃えた。上下の縮尺は図の寸法線を参照。発光と透過は簡易表示。Unityの写真は別に掲載した。</p>
+</aside></div>
+<footer>2026.12.26　機番ごとの先行事例は機構の観察用。参考作品の形状・画像は使用していない。試作の採否と完成判定は別に管理する。<br>
+<a href="../Selected/README.md">機体別の制作記録</a>　<a href="../Selected/Validation/Unity.json">Unityの全検査値</a>　<a href="angles.png">7機の可動部を拡大</a>　<a href="../Front00/00-angles.png">武装00の方向比較</a>　<a href="../NormalFront/normal.png">通常3機の試案</a></footer>
+</main><script>
+const units=[
+ [
+  "00",
+  "保留",
+  "00通常は胸下の黒い縁が残る角度が狭い。頬と扉の順を優先。",
+  "現行4環を保つ。前縁静止案は水平15°で胸への付き方、45°で前脚との重なりを確認。Bは長く低く、Aは腹下に余裕。",
+  "閉止",
+  "https://southco.com/en_us_int/resources/New-Lever-Latch-Features-Visual-Access-Indicator"
+ ],
+ [
+  "05",
+  "維持",
+  "肩扉と脚の入れ替わりで外側の板が最後まで一枚残るかを見る。",
+  "翼3段を開いた頂点と閉じ始めで、根元が一斉に黒く潰れないか。上から重なり順を読む。",
+  "重なり",
+  "https://hennigworldwide.com/telescopic-steel-covers"
+ ],
+ [
+  "06",
+  "選定",
+  "泥よけの奥の軸が車輪の縁に隠れる直前を拾う。",
+  "A。前中後の車輪位置を維持。6基を数える正面上20°を優先し、移動端が受けに近づく瞬間を添える。",
+  "終端",
+  "https://www.festo.com/gb/en/c/products/sensors/cylinder-sensors-id_pim128"
+ ],
+ [
+  "07",
+  "先行",
+  "足をしまう側の折り返しが見える時に片側の裏面を確認。",
+  "6本の配置は正面で確認し、F6は横60°・上20°でも見る。下の固定梁を基準にすると56 mmの後退を追いやすい。",
+  "終端",
+  "https://www.festo.com/gb/en/c/products/sensors/cylinder-sensors-id_pim128"
+ ],
+ [
+  "11",
+  "維持",
+  "三脚のうち手前の二脚が中央を覆う前に足裏の接地輪を確認。",
+  "現F12が良好。回転束がどこで止まるか、動かない側の一角と次の座の並びで読む。",
+  "回転",
+  "https://www.destaco.com/rotary-positioning/indexers/mechanical-rotary-indexers/mechanical-rotary-indexers-ra"
+ ],
+ [
+  "14",
+  "先行",
+  "踵と車輪が一重の輪郭になる直前を見せる。",
+  "後ろ斜め135°・上15°のF1とF17を比較。刃先が上へ398 mm、後ろに225 mm動く。",
+  "開き",
+  "https://schunk.com/de/en/gripping-systems/angular/radial-gripper/gwb/c/PGR_391"
+ ],
+ [
+  "20",
+  "維持",
+  "肩の受けが左右で同時に閉じるか、中央の空間を追う。",
+  "顎を閉じたとき隠れる内面と、盾の外周に残る面を区別。現F40なら角度だけを変えられる。",
+  "開き",
+  "https://schunk.com/de/en/gripping-systems/angular/radial-gripper/gwb/c/PGR_391"
+ ],
+ [
+  "27",
+  "維持",
+  "浮上部の扇が重なる直前、最外片と胴の間に残る地を確認。",
+  "現F44は灯用。後ろの吸気の段差は60°上20°で見せ、縁から奥へ現れる順を確認。",
+  "重なり",
+  "https://hennigworldwide.com/telescopic-steel-covers"
+ ],
+ [
+  "30",
+  "補足",
+  "兜と支柱が重なる前に一番外の筒がどこに残るかを確認。",
+  "中央穴と周り8点の区別はF79のまま正面上20°。後退時だけ見える内縁を追う。",
+  "終端",
+  "https://www.festo.com/gb/en/c/products/sensors/cylinder-sensors-id_pim128"
+ ],
+ [
+  "82",
+  "選定",
+  "管と表示器の移動が重なる時に、片方の端が隠れない角度を残す。",
+  "A案。左の刃はF69で62°、右継手の上昇はF33で81 mm。機体の左右を逆から見た拡大図で、違うタイミングを比較する。",
+  "終端",
+  "https://www.festo.com/gb/en/c/products/sensors/cylinder-sensors-id_pim128"
+ ],
+ [
+  "89",
+  "選定",
+  "4×4の台板と外枠のすき間を、扉が重なる前に見せる。",
+  "B案。正面で16口の並びを確認。水平45°のF17→21では一つ目の口が3.89 mm戻り、隣が15 mm後退する。",
+  "終端",
+  "https://www.festo.com/gb/en/c/products/sensors/cylinder-sensors-id_pim128"
+ ],
+ [
+  "93",
+  "維持",
+  "表示器の通路が曲がる直前に、受けから外れずに上がるかを見る。",
+  "45°水平で頭と胸を同時に映す。両方の回転量を静止側の角から追えるようにする。",
+  "回転",
+  "https://www.destaco.com/rotary-positioning/indexers/mechanical-rotary-indexers/mechanical-rotary-indexers-ra"
+ ],
+ [
+  "112",
+  "補足",
+  "正面でF57→65。試案の左右股軸を見せる狙いは有効。側面の前後差は小さい。",
+  "鎌の弧を60°上20°のF77で確認。腕と押さえ板の抜けまで含め、先端の長さを保つ。",
+  "開き",
+  "https://schunk.com/de/en/gripping-systems/angular/radial-gripper/gwb/c/PGR_391"
+ ],
+ [
+  "124",
+  "先行",
+  "2本の計器柱が首の後ろへ消える順を見る。",
+  "F20を横60°・上20°から比較。手前の刃先は28.7 mm上がり、反対側は28.8 mm下がる。",
+  "回転",
+  "https://www.destaco.com/rotary-positioning/indexers/mechanical-rotary-indexers/mechanical-rotary-indexers-ra"
+ ],
+ [
+  "181",
+  "補足",
+  "F192で球面になる手前の前腕板と外周の納まりを示す。",
+  "現F68が良好。381と同じ角度で固定部とドラムを見せ、181固有の受けの内面は別に確認。",
+  "回転",
+  "https://www.destaco.com/rotary-positioning/indexers/mechanical-rotary-indexers/mechanical-rotary-indexers-ra"
+ ],
+ [
+  "182",
+  "先行",
+  "F176の脚幅の縮みを見せる。F163では胴と脚の位置が展開時に近い。",
+  "F84で前側、同じ30°上15°のF61で後脚。一本の印が膝の端から動くところを読む。 F61で左後脚の底が約17 mm上がる。",
+  "終端",
+  "https://www.festo.com/gb/en/c/products/sensors/cylinder-sensors-id_pim128"
+ ],
+ [
+  "189",
+  "選定",
+  "台が一段ずつ見えなくなるのを、89の一体枠と同じ縮尺で見比べる。",
+  "A。正面上20°でF81も比較。1段が動いた時に4口の共通面が続くか確認。",
+  "重なり",
+  "https://hennigworldwide.com/telescopic-steel-covers"
+ ],
+ [
+  "225",
+  "選定",
+  "途中F157なら基板の端と動かない受けを同時に見せやすい。",
+  "A案。上側と戻り側を横30°・上20°で見比べる。送りの継ぎ目では軸端を共通色に揃え、橙の印は固定側に残した。",
+  "経路",
+  "https://www.igus.com/cable-carriers/resources/e-chain-designing-calculation"
+ ],
+ [
+  "273",
+  "保留",
+  "共通軸の試案は収納F1にも橙がのぞく。閉じた面での確認が先。",
+  "8枚の高さと共通の棒を正面で見る。左右端の地が同時に開けば一斉動作が分かる。",
+  "重なり",
+  "https://hennigworldwide.com/telescopic-steel-covers"
+ ],
+ [
+  "280",
+  "維持",
+  "表示と3点の浮上部が一体に潰れる前に奥行き差を見せる。",
+  "F5の正面寄りを残す。背面で放熱板だけを追い、隣同士の奥の面が逆の順で見えるかを確認。",
+  "重なり",
+  "https://hennigworldwide.com/telescopic-steel-covers"
+ ],
+ [
+  "381",
+  "補足",
+  "F192を181と共通にし、頭と背面の線が外周へ隠れる順を比較。",
+  "現F68の選択灯を維持。ドラムの基準になる固定側の端を181と同じ位置に置いて比較。",
+  "回転",
+  "https://www.destaco.com/rotary-positioning/indexers/mechanical-rotary-indexers/mechanical-rotary-indexers-ra"
+ ],
+ [
+  "382",
+  "先行",
+  "182と同じF176で管が脚の内側へ入るところを確認。",
+  "F84のcarry3を維持し、後脚の二本の印はF61で182と並べる。端の灯と分ける。 F61で左後脚の底が約17 mm上がる。",
+  "終端",
+  "https://www.festo.com/gb/en/c/products/sensors/cylinder-sensors-id_pim128"
+ ],
+ [
+  "LD1",
+  "補足",
+  "胸の穴が残る間に左右4入力と体側の印が離れて見えるかを確認。",
+  "単体の回転はF6も候補。合体は両手の拘束と帯裏の橋の残り方を別に判定。単体から合体の成否を推定しない。",
+  "受渡し",
+  "https://www.ati-ia.com/app_content/Documents/9620-20-B-1510%20Series%20Base%20Tool%20Changer.pdf#page=14"
+ ],
+ [
+  "LE2",
+  "選定",
+  "肩の角枠で管の上下関係が見える段階を示す。",
+  "B。F69の門と窓を残し、受け側は後斜めから。案内が入る前と当たり面が隠れた後を対にする。",
+  "受渡し",
+  "https://www.ati-ia.com/app_content/Documents/9620-20-B-1510%20Series%20Base%20Tool%20Changer.pdf#page=14"
+ ],
+ [
+  "LR1",
+  "選定",
+  "二股の合流先のすき間が胸に隠れる前を見せる。",
+  "A。8入力のF49を維持。前後の刃は30°水平、受けの移動は後斜め。右手の内側に地を残す。",
+  "受渡し",
+  "https://www.ati-ia.com/app_content/Documents/9620-20-B-1510%20Series%20Base%20Tool%20Changer.pdf#page=14"
+ ],
+ [
+  "LR3",
+  "補足",
+  "3本側と2本側の管が重なる前に胸側のまとまりを見せる。",
+  "F70は灯の図。手の幾何変化はない。別クリップで背後の受けの動きを示し、二丁の手固定は別に確認。",
+  "受渡し",
+  "https://www.ati-ia.com/app_content/Documents/9620-20-B-1510%20Series%20Base%20Tool%20Changer.pdf#page=14"
+ ],
+ [
+  "ID1",
+  "選定",
+  "変更なし。通常の四脚と武装の橙の固定金具を対応させる。",
+  "B案の甲板と左右の連続履帯。走行では1枚の踏板が4コマで次の位置に届く。中心の4入力は上35°、左右の台の起立は上20°で確認する。",
+  "履帯",
+  "https://www.tamiya.com/english/products/70237/index.html"
+ ]
+];
+const by=id=>document.getElementById(id);
+const media='../Selected/Validation/';
+const selected={ID1:'B ＋ 左右各1条',LE2:'B',LR1:'A','06':'A','82':'A','89':'B','189':'A','225':'A'};
+let id=location.hash.substring(1),active=[];
+function link(text,path){
+ const a=document.createElement('a');a.href=path;a.textContent=text;
+ if(path.startsWith('https:')){a.target='_blank';a.rel='noreferrer'}
+ by('links').append(a,document.createElement('br'));
+}
+function select(n){
+ id=n;location.hash=id;
+ const [,state,normal,arm,label,url]=units.find(r=>r[0]===id),trial=selected[id],code=/^\d/.test(id)?'7274IS'+id:'755IU-'+id;
+ for(const b of by('units').children)b.setAttribute('aria-pressed',b.textContent===id);
+ const current=by('units').querySelector('[aria-pressed=true]');
+ if(current&&by('units').scrollWidth>by('units').clientWidth)current.scrollIntoView({inline:'nearest',block:'nearest'});
+ by('unit').textContent=code;
+ by('status').textContent=trial?'武装試作　'+trial+'　／　Unity 再生済み':'配置版　／　検討区分　'+state;
+ by('regular').textContent=normal;by('armed').textContent=arm;
+ by('tabs').replaceChildren();by('links').replaceChildren();
+ function tab(text,path,desc){
+  const b=document.createElement('button');b.textContent=text;
+  b.onclick=()=>{
+   const movie=by('movie'),video=path.endsWith('.mp4');movie.pause();movie.hidden=!video;by('large').hidden=video;
+   for(const a of by('tabs').children)a.setAttribute('aria-pressed',a===b);
+   if(video)movie.src=path;
+   else {by('sheet').src=path;by('sheet').alt=code+' '+text;by('large').href=path}
+   by('caption').textContent=desc;
+  };
+  by('tabs').append(b);
+ }
+ tab('5姿勢',id+'.png','GPUで実VRMを投影。画像を開くと原寸で比較できる。');
+ if(trial){
+  tab('武装',media+id+'-ArmsCycle.png','Unity 6.7　装備動作 F31');
+  tab('コア台',media+id+'-CoreTray.png','Unity 6.7　コア台を引き出した F88');
+  if(id==='82')tab('左刃',media+'82-ArmsCycle-69.png','Unity 6.7　左刃の振り下ろし F69');
+  if(['LE2','LR1'].includes(id))tab('受領',media+id+'-GuestDock.png','Unity 6.7　受け側のみ F125');
+  if(id==='ID1'){
+   tab('走行',media+'ID1-drive.mp4','Unity 6.7　踏板が1周する12秒。車体はその場で固定。');
+   tab('数字5',media+'ID1-ArmsCycle-144.png','Unity 6.7　F144　5 = 4 + 1');
+   tab('4入力','../TankID1/ID1-input.png','発光面を上35°から見た検討図。');
+  }
+  const base='../Selected/'+code+'/'+code+'-Armored-';
+  link('試作VRM',base+'WIP.vrm');link('編集用Blender原本',base+'jointed.blend');
+ }
+ if(['07','14','82','89','124','182','382'].includes(id))tab('可動部','angles.png','動きの異なる部分を同じ角度で拡大。横の符号はカメラの方向を表す。');
+ if(id==='00')tab('前縁案','../Front00/00-angles.png','武装姿を水平15°と45°から比較。');
+ if(['00','112','273'].includes(id))tab('通常試案','../NormalFront/normal.png','形状の一部を切り取った静止検討。採用保留。');
+ link('視点・コマと入力の記録',id+'.json');link('参考にした機構　'+label,url);
+ by('tabs').firstElementChild.click();
+}
+function filter(){
+ const choice=by('filter').value;
+ active=units.filter(([n])=>!choice||(choice==='選定'?selected[n]:choice==='7274'?/^\d/.test(n):!/^\d/.test(n))).map(a=>a[0]);
+ by('units').replaceChildren();
+ for(const n of active){
+  const b=document.createElement('button');b.textContent=n;b.dataset.selected=!!selected[n];b.onclick=()=>select(n);by('units').append(b)
+ }
+ select(active.includes(id)?id:active[0]);
+}
+function move(step){select(active[(active.indexOf(id)+step+active.length)%active.length])}
+by('prev').onclick=()=>move(-1);by('next').onclick=()=>move(1);by('filter').onchange=filter;
+addEventListener('keydown',e=>{
+ if(e.target.closest('select,video')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+});
+addEventListener('hashchange',()=>{const n=location.hash.slice(1);if(n!==id&&active.includes(n))select(n)});
+filter();
+</script></body></html>

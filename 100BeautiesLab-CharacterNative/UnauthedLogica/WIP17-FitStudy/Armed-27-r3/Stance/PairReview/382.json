@@ -1,0 +1,87 @@
+{
+ "unit": "7274IS382",
+ "gpu": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+ "normal": {
+  "source": "Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/7274Automatons/Normal/7274IS382/7274IS382-WIP.vrm",
+  "sha256": "221626bd939173a2994b474b77366c3ad1f955885543414202de613f003c9d68",
+  "clip": "CoreDeploy",
+  "frames": 205,
+  "mmPerPixel": 1.198073,
+  "shots": [
+   {
+    "frame": 118,
+    "azElDegrees": [
+     31,
+     16
+    ],
+    "marginPx": [
+     26.02,
+     24.09
+    ],
+    "active": {}
+   },
+   {
+    "frame": 176,
+    "azElDegrees": [
+     31,
+     16
+    ],
+    "marginPx": [
+     60.61,
+     40.78
+    ],
+    "active": {}
+   },
+   {
+    "frame": 205,
+    "azElDegrees": [
+     16,
+     42
+    ],
+    "marginPx": [
+     118.5,
+     124.89
+    ],
+    "active": {}
+   }
+  ]
+ },
+ "armed": {
+  "source": "Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/7274Automatons/Armed/7274IS382/7274IS382-Armored-WIP.vrm",
+  "sha256": "c03aa76d7586ac88c2c14045b47cdb2558d75faa95b8a20d817b1891f247f2db",
+  "lightsSHA256": "d9d88dcb98b5e6e4713d06581e755b655a90d6bed925a5d535d82055cc7a5c48",
+  "clip": "BladeCycle",
+  "frames": 96,
+  "mmPerPixel": 2.716429,
+  "shots": [
+   {
+    "frame": 1,
+    "azElDegrees": [
+     30,
+     15
+    ],
+    "marginPx": [
+     164.47,
+     28.82
+    ],
+    "active": {
+     "carry0": 1
+    }
+   },
+   {
+    "frame": 84,
+    "azElDegrees": [
+     30,
+     15
+    ],
+    "marginPx": [
+     164.47,
+     28.82
+    ],
+    "active": {
+     "carry3": 1
+    }
+   }
+  ]
+ }
+}
