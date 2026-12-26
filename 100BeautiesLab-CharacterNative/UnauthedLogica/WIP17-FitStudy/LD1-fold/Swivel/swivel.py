@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 here=Path(__file__).resolve().parent
 sys.path.extend((str(here.parent),str(here.parent/'Clearance')))
-from produce import asm, reroute, belt, rod, shape, standard, model, names, src, cache, modes, np, norm, unit, frame
+from produce import asm, reroute, belt, rod, shape, model, names, src, cache, modes, np, norm, unit, frame
 import pocket
 from manifold3d import Manifold
 from links import folds
@@ -61,9 +61,32 @@ def shaft(k,z1,z2,r1,r2,color,facets=12):
             f.extend(((a,c,b),(a,d,c)))
     shape(k,color,v,f)
 
+def arm(k,length,j):
+    # Allow a narrower cheek at the grip and belt, with a common pivot at each elbow.
+    if k in ('FoldL0_0','FoldR0_0'):
+        off=-.00083
+        v=[[off+x,y,z] for x in [-.00059,.00059] for y in [-.0011,.0011] for z in [.0016,length-.002]]
+        q=[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]
+        shape(k,'IS Graphite',v,[t for a,b,c,d in q for t in [(a,b,c),(a,c,d)]])
+        rod(k,0,.00214,.00086,.00125,off,'IS Brass',12)
+        rod(k,length,.0034,.00106,.0013,off,'IS Brass',12)
+        rod(k,length,.00092,.00034,.0049,0,'IS Black ceramic',12)
+        return
+    off=(j-.5)*.0034
+    v=[[off+x,y,z] for x in [-.001,.001] for y in [-.0018,.0018] for z in [.0036,length-(.00155 if k in ('FoldL0_1','FoldL3_1','FoldR3_1') else .0036)]]
+    q=[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]
+    shape(k,'IS Graphite',v,[t for a,b,c,d in q for t in [(a,b,c),(a,c,d)]])
+    for end in (0,length):
+        if k in ('FoldL0_1','FoldL3_1','FoldR3_1') and end:
+            rod(k,end,.00236,.0011,.0016,.00117,'IS Brass',12)
+        else:
+            rod(k,end,.0047,(.00106 if k[5]=='0' and not end else .00195),.0024,off,'IS Brass',12)
+    if k in ('FoldL0_1','FoldL3_1','FoldR3_1'):rod(k,length,.00092,.00047,.004,0,'IS Black ceramic',12)
+    else:rod(k,length,.00175,.00075,.0064,0,'IS Black ceramic',12)
+
 def leaf(k,length,j):
     if k.startswith('Fold'):
-        return standard(k,length,j)
+        return arm(k,length,j)
     # Offset hinge cheeks converge to a narrow concentric shaft. A flanged
     # sleeve and a second cheek rotate around the longitudinal axis.
     minor=k.startswith('Clevis')
