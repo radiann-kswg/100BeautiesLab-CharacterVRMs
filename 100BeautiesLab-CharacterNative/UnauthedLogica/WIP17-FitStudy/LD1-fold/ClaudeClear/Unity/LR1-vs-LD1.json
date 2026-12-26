@@ -1,0 +1,49 @@
+{
+  "host": "LR1",
+  "hostSha256": "f65665922d279702efa52f7058afb44a19a08f51bd9698463158f181f790937b",
+  "guestSha256": "b728a65e061fa4842147e77fb2ee8c6aea2947a776402b04b2f4ccd9bb7c58b8",
+  "samples": 366,
+  "scope": "VRM vs VRM and fittings vs each VRM. No mutual containment, self or in-between tests.",
+  "contactUnits": "mm",
+  "playMode": {
+    "host": "LR1",
+    "unity": "6000.7.0f1",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti / UniversalRenderPipelineAsset",
+    "guardVertices": 1040,
+    "play": true,
+    "ok": true,
+    "waitCore": true,
+    "waitHands": true,
+    "split": false,
+    "attached": true,
+    "steps": 365,
+    "firstRelease": -1,
+    "coreContact": 5.9604644775390625e-05,
+    "coreDropoff": 0.0,
+    "rightContact": 4.2146846681134775e-05,
+    "leftContact": 0.0,
+    "wristError": 6.664002285106108e-05,
+    "scale": 8.920806635615008e-07
+  },
+  "motionAndDriverSha256": {
+    "755IU-LR1-Armored-dock.json": "df4b96123a7cc97f43308d544fb90dfc3b5ff893d08160227d6f8c92e18512f7",
+    "755IU-LD1-Armored-gatling.json": "517297bebabbd926f1e7ed966399ea29c59098f2cddd95f102f6313e0092baa2",
+    "LD1Docking.cs": "b15efb617e2ad8b493887dc8171bed214666a1cb4a46aeeee93b25e8011db03c",
+    "LD1Test.cs": "5790580d0aeda3f3873904383713ae64f4306d02160e0c2d4bd0849d68ad552c",
+    "GripGate.cs": "89f603a8df4ae06bfe199db32789463a336a27a6cd3148af9b50f6127f84d15d"
+  },
+  "posesSha256": "c97164542bdfcefab27238e76b3c34705f2caca27f2330aed6238de449187f1a",
+  "namesSha256": "cd78b26b1be6bfa1aa19d9f02a6168a3f471bbe77521be43150fc381da4fe3e4",
+  "palmStandOffMm": 2.75,
+  "forearmVertices": 1040,
+  "loggedForearmVertices": 1040,
+  "pairs": 0,
+  "hits": {},
+  "fittings": {
+    "parts": 44,
+    "maxSizeDriftMm": 0.0,
+    "guest": {},
+    "host": {}
+  },
+  "surfaceClear": true
+}
