@@ -1,6 +1,6 @@
 {
  "file": "755IU-LD1-Armored-WIP.vrm",
- "sha256": "8e10e8b2409b62ff2bfdcba10f85ab6a5bdde9ef5e9e511f49bdb1cbb6cb5b16",
+ "sha256": "b5c03a92871171bcc73b5a25a6cf255fa8fabfef90c17805395961e4de0e8b38",
  "bones_with_mesh": 67,
  "clips": {
   "CoreTray": {
@@ -20,208 +20,111 @@
   "ToGatling": {
    "frames": 145,
    "tested_pairs": 2187,
-   "hit_pairs": 17,
-   "max_pairs_in_a_frame": 4,
+   "hit_pairs": 9,
+   "max_pairs_in_a_frame": 3,
    "pairs": {
     "GunSpinL | FoldL4_0": {
-     "frames": 3,
+     "frames": 2,
      "first": 37,
-     "last": 39,
-     "peak_triangles": 157,
+     "last": 38,
+     "peak_triangles": 64,
      "service": true,
      "parts": [
       "GunSpinL Ivory | Service FoldL4_0 190",
       "GunSpinL Graphite | Service FoldL4_0 190",
-      "GunSpinL Logic | Service FoldL4_0 190",
-      "GunSpinL Ivory | Service FoldL4_0 192"
+      "GunSpinL Logic | Service FoldL4_0 190"
      ]
     },
     "GunSpinL | FoldL4_1": {
-     "frames": 3,
+     "frames": 2,
      "first": 37,
-     "last": 39,
-     "peak_triangles": 96,
+     "last": 38,
+     "peak_triangles": 56,
      "service": true,
      "parts": [
       "GunSpinL Ivory | Service FoldL4_1 195",
       "GunSpinL Graphite | Service FoldL4_1 195",
-      "GunSpinL Logic | Service FoldL4_1 195",
-      "GunSpinL Ivory | Service FoldL4_1 196"
+      "GunSpinL Brass | Service FoldL4_1 195"
      ]
     },
     "LatchL | FoldL3_0": {
-     "frames": 18,
-     "first": 71,
-     "last": 88,
-     "peak_triangles": 136,
+     "frames": 11,
+     "first": 79,
+     "last": 89,
+     "peak_triangles": 108,
      "service": true,
      "parts": [
       "LatchL Graphite | Service FoldL3_0 180",
       "LatchL Ivory | Service FoldL3_0 180",
-      "LatchL Brass | Service FoldL3_0 180",
-      "LatchL Graphite | Service FoldL3_0 183"
+      "LatchL Brass | Service FoldL3_0 180"
      ]
     },
     "LatchL | FoldL3_1": {
-     "frames": 3,
-     "first": 78,
+     "frames": 2,
+     "first": 79,
      "last": 80,
-     "peak_triangles": 104,
+     "peak_triangles": 26,
      "service": true,
      "parts": [
       "LatchL Graphite | Service FoldL3_1 185",
       "LatchL Ivory | Service FoldL3_1 185"
      ]
     },
-    "LatchL | FoldL4_0": {
-     "frames": 37,
-     "first": 1,
-     "last": 37,
-     "peak_triangles": 132,
-     "service": true,
-     "parts": [
-      "LatchL Graphite | Service FoldL4_0 190",
-      "LatchL Logic | Service FoldL4_0 190",
-      "LatchL Ivory | Service FoldL4_0 190"
-     ]
-    },
     "LatchL | FoldL4_1": {
      "frames": 2,
      "first": 38,
      "last": 39,
-     "peak_triangles": 84,
+     "peak_triangles": 18,
      "service": true,
      "parts": [
-      "LatchL Ivory | Service FoldL4_1 195",
-      "LatchL Graphite | Service FoldL4_1 195"
+      "LatchL Ivory | Service FoldL4_1 195"
      ]
     },
-    "BeltL | FoldL0_0": {
-     "frames": 38,
-     "first": 108,
-     "last": 145,
-     "peak_triangles": 50,
+    "GunGripR | FoldR3_1": {
+     "frames": 2,
+     "first": 85,
+     "last": 86,
+     "peak_triangles": 58,
      "service": true,
      "parts": [
-      "BeltL Ivory | Service FoldL0_0 151",
-      "BeltL Ivory | Service FoldL0_0 150"
-     ]
-    },
-    "BeltL | FoldL0_1": {
-     "frames": 1,
-     "first": 79,
-     "last": 79,
-     "peak_triangles": 52,
-     "service": true,
-     "parts": [
-      "BeltL Graphite | Service FoldL0_1 155",
-      "BeltL Ivory | Service FoldL0_1 155"
-     ]
-    },
-    "BeltL | FoldL2_0": {
-     "frames": 11,
-     "first": 135,
-     "last": 145,
-     "peak_triangles": 76,
-     "service": true,
-     "parts": [
-      "BeltL Ivory | Service FoldL2_0 170",
-      "BeltL Graphite | Service FoldL2_0 170"
-     ]
-    },
-    "GunSpinR | FoldR2_1": {
-     "frames": 1,
-     "first": 80,
-     "last": 80,
-     "peak_triangles": 108,
-     "service": true,
-     "parts": [
-      "GunSpinR Ivory | Service FoldR2_1 225",
-      "GunSpinR Graphite | Service FoldR2_1 225",
-      "GunSpinR Logic | Service FoldR2_1 225"
-     ]
-    },
-    "LatchR | FoldR2_0": {
-     "frames": 3,
-     "first": 82,
-     "last": 84,
-     "peak_triangles": 26,
-     "service": true,
-     "parts": [
-      "LatchR Graphite | Service FoldR2_0 220",
-      "LatchR Ivory | Service FoldR2_0 220"
+      "GunGripR Ivory | Service FoldR3_1 235",
+      "GunGripR Graphite | Service FoldR3_1 235"
      ]
     },
     "LatchR | FoldR2_1": {
-     "frames": 3,
+     "frames": 4,
      "first": 82,
-     "last": 84,
-     "peak_triangles": 188,
+     "last": 85,
+     "peak_triangles": 94,
      "service": true,
      "parts": [
       "LatchR Graphite | Service FoldR2_1 225",
-      "LatchR Logic | Service FoldR2_1 225",
       "LatchR Ivory | Service FoldR2_1 225"
      ]
     },
-    "LatchR | FoldR3_0": {
-     "frames": 27,
-     "first": 81,
-     "last": 122,
-     "peak_triangles": 92,
-     "service": true,
-     "parts": [
-      "LatchR Graphite | Service FoldR3_0 230",
-      "LatchR Ivory | Service FoldR3_0 230",
-      "LatchR Brass | Service FoldR3_0 230"
-     ]
-    },
-    "BeltR | FoldR0_0": {
-     "frames": 48,
-     "first": 98,
-     "last": 145,
-     "peak_triangles": 132,
-     "service": true,
-     "parts": [
-      "BeltR Ivory | Service FoldR0_0 201",
-      "BeltR Ivory | Service FoldR0_0 200",
-      "BeltR Graphite | Service FoldR0_0 200",
-      "BeltR Black ceramic | Service FoldR0_0 200"
-     ]
-    },
     "ShinR | FoldR0_1": {
-     "frames": 8,
-     "first": 61,
-     "last": 68,
-     "peak_triangles": 174,
+     "frames": 6,
+     "first": 64,
+     "last": 69,
+     "peak_triangles": 150,
      "service": true,
      "parts": [
       "ShinR Ivory | Service FoldR0_1 205",
       "ShinR Graphite | Service FoldR0_1 205",
-      "Service ShinR 145 | Service FoldR0_1 205",
-      "Service ShinR 147 | Service FoldR0_1 205"
+      "ShinR Logic | Service FoldR0_1 205",
+      "ShinR Black ceramic | Service FoldR0_1 205"
      ]
     },
     "HoodR | FoldL4_0": {
-     "frames": 5,
-     "first": 94,
-     "last": 98,
-     "peak_triangles": 118,
+     "frames": 2,
+     "first": 96,
+     "last": 97,
+     "peak_triangles": 90,
      "service": true,
      "parts": [
       "HoodR Ivory | Service FoldL4_0 190",
       "HoodR Graphite | Service FoldL4_0 190",
       "HoodR Black ceramic | Service FoldL4_0 190"
-     ]
-    },
-    "FoldR3_1 | FoldR4_0": {
-     "frames": 2,
-     "first": 120,
-     "last": 121,
-     "peak_triangles": 20,
-     "service": true,
-     "parts": [
-      "Service FoldR3_1 235 | Service FoldR4_0 240"
      ]
     }
    }
@@ -229,91 +132,40 @@
   "ToTwin": {
    "frames": 145,
    "tested_pairs": 2187,
-   "hit_pairs": 7,
-   "max_pairs_in_a_frame": 4,
+   "hit_pairs": 3,
+   "max_pairs_in_a_frame": 1,
    "pairs": {
-    "GunGripL | FoldL3_1": {
-     "frames": 4,
-     "first": 103,
-     "last": 106,
-     "peak_triangles": 36,
-     "service": true,
-     "parts": [
-      "GunGripL Ivory | Service FoldL3_1 187",
-      "GunGripL Ivory | Service FoldL3_1 185"
-     ]
-    },
     "LatchL | FoldL4_0": {
-     "frames": 42,
-     "first": 1,
-     "last": 42,
-     "peak_triangles": 118,
+     "frames": 2,
+     "first": 40,
+     "last": 41,
+     "peak_triangles": 54,
      "service": true,
      "parts": [
       "LatchL Ivory | Service FoldL4_0 190",
-      "LatchL Graphite | Service FoldL4_0 190",
-      "LatchL Logic | Service FoldL4_0 190"
+      "LatchL Graphite | Service FoldL4_0 190"
      ]
     },
     "BeltL | FoldL0_0": {
-     "frames": 44,
-     "first": 88,
-     "last": 145,
-     "peak_triangles": 94,
+     "frames": 1,
+     "first": 89,
+     "last": 89,
+     "peak_triangles": 56,
      "service": true,
      "parts": [
-      "BeltL Ivory | Service FoldL0_0 151",
-      "BeltL Ivory | Service FoldL0_0 150",
-      "BeltL Graphite | Service FoldL0_0 150"
+      "BeltL Graphite | Service FoldL0_0 150",
+      "BeltL Ivory | Service FoldL0_0 150"
      ]
     },
     "BeltL | FoldL2_0": {
      "frames": 7,
      "first": 139,
      "last": 145,
-     "peak_triangles": 89,
+     "peak_triangles": 54,
      "service": true,
      "parts": [
       "BeltL Graphite | Service FoldL2_0 170",
       "BeltL Ivory | Service FoldL2_0 170"
-     ]
-    },
-    "LatchR | FoldR3_0": {
-     "frames": 6,
-     "first": 93,
-     "last": 98,
-     "peak_triangles": 86,
-     "service": true,
-     "parts": [
-      "LatchR Graphite | Service FoldR3_0 230",
-      "LatchR Logic | Service FoldR3_0 230",
-      "LatchR Ivory | Service FoldR3_0 230"
-     ]
-    },
-    "LatchR | FoldR3_1": {
-     "frames": 38,
-     "first": 97,
-     "last": 145,
-     "peak_triangles": 82,
-     "service": true,
-     "parts": [
-      "LatchR Graphite | Service FoldR3_1 237",
-      "LatchR Graphite | Service FoldR3_1 238",
-      "LatchR Graphite | Service FoldR3_1 235",
-      "LatchR Ivory | Service FoldR3_1 235"
-     ]
-    },
-    "BeltR | FoldR0_0": {
-     "frames": 42,
-     "first": 104,
-     "last": 145,
-     "peak_triangles": 140,
-     "service": true,
-     "parts": [
-      "BeltR Ivory | Service FoldR0_0 201",
-      "BeltR Ivory | Service FoldR0_0 200",
-      "BeltR Graphite | Service FoldR0_0 200",
-      "BeltR Black ceramic | Service FoldR0_0 200"
      ]
     }
    }

@@ -31,6 +31,7 @@ def inspect(path,include_belt=True):
             link=bounds('link')
             values[sides]=dict(armour=box.round(3).tolist(),link=link.round(3).tolist(),
                  bridge=bounds('bridge').round(3).tolist(),
+                 aboveBelow=[round(float(max(0,link[1,1]-box[1,1])),3),round(float(max(0,box[0,1]-link[0,1])),3)],
                  protrusion=np.maximum(0,(link-box)*np.array([[-1],[1]])).max(0).round(3).tolist())
             print(path.parent.parent.name,mode,sides,values[sides]['protrusion'])
         modes_out[mode]=values
