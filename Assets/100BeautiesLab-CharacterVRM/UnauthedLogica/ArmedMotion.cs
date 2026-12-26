@@ -4,13 +4,13 @@ using System.Linq;
 using UnityEngine;
 using UniVRM10;
 
-// Place on the imported VRM root. The three TextAssets share one model prefix.
+// Place on the imported VRM root. The TextAssets share one model prefix. TrackDrive is for the ID1 tracks.
 [DefaultExecutionOrder(14000)]
 public sealed class ArmedMotion : MonoBehaviour {
-    public enum Sequence { CoreTray, ArmsCycle, GuestDock, ToGatling, ToTwin }
-    public TextAsset tray, cycle, lights, dock, gatling, twin;
+    public enum Sequence { CoreTray, ArmsCycle, GuestDock, ToGatling, ToTwin, TrackDrive }
+    public TextAsset tray, cycle, lights, dock, gatling, twin, drive;
     public Sequence sequence;
-    public bool autoplay = true;
+    public bool autoplay = true, loop = true;
     [Range(1,480)] public int frame = 1;
     [Serializable] class Clip { public string model; public int frames,fps; public Track[] tracks; }
     [Serializable] class Track { public string bone; public bool rotation; public float[] data; [NonSerialized] public Transform target; }
@@ -24,7 +24,7 @@ public sealed class ArmedMotion : MonoBehaviour {
     ExpressionKey[] keys;
     public int LampCount=>keys.Length;
     public float lampError;
-    public float ExpectedLight(int j)=>sequence==Sequence.ArmsCycle?power[frame-1][j]:0;
+    public float ExpectedLight(int j)=>sequence==Sequence.ArmsCycle?power[frame-1][j]:sequence==Sequence.TrackDrive?power[0][j]:0;
     public string LightName(int j)=>JsonUtility.FromJson<Lamps>(lights.text).expressions[j];
     float[][] power;
     int prev=-1;
@@ -34,7 +34,7 @@ public sealed class ArmedMotion : MonoBehaviour {
         var bones=new Dictionary<string,Transform>();
         foreach(var t in GetComponentsInChildren<Transform>(true))bones[t.name]=t;
         service=Read(tray,205,bones); action=Read(cycle,0,bones);
-        clips=new[]{service,action,dock?Read(dock,145,bones):null,gatling?Read(gatling,145,bones):null,twin?Read(twin,145,bones):null};
+        clips=new[]{service,action,dock?Read(dock,145,bones):null,gatling?Read(gatling,145,bones):null,twin?Read(twin,145,bones):null,drive?Read(drive,289,bones):null};
         if(clips.Any(c=>c!=null && c.model!=service.model))throw new FormatException("Mixed VRM packet.");
         foreach(var m in GetComponentsInChildren<SkinnedMeshRenderer>())m.updateWhenOffscreen=true;
         var lamp=JsonUtility.FromJson<Lamps>(lights.text);
@@ -80,12 +80,15 @@ public sealed class ArmedMotion : MonoBehaviour {
             prev=(int)sequence; start=Time.timeAsDouble;
             foreach(var c in clips.Reverse())if(c!=null)Apply(c,0);
         }
-        bool arms=sequence==Sequence.ArmsCycle;
+
         var clip=clips[(int)sequence];
         if(clip==null)throw new InvalidOperationException(sequence+" not present in packet.");
-        frame=autoplay?1+(int)(Math.Floor((Time.timeAsDouble-start)*24+1e-5)%clip.frames):Mathf.Clamp(frame,1,clip.frames);
+        // On the drive loop the final key equals the first. Play it only for a single pass.
+        int period=sequence==Sequence.TrackDrive?clip.frames-1:clip.frames;
+        double step=Math.Floor((Time.timeAsDouble-start)*24+1e-5);
+        frame=autoplay?1+(int)(loop?step%period:Math.Min(step,clip.frames-1)):Mathf.Clamp(frame,1,clip.frames);
         Apply(clip,frame-1);
-        for(int j=0;j<keys.Length;j++)vrm.Runtime.Expression.SetWeight(keys[j],arms?power[frame-1][j]:0);
+        for(int j=0;j<keys.Length;j++)vrm.Runtime.Expression.SetWeight(keys[j],ExpectedLight(j));
         vrm.Runtime.Process();
         for(int j=0;j<keys.Length;j++)
             lampError=Math.Max(lampError,Mathf.Abs(vrm.Runtime.Expression.GetWeight(keys[j])-ExpectedLight(j)));
