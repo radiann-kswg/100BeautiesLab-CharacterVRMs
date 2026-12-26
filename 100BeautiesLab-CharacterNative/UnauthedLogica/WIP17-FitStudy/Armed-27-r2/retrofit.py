@@ -84,6 +84,15 @@ def repair(data,add):
                 v,f=geom(solid(v,f)-cylinder((391*i,318,1324),X,368,23.5))
             if key=='chest' and part in ('Upper arm','Piston') and z>890:
                 v,f=geom(solid(v,f)-pockets[i])
+        if unit=='30':
+            if part=='Brake':
+                v[:,1]=-586.5+(v[:,1]+586.5)*.91
+            if label=='Armor Central port.002':
+                v[:,1]=-330.5+(v[:,1]+330.5)*82.5/111
+                v,f=geom(solid(v,f)-cylinder((0,-374,1107),Y,100,46))
+            if key=='Breech' and part=='Central port':
+                v[:,0]*=.75
+                v[:,2]=1107+(v[:,2]-1107)*.75
         if unit=='280' and key==side+'Fan' and part in ('Root','Radiator','Heat pipe','Fin channel','Clevis') and abs(abs(x)-390)<126:
             hole=cylinder((i*390,67,843),Y,230,19)
             v,f=geom(solid(v,f)-hole)
@@ -109,6 +118,9 @@ def repair(data,add):
         add(key,mat,label,v,f)
 
     for side,i in src.sides:
+        if unit=='30' and i==1:
+            shaft('Breech','centre sliding boss',(0,-414,1107),Y,60,42,27)
+            shaft('Breech','front witness ring',(0,-497,1107),Y,4,125,116,'Frame')
         if unit=='280':
             p=V((390*i,67,843))
             shaft('chest',side+' fan axle',p,Y,249,16,8)
