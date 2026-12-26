@@ -81,6 +81,19 @@ Packages/packages-lock.json linguist-generated
 *.blend1                lfs
 *.glb                   lfs
 Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/*/*/*/*.vrm lfs
+# Preserve the byte hashes in UnauthedLogica/models.json on every checkout.
+Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/*/*/*/*.json text eol=crlf
+# The eleven original WIP16 deployments are LF. The remaining packets use CRLF.
+Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/7274Automatons/Normal/7274IS0[0567]/*-motion.json text eol=lf
+Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/7274Automatons/Normal/7274IS1[14]/*-motion.json text eol=lf
+Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/7274Automatons/Normal/7274IS2[07]/*-motion.json text eol=lf
+Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/7274Automatons/Normal/7274IS30/*-motion.json text eol=lf
+Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/7274Automatons/Normal/7274IS112/*-motion.json text eol=lf
+Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/7274Automatons/Normal/7274IS273/*-motion.json text eol=lf
+100BeautiesLab-CharacterNative/UnauthedLogica/WIP17-FitStudy/Normal-7B/Models/*/*-motion.json text eol=crlf
+100BeautiesLab-CharacterNative/UnauthedLogica/WIP17-FitStudy/Lukka-A/Models/*/*-motion.json text eol=crlf
+100BeautiesLab-CharacterNative/UnauthedLogica/WIP17-Units10/755IU/*/*-motion.json text eol=crlf
+100BeautiesLab-CharacterNative/UnauthedLogica/WIP17-Units10/Armored/*/*-Armored-*.json text eol=crlf
 *.gltf                  lfs
 *.usdz                  lfs
 *.c4d                   lfs
