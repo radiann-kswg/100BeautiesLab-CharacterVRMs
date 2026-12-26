@@ -1,0 +1,31 @@
+{
+  "host": "LR1",
+  "hostSha256": "e3173b2e21c53664944d82284fb8920b5b9b854f048b8b5b883087bd9cce839b",
+  "guestSha256": "bd8f8473176fde3f5a2388e9a10125fe177f6e13966feb9a0ed3a57329cf31de",
+  "samples": 366,
+  "scope": "VRM vs VRM and fittings vs each VRM. No mutual containment, self or in-between tests.",
+  "contactUnits": "mm",
+  "motionAndDriverSha256": {
+    "755IU-LR1-Armored-dock.json": "df4b96123a7cc97f43308d544fb90dfc3b5ff893d08160227d6f8c92e18512f7",
+    "755IU-LD1-Armored-gatling.json": "76ec442c88a059d7a5cc1caaeb53cd541e2e8c6f55bab1aa9a8bff84655f0b54",
+    "LD1Docking.cs": "b15efb617e2ad8b493887dc8171bed214666a1cb4a46aeeee93b25e8011db03c",
+    "LD1Test.cs": "5790580d0aeda3f3873904383713ae64f4306d02160e0c2d4bd0849d68ad552c",
+    "GripGate.cs": "02a488cfc35e05e6a55bc53dc95ba4651fb3b72ff7281c27f2296136b41ef19a"
+  },
+  "posesSha256": "fdadd9a9dd68c533b9469ebcdee8202ad6a9c70692c88a067148ecfac60fc561",
+  "namesSha256": "f75a36caba9cec9dfd4d23f86fe372b6970bcabf95637a357ac065f022f39185",
+  "palmStandOffMm": 2.75,
+  "forearmVertices": 1040,
+  "loggedForearmVertices": 1040,
+  "pairs": 0,
+  "hits": {},
+  "fittings": {
+    "parts": 44,
+    "maxSizeDriftMm": 0.0,
+    "guest": {},
+    "host": {}
+  },
+  "surfaceClear": true,
+  "captureHostSha256": "f65665922d279702efa52f7058afb44a19a08f51bd9698463158f181f790937b",
+  "method": "Geometry replay from existing Paired bone records only. No Unity run on the candidate."
+}
