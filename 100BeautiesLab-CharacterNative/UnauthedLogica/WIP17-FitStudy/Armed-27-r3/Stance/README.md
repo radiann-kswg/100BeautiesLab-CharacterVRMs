@@ -2,7 +2,7 @@
 
 [比較を開く](index.html) ／ [4機のラフ8案](STUDIES.md) ／ [次の3機と82](priorities.png) ／ [見る角度と透過](angles.png) ／ [LD1の合同動作](../../LD1-fold/Swivel/index.html)
 
-2026年12月26日。配置中の武装26機と、チェティラッシレだけは改修中の Swivel 353624f を使った。通常姿は [Outline の静止案](../Outline/README.md) まで。機番、配色、ロゴ、武装の種類や数、ICの役割、コアの大きさと支持形式は変更していない。
+2026年12月26日。配置中の武装26機と、チェティラッシレだけは改修中の Swivel 曲げ腕版 を使った。通常姿は [Outline の静止案](../Outline/README.md) まで。機番、配色、ロゴ、武装の種類や数、ICの役割、コアの大きさと支持形式は変更していない。
 
 ## 判断
 
@@ -28,7 +28,7 @@
 
 1. 制作側は **blender-hard-surface-modeling** の順序に沿い、大きな塊、支えと抜け、細部の順に観察した。**blender-rigging-and-animation** の剛体単位の確認と **blender-materials-and-texturing** の材質区分も参考に、動作と色面を分けて評価した。[一次評価](observations.tsv) はClaudeの測定表を読む前に記録し、調査担当から届いた先行事例と見方は反映済み。
 2. [調査担当の評価](reviewer.tsv) は同日の調査セッションの独立票。縮小、黒塗り、左右と俯角、可動部の見え方を照合した。「なし」と「ない」を同じに数え、単調さと武装らしさは各21機、両方は17機で一致。比較ページの青灰色の欄に両者の相違も残した。
-3. [Claudeの集計](../../../DesignSystem/massing/README.md) は配置版27機の外形から装備を除いた時の差、平らな面、前後の量を比較。これは見直す候補を選ぶ資料。LD1の動作と干渉は別途 [改修後の合同試験](../../../WIP17-Units10/LD1-requirements.md) を参照。225の武装らしさ「薄い」は制作側、「少し薄い」は調査側。出口の見直しは共通。
+3. [Claudeの集計](../../../DesignSystem/massing/README.md) は配置版27機の外形から装備を除いた時の差、平らな面、前後の量を比較。これは見直す候補を選ぶ資料。LD1の動作と干渉は別途 [曲げ腕版の合同試験](../../LD1-fold/Swivel/README.md) と [353624f までのURPでの試験](../../../WIP17-Units10/LD1-requirements.md) を参照。225の武装らしさ「薄い」は制作側、「少し薄い」は調査側。出口の見直しは共通。
 4. [Boston Dynamicsの外装と関節](https://bostondynamics.com/webinars/form-function-enterprise-humanoid-design)、[Alpinestarsの屈曲溝](https://www.alpinestars.com/products/bionic-plus-knee-protectors)、[Patriaの区画の共通化](https://www.patriagroup.com/newsroom/patria-magazine/tech/patria-6x6-protecting-the-eyes-and-ears-of-the-battlefield)などは原則のみ参照した。第三者のモデル・画像や固有の意匠は使用していない。
 
 ## 再現と限界

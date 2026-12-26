@@ -62,6 +62,21 @@ def shaft(k,z1,z2,r1,r2,color,facets=12):
     shape(k,color,v,f)
 
 def arm(k,length,j):
+    if k=='FoldL2_0':
+        # Fixed return at belt: broad end to skirt its upper rim before running aft.
+        path=[(-1.7,0,3.6),(-29,-16.5,5.2),(-27,-15.5,121),(-1.7,0,186),(-1.7,0,length*1000-3.6)]
+        part=np.array(path)
+        d=np.diff(part,axis=0)
+        d=unit(d)
+        tangent=unit(np.vstack([d[0],d[:-1]+d[1:],d[-1]]))
+        a=unit(np.cross(tangent,[0,1,0]))
+        b=unit(np.cross(tangent,a))
+        v=np.vstack([part+u*a+1.8*w*b for u,w in ((1,1),(-1,1),(-1,-1),(1,-1))]).reshape(4,-1,3).transpose(1,0,2).reshape(-1,3)*.001
+        q=[(0,3,2,1),(16,17,18,19)]+[(i,i+d,i+d+4,i+4) for i in range(16) for d in [1 if i%4<3 else -3]]
+        shape(k,'IS Graphite',v,[t for a,b,c,d in q for t in [(a,b,c),(a,c,d)]])
+        for z in (0,length):rod(k,z,.0047,.00195,.0024,-.0017,'IS Brass',12)
+        rod(k,length,.00175,.00075,.0064,0,'IS Black ceramic',12)
+        return
     # Allow a narrower cheek at the grip and belt, with a common pivot at each elbow.
     if k in ('FoldL0_0','FoldR0_0'):
         off=-.00083
