@@ -1,5 +1,7 @@
 # 7274　収納・合体の機構見本　WIP17
 
+**2026-12-26　武装姿の追補**　[7274・755IUの27機を見比べる](Armed-Detail/index.html)　／　[取付部と検査範囲](Armed-Detail/README.md)　／　[7機の格納検証版とUnity再生手順](Armed-7/README.md)　／　[先行事例と18機の検討表](Armed-7/Study/README.md)
+
 [回転・コマ送りができる3D見本](index.html)　／　[7種の一斉再生](motion.mp4)　／　[収納・途中・展開の比較図](mechanisms.png)
 
 2026-12-25　監修前の可動部品集。Claude側の `WIP17-Units10/rough/` で体躯と回路の配置を検討している間に、Codex側で機構の選択肢を用意した。新規10機への割り当てはすべて仮案。身長・重量・合体設定を新たに確定していない。
