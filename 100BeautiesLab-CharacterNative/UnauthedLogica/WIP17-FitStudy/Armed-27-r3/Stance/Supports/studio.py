@@ -16,7 +16,13 @@ def unit(v):
     return v/np.linalg.norm(v)
 class Study(Capture):
     def __init__(self,n):
-        source=json.loads((root.parent/'PairReview'/(n+'.json')).read_bytes())['armed']
+        # Keep the reviewed source even when a newer VRM is selected or deployed.
+        snapshot=root/n/'views.json'
+        if snapshot.is_file():
+            views=json.loads(snapshot.read_bytes())
+            source=dict(views['variants']['base'],source=views['source'],clip=views['clip'])
+        else:
+            source=json.loads((root.parent/'PairReview'/(n+'.json')).read_bytes())['armed']
         super().__init__(repo/source['source'],True)
         assert self.info['sha256']==source['sha256'] and self.info['lightsSHA256']==source['lightsSHA256']
         self.n=n
