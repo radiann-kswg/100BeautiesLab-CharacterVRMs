@@ -1,3 +1,5 @@
 *.json text eol=lf
 *.py text eol=lf
 *.vrm lfs
+# Keep the bytes used in the Unity and Blender checksums on checkout.
+Models/**/*-Armored-*.json -text !eol whitespace=cr-at-eol

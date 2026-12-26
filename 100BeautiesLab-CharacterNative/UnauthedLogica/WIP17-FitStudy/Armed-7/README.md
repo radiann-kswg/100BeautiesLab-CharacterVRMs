@@ -2,7 +2,7 @@
 
 [Unityでの再生動画](Unity/Armed-7.mp4)　／　[背面・引き出し時](Unity/grid-87.png)　／　[正面・装備](Unity/grid-205.png)　／　[3機の支持部比較](Study/index.html)　／　[18機の検討表](Study/README.md)
 
-2026-12-26　[制作手順書の更新 #22](https://github.com/radiann-kswg/UnauthedLogica-GeneratorsAI/pull/22) に対する工程7〜9の検証追補。Claudeと作者がラフを調整中の15機から、82・89・93・124・189・225・280の7機を対象にした。ここでの測定はこのフォルダの版だけに適用する。Claudeが管理する本制作、DB、Unity本体のAssetsは変更しない。
+2026-12-26　[制作手順書の更新 #22](https://github.com/radiann-kswg/UnauthedLogica-GeneratorsAI/pull/22) に対する工程7〜9の検証追補。旧ラフの82・89・93・124・189・225・280を対象とする。09:19と09:26に作者が確認した第2版15機はClaude側でVRM化が再開された。このフォルダの測定・動画・骨の配置は旧ラフ専用。Claudeが管理する本制作、DB、Unity本体のAssetsは変更しない。
 
 ## 最初に再生する
 
