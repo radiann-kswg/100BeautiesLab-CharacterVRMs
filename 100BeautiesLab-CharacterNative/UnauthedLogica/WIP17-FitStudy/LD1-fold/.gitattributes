@@ -1,3 +1,6 @@
 *.vrm lfs
 *.blend lfs
 *.py text eol=lf
+*.cs text eol=lf
+*.png binary
+**/*-Armored-*.json -text !eol whitespace=cr-at-eol
