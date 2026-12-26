@@ -8,11 +8,12 @@
 
 - 人の名残：「181と同様に人の名残を残した方がそれらしいロジックなら残しておきたい。」
 - 頭：「通常姿のモチーフと合わせたほうがいいかもしれないね。こちらの描いた181のラフと181,182の漫画を参考にしてみて。」
+- 対象と深さ（09:10 JST）：「導入したスキルを活用して、7274オートマトンのメカデザインをよりディテールアップしてほしい。」
 - 量感：「Codexが導入したスキルを活用して、ディテールアップを行ってほしい。」
 
 ## 使うスキル（最初に SKILL.md と関係する references を読む）
 
-`C:/Users/s-chi/.codex/skills/` の `blender-hard-surface-modeling`（形の階層、面取り、分割線）、`blender-materials-and-texturing`（材質）、`mechanical-design-review`（荷重の流れ、組み付け、可動の余裕）。Blender は 5.3.1 なので、4.x 前提の手順は今の API に読み替える。材質は後で VRM に移すので、手続きテクスチャや変位に頼らず、形と単色の材質で見せる
+`C:/Users/s-chi/.codex/skills/` の `blender-hard-surface-modeling`（形の階層、面取り、分割線）、`blender-materials-and-texturing`（材質）、`mechanical-design-review`（荷重の流れ、組み付け、可動の余裕）。Blender は 5.3.1 なので、4.x 前提の手順は今の API に読み替える。追加で入った `C:/Users/s-chi/.claude/skills/` の `blender-fundamentals`・`blender-topology-and-retopology`・`blender-to-engine-export`・`blender-lighting-and-rendering` も、読めるものは参照してよい。材質は後で VRM に移すので、手続きテクスチャや変位に頼らず、形と単色の材質で見せる
 
 ## 参考の絵（この依頼に添付。作者の絵は 181・182 だけを切り出してある）
 
