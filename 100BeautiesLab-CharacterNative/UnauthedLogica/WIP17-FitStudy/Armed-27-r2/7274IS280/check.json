@@ -1,0 +1,5703 @@
+{
+  "model": "7274IS280-Armored",
+  "bones": 35,
+  "parts": 99,
+  "humanoid": 19,
+  "materials": 25,
+  "triangles": 246458,
+  "fps": 24,
+  "sha256": {
+    "r1.blend": "c257b34e88bc1f6c08bc0e06b733d26fb4795d40c9a7628376b1a46b33e104b6",
+    "7274IS280-WIP.vrm": "3c5fdd82e47aad2b76c26dbd51d3fc7898488f7bb738174060f81e113c8d97e5",
+    "LogicheskiyRomantica_Industry.svg": "e517035f274f29439e700ff31bcb7eaa0c0d9e0dcd0e066f81b2271a2fab6157",
+    "r1.py": "bc0f785ffc82d3ab1b49bfea35c3e3c3f8a26c85611ea7b56047f76b28d56dc3",
+    "7274IS280-Armored-cycle.json": "f9d9998a8074f0d7d5c106f1ebdfcec6dc38dbf13fee5330a89adcb9783bd579",
+    "7274IS280-Armored-jointed.blend": "8395155ca653919e8518aa9c786f30bf064675a931e996a6d6a7889e3d070bbb",
+    "7274IS280-Armored-lights.json": "88657f57f8aabb7d76d039f5c803c5f772769ae676cb909b5aeb884c85b9cc46",
+    "7274IS280-Armored-tray.json": "4a59e50d0627fb2ddc5e607bcab7ff7a1e11634c1d7737189cfcd90803773656",
+    "7274IS280-Armored-WIP.vrm": "81b8720fa23745a074aebd43c0e70c15df57b84bf21c53714a0e5e35183d853a"
+  },
+  "single_weight": true,
+  "scale_keys": 0,
+  "shape_keys": 0,
+  "exact_rest_triangles": true,
+  "armor_shells": {
+    "positive": 415,
+    "negative": 0,
+    "zero": 0,
+    "open": 0
+  },
+  "armor_issues": {},
+  "core_shells": {
+    "positive": 479,
+    "negative": 0,
+    "zero": 1,
+    "open": 5441
+  },
+  "core_issues": {
+    "Fan LF1 | V2_gate1 landing pin0": [
+      "open",
+      186.4368168988261
+    ],
+    "Fan LF2 | V2_gate1 landing pin1": [
+      "open",
+      186.86086468690416
+    ],
+    "Fan LF3 | V2_gate1 landing pin2": [
+      "open",
+      185.98001074121163
+    ],
+    "Fan LH1 | V2_gate2 landing pin2": [
+      "open",
+      186.30299416400916
+    ],
+    "Fan LH2 | V2_gate2 landing pin1": [
+      "open",
+      186.01009570417995
+    ],
+    "Fan LH3 | V2_gate2 landing pin0": [
+      "open",
+      186.85932841722413
+    ],
+    "Fan RH1 | V2_gate3 landing pin0": [
+      "open",
+      185.9874560261828
+    ],
+    "Fan RH2 | V2_gate3 landing pin1": [
+      "open",
+      186.56096880138085
+    ],
+    "Fan RH3 | V2_gate3 landing pin2": [
+      "open",
+      186.85970935555105
+    ],
+    "Pin shoulder L ball b": [
+      "open",
+      484.2975626687676
+    ],
+    "Pin shoulder R ball b": [
+      "open",
+      486.23938797085304
+    ],
+    "V2_gate1 input0": [
+      "open",
+      0.0
+    ],
+    "V2_gate1 input1": [
+      "open",
+      0.0
+    ],
+    "V2_gate1 input2": [
+      "open",
+      0.0
+    ],
+    "V2_gate2 input0": [
+      "open",
+      221.71188864975304
+    ],
+    "V2_gate2 input1": [
+      "open",
+      -20.202405264208675
+    ],
+    "V2_gate2 input2": [
+      "open",
+      -0.000160155196984609
+    ],
+    "V2_gate3 input0": [
+      "open",
+      0.0
+    ],
+    "V2_gate3 input1": [
+      "open",
+      0.0
+    ],
+    "V2_gate3 input2": [
+      "open",
+      770.0670689453182
+    ],
+    "V2_L conductor": [
+      "open",
+      0.0
+    ],
+    "V2_L pin01": [
+      "open",
+      132.57043835520744
+    ],
+    "V2_L pin03": [
+      "open",
+      135.892957361415
+    ],
+    "V2_L pin04": [
+      "open",
+      136.8031692864994
+    ],
+    "V2_L pin05": [
+      "open",
+      137.213154848665
+    ],
+    "V2_R conductor": [
+      "open",
+      0.0
+    ],
+    "V2_R pin00": [
+      "open",
+      137.78314120570818
+    ],
+    "V2_R pin01": [
+      "open",
+      139.59097876151404
+    ],
+    "V2_R pin02": [
+      "open",
+      140.66649661958218
+    ],
+    "V2_R pin03": [
+      "open",
+      141.05544102254015
+    ],
+    "V2_R pin04": [
+      "open",
+      140.8086635246873
+    ],
+    "Armour L cap G037": [
+      "open",
+      14.226391568469511
+    ],
+    "Armour R cap G022": [
+      "open",
+      16.106312517542392
+    ],
+    "V2_helmet B": [
+      "open",
+      0.0
+    ],
+    "Armour gate1 shin armour G059": [
+      "open",
+      29176.93812533408
+    ],
+    "Armour gate3 shin armour G097": [
+      "open",
+      29324.040581562822
+    ],
+    "Armour L cap Cap in L": [
+      "open",
+      9126.785795116299
+    ],
+    "Armour L forearm G042": [
+      "open",
+      36572.729620095335
+    ],
+    "Armour pelvis plate G052": [
+      "zero",
+      0.0
+    ],
+    "Armour R cap Cap in R": [
+      "open",
+      9274.928514067098
+    ],
+    "Armour side shell-1 G009": [
+      "open",
+      76703.07356792972
+    ],
+    "V2_door1": [
+      "open",
+      0.0
+    ],
+    "V2_door-1": [
+      "open",
+      0.011890882247826084
+    ],
+    "V2_helmet A": [
+      "open",
+      0.005154831645389398
+    ],
+    "280 face ID": [
+      "open",
+      -0.002337714346746604
+    ],
+    "Parity socket L": [
+      "open",
+      185.819378370031
+    ],
+    "Parity socket R": [
+      "open",
+      122.63777252717406
+    ],
+    "V2_core frame A": [
+      "open",
+      0.0
+    ],
+    "V2_core frame B": [
+      "open",
+      0.0
+    ],
+    "V2_ear slots1": [
+      "open",
+      -2.1459998222894683e-09
+    ],
+    "V2_ear slots-1": [
+      "open",
+      0.0
+    ],
+    "V2_gate1 thigh": [
+      "open",
+      0.0
+    ],
+    "V2_gate2 thigh": [
+      "open",
+      0.011937399705251057
+    ],
+    "V2_gate3 thigh": [
+      "open",
+      0.001009008303905528
+    ],
+    "Fan LF0 | V2_gate1 stator": [
+      "open",
+      0.0
+    ],
+    "Fan LF1 | V2_gate1 stator": [
+      "open",
+      0.0
+    ],
+    "Fan LF2 | V2_gate1 stator": [
+      "open",
+      0.007170128597257038
+    ],
+    "Fan LF3 | V2_gate1 stator": [
+      "open",
+      0.0
+    ],
+    "Fan LH0 | V2_gate2 stator": [
+      "open",
+      0.0010718461126089096
+    ],
+    "Fan LH1 | V2_gate2 stator": [
+      "open",
+      7.363811770725683e-07
+    ],
+    "Fan LH2 | V2_gate2 stator": [
+      "open",
+      -5.471908176938692e-06
+    ],
+    "Fan LH3 | V2_gate2 stator": [
+      "open",
+      0.0
+    ],
+    "Fan RH0 | V2_gate3 stator": [
+      "open",
+      0.006150483774642149
+    ],
+    "Fan RH1 | V2_gate3 stator": [
+      "open",
+      3.4258278901688755e-05
+    ],
+    "Fan RH2 | V2_gate3 stator": [
+      "open",
+      0.0
+    ],
+    "Fan RH3 | V2_gate3 stator": [
+      "open",
+      -0.0003814774099737406
+    ],
+    "V2_gate1 stator": [
+      "open",
+      0.0
+    ],
+    "V2_gate2 stator": [
+      "open",
+      0.0
+    ],
+    "V2_gate3 stator": [
+      "open",
+      0.0
+    ],
+    "V2_L elbow cap": [
+      "open",
+      265.6618148597578
+    ],
+    "V2_R elbow cap": [
+      "open",
+      187.21405297455698
+    ],
+    "V2_R pin06": [
+      "open",
+      138.58259696016708
+    ],
+    "Parity L": [
+      "open",
+      -8.639396279856251e-07
+    ],
+    "Fan LF0 | V2_gate1 lift lamp": [
+      "open",
+      -0.7827274830172731
+    ],
+    "Fan LF1 | V2_gate1 lift lamp": [
+      "open",
+      7.215712685137987e-06
+    ],
+    "Fan LF2 | V2_gate1 lift lamp": [
+      "open",
+      5.324542648092271e-05
+    ],
+    "Fan LF3 | V2_gate1 lift lamp": [
+      "open",
+      8.743644533145318e-06
+    ],
+    "Fan LH0 | V2_gate2 lift lamp": [
+      "open",
+      0.0014172752004621239
+    ],
+    "Fan LH1 | V2_gate2 lift lamp": [
+      "open",
+      20.5517662217181
+    ],
+    "Fan LH2 | V2_gate2 lift lamp": [
+      "open",
+      0.0
+    ],
+    "Fan LH3 | V2_gate2 lift lamp": [
+      "open",
+      -8.350617903829516e-07
+    ],
+    "Fan RH0 | V2_gate3 lift lamp": [
+      "open",
+      0.0
+    ],
+    "Fan RH1 | V2_gate3 lift lamp": [
+      "open",
+      17.002734730468134
+    ],
+    "Fan RH2 | V2_gate3 lift lamp": [
+      "open",
+      90.61087368775681
+    ],
+    "Fan RH3 | V2_gate3 lift lamp": [
+      "open",
+      61.96529315764292
+    ],
+    "V2_eye0": [
+      "open",
+      48.16371868457646
+    ],
+    "V2_eye1": [
+      "open",
+      43.75632865526234
+    ],
+    "V2_eye2": [
+      "open",
+      46.804997065065734
+    ],
+    "V2_gate1 intake ring": [
+      "open",
+      0.0
+    ],
+    "V2_gate2 intake ring": [
+      "open",
+      0.0
+    ],
+    "V2_gate3 intake ring": [
+      "open",
+      0.0
+    ],
+    "V2_L pin02": [
+      "open",
+      134.4852266907692
+    ],
+    "V2_L pin06": [
+      "open",
+      137.12283022763827
+    ],
+    "V2_R pin05": [
+      "open",
+      139.97013192251327
+    ],
+    "LTI_V2_helmet B": [
+      "open",
+      1.2646118799845377e-05
+    ],
+    "LTI_V2_L cap": [
+      "open",
+      0.004125838711236914
+    ],
+    "LTI_V2_helmet A": [
+      "open",
+      0.012848710761924547
+    ],
+    "Parity R": [
+      "open",
+      -2.875482095987536e-06
+    ],
+    "V2_L pin00": [
+      "open",
+      130.14686654011408
+    ],
+    "Seat no 280": [
+      "open",
+      0.2601339031631748
+    ],
+    "Fgate L | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "Fgate R | V2_rail bottom": [
+      "open",
+      0.1230323314666748
+    ],
+    "Gate L | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "Gate R | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "V2_gate1 knee": [
+      "open",
+      0.0
+    ],
+    "V2_gate2 knee": [
+      "open",
+      1.920579563791682
+    ],
+    "V2_gate3 knee": [
+      "open",
+      1.7022998944159442
+    ],
+    "V2_L elbow": [
+      "open",
+      0.0
+    ],
+    "V2_L upper arm": [
+      "open",
+      0.0
+    ],
+    "V2_neck": [
+      "open",
+      1.231676795517463e-06
+    ],
+    "V2_R elbow": [
+      "open",
+      0.0
+    ],
+    "V2_R upper arm": [
+      "open",
+      0.0
+    ],
+    "V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "V2_rail top A": [
+      "open",
+      0.0
+    ],
+    "V2_rail top B": [
+      "open",
+      0.0
+    ],
+    "V2_vents1": [
+      "open",
+      0.0
+    ],
+    "V2_vents-1": [
+      "open",
+      0.0
+    ],
+    "V2_ear1": [
+      "open",
+      0.0
+    ],
+    "V2_ear-1": [
+      "open",
+      0.0
+    ],
+    "Fan LF0 | V2_gate1 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan LF1 | V2_gate1 hover ring": [
+      "open",
+      0.0006899571356674036
+    ],
+    "Fan LF2 | V2_gate1 hover ring": [
+      "open",
+      61.65016492196204
+    ],
+    "Fan LF3 | V2_gate1 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan LH0 | V2_gate2 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan LH1 | V2_gate2 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan LH2 | V2_gate2 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan LH3 | V2_gate2 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan RH0 | V2_gate3 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan RH1 | V2_gate3 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan RH2 | V2_gate3 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan RH3 | V2_gate3 hover ring": [
+      "open",
+      0.0
+    ],
+    "V2_gate1 intake": [
+      "open",
+      1.687156737796613
+    ],
+    "V2_gate2 intake": [
+      "open",
+      0.0
+    ],
+    "V2_gate3 intake": [
+      "open",
+      0.0
+    ],
+    "V2_L connector": [
+      "open",
+      0.0
+    ],
+    "V2_number plate": [
+      "open",
+      -0.7773282552758852
+    ],
+    "V2_R connector": [
+      "open",
+      0.0
+    ],
+    "V2_visor": [
+      "open",
+      22675.775957989506
+    ]
+  },
+  "source_core_shells": {
+    "positive": 484,
+    "negative": 0,
+    "zero": 0,
+    "open": 7378
+  },
+  "source_core_issues": {
+    "280 face ID": [
+      "open",
+      -0.0023227185010910034
+    ],
+    "Armour L cap G037": [
+      "open",
+      -1.7599728986776126e-06
+    ],
+    "Armour R cap G022": [
+      "open",
+      -1.9455668128406e-07
+    ],
+    "LTI_V2_helmet B": [
+      "open",
+      4.2269627253214516e-05
+    ],
+    "LTI_V2_L cap": [
+      "open",
+      0.004098753910511731
+    ],
+    "Parity L": [
+      "open",
+      -2.8194087159742285e-06
+    ],
+    "Parity R": [
+      "open",
+      -2.420691089355387e-06
+    ],
+    "Parity socket L": [
+      "open",
+      185.81933791578447
+    ],
+    "Parity socket R": [
+      "open",
+      122.63768867251933
+    ],
+    "Seat no 280": [
+      "open",
+      0.2600109049429496
+    ],
+    "V2_helmet B": [
+      "open",
+      0.0
+    ],
+    "Armour gate1 shin armour G059": [
+      "open",
+      29178.023497069535
+    ],
+    "Armour pelvis G051": [
+      "open",
+      79038.01800821401
+    ],
+    "Fan LF0 | V2_gate1 hover ring": [
+      "open",
+      -1.0814256638328836e-07
+    ],
+    "Fan LF0 | V2_gate1 lift lamp": [
+      "open",
+      -0.7828548060351747
+    ],
+    "Fan LF0 | V2_gate1 stator": [
+      "open",
+      -8.17388839398821e-06
+    ],
+    "Fan LF1 | V2_gate1 hover ring": [
+      "open",
+      2.0105294941193577e-05
+    ],
+    "Fan LF1 | V2_gate1 landing pin0": [
+      "open",
+      186.43665608855514
+    ],
+    "Fan LF1 | V2_gate1 lift lamp": [
+      "open",
+      2.423276690421971e-06
+    ],
+    "Fan LF1 | V2_gate1 stator": [
+      "open",
+      0.0
+    ],
+    "Fan LF2 | V2_gate1 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan LF2 | V2_gate1 landing pin1": [
+      "open",
+      186.86129053527665
+    ],
+    "Fan LF2 | V2_gate1 lift lamp": [
+      "open",
+      9.637026365538759e-05
+    ],
+    "Fan LF2 | V2_gate1 stator": [
+      "open",
+      -8.733544896225946e-05
+    ],
+    "Fan LF3 | V2_gate1 hover ring": [
+      "open",
+      -5.645453351614074e-06
+    ],
+    "Fan LF3 | V2_gate1 landing pin2": [
+      "open",
+      185.97993165753311
+    ],
+    "Fan LF3 | V2_gate1 lift lamp": [
+      "open",
+      7.502478922560839e-07
+    ],
+    "Fan LF3 | V2_gate1 stator": [
+      "open",
+      -6.517092761744909e-07
+    ],
+    "Fan LH0 | V2_gate2 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan LH0 | V2_gate2 lift lamp": [
+      "open",
+      5.54261229505452e-08
+    ],
+    "Fan LH0 | V2_gate2 stator": [
+      "open",
+      3.9802242743765724e-05
+    ],
+    "Fan LH1 | V2_gate2 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan LH1 | V2_gate2 landing pin2": [
+      "open",
+      186.30288933148947
+    ],
+    "Fan LH1 | V2_gate2 lift lamp": [
+      "open",
+      20.552911215722037
+    ],
+    "Fan LH1 | V2_gate2 stator": [
+      "open",
+      -6.695627613832281e-07
+    ],
+    "Fan LH2 | V2_gate2 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan LH2 | V2_gate2 landing pin1": [
+      "open",
+      186.01013174386867
+    ],
+    "Fan LH2 | V2_gate2 lift lamp": [
+      "open",
+      0.0
+    ],
+    "Fan LH2 | V2_gate2 stator": [
+      "open",
+      -5.571113433688879e-06
+    ],
+    "Fan LH3 | V2_gate2 hover ring": [
+      "open",
+      -8.985627573565577e-06
+    ],
+    "Fan LH3 | V2_gate2 landing pin0": [
+      "open",
+      186.85908353518388
+    ],
+    "Fan LH3 | V2_gate2 lift lamp": [
+      "open",
+      -8.000247013010645e-07
+    ],
+    "Fan LH3 | V2_gate2 stator": [
+      "open",
+      8.220127654112729e-07
+    ],
+    "Fan RH0 | V2_gate3 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan RH0 | V2_gate3 lift lamp": [
+      "open",
+      0.0
+    ],
+    "Fan RH0 | V2_gate3 stator": [
+      "open",
+      0.0004919568697611492
+    ],
+    "Fan RH1 | V2_gate3 hover ring": [
+      "open",
+      0.0
+    ],
+    "Fan RH1 | V2_gate3 landing pin0": [
+      "open",
+      185.98768093594938
+    ],
+    "Fan RH1 | V2_gate3 lift lamp": [
+      "open",
+      17.00240873817824
+    ],
+    "Fan RH1 | V2_gate3 stator": [
+      "open",
+      -6.2401551682948284e-06
+    ],
+    "Fan RH2 | V2_gate3 hover ring": [
+      "open",
+      0.002322956206626259
+    ],
+    "Fan RH2 | V2_gate3 landing pin1": [
+      "open",
+      186.5613274303443
+    ],
+    "Fan RH2 | V2_gate3 lift lamp": [
+      "open",
+      90.60979337280904
+    ],
+    "Fan RH2 | V2_gate3 stator": [
+      "open",
+      0.0
+    ],
+    "Fan RH3 | V2_gate3 hover ring": [
+      "open",
+      -1.703440103047645e-06
+    ],
+    "Fan RH3 | V2_gate3 landing pin2": [
+      "open",
+      186.85902891235284
+    ],
+    "Fan RH3 | V2_gate3 lift lamp": [
+      "open",
+      61.963886685788275
+    ],
+    "Fan RH3 | V2_gate3 stator": [
+      "open",
+      -4.57277214124067e-05
+    ],
+    "Fgate L | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "Fgate R | V2_rail bottom": [
+      "open",
+      0.05278036277741194
+    ],
+    "Gate L | V2_rail bottom": [
+      "open",
+      0.0
+    ],
+    "Gate R | V2_rail bottom": [
+      "open",
+      3.660598061590766e-05
+    ],
+    "LTI_V2_helmet A": [
+      "open",
+      0.012901303468728049
+    ],
+    "Pin shoulder L ball b": [
+      "open",
+      484.29937445111665
+    ],
+    "Pin shoulder R ball b": [
+      "open",
+      486.2411970885151
+    ],
+    "V2_core frame A": [
+      "open",
+      0.0
+    ],
+    "V2_core frame B": [
+      "open",
+      0.0
+    ],
+    "V2_door1": [
+      "open",
+      0.0
+    ],
+    "V2_door-1": [
+      "open",
+      0.012459410748003089
+    ],
+    "V2_ear1": [
+      "open",
+      1.2776193519433339e-06
+    ],
+    "V2_ear slots1": [
+      "open",
+      -2.095814919759557e-09
+    ],
+    "V2_ear slots-1": [
+      "open",
+      0.0
+    ],
+    "V2_ear-1": [
+      "open",
+      -7.169942061106364e-06
+    ],
+    "V2_eye0": [
+      "open",
+      48.163785168745875
+    ],
+    "V2_eye1": [
+      "open",
+      43.75633119137372
+    ],
+    "V2_eye2": [
+      "open",
+      46.80504123307764
+    ],
+    "V2_gate1 input0": [
+      "open",
+      0.0
+    ],
+    "V2_gate1 input1": [
+      "open",
+      0.0
+    ],
+    "V2_gate1 input2": [
+      "open",
+      0.0
+    ],
+    "V2_gate1 intake": [
+      "open",
+      1.6870623572564607
+    ],
+    "V2_gate1 intake ring": [
+      "open",
+      0.0
+    ],
+    "V2_gate1 knee": [
+      "open",
+      0.0
+    ],
+    "V2_gate1 stator": [
+      "open",
+      0.0
+    ],
+    "V2_gate1 thigh": [
+      "open",
+      0.0
+    ],
+    "V2_gate2 input0": [
+      "open",
+      -20.759256388549417
+    ],
+    "V2_gate2 input1": [
+      "open",
+      -20.202449951767253
+    ],
+    "V2_gate2 input2": [
+      "open",
+      -38.15395208025033
+    ],
+    "V2_gate2 intake": [
+      "open",
+      0.0
+    ],
+    "V2_gate2 intake ring": [
+      "open",
+      0.0
+    ],
+    "V2_gate2 knee": [
+      "open",
+      1.9206112197629572
+    ],
+    "V2_gate2 stator": [
+      "open",
+      1.610684800349797e-08
+    ],
+    "V2_gate2 thigh": [
+      "open",
+      0.0009014520277711805
+    ],
+    "V2_gate3 input0": [
+      "open",
+      9.040037790934244e-06
+    ],
+    "V2_gate3 input1": [
+      "open",
+      0.0
+    ],
+    "V2_gate3 input2": [
+      "open",
+      -10.94074389285327
+    ],
+    "V2_gate3 intake": [
+      "open",
+      0.0
+    ],
+    "V2_gate3 intake ring": [
+      "open",
+      0.0
+    ],
+    "V2_gate3 knee": [
+      "open",
+      1.702291267339902
+    ],
+    "V2_gate3 stator": [
+      "open",
+      0.0
+    ],
+    "V2_gate3 thigh": [
+      "open",
+      -38.292168466830574
+    ],
+    "V2_helmet A": [
+      "open",
+      -6.845680672995514e-06
+    ],
+    "V2_L conductor": [
+      "open",
+      -7.370132758903006e-07
+    ],
+    "V2_L connector": [
+      "open",
+      -0.00011990625968868095
+    ],
+    "V2_L elbow": [
+      "open",
+      -9.130054271129969e-07
+    ],
+    "V2_L elbow cap": [
+      "open",
+      265.66176291368913
+    ],
+    "V2_L pin00": [
+      "open",
+      130.1466956535975
+    ],
+    "V2_L pin01": [
+      "open",
+      132.5706795156002
+    ],
+    "V2_L pin02": [
+      "open",
+      134.48492901523906
+    ],
+    "V2_L pin03": [
+      "open",
+      135.89328582026062
+    ],
+    "V2_L pin04": [
+      "open",
+      136.80341814644635
+    ],
+    "V2_L pin05": [
+      "open",
+      137.21346604948246
+    ],
+    "V2_L pin06": [
+      "open",
+      137.12265271786603
+    ],
+    "V2_L upper arm": [
+      "open",
+      0.0
+    ],
+    "V2_neck": [
+      "open",
+      1.231709347848664e-06
+    ],
+    "V2_number plate": [
+      "open",
+      0.0
+    ],
+    "V2_R conductor": [
+      "open",
+      -8.830996497029749e-08
+    ],
+    "V2_R connector": [
+      "open",
+      0.0
+    ],
+    "V2_R elbow": [
+      "open",
+      0.0
+    ],
+    "V2_R elbow cap": [
+      "open",
+      187.21397180420658
+    ],
+    "V2_R pin00": [
+      "open",
+      137.783253322045
+    ],
+    "V2_R pin01": [
+      "open",
+      139.59094514449438
+    ],
+    "V2_R pin02": [
+      "open",
+      140.66640527546406
+    ],
+    "V2_R pin03": [
+      "open",
+      141.0558757173518
+    ],
+    "V2_R pin04": [
+      "open",
+      140.80890285472074
+    ],
+    "V2_R pin05": [
+      "open",
+      139.96988084167242
+    ],
+    "V2_R pin06": [
+      "open",
+      138.58257171263298
+    ],
+    "V2_R upper arm": [
+      "open",
+      -4.1327422422909876e-05
+    ],
+    "V2_rail bottom": [
+      "open",
+      -3.40485467139236e-06
+    ],
+    "V2_rail top A": [
+      "open",
+      0.0
+    ],
+    "V2_rail top B": [
+      "open",
+      0.0
+    ],
+    "V2_vents1": [
+      "open",
+      0.0
+    ],
+    "V2_vents-1": [
+      "open",
+      0.0
+    ],
+    "V2_visor": [
+      "open",
+      22684.59781861564
+    ]
+  },
+  "core": {
+    "center_mm": [
+      0.0,
+      0.0,
+      816.0
+    ],
+    "radius_mm": 173.65058836042155,
+    "diameter_mm": 347.3011767208431,
+    "kept_parts": 605,
+    "source_parts": 605,
+    "lti_parts": [
+      "LTI_V2_helmet B",
+      "LTI_V2_L cap",
+      "LTI_V2_helmet A"
+    ],
+    "unchanged_parts_F1_max_mm": 2.9551982891007356e-05,
+    "removed_tiny_triangles": 23,
+    "internal": {
+      "Armour L cap G037": {
+        "original": 5169,
+        "final": 2115,
+        "sampled_max_mm": 0.09305396676063538
+      },
+      "Armour R cap G022": {
+        "original": 3888,
+        "final": 1589,
+        "sampled_max_mm": 0.13530617952346802
+      },
+      "V2_helmet B": {
+        "original": 109190,
+        "final": 43128,
+        "sampled_max_mm": 1.1669560670852661
+      },
+      "Armour back shell A Door A L": {
+        "original": 3728,
+        "final": 1526,
+        "sampled_max_mm": 0.017739485949277878
+      },
+      "Armour back shell A Door A R": {
+        "original": 3746,
+        "final": 1534,
+        "sampled_max_mm": 0.017756761983036995
+      },
+      "Armour back shell A Door B L": {
+        "original": 1232,
+        "final": 504,
+        "sampled_max_mm": 0.02184254117310047
+      },
+      "Armour back shell A Door B R": {
+        "original": 1232,
+        "final": 504,
+        "sampled_max_mm": 0.021583696827292442
+      },
+      "Armour core frame A G007": {
+        "original": 632,
+        "final": 258,
+        "sampled_max_mm": 0.0072470614686608315
+      },
+      "Armour core frame B G008": {
+        "original": 620,
+        "final": 252,
+        "sampled_max_mm": 0.009052044712007046
+      },
+      "Armour gate1 calf Calf collar LF": {
+        "original": 688,
+        "final": 280,
+        "sampled_max_mm": 1.2387069463729858
+      },
+      "Armour gate1 calf G060": {
+        "original": 660,
+        "final": 270,
+        "sampled_max_mm": 0.1717967689037323
+      },
+      "Armour gate1 hover dome Fan LF0": {
+        "original": 598,
+        "final": 244,
+        "sampled_max_mm": 0.48590725660324097
+      },
+      "Armour gate1 shin armour Collar LF": {
+        "original": 842,
+        "final": 344,
+        "sampled_max_mm": 0.3361477553844452
+      },
+      "Armour gate1 shin armour Flank LF": {
+        "original": 910,
+        "final": 372,
+        "sampled_max_mm": 0.026693502441048622
+      },
+      "Armour gate1 shin armour G059": {
+        "original": 1885,
+        "final": 769,
+        "sampled_max_mm": 0.036285147070884705
+      },
+      "Armour gate2 calf Calf collar LH": {
+        "original": 640,
+        "final": 260,
+        "sampled_max_mm": 0.3508182168006897
+      },
+      "Armour gate2 calf G079": {
+        "original": 740,
+        "final": 302,
+        "sampled_max_mm": 0.20698988437652588
+      },
+      "Armour gate2 hover dome Fan LH0": {
+        "original": 590,
+        "final": 240,
+        "sampled_max_mm": 0.37818458676338196
+      },
+      "Armour gate2 shin armour Collar LH": {
+        "original": 666,
+        "final": 272,
+        "sampled_max_mm": 0.22610075771808624
+      },
+      "Armour gate2 shin armour Flank LH": {
+        "original": 642,
+        "final": 262,
+        "sampled_max_mm": 0.0655302181839943
+      },
+      "Armour gate2 shin armour G078": {
+        "original": 2180,
+        "final": 892,
+        "sampled_max_mm": 0.026560518890619278
+      },
+      "Armour gate3 calf Calf collar RH": {
+        "original": 662,
+        "final": 270,
+        "sampled_max_mm": 0.5734087228775024
+      },
+      "Armour gate3 calf G098": {
+        "original": 800,
+        "final": 326,
+        "sampled_max_mm": 0.11442892253398895
+      },
+      "Armour gate3 hover dome Fan RH0": {
+        "original": 622,
+        "final": 254,
+        "sampled_max_mm": 0.2885948121547699
+      },
+      "Armour gate3 shin armour Collar RH": {
+        "original": 622,
+        "final": 254,
+        "sampled_max_mm": 0.4242381155490875
+      },
+      "Armour gate3 shin armour Flank RH": {
+        "original": 636,
+        "final": 260,
+        "sampled_max_mm": 0.06542053818702698
+      },
+      "Armour gate3 shin armour G097": {
+        "original": 1846,
+        "final": 755,
+        "sampled_max_mm": 0.09886493533849716
+      },
+      "Armour helmet A Cheek L": {
+        "original": 692,
+        "final": 282,
+        "sampled_max_mm": 0.0819348692893982
+      },
+      "Armour helmet A Cheek R": {
+        "original": 660,
+        "final": 270,
+        "sampled_max_mm": 0.028303248807787895
+      },
+      "Armour helmet A G001": {
+        "original": 1444,
+        "final": 590,
+        "sampled_max_mm": 0.5654504895210266
+      },
+      "Armour L cap Cap in L": {
+        "original": 1634,
+        "final": 667,
+        "sampled_max_mm": 0.16936402022838593
+      },
+      "Armour L forearm Fore in L": {
+        "original": 538,
+        "final": 220,
+        "sampled_max_mm": 0.18407025933265686
+      },
+      "Armour L forearm G042": {
+        "original": 2794,
+        "final": 1143,
+        "sampled_max_mm": 0.10463176667690277
+      },
+      "Armour pelvis G051": {
+        "original": 13407,
+        "final": 5488,
+        "sampled_max_mm": 0.009469197131693363
+      },
+      "Armour pelvis plate G052": {
+        "original": 862,
+        "final": 352,
+        "sampled_max_mm": 0.06626948714256287
+      },
+      "Armour R cap Cap in R": {
+        "original": 1458,
+        "final": 595,
+        "sampled_max_mm": 0.17530608177185059
+      },
+      "Armour R forearm Fore in R": {
+        "original": 530,
+        "final": 216,
+        "sampled_max_mm": 0.2008918672800064
+      },
+      "Armour R forearm G027": {
+        "original": 2792,
+        "final": 1142,
+        "sampled_max_mm": 0.10513988882303238
+      },
+      "Armour side shell1 G011": {
+        "original": 12150,
+        "final": 4976,
+        "sampled_max_mm": 0.027385693043470383
+      },
+      "Armour side shell-1 G009": {
+        "original": 11794,
+        "final": 4831,
+        "sampled_max_mm": 0.022357050329446793
+      },
+      "Armour skirt0 G110": {
+        "original": 1726,
+        "final": 706,
+        "sampled_max_mm": 0.035154592245817184
+      },
+      "Armour skirt1 G111": {
+        "original": 714,
+        "final": 292,
+        "sampled_max_mm": 0.020916737616062164
+      },
+      "Armour skirt2 G112": {
+        "original": 674,
+        "final": 276,
+        "sampled_max_mm": 0.030250923708081245
+      },
+      "Armour skirt4 G114": {
+        "original": 1360,
+        "final": 556,
+        "sampled_max_mm": 0.11788405478000641
+      },
+      "Armour skirt5 G115": {
+        "original": 914,
+        "final": 374,
+        "sampled_max_mm": 0.4286959767341614
+      },
+      "Armour skirt6 G116": {
+        "original": 686,
+        "final": 280,
+        "sampled_max_mm": 0.2745234966278076
+      },
+      "Armour skirt7 G117": {
+        "original": 590,
+        "final": 240,
+        "sampled_max_mm": 0.04966716840863228
+      },
+      "Armour skirt8 G118": {
+        "original": 1030,
+        "final": 420,
+        "sampled_max_mm": 0.1600109189748764
+      },
+      "Armour skirt9 G119": {
+        "original": 912,
+        "final": 372,
+        "sampled_max_mm": 0.3858831524848938
+      },
+      "Fan LF0 | V2_gate1 hover ring": {
+        "original": 2027,
+        "final": 798,
+        "sampled_max_mm": 0.1275273561477661
+      },
+      "Fan LF0 | V2_gate1 stator": {
+        "original": 1506,
+        "final": 591,
+        "sampled_max_mm": 0.004331298638135195
+      },
+      "Fan LF1 | V2_gate1 hover ring": {
+        "original": 1881,
+        "final": 735,
+        "sampled_max_mm": 0.12205895036458969
+      },
+      "Fan LF1 | V2_gate1 lift lamp": {
+        "original": 507,
+        "final": 199,
+        "sampled_max_mm": 0.150397390127182
+      },
+      "Fan LF1 | V2_gate1 stator": {
+        "original": 733,
+        "final": 286,
+        "sampled_max_mm": 0.02414350025355816
+      },
+      "Fan LF2 | V2_gate1 hover ring": {
+        "original": 926,
+        "final": 376,
+        "sampled_max_mm": 0.4144169092178345
+      },
+      "Fan LF2 | V2_gate1 stator": {
+        "original": 578,
+        "final": 231,
+        "sampled_max_mm": 0.009795675985515118
+      },
+      "Fan LF3 | V2_gate1 hover ring": {
+        "original": 1710,
+        "final": 680,
+        "sampled_max_mm": 0.14103539288043976
+      },
+      "Fan LF3 | V2_gate1 lift lamp": {
+        "original": 482,
+        "final": 188,
+        "sampled_max_mm": 0.16297593712806702
+      },
+      "Fan LF3 | V2_gate1 stator": {
+        "original": 656,
+        "final": 253,
+        "sampled_max_mm": 0.048647236078977585
+      },
+      "Fan LH0 | V2_gate2 hover ring": {
+        "original": 1624,
+        "final": 639,
+        "sampled_max_mm": 0.14317336678504944
+      },
+      "Fan LH0 | V2_gate2 lift lamp": {
+        "original": 480,
+        "final": 192,
+        "sampled_max_mm": 0.20464448630809784
+      },
+      "Fan LH0 | V2_gate2 stator": {
+        "original": 639,
+        "final": 260,
+        "sampled_max_mm": 0.03518727049231529
+      },
+      "Fan LH1 | V2_gate2 hover ring": {
+        "original": 876,
+        "final": 351,
+        "sampled_max_mm": 0.7380870580673218
+      },
+      "Fan LH2 | V2_gate2 hover ring": {
+        "original": 1155,
+        "final": 463,
+        "sampled_max_mm": 0.14318518340587616
+      },
+      "Fan LH3 | V2_gate2 hover ring": {
+        "original": 2095,
+        "final": 831,
+        "sampled_max_mm": 0.06159539520740509
+      },
+      "Fan LH3 | V2_gate2 stator": {
+        "original": 690,
+        "final": 264,
+        "sampled_max_mm": 0.02152928151190281
+      },
+      "Fan RH0 | V2_gate3 hover ring": {
+        "original": 1758,
+        "final": 697,
+        "sampled_max_mm": 0.5395127534866333
+      },
+      "Fan RH0 | V2_gate3 lift lamp": {
+        "original": 483,
+        "final": 192,
+        "sampled_max_mm": 0.19724296033382416
+      },
+      "Fan RH0 | V2_gate3 stator": {
+        "original": 608,
+        "final": 245,
+        "sampled_max_mm": 0.061421677470207214
+      },
+      "Fan RH1 | V2_gate3 hover ring": {
+        "original": 991,
+        "final": 392,
+        "sampled_max_mm": 0.15145182609558105
+      },
+      "Fan RH2 | V2_gate3 hover ring": {
+        "original": 765,
+        "final": 311,
+        "sampled_max_mm": 0.1968679428100586
+      },
+      "Fan RH3 | V2_gate3 hover ring": {
+        "original": 1504,
+        "final": 605,
+        "sampled_max_mm": 0.27870577573776245
+      },
+      "Fan RH3 | V2_gate3 stator": {
+        "original": 771,
+        "final": 301,
+        "sampled_max_mm": 0.021072598174214363
+      },
+      "Fgate L | V2_rail bottom": {
+        "original": 1571,
+        "final": 637,
+        "sampled_max_mm": 0.11054670810699463
+      },
+      "Fgate R | V2_rail bottom": {
+        "original": 1489,
+        "final": 600,
+        "sampled_max_mm": 0.10629329085350037
+      },
+      "Gate L | V2_rail bottom": {
+        "original": 907,
+        "final": 367,
+        "sampled_max_mm": 0.015417939983308315
+      },
+      "Gate R | V2_rail bottom": {
+        "original": 842,
+        "final": 340,
+        "sampled_max_mm": 0.017004115507006645
+      },
+      "V2_core frame A": {
+        "original": 1049,
+        "final": 423,
+        "sampled_max_mm": 0.008507447317242622
+      },
+      "V2_core frame B": {
+        "original": 946,
+        "final": 380,
+        "sampled_max_mm": 0.013369452208280563
+      },
+      "V2_door1": {
+        "original": 7434,
+        "final": 2941,
+        "sampled_max_mm": 0.11236302554607391
+      },
+      "V2_door-1": {
+        "original": 7184,
+        "final": 2850,
+        "sampled_max_mm": 0.10824266821146011
+      },
+      "V2_ear1": {
+        "original": 5389,
+        "final": 2148,
+        "sampled_max_mm": 0.0071839322336018085
+      },
+      "V2_ear-1": {
+        "original": 1671,
+        "final": 669,
+        "sampled_max_mm": 0.05438780039548874
+      },
+      "V2_gate1 input0": {
+        "original": 1224,
+        "final": 485,
+        "sampled_max_mm": 0.1365155726671219
+      },
+      "V2_gate1 input1": {
+        "original": 930,
+        "final": 376,
+        "sampled_max_mm": 0.16919291019439697
+      },
+      "V2_gate1 input2": {
+        "original": 1242,
+        "final": 489,
+        "sampled_max_mm": 0.15293297171592712
+      },
+      "V2_gate1 intake ring": {
+        "original": 461,
+        "final": 187,
+        "sampled_max_mm": 0.5169942378997803
+      },
+      "V2_gate1 stator": {
+        "original": 1407,
+        "final": 564,
+        "sampled_max_mm": 0.01351987011730671
+      },
+      "V2_gate1 thigh": {
+        "original": 1757,
+        "final": 704,
+        "sampled_max_mm": 0.016715753823518753
+      },
+      "V2_gate2 input0": {
+        "original": 539,
+        "final": 220,
+        "sampled_max_mm": 0.011915627866983414
+      },
+      "V2_gate2 input2": {
+        "original": 518,
+        "final": 212,
+        "sampled_max_mm": 0.005949618294835091
+      },
+      "V2_gate2 intake ring": {
+        "original": 599,
+        "final": 233,
+        "sampled_max_mm": 0.3579733669757843
+      },
+      "V2_gate2 stator": {
+        "original": 1144,
+        "final": 464,
+        "sampled_max_mm": 0.0014281037729233503
+      },
+      "V2_gate2 thigh": {
+        "original": 1468,
+        "final": 595,
+        "sampled_max_mm": 0.009141909889876842
+      },
+      "V2_gate3 input0": {
+        "original": 591,
+        "final": 240,
+        "sampled_max_mm": 0.005565932020545006
+      },
+      "V2_gate3 input2": {
+        "original": 531,
+        "final": 217,
+        "sampled_max_mm": 0.009234650991857052
+      },
+      "V2_gate3 intake ring": {
+        "original": 575,
+        "final": 227,
+        "sampled_max_mm": 0.4491215944290161
+      },
+      "V2_gate3 stator": {
+        "original": 1094,
+        "final": 444,
+        "sampled_max_mm": 0.002577159320935607
+      },
+      "V2_gate3 thigh": {
+        "original": 1398,
+        "final": 572,
+        "sampled_max_mm": 0.009828348644077778
+      },
+      "V2_helmet A": {
+        "original": 76381,
+        "final": 29963,
+        "sampled_max_mm": 0.010759235359728336
+      },
+      "V2_L conductor": {
+        "original": 549,
+        "final": 221,
+        "sampled_max_mm": 0.1471341848373413
+      },
+      "V2_L connector": {
+        "original": 1647,
+        "final": 644,
+        "sampled_max_mm": 0.19609439373016357
+      },
+      "V2_L elbow": {
+        "original": 1118,
+        "final": 433,
+        "sampled_max_mm": 0.17302685976028442
+      },
+      "V2_L upper arm": {
+        "original": 756,
+        "final": 309,
+        "sampled_max_mm": 0.026851322501897812
+      },
+      "V2_number plate": {
+        "original": 459,
+        "final": 188,
+        "sampled_max_mm": 0.17541874945163727
+      },
+      "V2_R conductor": {
+        "original": 500,
+        "final": 204,
+        "sampled_max_mm": 0.11341052502393723
+      },
+      "V2_R connector": {
+        "original": 1441,
+        "final": 561,
+        "sampled_max_mm": 0.20159809291362762
+      },
+      "V2_R elbow": {
+        "original": 1281,
+        "final": 483,
+        "sampled_max_mm": 0.10532887279987335
+      },
+      "V2_R upper arm": {
+        "original": 654,
+        "final": 267,
+        "sampled_max_mm": 0.04227863997220993
+      },
+      "V2_rail bottom": {
+        "original": 4575,
+        "final": 1804,
+        "sampled_max_mm": 0.10930175334215164
+      },
+      "V2_rail top A": {
+        "original": 12230,
+        "final": 4812,
+        "sampled_max_mm": 0.011648938991129398
+      },
+      "V2_rail top B": {
+        "original": 12596,
+        "final": 4979,
+        "sampled_max_mm": 0.00861342716962099
+      },
+      "V2_vents1": {
+        "original": 827,
+        "final": 337,
+        "sampled_max_mm": 0.010052858851850033
+      },
+      "V2_vents-1": {
+        "original": 791,
+        "final": 322,
+        "sampled_max_mm": 0.009463039226830006
+      },
+      "V2_visor": {
+        "original": 1032,
+        "final": 422,
+        "sampled_max_mm": 0.10260603576898575
+      }
+    },
+    "source_radius_mm": 173.65059148550085,
+    "nearest_wall_mm": 183.0,
+    "wall_margin_mm": 9.349411639578449,
+    "bed_gap_mm": 10.605573654174805
+  },
+  "plates": {
+    "Armor | АМ-ЛГ 7274ИС280": {
+      "triangles": 2808,
+      "left": true
+    },
+    "Armor | 72-74 280": {
+      "triangles": 404,
+      "left": false
+    }
+  },
+  "lights": {
+    "expressions": 2,
+    "frames": 96,
+    "output_lamps": 2,
+    "keys": [
+      "even",
+      "odd"
+    ],
+    "active_frames": [
+      47,
+      49
+    ],
+    "max_sum": 1.0,
+    "end_delta": 0.0,
+    "mtoon_materials": 6,
+    "pair_count": 1,
+    "peak_linear": 1.0,
+    "peak_pair_crossfade": 1.0,
+    "peak_pair_full": 1.0
+  },
+  "fixed_body_surface_pairs": [
+    [
+      "Armor Bulkhead",
+      "Armor Keel"
+    ],
+    [
+      "Armor Lens seat.004",
+      "Armor | АМ-ЛГ 7274ИС280"
+    ],
+    [
+      "Armor Lens seat.003",
+      "Armor | 72-74 280"
+    ],
+    [
+      "Guide seat #2",
+      "Armor Sill"
+    ],
+    [
+      "Guide seat #16",
+      "Armor Sill"
+    ],
+    [
+      "Armor Bulkhead",
+      "Armor Sill"
+    ],
+    [
+      "Armor Keel",
+      "Armor Sill"
+    ],
+    [
+      "Armor Bulkhead",
+      "Armor Sill.001"
+    ],
+    [
+      "Hinge pin #20",
+      "Armor Hinge bracket"
+    ],
+    [
+      "Hinge pin #25",
+      "Armor Hinge bracket.001"
+    ],
+    [
+      "Hinge pin #6",
+      "Armor Hinge bracket.002"
+    ],
+    [
+      "Hinge pin #11",
+      "Armor Hinge bracket.003"
+    ],
+    [
+      "Armor Chin joint",
+      "Armor Visor frame"
+    ],
+    [
+      "Armor Lift ring.002",
+      "Armor Skirt.002"
+    ],
+    [
+      "Armor Hinge bracket",
+      "Armor Chrome"
+    ],
+    [
+      "Armor Hinge bracket.002",
+      "Armor Chrome.001"
+    ],
+    [
+      "Armor Chrome.001",
+      "left fan axle"
+    ],
+    [
+      "Armor Chrome",
+      "right fan axle"
+    ],
+    [
+      "Hinge pin #6",
+      "Fixed knuckle #7"
+    ],
+    [
+      "Armor Hinge bracket.002",
+      "Fixed knuckle #7"
+    ],
+    [
+      "Armor Hinge bracket.002",
+      "Knuckle link #8"
+    ],
+    [
+      "Fixed knuckle #7",
+      "Knuckle link #8"
+    ],
+    [
+      "Hinge pin #11",
+      "Fixed knuckle #12"
+    ],
+    [
+      "Armor Hinge bracket.003",
+      "Fixed knuckle #12"
+    ],
+    [
+      "Armor Hinge bracket.003",
+      "Knuckle link #13"
+    ],
+    [
+      "Fixed knuckle #12",
+      "Knuckle link #13"
+    ],
+    [
+      "Hinge pin #20",
+      "Fixed knuckle #21"
+    ],
+    [
+      "Armor Hinge bracket",
+      "Fixed knuckle #21"
+    ],
+    [
+      "Armor Hinge bracket",
+      "Knuckle link #22"
+    ],
+    [
+      "Fixed knuckle #21",
+      "Knuckle link #22"
+    ],
+    [
+      "Hinge pin #25",
+      "Fixed knuckle #26"
+    ],
+    [
+      "Armor Hinge bracket.001",
+      "Fixed knuckle #26"
+    ],
+    [
+      "Armor Hinge bracket.001",
+      "Knuckle link #27"
+    ],
+    [
+      "Fixed knuckle #26",
+      "Knuckle link #27"
+    ],
+    [
+      "Armor Ear groove",
+      "Armor Temple"
+    ],
+    [
+      "Armor Ear groove.001",
+      "Armor Temple"
+    ],
+    [
+      "Armor Socket.005",
+      "Armor Temple"
+    ],
+    [
+      "Armor Socket.006",
+      "Armor Temple"
+    ],
+    [
+      "Armor Visor frame",
+      "Armor Temple"
+    ],
+    [
+      "Armor Ear groove.002",
+      "Armor Temple.001"
+    ],
+    [
+      "Armor Ear groove.003",
+      "Armor Temple.001"
+    ],
+    [
+      "Armor Socket.008",
+      "Armor Temple.001"
+    ],
+    [
+      "Armor Socket.009",
+      "Armor Temple.001"
+    ],
+    [
+      "Armor Visor frame",
+      "Armor Temple.001"
+    ],
+    [
+      "Armor Socket.004",
+      "Armor Hex.004"
+    ],
+    [
+      "Armor Socket.005",
+      "Armor Hex.005"
+    ],
+    [
+      "Armor Temple",
+      "Armor Hex.005"
+    ],
+    [
+      "Armor Socket.006",
+      "Armor Hex.006"
+    ],
+    [
+      "Armor Temple",
+      "Armor Hex.006"
+    ],
+    [
+      "Armor Socket.007",
+      "Armor Hex.007"
+    ],
+    [
+      "Armor Socket.008",
+      "Armor Hex.008"
+    ],
+    [
+      "Armor Temple.001",
+      "Armor Hex.008"
+    ],
+    [
+      "Armor Socket.009",
+      "Armor Hex.009"
+    ],
+    [
+      "Armor Temple.001",
+      "Armor Hex.009"
+    ],
+    [
+      "right fan axle",
+      "Armor Shoulder"
+    ],
+    [
+      "left fan axle",
+      "Armor Shoulder.001"
+    ],
+    [
+      "Armor Keel",
+      "Armor Spoke.002"
+    ],
+    [
+      "Armor Intake.007",
+      "Armor Spoke.002"
+    ],
+    [
+      "Armor Sill",
+      "Armor Spoke.002"
+    ],
+    [
+      "Armor Intake.007",
+      "Armor Throat.002"
+    ],
+    [
+      "Armor Spoke.002",
+      "Armor Throat.002"
+    ],
+    [
+      "Armor Heat spreader",
+      "Armor Collector"
+    ],
+    [
+      "Armor Chrome",
+      "Armor Collector"
+    ],
+    [
+      "right fan axle",
+      "Armor Collector"
+    ],
+    [
+      "Armor Socket.053",
+      "Armor Hex.052"
+    ],
+    [
+      "Armor Socket.054",
+      "Armor Hex.053"
+    ],
+    [
+      "Armor Heat spreader.001",
+      "Armor Collector.001"
+    ],
+    [
+      "Armor Chrome.001",
+      "Armor Collector.001"
+    ],
+    [
+      "left fan axle",
+      "Armor Collector.001"
+    ],
+    [
+      "Armor Socket.056",
+      "Armor Hex.054"
+    ],
+    [
+      "Armor Socket.057",
+      "Armor Hex.055"
+    ],
+    [
+      "Armor Bulkhead",
+      "Armor Jamb"
+    ],
+    [
+      "Armor Keel",
+      "Armor Jamb"
+    ],
+    [
+      "Armor Heat spreader",
+      "Armor Jamb"
+    ],
+    [
+      "Armor Sill",
+      "Armor Jamb"
+    ],
+    [
+      "Armor Sill.001",
+      "Armor Jamb"
+    ],
+    [
+      "Armor Hinge bracket",
+      "Armor Jamb"
+    ],
+    [
+      "Armor Hinge bracket.001",
+      "Armor Jamb"
+    ],
+    [
+      "Armor Chrome",
+      "Armor Jamb"
+    ],
+    [
+      "Armor Collector",
+      "Armor Jamb"
+    ],
+    [
+      "Armor Bulkhead",
+      "Armor Jamb.001"
+    ],
+    [
+      "Armor Keel",
+      "Armor Jamb.001"
+    ],
+    [
+      "Armor Heat spreader.001",
+      "Armor Jamb.001"
+    ],
+    [
+      "Armor Sill",
+      "Armor Jamb.001"
+    ],
+    [
+      "Armor Sill.001",
+      "Armor Jamb.001"
+    ],
+    [
+      "Armor Hinge bracket.002",
+      "Armor Jamb.001"
+    ],
+    [
+      "Armor Hinge bracket.003",
+      "Armor Jamb.001"
+    ],
+    [
+      "Armor Chrome.001",
+      "Armor Jamb.001"
+    ],
+    [
+      "Armor Collector.001",
+      "Armor Jamb.001"
+    ],
+    [
+      "Armor Bulkhead",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Matrix",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Chin joint",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Keel",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Socket.053",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Socket.054",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Socket.056",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Socket.057",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Sill",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Sill.001",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Shoulder",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Shoulder.001",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Hex.052",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Hex.053",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Hex.054",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Hex.055",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Jamb",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Jamb.001",
+      "Armor Matrix housing"
+    ],
+    [
+      "Armor Bulkhead",
+      "Armor Canopy"
+    ],
+    [
+      "Armor Sill.001",
+      "Armor Canopy"
+    ],
+    [
+      "Armor Rear seam",
+      "Armor Canopy"
+    ],
+    [
+      "Armor Rear seam.001",
+      "Armor Canopy"
+    ],
+    [
+      "Armor Jamb",
+      "Armor Canopy"
+    ],
+    [
+      "Armor Jamb.001",
+      "Armor Canopy"
+    ],
+    [
+      "Armor Matrix housing",
+      "Armor Canopy"
+    ],
+    [
+      "Armor Visor frame",
+      "Armor Roof"
+    ],
+    [
+      "Armor Roof joint",
+      "Armor Roof"
+    ],
+    [
+      "Armor Roof joint.001",
+      "Armor Roof"
+    ],
+    [
+      "Armor Temple",
+      "Armor Roof"
+    ],
+    [
+      "Armor Temple.001",
+      "Armor Roof"
+    ],
+    [
+      "Armor Socket.004",
+      "Armor Split mask"
+    ],
+    [
+      "Armor Chin joint",
+      "Armor Split mask"
+    ],
+    [
+      "Armor Visor frame",
+      "Armor Split mask"
+    ],
+    [
+      "Armor Hex.004",
+      "Armor Split mask"
+    ],
+    [
+      "Armor Matrix housing",
+      "Armor Split mask"
+    ],
+    [
+      "Armor Socket.007",
+      "Armor Split mask.001"
+    ],
+    [
+      "Armor Chin joint",
+      "Armor Split mask.001"
+    ],
+    [
+      "Armor Visor frame",
+      "Armor Split mask.001"
+    ],
+    [
+      "Armor Hex.007",
+      "Armor Split mask.001"
+    ],
+    [
+      "Armor Matrix housing",
+      "Armor Split mask.001"
+    ],
+    [
+      "Armor Lens seat.003",
+      "Armor Blank insignia field"
+    ],
+    [
+      "Armor | 72-74 280",
+      "Armor Blank insignia field"
+    ],
+    [
+      "Armor Shoulder",
+      "Armor Blank insignia field"
+    ],
+    [
+      "Armor Matrix housing",
+      "Armor Blank insignia field"
+    ],
+    [
+      "Armor Lens seat.004",
+      "Armor Blank insignia field.001"
+    ],
+    [
+      "Armor | АМ-ЛГ 7274ИС280",
+      "Armor Blank insignia field.001"
+    ],
+    [
+      "Armor Shoulder.001",
+      "Armor Blank insignia field.001"
+    ],
+    [
+      "Armor Matrix housing",
+      "Armor Blank insignia field.001"
+    ],
+    [
+      "Armor Lift ring.002",
+      "Armor Nacelle.002"
+    ],
+    [
+      "Armor Intake.007",
+      "Armor Nacelle.002"
+    ],
+    [
+      "Armor Skirt.002",
+      "Armor Nacelle.002"
+    ],
+    [
+      "Armor Spoke.002",
+      "Armor Nacelle.002"
+    ],
+    [
+      "Armor Throat.002",
+      "Armor Nacelle.002"
+    ],
+    [
+      "Armor Cooling slot.020",
+      "Armor Service cover.002"
+    ],
+    [
+      "Armor Cooling slot.021",
+      "Armor Service cover.002"
+    ],
+    [
+      "Armor Cooling slot.022",
+      "Armor Service cover.002"
+    ],
+    [
+      "Armor Cooling slot.023",
+      "Armor Service cover.002"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Service cover.002"
+    ],
+    [
+      "Armor Heat spreader",
+      "Armor Jacket"
+    ],
+    [
+      "Armor Hinge bracket",
+      "Armor Jacket"
+    ],
+    [
+      "Armor Chrome",
+      "Armor Jacket"
+    ],
+    [
+      "Armor Collector",
+      "Armor Jacket"
+    ],
+    [
+      "Armor Jamb",
+      "Armor Jacket"
+    ],
+    [
+      "Armor Heat spreader.001",
+      "Armor Jacket.001"
+    ],
+    [
+      "Armor Hinge bracket.002",
+      "Armor Jacket.001"
+    ],
+    [
+      "Armor Chrome.001",
+      "Armor Jacket.001"
+    ],
+    [
+      "Armor Collector.001",
+      "Armor Jacket.001"
+    ],
+    [
+      "Armor Jamb.001",
+      "Armor Jacket.001"
+    ],
+    [
+      "Armor Intake.007",
+      "Armor Lip.007"
+    ],
+    [
+      "Armor Heat spreader",
+      "Armor Gland"
+    ],
+    [
+      "Armor Chrome",
+      "Armor Gland"
+    ],
+    [
+      "Armor Collector",
+      "Armor Gland"
+    ],
+    [
+      "Armor Jacket",
+      "Armor Gland"
+    ],
+    [
+      "Armor Heat spreader.001",
+      "Armor Gland.001"
+    ],
+    [
+      "Armor Chrome.001",
+      "Armor Gland.001"
+    ],
+    [
+      "Armor Collector.001",
+      "Armor Gland.001"
+    ],
+    [
+      "Armor Jacket.001",
+      "Armor Gland.001"
+    ],
+    [
+      "Armor Cooling slot.008",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Cooling slot.009",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Cooling slot.010",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Cooling slot.011",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Visor frame",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Rear seam",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Rear seam.001",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Temple",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Temple.001",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Matrix housing",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Canopy",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Roof",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Split mask",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Split mask.001",
+      "Armor Cranium"
+    ],
+    [
+      "Armor Visor frame",
+      "Armor Cheek guard"
+    ],
+    [
+      "Armor Temple",
+      "Armor Cheek guard"
+    ],
+    [
+      "Armor Roof",
+      "Armor Cheek guard"
+    ],
+    [
+      "Armor Split mask",
+      "Armor Cheek guard"
+    ],
+    [
+      "Armor Cranium",
+      "Armor Cheek guard"
+    ],
+    [
+      "Armor Visor frame",
+      "Armor Cheek guard.001"
+    ],
+    [
+      "Armor Temple.001",
+      "Armor Cheek guard.001"
+    ],
+    [
+      "Armor Roof",
+      "Armor Cheek guard.001"
+    ],
+    [
+      "Armor Split mask.001",
+      "Armor Cheek guard.001"
+    ],
+    [
+      "Armor Cranium",
+      "Armor Cheek guard.001"
+    ],
+    [
+      "Armor Lens seat",
+      "Armor Dark band"
+    ],
+    [
+      "Armor Lens seat.001",
+      "Armor Dark band"
+    ],
+    [
+      "Armor Lens seat.002",
+      "Armor Dark band"
+    ],
+    [
+      "Armor Visor frame",
+      "Armor Dark band"
+    ],
+    [
+      "Armor Cheek guard",
+      "Armor Dark band"
+    ],
+    [
+      "Armor Cheek guard.001",
+      "Armor Dark band"
+    ],
+    [
+      "Armor Intake.007",
+      "Armor Inlet.007"
+    ],
+    [
+      "Armor Lip.007",
+      "Armor Inlet.007"
+    ],
+    [
+      "Armor Lens seat",
+      "Armor Lens"
+    ],
+    [
+      "Armor Visor frame",
+      "Armor Lens"
+    ],
+    [
+      "Armor Dark band",
+      "Armor Lens"
+    ],
+    [
+      "Armor Lens seat.001",
+      "Armor Lens.001"
+    ],
+    [
+      "Armor Visor frame",
+      "Armor Lens.001"
+    ],
+    [
+      "Armor Dark band",
+      "Armor Lens.001"
+    ],
+    [
+      "Armor Lens seat.002",
+      "Armor Lens.002"
+    ],
+    [
+      "Armor Visor frame",
+      "Armor Lens.002"
+    ],
+    [
+      "Armor Dark band",
+      "Armor Lens.002"
+    ],
+    [
+      "Armor Keel",
+      "Armor Spoke"
+    ],
+    [
+      "Armor Sill",
+      "Armor Spoke"
+    ],
+    [
+      "Armor Matrix housing",
+      "Armor Spoke"
+    ],
+    [
+      "Armor Spoke",
+      "Armor Throat"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Hex.048"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Hex.049"
+    ],
+    [
+      "Armor Service cover.002",
+      "Armor Hex.051"
+    ],
+    [
+      "Armor Spoke",
+      "Armor Nacelle"
+    ],
+    [
+      "Armor Throat",
+      "Armor Nacelle"
+    ],
+    [
+      "Armor Hex.034",
+      "Armor Nacelle"
+    ],
+    [
+      "Armor Hex.035",
+      "Armor Nacelle"
+    ],
+    [
+      "Armor Hex.036",
+      "Armor Nacelle"
+    ],
+    [
+      "Armor Hex.037",
+      "Armor Nacelle"
+    ],
+    [
+      "Armor Lift ring",
+      "Armor Nacelle"
+    ],
+    [
+      "Armor Hex.038",
+      "Armor Service cover"
+    ],
+    [
+      "Armor Hex.039",
+      "Armor Service cover"
+    ],
+    [
+      "Armor Cooling slot.012",
+      "Armor Service cover"
+    ],
+    [
+      "Armor Cooling slot.013",
+      "Armor Service cover"
+    ],
+    [
+      "Armor Cooling slot.014",
+      "Armor Service cover"
+    ],
+    [
+      "Armor Cooling slot.015",
+      "Armor Service cover"
+    ],
+    [
+      "Armor Nacelle",
+      "Armor Service cover"
+    ],
+    [
+      "Armor Lift ring",
+      "Armor Lift light"
+    ],
+    [
+      "Armor Lift ring",
+      "Armor Skirt"
+    ],
+    [
+      "Armor Nacelle",
+      "Armor Skirt"
+    ],
+    [
+      "Armor Nacelle",
+      "Armor Side joint"
+    ],
+    [
+      "Armor Nacelle",
+      "Armor Side joint.001"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Side joint.005"
+    ],
+    [
+      "Armor Spoke",
+      "Armor Intake"
+    ],
+    [
+      "Armor Throat",
+      "Armor Intake"
+    ],
+    [
+      "Armor Nacelle",
+      "Armor Intake"
+    ],
+    [
+      "Armor Spoke",
+      "Armor Intake.001"
+    ],
+    [
+      "Armor Throat",
+      "Armor Intake.001"
+    ],
+    [
+      "Armor Nacelle",
+      "Armor Intake.001"
+    ],
+    [
+      "Armor Spoke",
+      "Armor Intake.002"
+    ],
+    [
+      "Armor Throat",
+      "Armor Intake.002"
+    ],
+    [
+      "Armor Nacelle",
+      "Armor Intake.002"
+    ],
+    [
+      "Armor Hex.034",
+      "Armor Socket.034"
+    ],
+    [
+      "Armor Nacelle",
+      "Armor Socket.034"
+    ],
+    [
+      "Armor Hex.035",
+      "Armor Socket.035"
+    ],
+    [
+      "Armor Nacelle",
+      "Armor Socket.035"
+    ],
+    [
+      "Armor Hex.036",
+      "Armor Socket.036"
+    ],
+    [
+      "Armor Nacelle",
+      "Armor Socket.036"
+    ],
+    [
+      "Armor Hex.037",
+      "Armor Socket.037"
+    ],
+    [
+      "Armor Nacelle",
+      "Armor Socket.037"
+    ],
+    [
+      "Armor Hex.038",
+      "Armor Socket.038"
+    ],
+    [
+      "Armor Service cover",
+      "Armor Socket.038"
+    ],
+    [
+      "Armor Hex.039",
+      "Armor Socket.039"
+    ],
+    [
+      "Armor Service cover",
+      "Armor Socket.039"
+    ],
+    [
+      "Armor Spoke.002",
+      "Armor Intake.008"
+    ],
+    [
+      "Armor Throat.002",
+      "Armor Intake.008"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Intake.008"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Socket.048"
+    ],
+    [
+      "Armor Hex.048",
+      "Armor Socket.048"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Socket.049"
+    ],
+    [
+      "Armor Hex.049",
+      "Armor Socket.049"
+    ],
+    [
+      "Armor Service cover.002",
+      "Armor Socket.051"
+    ],
+    [
+      "Armor Hex.051",
+      "Armor Socket.051"
+    ],
+    [
+      "Armor Intake",
+      "Armor Inlet"
+    ],
+    [
+      "Armor Intake.001",
+      "Armor Inlet.001"
+    ],
+    [
+      "Armor Intake.002",
+      "Armor Inlet.002"
+    ],
+    [
+      "Armor Intake.008",
+      "Armor Inlet.008"
+    ],
+    [
+      "Armor Intake",
+      "Armor Lip"
+    ],
+    [
+      "Armor Inlet",
+      "Armor Lip"
+    ],
+    [
+      "Armor Intake.001",
+      "Armor Lip.001"
+    ],
+    [
+      "Armor Inlet.001",
+      "Armor Lip.001"
+    ],
+    [
+      "Armor Intake.002",
+      "Armor Lip.002"
+    ],
+    [
+      "Armor Inlet.002",
+      "Armor Lip.002"
+    ],
+    [
+      "Armor Intake.008",
+      "Armor Lip.008"
+    ],
+    [
+      "Armor Inlet.008",
+      "Armor Lip.008"
+    ],
+    [
+      "Armor Keel",
+      "Armor Spoke.001"
+    ],
+    [
+      "Armor Sill",
+      "Armor Spoke.001"
+    ],
+    [
+      "Armor Matrix housing",
+      "Armor Spoke.001"
+    ],
+    [
+      "Armor Spoke.001",
+      "Armor Throat.001"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Hex.046"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Hex.047"
+    ],
+    [
+      "Armor Service cover.002",
+      "Armor Hex.050"
+    ],
+    [
+      "Armor Spoke.001",
+      "Armor Nacelle.001"
+    ],
+    [
+      "Armor Throat.001",
+      "Armor Nacelle.001"
+    ],
+    [
+      "Armor Hex.040",
+      "Armor Nacelle.001"
+    ],
+    [
+      "Armor Hex.041",
+      "Armor Nacelle.001"
+    ],
+    [
+      "Armor Hex.042",
+      "Armor Nacelle.001"
+    ],
+    [
+      "Armor Hex.043",
+      "Armor Nacelle.001"
+    ],
+    [
+      "Armor Lift ring.001",
+      "Armor Nacelle.001"
+    ],
+    [
+      "Armor Hex.044",
+      "Armor Service cover.001"
+    ],
+    [
+      "Armor Hex.045",
+      "Armor Service cover.001"
+    ],
+    [
+      "Armor Cooling slot.016",
+      "Armor Service cover.001"
+    ],
+    [
+      "Armor Cooling slot.017",
+      "Armor Service cover.001"
+    ],
+    [
+      "Armor Cooling slot.018",
+      "Armor Service cover.001"
+    ],
+    [
+      "Armor Cooling slot.019",
+      "Armor Service cover.001"
+    ],
+    [
+      "Armor Nacelle.001",
+      "Armor Service cover.001"
+    ],
+    [
+      "Armor Lift ring.001",
+      "Armor Lift light.001"
+    ],
+    [
+      "Armor Lift ring.001",
+      "Armor Skirt.001"
+    ],
+    [
+      "Armor Nacelle.001",
+      "Armor Skirt.001"
+    ],
+    [
+      "Armor Nacelle.001",
+      "Armor Side joint.002"
+    ],
+    [
+      "Armor Nacelle.001",
+      "Armor Side joint.003"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Side joint.004"
+    ],
+    [
+      "Armor Spoke.001",
+      "Armor Intake.003"
+    ],
+    [
+      "Armor Throat.001",
+      "Armor Intake.003"
+    ],
+    [
+      "Armor Nacelle.001",
+      "Armor Intake.003"
+    ],
+    [
+      "Armor Spoke.001",
+      "Armor Intake.004"
+    ],
+    [
+      "Armor Throat.001",
+      "Armor Intake.004"
+    ],
+    [
+      "Armor Nacelle.001",
+      "Armor Intake.004"
+    ],
+    [
+      "Armor Spoke.001",
+      "Armor Intake.005"
+    ],
+    [
+      "Armor Throat.001",
+      "Armor Intake.005"
+    ],
+    [
+      "Armor Nacelle.001",
+      "Armor Intake.005"
+    ],
+    [
+      "Armor Hex.040",
+      "Armor Socket.040"
+    ],
+    [
+      "Armor Nacelle.001",
+      "Armor Socket.040"
+    ],
+    [
+      "Armor Hex.041",
+      "Armor Socket.041"
+    ],
+    [
+      "Armor Nacelle.001",
+      "Armor Socket.041"
+    ],
+    [
+      "Armor Hex.042",
+      "Armor Socket.042"
+    ],
+    [
+      "Armor Nacelle.001",
+      "Armor Socket.042"
+    ],
+    [
+      "Armor Hex.043",
+      "Armor Socket.043"
+    ],
+    [
+      "Armor Nacelle.001",
+      "Armor Socket.043"
+    ],
+    [
+      "Armor Hex.044",
+      "Armor Socket.044"
+    ],
+    [
+      "Armor Service cover.001",
+      "Armor Socket.044"
+    ],
+    [
+      "Armor Hex.045",
+      "Armor Socket.045"
+    ],
+    [
+      "Armor Service cover.001",
+      "Armor Socket.045"
+    ],
+    [
+      "Armor Spoke.002",
+      "Armor Intake.006"
+    ],
+    [
+      "Armor Throat.002",
+      "Armor Intake.006"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Intake.006"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Socket.046"
+    ],
+    [
+      "Armor Hex.046",
+      "Armor Socket.046"
+    ],
+    [
+      "Armor Nacelle.002",
+      "Armor Socket.047"
+    ],
+    [
+      "Armor Hex.047",
+      "Armor Socket.047"
+    ],
+    [
+      "Armor Service cover.002",
+      "Armor Socket.050"
+    ],
+    [
+      "Armor Hex.050",
+      "Armor Socket.050"
+    ],
+    [
+      "Armor Intake.003",
+      "Armor Inlet.003"
+    ],
+    [
+      "Armor Intake.004",
+      "Armor Inlet.004"
+    ],
+    [
+      "Armor Intake.005",
+      "Armor Inlet.005"
+    ],
+    [
+      "Armor Intake.006",
+      "Armor Inlet.006"
+    ],
+    [
+      "Armor Intake.003",
+      "Armor Lip.003"
+    ],
+    [
+      "Armor Inlet.003",
+      "Armor Lip.003"
+    ],
+    [
+      "Armor Intake.004",
+      "Armor Lip.004"
+    ],
+    [
+      "Armor Inlet.004",
+      "Armor Lip.004"
+    ],
+    [
+      "Armor Intake.005",
+      "Armor Lip.005"
+    ],
+    [
+      "Armor Inlet.005",
+      "Armor Lip.005"
+    ],
+    [
+      "Armor Intake.006",
+      "Armor Lip.006"
+    ],
+    [
+      "Armor Inlet.006",
+      "Armor Lip.006"
+    ],
+    [
+      "Armor Lift ring.002",
+      "Armor Lift light.002"
+    ],
+    [
+      "Armor Lens seat.003",
+      "Armor Lens.003"
+    ],
+    [
+      "Armor Blank insignia field",
+      "Armor Lens.003"
+    ],
+    [
+      "Armor Lens seat.004",
+      "Armor Lens.004"
+    ],
+    [
+      "Armor Blank insignia field.001",
+      "Armor Lens.004"
+    ]
+  ],
+  "motion": {
+    "CoreTray": {
+      "frames": 205,
+      "channels": 4,
+      "vrm_blend_matrix_max": 7.450580596923828e-09,
+      "unity_track_max": 4.962158461907507e-10,
+      "height_range_mm": [
+        1409.8340906202793,
+        1409.8340906202793
+      ],
+      "floor_abs_max_mm": 59.99999865889549,
+      "end_delta_mm": 0,
+      "tested_region_pairs_per_frame": 136,
+      "intersections_by_frame": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "region_pair_hit_frames": {},
+      "peak_triangles_by_part": {},
+      "hold_delta_mm": 0,
+      "reverse_delta_mm": 0,
+      "travel_mm": 490.0,
+      "open_angle_deg": 90.0000076981945,
+      "foot_order": [
+        "leftFoot",
+        "rightFoot"
+      ],
+      "foot_min_z_mm_by_frame": [
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ]
+      ],
+      "peak_lift_mm": [
+        59.999991208314896,
+        59.999991208314896
+      ],
+      "lowest_mm": 59.999991208314896,
+      "minimum_contacts": 0,
+      "floor_range": [
+        59.99999865889549,
+        59.99999865889549
+      ],
+      "part_pair_frames": {},
+      "moving_vs_central_housing_hits": 0,
+      "door_core_tray_slide_hits": 0
+    },
+    "ArmsCycle": {
+      "frames": 96,
+      "channels": 11,
+      "vrm_blend_matrix_max": 7.450580596923828e-09,
+      "unity_track_max": 4.802855890773117e-10,
+      "height_range_mm": [
+        1407.340988797852,
+        1409.8340906202793
+      ],
+      "floor_abs_max_mm": 59.99999865889549,
+      "end_delta_mm": 0,
+      "tested_region_pairs_per_frame": 136,
+      "intersections_by_frame": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "region_pair_hit_frames": {},
+      "peak_triangles_by_part": {},
+      "twist_peak_deg": {
+        "leftFan": 4.000004291534424,
+        "rightFan": 4.000004291534424
+      },
+      "stroke_mm": {
+        "Port0": 23.999988555908203,
+        "Port1": 23.999988555908203,
+        "Port2": 23.999988555908203,
+        "Port3": 23.999988555908203,
+        "Port4": 23.999988555908203,
+        "Port5": 23.999988555908203,
+        "Port6": 23.999988555908203,
+        "Port7": 23.999988555908203,
+        "Port8": 23.999988555908203
+      },
+      "wheel_turns": {},
+      "foot_order": [
+        "leftFoot",
+        "rightFoot"
+      ],
+      "foot_min_z_mm_by_frame": [
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ],
+        [
+          59.999991208314896,
+          59.999991208314896
+        ]
+      ],
+      "peak_lift_mm": [
+        59.999991208314896,
+        59.999991208314896
+      ],
+      "lowest_mm": 59.999991208314896,
+      "minimum_contacts": 0,
+      "floor_range": [
+        59.99999865889549,
+        59.99999865889549
+      ],
+      "part_pair_frames": {},
+      "moving_vs_central_housing_hits": 0,
+      "door_core_tray_slide_hits": 0
+    }
+  },
+  "sweep": {
+    "door_samples": 205,
+    "path_samples": 981,
+    "minimum_center_mm": {
+      "fixed": 183.0,
+      "leftDoor": 182.0,
+      "rightDoor": 181.99998474121094,
+      "Slide": 213.21585083007812,
+      "Tray": 176.5
+    },
+    "support_xyz_gap_mm": [
+      [
+        -75,
+        -45,
+        -151.80456451416015,
+        0.04041961669921875
+      ],
+      [
+        75,
+        -45,
+        -151.5372686767578,
+        0.04041961669921875
+      ],
+      [
+        0,
+        83,
+        -145.4607992553711,
+        0.04041961669921875
+      ]
+    ],
+    "radius_margin_lower_mm": {
+      "fixed": 9.099411639578449,
+      "leftDoor": 8.099411639578449,
+      "rightDoor": 8.099396380789386,
+      "Slide": 39.440262469656574,
+      "Tray": 2.849411639578449
+    }
+  },
+  "scope": "Per frame [part pairs, triangle pairs]. BVH surface overlap between regions, with fixed body pairs listed separately. Includes mounting interfaces. No continuous or containment test."
+}
