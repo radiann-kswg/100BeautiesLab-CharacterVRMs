@@ -3,7 +3,7 @@ import shutil,hashlib,json,glob,os
 N='100BeautiesLab-CharacterNative/UnauthedLogica/'; A='Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/'
 F=N+'WIP17-FitStudy/'; U=N+'WIP17-Units10/'
 old='00 05 06 07 11 14 20 27 30 112 273'.split()
-r2='20 280 112 30'.split()  # 直した版（交差0、URP の再生も合格）ができた機番
+r2='20 280 112 30 124 14 27 ID1'.split()  # 直した版（交差0、URP の再生も合格）ができた機番
 units=[(f'7274IS{n}',n) for n in old+'181 182 381 382 82 89 93 124 189 225 280'.split()]+[(f'755IU-{n}',n) for n in 'LD1 LE2 LR1 LR3 ID1'.split()]
 sha=lambda p:hashlib.sha256(open(p,'rb').read()).hexdigest()
 rows=[]
@@ -26,7 +26,7 @@ for u,n in units:
     if n in r2: d=F+f'Armed-27-r2/{u}/'
     put(d+f'{a}-WIP.vrm',at(A,u,'Armed')+f'{a}-WIP.vrm')
     for j in sorted(glob.glob(d+a+'-*.json')): j=j.replace('\\','/'); put(j,at(A,u,'Armed')+os.path.basename(j))
-    if n in('181','182','381','382') or u.startswith('755'):
+    if n not in r2 and (n in('181','182','381','382') or u.startswith('755')):  # 直した版は、足した部品まで1つの原本に入っている
         b=(U+f'755IU/Armored/{n}/' if u.startswith('755') else U+f'Armored/{u}/')+f'{a}-jointed.blend'
         s=json.load(open(d+'service.json'))['study']; assert sha(b)==s['hash'],('base blend',u)
         put(b,at(N,u,'Armed')+f'{a}-jointed.blend'); put(F+f'Armed-Detail/Fit/{n}/{n}-service.blend',at(N,u,'Armed')+f'{a}-fittings.blend')

@@ -10,7 +10,7 @@
 
 系列は `7274Automatons`（22機）と `755IUAutomatons`（5機）。機番は `7274IS00` や `755IU-LD1` の形。ファイル名は、通常姿が `<機番>-*`、武装姿が `<機番>-Armored-*`。どのファイルをどの WIP から持ってきたかと、そのハッシュは [models.json](models.json) にある。
 
-- 181・381・182・382 と 755IU の5機の武装姿は、足した留め具や格子、LD1 のレールまで合わせた原本が無い。`-Armored-jointed.blend` が基本形、`-Armored-fittings.blend` が足した部品
+- 181・381・182・382 と 755IU の LD1・LE2・LR1・LR3 の武装姿は、足した留め具や格子、LD1 のレールまで合わせた原本が無い。`-Armored-jointed.blend` が基本形、`-Armored-fittings.blend` が足した部品
 - 前の置き場 `7274Automata/` にあった版は git の履歴から取り出せる
 - VRM は全部 WIP。残っている作業は [Armed-27](WIP17-FitStudy/Armed-27/README.md) と [DESIGN.md](WIP17-Units10/DESIGN.md) を見る
 
