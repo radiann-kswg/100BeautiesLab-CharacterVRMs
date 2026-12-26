@@ -166,7 +166,7 @@ w('mechanisms.md','''# 先行事例から取り入れる機構の考え方
 
 Codex が調べた先行事例から、機構の**考え方だけ**を取り入れます。画像・3Dデータ・固有の外形・配色・手順は写しません。作者の決定（12/26 11:45・11:48）により、LD1 の動作の採用は Codex が先行事例と比べて決めました。ほかの項目は案です。
 
-## 6つの考え方
+## 7つの考え方
 
 | 考え方 | 先行事例 | このシリーズでの使い方 |
 | --- | --- | --- |
@@ -175,9 +175,10 @@ Codex が調べた先行事例から、機構の**考え方だけ**を取り入�
 | **固定を確かめてから、次を外す** | [GX-109 のロック](https://tamashiiweb.com/topics/detail/tn_blog_149.html?wovn=en)、[バンダイの変形模型の記事](https://bandaicandy.hateblo.jp/entry/20231119_sentai) | LD1 は、両手の固定が成り立つまで橋を外さない。固定が遅れたら、コマの進みも待つ |
 | **高さを合わせる動きと、奥へ運ぶ動きを分ける** | [JAXA「きぼう」の子アーム搬出](https://iss.jaxa.jp/iss/jaxa_exp/noguchi/news/100310_status.html)、[THK の機構ユニット](https://www.thk.com/jp/ja/journal/products/article-17042024-1.html) | コアの出し入れと、使い手の後ろの部屋への受け渡し。昇降と水平送りに別の案内を付ける |
 | **左右の相対位置を合わせて動かす** | [川崎重工の双腕ロボット](https://kawasakirobotics.com/jp/blog/story_8/) | LR3 が二丁を受け取る時。片側だけで引っ張らない |
+| **関節の動きに、別の部材を連動させる** | [GX-77 の製品レビュー](https://tamashiiweb.com/topics/detail/t_item_120.html)（腕を回すと胸の板が、膝を曲げると腿の軸が一緒に動く） | 腕や脚の動きで外板がぶつかる所。外板を逃がす動きを、関節の角度に合わせる。形は写さない |
 | **支えを当ててから、締める** | [Römheld の支持具](https://ws.roemheld.de/en/o/6JNMjLqOA3)（ばねで当て、油圧で止める方式がある） | コアの三点の受け。00 で試してから、07・11、182・382 へ広げる候補 |
 
-Codex は、軸と装甲の連動の参考に GX-77 も挙げています。Claude の検索では、その仕組みの説明を確かめられなかったので、上の表には入れていません。先行事例は見せ方の手がかりで、このモデルの強度や安定を保証するものではありません。
+先行事例は見せ方の手がかりで、このモデルの強度や安定を保証するものではありません。
 
 ## 部品にする時の決まり（案）
 
@@ -294,5 +295,5 @@ w('components/Cover/preview.html','''<!-- @dsCard height=300 -->
  ''.join('<circle class="%s" cx="%d" cy="%d" r="14"/>'%('ou' if (i,j) in((1,2),) else 'sh',540+i*40,76+j*40) for i in range(4) for j in range(4)),
  ''.join('<rect class="in iu" x="%d" y="%d" width="16" height="64"/>'%(772+k*40,y) for k in range(4) for y in(52,184))))
 now=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-w('design-system.json',json.dumps({'v':3,'layout':'files','createdOnFiles':{'v':1,'at':'2026-12-26T03:27:16Z'},'title':'7274・755IU オートマトン デザインシステム','namespace':'UALAutomata','libraries':[],'sections':{},'groups':[],'assetGroups':{},'blobs':{},'docs':{'readme':'project/README.md','sections':[]},'lastChange':{'by':'ラジアン扇二春','at':now,'via':'Claude Code','note':'武装姿18機の新しい版と、輪郭の比べを入れた'}},ensure_ascii=False,indent=1))
+w('design-system.json',json.dumps({'v':3,'layout':'files','createdOnFiles':{'v':1,'at':'2026-12-26T03:27:16Z'},'title':'7274・755IU オートマトン デザインシステム','namespace':'UALAutomata','libraries':[],'sections':{},'groups':[],'assetGroups':{},'blobs':{},'docs':{'readme':'project/README.md','sections':[]},'lastChange':{'by':'ラジアン扇二春','at':now,'via':'Claude Code','note':'先行事例に、関節と外板の連動を足した'}},ensure_ascii=False,indent=1))
 print(len(over),over,low,sorted(set(bud)-set(hid)))
