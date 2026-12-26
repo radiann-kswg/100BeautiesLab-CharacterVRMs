@@ -160,8 +160,8 @@
 | `Tools/Tripo/scripts/tripo_cli.py` | Tripo 3D Studio の CLI 複製（公式 SDK `tripo3d` のラッパー）。原本との差分はファイル冒頭に明記 |
 | `Tools/Tripo/config/tripo.yaml` | 既定バージョン・presets（draft / standard / hq / game / parts / print） |
 | `.env`（リポジトリ直下） | `TRIPO_API_KEY`。**git 管理外**。雛形は `.env.example` |
-| `100BeautiesLab-CharacterNative/<作品>/Corefolder-<N>/` | 入力の正本（`CoreFolder-<N>.png` 等のイラスト、`Training/` 内の三面図など） |
-| `100BeautiesLab-CharacterNative/<作品>/Corefolder-<N>/TripoGenerated/` | **出力の正本**。`<日付>/<時刻>_<type>_<taskid8>/`（model + preview + `task.json`）と台帳 `jobs.jsonl` |
+| `100BeautiesLab-CharacterNative/<作品>/Corefolder/Corefolder-<N>/` | 入力の正本（`CoreFolder-<N>.png` 等のイラスト、`Training/` 内の三面図など） |
+| `100BeautiesLab-CharacterNative/<作品>/Corefolder/Corefolder-<N>/TripoGenerated/` | **出力の正本**。`<日付>/<時刻>_<type>_<taskid8>/`（model + preview + `task.json`）と台帳 `jobs.jsonl` |
 
 - API 直叩き（`curl` 等）や新規の API クライアント実装は行わない。必要な機能は `tripo_cli.py` の拡張として行い、原本（Dropbox）へも反映を提案する。
 - 実行例:

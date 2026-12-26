@@ -13,7 +13,7 @@ tripo.py — 100BeautiesLab-CharacterVRMs 用の Tripo AI 薄いラッパー
   python Tools/Tripo/tripo.py -c 16 status <task_id>
 
 -c / --character で指定したキャラクターのフォルダ
-  100BeautiesLab-CharacterNative/<series>/Corefolder-<N>/
+  100BeautiesLab-CharacterNative/<series>/Corefolder/Corefolder-<N>/
 をカレントディレクトリにして CLI を実行するため、入力画像はそのフォルダからの相対パスで書ける。
 成果物と台帳 (jobs.jsonl) は同フォルダ配下の TripoGenerated/ に保存される。
 
@@ -35,6 +35,7 @@ REPO_ROOT = HERE.parent.parent                          # リポジトリ直下
 CLI = HERE / "scripts" / "tripo_cli.py"
 NATIVE_ROOT = REPO_ROOT / "100BeautiesLab-CharacterNative"
 DEFAULT_SERIES = "NumberTales"
+GROUP = "Corefolder"                                   # <作品>/Corefolder/Corefolder-<N>/
 GENERATED_DIRNAME = "TripoGenerated"
 # キャラクター指定なしでも実行できるサブコマンド (成果物を書かないもの)
 NO_CHARACTER_OK = {"doctor", "balance", "status", "context", "-h", "--help"}
@@ -63,22 +64,25 @@ def list_characters() -> list[tuple[str, str]]:
     if not NATIVE_ROOT.is_dir():
         return found
     for series in sorted(p for p in NATIVE_ROOT.iterdir() if p.is_dir()):
-        for ch in sorted(p for p in series.iterdir() if p.is_dir() and p.name.lower().startswith("corefolder")):
+        if not (series / GROUP).is_dir():
+            continue
+        for ch in sorted(p for p in (series / GROUP).iterdir() if p.is_dir() and p.name.lower().startswith("corefolder")):
             found.append((series.name, ch.name))
     return found
 
 
 def resolve_character(spec: str, series: str) -> Path:
-    """'16' / 'Corefolder-16' / 'NumberTales/Corefolder-16' を実フォルダに解決する。"""
+    """'16' / 'Corefolder-16' / 'NumberTales/Corefolder/Corefolder-16' を実フォルダに解決する。"""
     spec = spec.strip().replace("\\", "/")
     if "/" in spec:
         series, spec = spec.split("/", 1)
+        spec = spec.split("/")[-1]
     name = spec if spec.lower().startswith("corefolder") else f"Corefolder-{spec}"
-    d = NATIVE_ROOT / series / name
+    d = NATIVE_ROOT / series / GROUP / name
     if d.is_dir():
         return d
     # 大文字小文字違いを救済
-    parent = NATIVE_ROOT / series
+    parent = NATIVE_ROOT / series / GROUP
     if parent.is_dir():
         for p in parent.iterdir():
             if p.is_dir() and p.name.lower() == name.lower():
@@ -95,7 +99,7 @@ def main() -> None:
         usage="python Tools/Tripo/tripo.py [-c CHARACTER] [--series SERIES] <tripo_cli サブコマンド> [args...]",
     )
     ap.add_argument("-c", "--character", metavar="CHAR",
-                    help="対象キャラクター: 16 / Corefolder-16 / NumberTales/Corefolder-16")
+                    help="対象キャラクター: 16 / Corefolder-16 / NumberTales/Corefolder/Corefolder-16")
     ap.add_argument("--series", default=DEFAULT_SERIES,
                     help=f"作品シリーズフォルダ名 (既定: {DEFAULT_SERIES})")
     ap.add_argument("--list", action="store_true", help="キャラクターフォルダ一覧を表示して終了")
@@ -104,7 +108,7 @@ def main() -> None:
 
     if args.list:
         for s, c in list_characters():
-            gen = NATIVE_ROOT / s / c / GENERATED_DIRNAME
+            gen = NATIVE_ROOT / s / GROUP / c / GENERATED_DIRNAME
             mark = " (TripoGenerated あり)" if gen.is_dir() else ""
             print(f"{s}/{c}{mark}")
         return

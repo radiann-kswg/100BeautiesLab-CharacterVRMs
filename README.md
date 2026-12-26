@@ -39,12 +39,12 @@ For usage permissions and derivative-work rules, see the canonical guideline fil
 
 | フォルダ | VRM ファイル | サムネイル | 備考 |
 | --- | --- | --- | --- |
-| `NumberTales/Corefolder-4` | `vrm_corefolder4.vrm` | `vrm_corefolder4.png` | 導入済み |
-| `NumberTales/Corefolder-16` | `vrm_corefolder16.vrm` | `vrm_corefolder16.png` | 導入済み |
-| `NumberTales/Corefolder-20` | `vrm_corefolder20.vrm` | `vrm_corefolder20.png` | 導入済み |
-| `NumberTales/Corefolder-25` | `vrm_corefolder25.vrm` | `vrm_corefolder25.png` | 導入済み |
-| `NumberTales/Corefolder-22` | `VRCModel_CoreFloder-22.vrm` | — | 導入済み（サムネイル未整備） |
-| `NumberTales/Corefolder-93` | `VRCModel_CoreFloder-93.vrm` | — | 導入済み（サムネイル未整備） |
+| `NumberTales/Corefolder/Corefolder-4` | `vrm_corefolder4.vrm` | `vrm_corefolder4.png` | 導入済み |
+| `NumberTales/Corefolder/Corefolder-16` | `vrm_corefolder16.vrm` | `vrm_corefolder16.png` | 導入済み |
+| `NumberTales/Corefolder/Corefolder-20` | `vrm_corefolder20.vrm` | `vrm_corefolder20.png` | 導入済み |
+| `NumberTales/Corefolder/Corefolder-25` | `vrm_corefolder25.vrm` | `vrm_corefolder25.png` | 導入済み |
+| `NumberTales/Corefolder/Corefolder-22` | `VRCModel_CoreFloder-22.vrm` | — | 導入済み（サムネイル未整備） |
+| `NumberTales/Corefolder/Corefolder-93` | `VRCModel_CoreFloder-93.vrm` | — | 導入済み（サムネイル未整備） |
 
 各キャラクターの公式設定は [100BeautiesLab_CreationsDB](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB) のデータベース（Works_NumberTales）を参照してください。
 
@@ -72,7 +72,7 @@ For usage permissions and derivative-work rules, see the canonical guideline fil
 Assets/
 ├── 100BeautiesLab-CharacterVRM/   # キャラクター VRM アセット（作品シリーズ別）
 │   └── NumberTales/
-│       └── Corefolder-<番号>/     # モデル本体・マテリアル・テクスチャ等
+│       └── Corefolder/Corefolder-<番号>/  # モデル本体・マテリアル・テクスチャ等
 ├── Scenes/                        # シーン
 └── Settings/                      # レンダリング設定等
 ```
@@ -80,7 +80,7 @@ Assets/
 ### Tripo AI によるベースメッシュ生成（2026-09-09 新設）
 
 イラスト・三面図からのベースメッシュ生成に [Tripo AI](https://studio.tripo3d.ai) を利用します。
-入口は `Tools/Tripo/tripo.py`、成果物は `100BeautiesLab-CharacterNative/<作品>/Corefolder-<番号>/TripoGenerated/` に保存されます
+入口は `Tools/Tripo/tripo.py`、成果物は `100BeautiesLab-CharacterNative/<作品>/Corefolder/Corefolder-<番号>/TripoGenerated/` に保存されます
 （詳細: [Tools/Tripo/README.md](./Tools/Tripo/README.md)、運用ルール: [AGENTS.md](./AGENTS.md) §12）。
 
 ```powershell
