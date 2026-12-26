@@ -26,7 +26,7 @@ public static class LayoutBuild {
             }catch(Exception e){bad++;log.Add("NG "+tag+" "+e.Message);}
             finally{if(go)UnityEngine.Object.DestroyImmediate(go);}
         }
-        foreach(var g in AssetDatabase.FindAssets("t:Prefab",new[]{"Assets/100BeautiesLab-CharacterVRM/NumberTales"})) {
+        foreach(var g in AssetDatabase.FindAssets("t:Prefab",new[]{"Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder"})) {
             var p=AssetDatabase.GUIDToAssetPath(g); var o=AssetDatabase.LoadAssetAtPath<GameObject>(p);
             var skins=o?o.GetComponentsInChildren<SkinnedMeshRenderer>(true):new SkinnedMeshRenderer[0];
             bool good=skins.Length>0&&skins.All(r=>r.sharedMesh&&r.sharedMaterials.All(m=>m)); if(!good)bad++;

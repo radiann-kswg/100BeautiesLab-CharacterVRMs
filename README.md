@@ -76,6 +76,10 @@ git submodule update --init -- numbertales-assist unauthed-logica-assist
 完成版のムイ・ヨチカ・イズナ・ハッコは、Prefab が参照するメッシュとアバターを元の `.meta` と一緒に Git で管理しています。規範モデルと試作版の復元対象は [NumberTales の除外一覧](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/.gitignore) にある `.asset` と `.asset.meta` の組です。
 スクリプトは履歴内の `2e019f3` から不足分だけを復元します。Prefab の参照に必要な GUID は元の `.asset.meta` に入っているため、Unity が新しい GUID を発行する前に実行してください。既存ファイルとステージ内容はそのままです。浅いクローンでは、このコミットを含む履歴が必要です。
 
+旧配置から移った作業コピーでは、追跡外の `.asset` と `.asset.meta` が旧フォルダに残ることがあります。Unity を閉じた状態で旧配置のファイルを確認し、新旧に同じ GUID のファイルが残らないようにしてください。ローカルで編集したファイルは退避してから復元してください。
+
+復元後はリポジトリ直下で `python scripts/verify-vrm-layout.py`（Python 3.11 以降）を実行できます。コアフォルダの依存ファイルと、7274・755IU の通常／武装の組み合わせ、原本とのハッシュ一致、Prefab の動作データ参照を読み取り専用で確認します。
+
 #### 収録一覧
 
 | フォルダ | VRM ファイル | サムネイル | 備考 |
