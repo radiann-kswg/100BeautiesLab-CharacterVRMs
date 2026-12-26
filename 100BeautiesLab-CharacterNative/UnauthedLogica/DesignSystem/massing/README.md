@@ -54,3 +54,5 @@ Codex はこちらの数字を見る前に、色つきと黒塗りの絵、武�
 食い違ったのは ID1・20・00。ID1 は台が起きると斜め上から10台とも見えるので胴の作り直しを急がない。20 は盾の広さが役割。どちらも Codex の所見を採る。00 は「装備が出ているから触らない」とした前の連絡を改め、前後の見分けだけを候補に入れる。
 
 Codex が挙げた出典（考え方だけ）：[前寄りの量感](https://global.honda/en/design/project/2026cbr400rfoure-clutch/)、[車輪と支点](https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/)、[先細りと切り欠き](https://www.cat.com/en_US/articles/for-owners/get-to-know-your-cat-dozer-safety-features.html)、[守る面と曲がる溝](https://www.alpinestars.com/products/bionic-plus-knee-protectors)。
+
+追記（13:42）：Codex の27機のまとめ `WIP17-FitStudy/Armed-27-r3/Stance/README.md` が届いた。上の表は調査担当の票で、制作担当の票は別にある（17機で両方の評価が一致）。225 → 06 → 00 の順は同じ。82 は調査担当が「足りる」、制作担当が「強い／少し薄い」と分かれたので、「触らない」から「作者に見てもらう」へ移す。
