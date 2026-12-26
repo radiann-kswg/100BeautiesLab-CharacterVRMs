@@ -42,6 +42,17 @@ def repair(data,add):
         s=cylinder(p,ax,length,r)
         if inner:s=s-cylinder(p,ax,length+4,inner)
         put(key,label,s,mat)
+    if unit=='280':
+        # Build a conservative seat pocket in the housing. Left and right
+        # move in opposite directions about Y through just four degrees.
+        cutters=[]
+        for side,i in src.sides:
+            center=V((390*i,67,843))
+            pts=np.vstack([v for k,_,_,v,_ in rows if k==side+'Fan'])
+
+            cloud=np.vstack([(pts-center)@np.array(rot(Y,a*i).to_matrix()).T+center for a in (-4,-2,0)])
+            # Separate the front shoulder and back collector, retaining both faces.
+            cutters.append(Solid.hull_points(np.vstack([cloud+d for d in [np.array([1,1,1])*s for s in ((-2,-2,-2),(-2,2,-2),(2,-2,-2),(2,2,-2),(-2,-2,2),(-2,2,2),(2,-2,2),(2,2,2))]])))
     for key,mat,label,v,f in rows:
         if key=='Core' or ' | ' in label:
             add(key,mat,label,v,f)
@@ -51,6 +62,14 @@ def repair(data,add):
         x,y,z=c
         i=1 if x>0 else -1
         side='left' if i>0 else 'right'
+        if unit=='280' and key==side+'Fan' and part in ('Root','Radiator','Heat pipe','Fin channel','Clevis') and abs(abs(x)-390)<126:
+            hole=cylinder((i*390,67,843),Y,230,19)
+            v,f=geom(solid(v,f)-hole)
+        if unit=='280' and part in ('Canopy','Shoulder','Jamb','Collector','Heat spreader','Chrome','Gland'):
+            obj=solid(v,f)
+            for cut in cutters:obj=obj-cut
+            print('seat',label,round(obj.volume()),flush=True)
+            v,f=geom(obj)
         if unit=='20':
             # The four bolt circles, window and their seats travel with the wrist.
             if part in ('Seat','Bolt','Glass') and -480<y<-340 and abs(z-817)<278 and abs(abs(x)-447)<240:
@@ -68,6 +87,10 @@ def repair(data,add):
         add(key,mat,label,v,f)
 
     for side,i in src.sides:
+        if unit=='280':
+            p=V((390*i,67,843))
+            shaft('chest',side+' fan axle',p,Y,249,16,8)
+            shaft(side+'Fan',side+' fan collar',p,Y,174,30,19,'Frame')
         if unit=='20':
             p=V((628*i,71,901))
             shaft('chest',side+' shield axle',p,Y,278,14,7)
