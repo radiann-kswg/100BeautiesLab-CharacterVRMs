@@ -11,6 +11,8 @@
 - 対象と深さ（09:10 JST）：「導入したスキルを活用して、7274オートマトンのメカデザインをよりディテールアップしてほしい。」
 - 量感：「Codexが導入したスキルを活用して、ディテールアップを行ってほしい。」
 
+- ディテールの細かさ（09:19 JST、組 r1・r2 の10機を見て）：「このくらいがちょうどいいな、これでお願いするよ。」 → ほかの組も `W/roughArmed2/r1`・`r2` の細かさに合わせる。それより細かくしない
+
 ## 使うスキル（最初に SKILL.md と関係する references を読む）
 
 `C:/Users/s-chi/.codex/skills/` の `blender-hard-surface-modeling`（形の階層、面取り、分割線）、`blender-materials-and-texturing`（材質）、`mechanical-design-review`（荷重の流れ、組み付け、可動の余裕）。Blender は 5.3.1 なので、4.x 前提の手順は今の API に読み替える。追加で入った `C:/Users/s-chi/.claude/skills/` の `blender-fundamentals`・`blender-topology-and-retopology`・`blender-to-engine-export`・`blender-lighting-and-rendering` も、読めるものは参照してよい。材質は後で VRM に移すので、手続きテクスチャや変位に頼らず、形と単色の材質で見せる
