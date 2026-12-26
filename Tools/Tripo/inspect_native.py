@@ -1,7 +1,7 @@
 import bpy, json, hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-NATIVE=ROOT/'100BeautiesLab-CharacterNative/NumberTales'
+NATIVE=ROOT/'100BeautiesLab-CharacterNative/NumberTales/Corefolder'
 records=[]
 for n in (4,16,20,22,25,93,57,85):
     path=(NATIVE/f'Corefolder-{n}'/f'Corefolder-{n}-Refined.blend') if n in (57,85) else next((NATIVE/f'Corefolder-{n}').glob('*.blend'))

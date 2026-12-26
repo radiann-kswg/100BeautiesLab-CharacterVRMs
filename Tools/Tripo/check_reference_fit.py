@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json
 import bpy,bmesh,numpy as np
 ROOT=Path(__file__).resolve().parents[2]
-NATIVE=ROOT/'100BeautiesLab-CharacterNative/NumberTales'
+NATIVE=ROOT/'100BeautiesLab-CharacterNative/NumberTales/Corefolder'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def positions(o):
     bpy.context.view_layer.update()

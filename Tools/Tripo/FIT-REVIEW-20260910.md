@@ -4,8 +4,8 @@
 
 ## 現在のファイル
 
-- `100BeautiesLab-CharacterNative/NumberTales/Corefolder-57/Tripo/Corefolder-57-TripoFit-structure-v4.blend`
-- `100BeautiesLab-CharacterNative/NumberTales/Corefolder-85/Tripo/Corefolder-85-TripoFit-structure-v4.blend`
+- `100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-57/Tripo/Corefolder-57-TripoFit-structure-v4.blend`
+- `100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-85/Tripo/Corefolder-85-TripoFit-structure-v4.blend`
 
 User指定の正しい保存規則は `100BeautiesLab-CharacterNative/<作品>/<種別>-<Num>/Tripo/`。余分な `Corefolder/` 階層は設けない。今回の中間blendは各 `Tripo/Iterations/` へ保存済み。移動前後のハッシュ一致を確認し、result.jsonの参照も更新。Iterationsには失敗した切り出し・色分け試行も含むため、現在の編集には上記structure-v4を使う。
 

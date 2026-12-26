@@ -5,7 +5,7 @@ import bpy, bmesh, numpy as np
 from mathutils import Vector, Matrix
 
 ROOT=Path(__file__).resolve().parents[2]
-NATIVE=ROOT/'100BeautiesLab-CharacterNative/NumberTales'
+NATIVE=ROOT/'100BeautiesLab-CharacterNative/NumberTales/Corefolder'
 sys.path.insert(0,str(NATIVE/'Corefolder-Training'))
 from refine_models import toon
 from modeling_draft import bind

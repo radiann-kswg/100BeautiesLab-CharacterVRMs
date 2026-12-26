@@ -42,7 +42,7 @@ $image = 'D:/VisualStudio Code Userfile/100BeautiesLab_CreationsDB/data/Works_Nu
 Studioの専用プロファイルでログインしてから、公式絵、規範VRMのレンダー、公式の尾資料をこの順で渡すよ。ハッコの試行は Nano Banana、1:1、1枚の見本から正面・左右・背面を作り、H3.5で形状のみを出力した。CLIでは見本と各方向を目視してから次に進める。Studioの画像生成モデルは画面で確認してね。
 
 ```powershell
-$trial = '100BeautiesLab-CharacterNative/NumberTales/Corefolder-85/Training/StudioReference-20261126'
+$trial = '100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-85/Training/StudioReference-20261126'
 $art = 'D:/VisualStudio Code Userfile/100BeautiesLab_CreationsDB/data/Works_NumberTales/Images/DB_Primary'
 & $studioPython Tools/Tripo/tripo.py -c 85 studio reference "$art/corefolder/85/emstk_corefolderNTS-85-1.png" "$trial/reference-93-front.png" "$art/attr/tailsUnit/attr_tailsUnitNTS-85.png" --prompt-file "$trial/prompt.txt" --max-credits 30
 ```
@@ -85,8 +85,8 @@ python Tools/Tripo/tripo.py -c 16 status <task_id>
 python Tools/Tripo/tripo.py -c 16 convert <task_id> --format FBX
 ```
 
-- `-c` は `16` / `Corefolder-16` / `NumberTales/Corefolder-16` のいずれでも可（既定シリーズは `--series NumberTales`）。
-- 入力パスは `100BeautiesLab-CharacterNative/<作品>/Corefolder-<N>/` からの相対パス。URL も可。
+- `-c` は `16` / `Corefolder-16` / `NumberTales/Corefolder/Corefolder-16` のいずれでも可（既定シリーズは `--series NumberTales`）。
+- 入力パスは `100BeautiesLab-CharacterNative/<作品>/Corefolder/Corefolder-<N>/` からの相対パス。URL も可。
 - 成果物と台帳は同フォルダの `TripoGenerated/<日付>/<時刻>_<type>_<taskid8>/` と `TripoGenerated/jobs.jsonl` に保存されます。
 
 ## 原本との同期
@@ -94,7 +94,7 @@ python Tools/Tripo/tripo.py -c 16 convert <task_id> --format FBX
 ### Tripo由来の中間Blenderネイティブファイル（2026-09-10 User指定）
 
 保存先は `100BeautiesLab-CharacterNative/<作品>/<種別>-<Num>/Tripo/`。
-今回の対象は `NumberTales/Corefolder-57/Tripo/` と `NumberTales/Corefolder-85/Tripo/`。
+今回の対象は `NumberTales/Corefolder/Corefolder-57/Tripo/` と `NumberTales/Corefolder/Corefolder-85/Tripo/`。
 過程の比較用 `.blend` はこの中の `Iterations/` に置く。
 `fit_reference_models.py` もこの配置で保存する。元の制作blendと、CLIが保存する原本 `TripoGenerated/` は移動しない。
 

@@ -113,7 +113,7 @@
 
 > 2026-09-09 User指定。新規制作・修正・学習・評価に適用する。
 
-- **既存VRMの #4・#16・#20・#22・#25・#93 の6体を、作風・質感・モデル構造の規範とする。** `Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-{番号}/` の実VRMと、対応する `100BeautiesLab-CharacterNative/NumberTales/` の制作データを確認する。
+- **既存VRMの #4・#16・#20・#22・#25・#93 の6体を、作風・質感・モデル構造の規範とする。** `Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Corefolder-{番号}/` の実VRMと、対応する `100BeautiesLab-CharacterNative/NumberTales/` の制作データを確認する。
 - 顔・目・頬・髪・尻尾の表現、体形と面の作り方、テクスチャ、MToonの陰影・輪郭、表情と骨格の扱いを6体と比較して制作する。正面・側面・背面を同じ撮影条件で並べ、差分と未調整部分を示す。
 - 対象キャラの形・色・尻尾数・付属品は `100BeautiesLab_CreationsDB` の公式設定・資料を優先する。規範モデル固有の衣装や特徴を移植する際は対象の設定との一致を確認する。#4（モチ）の肩衣装は共通素体に含めない。
 - 共通の胴体には `100BeautiesLab-CharacterNative/Basis/Corefolder/VRCModel_CoreFloder-Base.blend` を活用する。規範モデルの骨格・表情・材質を再利用する場合は出典と変更点を記録する。
@@ -242,8 +242,8 @@ User が完成と判断したモデルの取り込みを依頼したとき、エ
 | `Tools/Tripo/scripts/tripo_cli.py` | Tripo 3D Studio の CLI 複製（公式 SDK `tripo3d` のラッパー）。原本との差分はファイル冒頭に明記 |
 | `Tools/Tripo/config/tripo.yaml` | 既定バージョン・presets（draft / standard / hq / game / parts / print） |
 | `.env`（リポジトリ直下） | `TRIPO_API_KEY`。**git 管理外**。雛形は `.env.example` |
-| `100BeautiesLab-CharacterNative/<作品>/Corefolder-<N>/` | 入力の正本（`CoreFolder-<N>.png` 等のイラスト、`Training/` 内の三面図など） |
-| `100BeautiesLab-CharacterNative/<作品>/Corefolder-<N>/TripoGenerated/` | **出力の正本**。`<日付>/<時刻>_<type>_<taskid8>/`（model + preview + `task.json`）と台帳 `jobs.jsonl` |
+| `100BeautiesLab-CharacterNative/<作品>/Corefolder/Corefolder-<N>/` | 入力の正本（`CoreFolder-<N>.png` 等のイラスト、`Training/` 内の三面図など） |
+| `100BeautiesLab-CharacterNative/<作品>/Corefolder/Corefolder-<N>/TripoGenerated/` | **出力の正本**。`<日付>/<時刻>_<type>_<taskid8>/`（model + preview + `task.json`）と台帳 `jobs.jsonl` |
 
 - API 直叩き（`curl` 等）や新規の API クライアント実装は行わない。必要な機能は `tripo_cli.py` の拡張として行い、原本（Dropbox）へも反映を提案する。
 - 実行例:

@@ -79,5 +79,5 @@
 - 人格設定: [SOUL.md](./SOUL.md)
 - 対をなす入口: [CODEX.md](./CODEX.md)（OpenAI Codex 向け） / [.github/copilot-instructions.md](./.github/copilot-instructions.md)（GitHub Copilot 向け。常時適用ルール: [.github/instructions/roleplay.instructions.md](./.github/instructions/roleplay.instructions.md)）
 - 依頼書の雛形: [.agents/handoffs/TEMPLATE.md](./.agents/handoffs/TEMPLATE.md)
-- 制作手順: [新しいコアフォルダの制作手順](./100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/PRODUCTION-WORKFLOW.md)
+- 制作手順: [新しいコアフォルダの制作手順](./100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-Training/PRODUCTION-WORKFLOW.md)
 - 大元の正典: `100BeautiesLab_CreationsDB/AGENTS.md`（創作原本: 同リポジトリ `.github/_roleplay-datas/roleplay-prompt.md`）

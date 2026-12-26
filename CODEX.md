@@ -32,7 +32,7 @@ Codex は `AGENTS.md` を自動で読み込むので、「AGENTS.md → 本フ�
 ### Windows / PowerShell 実機
 
 - 実機は Windows + PowerShell。リポジトリのパスに空白を含む（`D:\Unity UserFile\...`）ので、常に引用符で囲む。PowerShell では `&&` / `||` が使えない環境があるため、`;` と `if ($?) { ... }` で繋ぐ。
-- Blender をスクリプトで動かす例は [VRM-REUSE-WORKFLOW.md](./100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/VRM-REUSE-WORKFLOW.md) にある（`--background --disable-autoexec --offline-mode --python-exit-code 1`）。
+- Blender をスクリプトで動かす例は [VRM-REUSE-WORKFLOW.md](./100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-Training/VRM-REUSE-WORKFLOW.md) にある（`--background --disable-autoexec --offline-mode --python-exit-code 1`）。
 - PowerShell スクリプト（`.ps1`）は UTF-8（BOM 付き）で保存する。
 
 ### スキル（`.agents/skills/`）
@@ -51,7 +51,7 @@ Codex は `AGENTS.md` を自動で読み込むので、「AGENTS.md → 本フ�
 - **共通仕様の正典: [AGENTS.md](./AGENTS.md)**
 - 人格設定: [SOUL.md](./SOUL.md)
 - 対をなす入口: [CLAUDE.md](./CLAUDE.md)（Claude 向け） / [.github/copilot-instructions.md](./.github/copilot-instructions.md)（Copilot 向け）
-- 制作手順: [新しいコアフォルダの制作手順](./100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/PRODUCTION-WORKFLOW.md) / [Tripo CLI](./Tools/Tripo/README.md)
+- 制作手順: [新しいコアフォルダの制作手順](./100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-Training/PRODUCTION-WORKFLOW.md) / [Tripo CLI](./Tools/Tripo/README.md)
 - 依頼書の雛形: [.agents/handoffs/TEMPLATE.md](./.agents/handoffs/TEMPLATE.md)
 # CODEX.md — 100BeautiesLab-CharacterVRMs（OpenAI Codex / GPT 用）
 
@@ -87,7 +87,7 @@ Codex は `AGENTS.md` を自動で読み込むので、「AGENTS.md → 本フ�
 ### Windows / PowerShell 実機
 
 - 実機は Windows + PowerShell。リポジトリのパスに空白を含む（`D:\Unity UserFile\...`）ので、常に引用符で囲む。PowerShell では `&&` / `||` が使えない環境があるため、`;` と `if ($?) { ... }` で繋ぐ。
-- Blender をスクリプトで動かす例は [VRM-REUSE-WORKFLOW.md](./100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/VRM-REUSE-WORKFLOW.md) にある（`--background --disable-autoexec --offline-mode --python-exit-code 1`）。
+- Blender をスクリプトで動かす例は [VRM-REUSE-WORKFLOW.md](./100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-Training/VRM-REUSE-WORKFLOW.md) にある（`--background --disable-autoexec --offline-mode --python-exit-code 1`）。
 - PowerShell スクリプト（`.ps1`）は UTF-8（BOM 付き）で保存する。
 
 ### スキル（`.agents/skills/`）
@@ -107,5 +107,5 @@ Codex は `AGENTS.md` を自動で読み込むので、「AGENTS.md → 本フ�
 - **共通仕様の正典: [AGENTS.md](./AGENTS.md)**
 - 人格設定: [SOUL.md](./SOUL.md)
 - 対をなす入口: [CLAUDE.md](./CLAUDE.md)（Claude 向け） / [.github/copilot-instructions.md](./.github/copilot-instructions.md)（Copilot 向け）
-- 制作手順: [新しいコアフォルダの制作手順](./100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/PRODUCTION-WORKFLOW.md) / [Tripo CLI](./Tools/Tripo/README.md)
+- 制作手順: [新しいコアフォルダの制作手順](./100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-Training/PRODUCTION-WORKFLOW.md) / [Tripo CLI](./Tools/Tripo/README.md)
 - 依頼書の雛形: [.agents/handoffs/TEMPLATE.md](./.agents/handoffs/TEMPLATE.md)
