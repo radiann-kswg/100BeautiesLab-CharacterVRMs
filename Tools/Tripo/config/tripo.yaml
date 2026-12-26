@@ -47,7 +47,7 @@ presets:
 
 # ---- Dropbox コンテキスト -------------------------------------------------
 # 本リポジトリでは入力・成果物の正本を
-#   100BeautiesLab-CharacterNative/<作品>/Corefolder-<N>/TripoGenerated/
+#   100BeautiesLab-CharacterNative/<作品>/Corefolder/Corefolder-<N>/TripoGenerated/
 # に置くため、Dropbox 側 (01_inputs / 02_outputs) への自動解決・ミラーは使わない。
 # Dropbox の資料 (00_context 等) を参照したい時だけ環境変数 TRIPO_DROPBOX_ROOT に同期先を指定する。
 dropbox:
