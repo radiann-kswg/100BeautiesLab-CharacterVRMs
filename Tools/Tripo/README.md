@@ -33,8 +33,8 @@ python Tools/Tripo/tripo.py -c 16 status <task_id>
 python Tools/Tripo/tripo.py -c 16 convert <task_id> --format FBX
 ```
 
-- `-c` は `16` / `Corefolder-16` / `NumberTales/Corefolder-16` のいずれでも可（既定シリーズは `--series NumberTales`）。
-- 入力パスは `100BeautiesLab-CharacterNative/<作品>/Corefolder-<N>/` からの相対パス。URL も可。
+- `-c` は `16` / `Corefolder-16` / `NumberTales/Corefolder/Corefolder-16` のいずれでも可（既定シリーズは `--series NumberTales`）。
+- 入力パスは `100BeautiesLab-CharacterNative/<作品>/Corefolder/Corefolder-<N>/` からの相対パス。URL も可。
 - 成果物と台帳は同フォルダの `TripoGenerated/<日付>/<時刻>_<type>_<taskid8>/` と `TripoGenerated/jobs.jsonl` に保存されます。
 
 ## 原本との同期
