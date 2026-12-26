@@ -14,13 +14,13 @@ def check(mode):
     parts3=[];ground=[];arms={'L':[],'R':[]}
     for k,v,_,ix,mat in s.parts():
         if k in ('Core','BaseRail','Tray','SlideA','SlideB'):continue
-        side=k[6] if k.startswith(('Bridge','Barrel')) else k[4] if k.startswith('Fold') else k[-1]
+        side=k[6] if k.startswith(('Bridge','Clevis','Barrel')) else k[4] if k.startswith('Fold') else k[-1]
         t=p[k][-1]
         rear=(v@t[:3,:3].T+t[:3,3])[:,2]*1000
         parts3.append((side,k,rear.min(),rear.max()))
         fc=(p[k][:,1,:3]@v[ConvexHull(v,qhull_options='QJ').vertices].T).min(1)+p[k][:,1,3]
         ground.append(fc)
-        if not k.startswith(('Bridge','Fold')):arms[side].append(fc)
+        if not k.startswith(('Bridge','Clevis','Fold')):arms[side].append(fc)
     extent=[]
     for d in (['L','R'] if mode=='ToTwin' else ['LR']):
         a=[x for x in parts3 if x[0] in d]
@@ -51,7 +51,7 @@ def check(mode):
         for side in 'LR':
             pts=[]
             for key,v,*_ in s.parts():
-                if not key.startswith('Bridge'+side):continue
+                if not key.startswith(('Bridge'+side,'Clevis'+side)):continue
                 local=np.linalg.inv(p['Belt'+side][i])@p[key][i]
                 pts.append(1000*(v@local[:3,:3].T+local[:3,3]))
             v=np.vstack(pts)
