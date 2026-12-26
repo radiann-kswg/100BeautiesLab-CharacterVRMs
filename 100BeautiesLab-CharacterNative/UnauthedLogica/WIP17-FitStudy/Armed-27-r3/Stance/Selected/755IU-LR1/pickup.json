@@ -1,0 +1,95 @@
+{
+ "unit": "755IU-LR1",
+ "host": "386d34a03f997a5023385a55b5e2c32df57747ce7faa78f8ef1480625775c387",
+ "guest": "54fe58a9f5be8362d4cfc5021ace22262956d6113e8ead100bd0d5d211c8a148",
+ "source": "c1d9e1e69ad683eefad25176f0e62a264cebc8b1bbc7794e7e877690651950e2",
+ "capturedPoses": "e3cbe7fb4e5ecde2f8d5dfb74deb226870800f83332c3bb38a04ed2a6d8b5a2d",
+ "samples": 366,
+ "method": "Blender projection of archived Swivel Unity matrices. No new joint Unity playthrough.",
+ "legOffsetsUnityMm": {
+  "left": [
+   -0.0,
+   0.0,
+   0.0
+  ],
+  "right": [
+   -0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "guardRebindVertices": 1040,
+ "hardwareParts": 44,
+ "driftMm": 0.0,
+ "hostVsLD1": {},
+ "hostVsHardware": {},
+ "changedVsRightArm": {},
+ "hostVsRightArm": {
+  "chest/rightLowerArm": {
+   "samples": 366,
+   "maxTriangles": 123,
+   "steps": [
+    [
+     0,
+     365
+    ]
+   ],
+   "guestFrames": [
+    [
+     1,
+     145
+    ]
+   ]
+  },
+  "chest/rightUpperArm": {
+   "samples": 366,
+   "maxTriangles": 499,
+   "steps": [
+    [
+     0,
+     365
+    ]
+   ],
+   "guestFrames": [
+    [
+     1,
+     145
+    ]
+   ]
+  }
+ },
+ "previousBodyVsRightArm": {
+  "chest/rightLowerArm": {
+   "samples": 366,
+   "maxTriangles": 123,
+   "steps": [
+    [
+     0,
+     365
+    ]
+   ],
+   "guestFrames": [
+    [
+     1,
+     145
+    ]
+   ]
+  },
+  "chest/rightUpperArm": {
+   "samples": 366,
+   "maxTriangles": 499,
+   "steps": [
+    [
+     0,
+     365
+    ]
+   ],
+   "guestFrames": [
+    [
+     1,
+     145
+    ]
+   ]
+  }
+ }
+}

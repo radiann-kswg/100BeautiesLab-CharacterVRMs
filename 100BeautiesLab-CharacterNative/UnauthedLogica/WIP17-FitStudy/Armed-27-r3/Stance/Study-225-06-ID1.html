@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>225・06・ID1　武装姿の比較</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:6em;background:#eaf0f3;color:#172c41;font-family:Meiryo,sans-serif}body{margin:auto;max-width:1480px}a{color:#056567;text-underline-offset:.23em}header{padding:38px 4% 25px;background:#173149;color:#fff}small{color:#9fe1d9;letter-spacing:.1em}h1{font-size:clamp(24px,4vw,42px);margin:9px 0}p{line-height:1.75;margin:.55em 0}nav{position:sticky;top:0;background:#fff;padding:13px 3%;box-shadow:0 2px 9px #182d4020;z-index:2;display:flex;gap:12px;align-items:center}nav a, label{display:inline-block;background:#e8f0f4;border-radius:5px;padding:8px 17px;color:#193552;text-decoration:none;cursor:pointer;font-weight:bold}nav a:hover,label:hover{background:#cae1e4}nav span{font-size:14px;margin-left:auto;color:#455d68}section{margin:22px 2%;padding:24px;background:white;border-radius:12px}h2{margin:0 0 12px;font-size:1.6rem}h2 b{color:#116862;font-size:.88em;margin-right:15px}main{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:20px}aside{background:#f0f5f7;padding:20px;border-radius:10px;font-size:14px}aside strong{color:#075f60}table{width:100%;border-collapse:collapse;margin:1em 0}th,td{text-align:right;padding:5px}th:first-child,td:first-child{text-align:left}th{border-bottom:1px solid #b8cdd4}td{font-size:17px;font-weight:700}td:last-child{color:#086265}article{position:relative}input{position:absolute;opacity:0;width:1px;height:1px}label{font-size:14px;margin:0 .5em 8px 0}input:checked+label{background:#0c635e;color:white}input:focus-visible+label{outline:3px solid #c07826;outline-offset:2px}figure{margin:4px 0;display:none}img{display:block;width:100%;height:auto}figcaption,footer,details{font-size:13px;line-height:1.8;color:#415967}details{margin-top:12px}summary{cursor:pointer;color:#0c565b}footer{padding:4px 4% 36px}
+
+
+
+input[id$="color"]:checked~.pcolor,input[id$="mask"]:checked~.pmask,input[id$="high"]:checked~.phigh,input[id$="readout"]:checked~.preadout,input[id$="stations"]:checked~.pstations{display:block}
+@media(max-width:950px){main{display:block}nav span{display:none}section{padding:14px}h2{font-size:1.23rem}aside{padding:12px;margin-top:14px}label{padding:8px 10px}}@media print{section{break-before:page}header,nav,label{display:none}figure{display:block;break-inside:avoid}aside{break-inside:avoid}img{max-height:72vh;object-fit:contain}main{display:block}}
+</style>
+<header><small>UNAUTHED LOGICA　 / 　WIP 17　　外観検討</small><h1>武装姿の構えを比べる</h1><p>各図は上から現行の r3・A案・B案。機体ごとに縮尺を固定した。色と輪郭を切り替え、動く部分と固定側の境目を見比べられる。</p></header>
+<nav><a href="#unit225">225</a><a href="#unit06">06</a><a href="#unitID1">ID1</a><span>3機・6案　　静止試作　／　未配置</span></nav>
+<section id="unit225">
+<h2><b>7274IS225</b>送り帯の下に空間を残す</h2>
+<main><article>
+<input type="radio" name="unit225" id="u225color" checked><label for="u225color">色と装甲</label>
+<input type="radio" name="unit225" id="u225mask" ><label for="u225mask">黒い輪郭</label>
+<figure class="pcolor"><a target="_blank" href="Feed225/225-color.png" rel="noopener"><img alt="7274IS225　色と装甲" src="Feed225/225-color.png"></a><figcaption>図を選ぶと別タブに原寸で開く。</figcaption></figure>
+<figure class="pmask"><a target="_blank" href="Feed225/225-mask.png" rel="noopener"><img alt="7274IS225　黒い輪郭" src="Feed225/225-mask.png"></a><figcaption>図を選ぶと別タブに原寸で開く。</figcaption></figure>
+</article><aside><strong>第一候補　B案</strong><p>前端を抑え、肩を後ろへ伸ばした。横からも後ろの軸が読めるよう、肩の上辺を一部切り下げた。</p>
+<table><thead><tr><th>全幅 mm</th><th>r3</th><th>A</th><th>B</th></tr></thead><tbody><tr><td>約</td><td>766</td><td>970</td><td>1,272</td></tr></tbody></table>
+<p>Bは現行より506 mm広い。Aは短い肩で両端の支えを追いやすい。</p><hr><strong>確認した動き</strong><p>送り台31台と出口を96コマ、コア系を205コマ照合。F96から次の台のF1までの位置差は最大0.00012 mm。</p>
+<a href="Feed225/225-space.json">検査値</a>　<a href="Feed225/README.md">形状と検査条件</a>
+<details><summary>参考にした設計の考え方</summary><a href="https://global.honda/en/technical-review/PDF/031-1/Vol.31-1e.pdf#page=12">Honda 技報　安定感と前傾線の比較</a><br><a href="https://www.volvotrucks.com/en-en/news-stories/stories/2024/feb/designing-a-truck-for-the-future.html">Volvo　前端上下の角の処理</a></details>
+</aside></main></section>
+<section id="unit06">
+<h2><b>7274IS06</b>六基を三段に分ける</h2>
+<main><article>
+<input type="radio" name="unit06" id="u06color" checked><label for="u06color">色と装甲</label>
+<input type="radio" name="unit06" id="u06mask" ><label for="u06mask">黒い輪郭</label>
+<input type="radio" name="unit06" id="u06high" ><label for="u06high">正面・上20°</label>
+<figure class="pcolor"><a target="_blank" href="Drive06/06-color.png" rel="noopener"><img alt="7274IS06　色と装甲" src="Drive06/06-color.png"></a><figcaption>図を選ぶと別タブに原寸で開く。</figcaption></figure>
+<figure class="pmask"><a target="_blank" href="Drive06/06-mask.png" rel="noopener"><img alt="7274IS06　黒い輪郭" src="Drive06/06-mask.png"></a><figcaption>図を選ぶと別タブに原寸で開く。</figcaption></figure>
+<figure class="phigh"><a target="_blank" href="Drive06/06-high.png" rel="noopener"><img alt="7274IS06　正面・上20°" src="Drive06/06-high.png"></a><figcaption>図を選ぶと別タブに原寸で開く。</figcaption></figure>
+</article><aside><strong>第一候補　B案</strong><p>前輪の上を低くし、後方ほど装備を高くした。前輪と中輪は内側から支え、後輪の外に太い支えを一本残した。</p>
+<table><thead><tr><th>全幅 mm</th><th>r3</th><th>A</th><th>B</th></tr></thead><tbody><tr><td>約</td><td>1,674</td><td>1,765</td><td>2,113</td></tr></tbody></table>
+<p>Bは車輪を片側25・100・185 mm外に移す。車輪位置を守る場合はA。どちらも水平正面で見える可動端が4基から6基に増える。</p><hr><strong>確認した動き</strong><p>横34°・上14°の斜めからは可動端が5基。装備と車輪を96コマ、上開きハッチとコア系を205コマ照合。</p>
+<a href="Drive06/06-probe.json">検査値</a>　<a href="Drive06/README.md">形状と検査条件</a>
+<details><summary>参考にした設計の考え方</summary><a href="https://global.toyota/en/newsroom/toyota/37061854.html">Toyota　フェンダーと踏ん張り</a><br><a href="https://global.toyota/en/newsroom/toyota/39526684.html">Toyota　低い帯と細い支柱</a></details>
+</aside></main></section>
+<section id="unitID1">
+<h2><b>755IU.ID1</b>表示を低く、後肩を高く</h2>
+<main><article>
+<input type="radio" name="unitID1" id="uID1color" checked><label for="uID1color">色と装甲</label>
+<input type="radio" name="unitID1" id="uID1mask" ><label for="uID1mask">黒い輪郭</label>
+<input type="radio" name="unitID1" id="uID1readout" ><label for="uID1readout">F187・透過比較</label>
+<input type="radio" name="unitID1" id="uID1stations" ><label for="uID1stations">B・10台の起立</label>
+<figure class="pcolor"><a target="_blank" href="DeckID1/ID1-color.png" rel="noopener"><img alt="755IU.ID1　色と装甲" src="DeckID1/ID1-color.png"></a><figcaption>図を選ぶと別タブに原寸で開く。</figcaption></figure>
+<figure class="pmask"><a target="_blank" href="DeckID1/ID1-mask.png" rel="noopener"><img alt="755IU.ID1　黒い輪郭" src="DeckID1/ID1-mask.png"></a><figcaption>図を選ぶと別タブに原寸で開く。</figcaption></figure>
+<figure class="preadout"><a target="_blank" href="DeckID1/ID1-readout.png" rel="noopener"><img alt="755IU.ID1　F187・透過比較" src="DeckID1/ID1-readout.png"></a><figcaption>図を選ぶと別タブに原寸で開く。</figcaption></figure>
+<figure class="pstations"><a target="_blank" href="DeckID1/ID1-stations.png" rel="noopener"><img alt="755IU.ID1　B・10台の起立" src="DeckID1/ID1-stations.png"></a><figcaption>図を選ぶと別タブに原寸で開く。</figcaption></figure>
+</article><aside><strong>第一候補　B案</strong><p>表示管と数字を一緒に下げた。低い二つの前端から後肩へ向かう側板を分け、手前の台と前脚の付け根を見せた。</p>
+<table><thead><tr><th>全長 mm</th><th>r3</th><th>A</th><th>B</th></tr></thead><tbody><tr><td>約</td><td>2,693</td><td>2,808</td><td>3,124</td></tr></tbody></table>
+<p>Bは表示部が56 mm低く、全長が約431 mm増す。Aは36 mm低く、側面から五つの段を追いやすい。</p><hr><strong>確認した動き</strong><p>10台の起立を480コマ、コア系を205コマ照合。黒塗りでは管も黒くなる。起立した2を見るには透過比較の右端、横15°・上20°が適する。</p>
+<a href="DeckID1/ID1-check.json">検査値</a>　<a href="DeckID1/README.md">形状と検査条件</a>
+<details><summary>参考にした設計の考え方</summary><a href="https://global.honda/en/newsroom/news/2015/4150113eng.html">Honda　低い計器盤と視界</a><br><a href="https://newsroom.bmwgroup.com/americas/the-all-new-bmw-ix3/">BMW　ガラス下端の暗色面</a></details>
+</aside></main></section>
+<footer>制作側と調査担当による推薦。採用は未確定。各案は配置版のVRMを基に形を検討し、既存動作を照合した。検査した変更面と対象可動部の間に交差は検出されなかった。コマ間、固定部同士の重なり、強度、Unityでの新リグの再生は未検証。機体の色と発光は比較用の近似。外部資料は設計上の考え方だけを参照し、図版や意匠を転用していない。</footer>
+</html>

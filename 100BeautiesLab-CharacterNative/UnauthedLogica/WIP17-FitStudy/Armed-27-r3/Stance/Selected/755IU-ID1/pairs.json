@@ -1,0 +1,50 @@
+{
+  "file": "755IU-ID1-Armored-WIP.vrm",
+  "sha256": "ce319b4be35834350c1bdf9b8964d4fb79302caffeb3d38d98055b69d1eb2ac7",
+  "bones_with_mesh": 185,
+  "triangles": 230948,
+  "multi_bone_primitives": 22,
+  "excluded": [
+    "TrackDrive"
+  ],
+  "scope": "Relative bone motion at integer frames. No containment or subframe test.",
+  "clips": {
+    "CoreTray": {
+      "frames": 205,
+      "moving": [
+        "Core",
+        "HatchL",
+        "HatchR",
+        "Slide",
+        "Tray"
+      ],
+      "tested_pairs": 909,
+      "overlapping_box_frames": 1041,
+      "unique_box_poses": 239,
+      "hit_pairs": 0,
+      "max_pairs_in_a_frame": 0,
+      "pairs": {}
+    },
+    "TurretCycle": {
+      "frames": 480,
+      "moving": [
+        "Rocker0",
+        "Rocker1",
+        "Rocker2",
+        "Rocker3",
+        "Rocker4",
+        "Rocker5",
+        "Rocker6",
+        "Rocker7",
+        "Rocker8",
+        "Rocker9"
+      ],
+      "tested_pairs": 1795,
+      "overlapping_box_frames": 4820,
+      "unique_box_poses": 177,
+      "hit_pairs": 0,
+      "max_pairs_in_a_frame": 0,
+      "pairs": {}
+    }
+  }
+}

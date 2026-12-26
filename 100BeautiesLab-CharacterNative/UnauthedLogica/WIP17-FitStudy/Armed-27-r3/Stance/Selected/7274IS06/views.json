@@ -1,0 +1,44 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+  "sizePx": 1280,
+  "projectionMm": 2760,
+  "output": "cbb041c25c89ea8833684f90e567b476c4b4636078a24787945b8cca7ff15f4e",
+  "stationPixelsFront96": {
+    "leftRecoil0": {
+      "min": 4394,
+      "first": 4723,
+      "frame": 7
+    },
+    "leftRecoil1": {
+      "min": 3010,
+      "first": 4016,
+      "frame": 39
+    },
+    "leftRecoil2": {
+      "min": 547,
+      "first": 1346,
+      "frame": 71
+    },
+    "rightRecoil0": {
+      "min": 4394,
+      "first": 4723,
+      "frame": 23
+    },
+    "rightRecoil1": {
+      "min": 3010,
+      "first": 4016,
+      "frame": 55
+    },
+    "rightRecoil2": {
+      "min": 547,
+      "first": 1346,
+      "frame": 87
+    }
+  },
+  "frontWheelIoU": 0.9999764247135013,
+  "rollingIoU": {
+    "frames": 96,
+    "minimum": 0.9999575669852286,
+    "atFrame": 36
+  }
+}
