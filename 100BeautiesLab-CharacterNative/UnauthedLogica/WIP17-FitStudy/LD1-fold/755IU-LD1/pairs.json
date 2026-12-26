@@ -1,0 +1,3320 @@
+{
+ "file": "755IU-LD1-Armored-WIP.vrm",
+ "sha256": "9216322ee5af45c6383eaabeb6322d711c42c5fd18ca8b88122715032e0334f4",
+ "bones_with_mesh": 57,
+ "clips": {
+  "CoreTray": {
+   "frames": 205,
+   "tested_pairs": 217,
+   "hit_pairs": 0,
+   "max_pairs_in_a_frame": 0,
+   "pairs": {}
+  },
+  "ArmsCycle": {
+   "frames": 96,
+   "tested_pairs": 420,
+   "hit_pairs": 0,
+   "max_pairs_in_a_frame": 0,
+   "pairs": {}
+  },
+  "ToGatling": {
+   "frames": 145,
+   "tested_pairs": 1575,
+   "hit_pairs": 131,
+   "max_pairs_in_a_frame": 79,
+   "pairs": {
+    "GunGripL | BeltL": {
+     "frames": 66,
+     "first": 80,
+     "last": 145,
+     "peak_triangles": 1192,
+     "service": false,
+     "parts": [
+      "GunGripL Graphite | BeltL Ivory",
+      "GunGripL Ivory | BeltL Ivory",
+      "GunGripL Graphite | BeltL Graphite",
+      "GunGripL Ivory | BeltL Graphite"
+     ]
+    },
+    "GunGripL | ShinL": {
+     "frames": 58,
+     "first": 50,
+     "last": 107,
+     "peak_triangles": 5458,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | ShinL Ivory",
+      "GunGripL Graphite | ShinL Ivory",
+      "GunGripL Ivory | ShinL Graphite",
+      "GunGripL Graphite | ShinL Graphite"
+     ]
+    },
+    "GunGripL | HoodL": {
+     "frames": 46,
+     "first": 100,
+     "last": 145,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "GunGripL Graphite | HoodL Ivory",
+      "GunGripL Logic | HoodL Ivory",
+      "GunGripL Black ceramic | HoodL Ivory"
+     ]
+    },
+    "GunGripL | GunGripR": {
+     "frames": 60,
+     "first": 49,
+     "last": 108,
+     "peak_triangles": 3249,
+     "service": false,
+     "parts": [
+      "GunGripL Ivory | GunGripR Ivory",
+      "GunGripL Ivory | GunGripR Graphite",
+      "GunGripL Graphite | GunGripR Ivory",
+      "GunGripL Black ceramic | GunGripR Ivory"
+     ]
+    },
+    "GunGripL | ShinR": {
+     "frames": 42,
+     "first": 62,
+     "last": 103,
+     "peak_triangles": 5497,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | ShinR Ivory",
+      "GunGripL Graphite | ShinR Ivory",
+      "GunGripL Ivory | ShinR Graphite",
+      "GunGripL Graphite | ShinR Graphite"
+     ]
+    },
+    "GunGripL | HoodR": {
+     "frames": 7,
+     "first": 86,
+     "last": 92,
+     "peak_triangles": 154,
+     "service": false,
+     "parts": [
+      "GunGripL Ivory | HoodR Ivory",
+      "GunGripL Graphite | HoodR Ivory",
+      "GunGripL Black ceramic | HoodR Ivory"
+     ]
+    },
+    "GunGripL | BridgeL1": {
+     "frames": 62,
+     "first": 84,
+     "last": 145,
+     "peak_triangles": 252,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service BridgeL1 153",
+      "GunGripL Ivory | Service BridgeL1 155",
+      "GunGripL Graphite | Service BridgeL1 153",
+      "GunGripL Ivory | Service BridgeL1 156"
+     ]
+    },
+    "GunGripL | BridgeL2": {
+     "frames": 62,
+     "first": 84,
+     "last": 145,
+     "peak_triangles": 170,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service BridgeL2 158",
+      "GunGripL Graphite | Service BridgeL2 158",
+      "GunGripL Ivory | Service BridgeL2 159",
+      "GunGripL Black ceramic | Service BridgeL2 158"
+     ]
+    },
+    "GunGripL | BridgeL3": {
+     "frames": 60,
+     "first": 86,
+     "last": 145,
+     "peak_triangles": 174,
+     "service": true,
+     "parts": [
+      "GunGripL Graphite | Service BridgeL3 163",
+      "GunGripL Ivory | Service BridgeL3 163",
+      "GunGripL Black ceramic | Service BridgeL3 163",
+      "GunGripL Ivory | Service BridgeL3 164"
+     ]
+    },
+    "GunGripL | BridgeL4": {
+     "frames": 60,
+     "first": 86,
+     "last": 145,
+     "peak_triangles": 100,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service BridgeL4 168",
+      "GunGripL Graphite | Service BridgeL4 168",
+      "GunGripL Ivory | Service BridgeL4 170",
+      "GunGripL Black ceramic | Service BridgeL4 168"
+     ]
+    },
+    "GunGripL | BridgeL5": {
+     "frames": 58,
+     "first": 88,
+     "last": 145,
+     "peak_triangles": 200,
+     "service": true,
+     "parts": [
+      "GunGripL Graphite | Service BridgeL5 173",
+      "GunGripL Ivory | Service BridgeL5 173",
+      "GunGripL Ivory | Service BridgeL5 174",
+      "GunGripL Black ceramic | Service BridgeL5 173"
+     ]
+    },
+    "GunGripL | BridgeR3": {
+     "frames": 8,
+     "first": 92,
+     "last": 99,
+     "peak_triangles": 144,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service BridgeR3 193",
+      "GunGripL Graphite | Service BridgeR3 195",
+      "GunGripL Ivory | Service BridgeR3 195",
+      "GunGripL Graphite | Service BridgeR3 193"
+     ]
+    },
+    "GunGripL | BridgeR4": {
+     "frames": 17,
+     "first": 84,
+     "last": 100,
+     "peak_triangles": 168,
+     "service": true,
+     "parts": [
+      "GunGripL Graphite | Service BridgeR4 198",
+      "GunGripL Graphite | Service BridgeR4 199",
+      "GunGripL Ivory | Service BridgeR4 200",
+      "GunGripL Ivory | Service BridgeR4 198"
+     ]
+    },
+    "GunGripL | BridgeR5": {
+     "frames": 60,
+     "first": 84,
+     "last": 145,
+     "peak_triangles": 240,
+     "service": true,
+     "parts": [
+      "GunGripL Black ceramic | Service BridgeR5 203",
+      "GunGripL Ivory | Service BridgeR5 203",
+      "GunGripL Graphite | Service BridgeR5 203",
+      "GunGripL Ivory | Service BridgeR5 204"
+     ]
+    },
+    "GunGripL | FoldL0_0": {
+     "frames": 97,
+     "first": 49,
+     "last": 145,
+     "peak_triangles": 228,
+     "service": true,
+     "parts": [
+      "GunGripL Graphite | Service FoldL0_0 209",
+      "GunGripL Black ceramic | Service FoldL0_0 208",
+      "GunGripL Graphite | Service FoldL0_0 208",
+      "GunGripL Ivory | Service FoldL0_0 209"
+     ]
+    },
+    "GunGripL | FoldL0_1": {
+     "frames": 93,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 134,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service FoldL0_1 213",
+      "GunGripL Ivory | Service FoldL0_1 216",
+      "GunGripL Ivory | Service FoldL0_1 215",
+      "GunGripL Graphite | Service FoldL0_1 213"
+     ]
+    },
+    "GunGripL | FoldL1_0": {
+     "frames": 23,
+     "first": 75,
+     "last": 97,
+     "peak_triangles": 230,
+     "service": true,
+     "parts": [
+      "GunGripL Black ceramic | Service FoldL1_0 218",
+      "GunGripL Ivory | Service FoldL1_0 218",
+      "GunGripL Graphite | Service FoldL1_0 218",
+      "GunGripL Ivory | Service FoldL1_0 219"
+     ]
+    },
+    "GunGripL | FoldL2_0": {
+     "frames": 12,
+     "first": 83,
+     "last": 94,
+     "peak_triangles": 120,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service FoldL2_0 228",
+      "GunGripL Graphite | Service FoldL2_0 228",
+      "GunGripL Ivory | Service FoldL2_0 229",
+      "GunGripL Black ceramic | Service FoldL2_0 228"
+     ]
+    },
+    "GunGripL | FoldL4_1": {
+     "frames": 5,
+     "first": 92,
+     "last": 96,
+     "peak_triangles": 39,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service FoldL4_1 253",
+      "GunGripL Black ceramic | Service FoldL4_1 253"
+     ]
+    },
+    "GunGripL | FoldR0_0": {
+     "frames": 26,
+     "first": 65,
+     "last": 104,
+     "peak_triangles": 144,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service FoldR0_0 258",
+      "GunGripL Ivory | Service FoldR0_0 260",
+      "GunGripL Ivory | Service FoldR0_0 261",
+      "GunGripL Ivory | Service FoldR0_0 259"
+     ]
+    },
+    "GunGripL | FoldR0_1": {
+     "frames": 29,
+     "first": 65,
+     "last": 104,
+     "peak_triangles": 162,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service FoldR0_1 263",
+      "GunGripL Graphite | Service FoldR0_1 263",
+      "GunGripL Ivory | Service FoldR0_1 264",
+      "GunGripL Ivory | Service FoldR0_1 266"
+     ]
+    },
+    "GunSpinL | LatchL": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 6368,
+     "service": false,
+     "parts": [
+      "GunSpinL Ivory | LatchL Graphite",
+      "GunSpinL Ivory | LatchL Ivory",
+      "GunSpinL Ivory | LatchL Logic",
+      "GunSpinL Graphite | LatchL Graphite"
+     ]
+    },
+    "GunSpinL | GunGripR": {
+     "frames": 22,
+     "first": 86,
+     "last": 107,
+     "peak_triangles": 838,
+     "service": false,
+     "parts": [
+      "GunSpinL Ivory | GunGripR Black ceramic",
+      "GunSpinL Ivory | GunGripR Ivory",
+      "GunSpinL Ivory | GunGripR Graphite",
+      "GunSpinL Ivory | GunGripR Logic"
+     ]
+    },
+    "GunSpinL | GunSpinR": {
+     "frames": 39,
+     "first": 107,
+     "last": 145,
+     "peak_triangles": 283,
+     "service": false,
+     "parts": [
+      "GunSpinL Ivory | GunSpinR Ivory",
+      "GunSpinL Graphite | GunSpinR Graphite",
+      "GunSpinL Logic | GunSpinR Logic",
+      "GunSpinL Graphite | GunSpinR Ivory"
+     ]
+    },
+    "GunSpinL | HoodR": {
+     "frames": 23,
+     "first": 72,
+     "last": 94,
+     "peak_triangles": 1605,
+     "service": false,
+     "parts": [
+      "GunSpinL Ivory | HoodR Ivory",
+      "GunSpinL Ivory | HoodR Graphite",
+      "GunSpinL Graphite | HoodR Ivory",
+      "GunSpinL Logic | HoodR Ivory"
+     ]
+    },
+    "GunSpinL | FoldL3_0": {
+     "frames": 58,
+     "first": 1,
+     "last": 58,
+     "peak_triangles": 46,
+     "service": true,
+     "parts": [
+      "GunSpinL Ivory | Service FoldL3_0 240",
+      "GunSpinL Ivory | Service FoldL3_0 241",
+      "GunSpinL Ivory | Service FoldL3_0 238"
+     ]
+    },
+    "GunSpinL | FoldL3_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 275,
+     "service": true,
+     "parts": [
+      "GunSpinL Logic | Service FoldL3_1 246",
+      "GunSpinL Graphite | Service FoldL3_1 245",
+      "GunSpinL Logic | Service FoldL3_1 245",
+      "GunSpinL Graphite | Service FoldL3_1 243"
+     ]
+    },
+    "GunSpinL | FoldL4_0": {
+     "frames": 62,
+     "first": 84,
+     "last": 145,
+     "peak_triangles": 117,
+     "service": true,
+     "parts": [
+      "GunSpinL Ivory | Service FoldL4_0 249",
+      "GunSpinL Ivory | Service FoldL4_0 248"
+     ]
+    },
+    "GunSpinL | FoldR4_0": {
+     "frames": 50,
+     "first": 96,
+     "last": 145,
+     "peak_triangles": 250,
+     "service": true,
+     "parts": [
+      "GunSpinL Logic | Service FoldR4_0 300",
+      "GunSpinL Graphite | Service FoldR4_0 301",
+      "GunSpinL Logic | Service FoldR4_0 301",
+      "GunSpinL Graphite | Service FoldR4_0 300"
+     ]
+    },
+    "GunSpinL | FoldR4_1": {
+     "frames": 61,
+     "first": 85,
+     "last": 145,
+     "peak_triangles": 138,
+     "service": true,
+     "parts": [
+      "GunSpinL Ivory | Service FoldR4_1 303",
+      "GunSpinL Graphite | Service FoldR4_1 303",
+      "GunSpinL Logic | Service FoldR4_1 304",
+      "GunSpinL Logic | Service FoldR4_1 303"
+     ]
+    },
+    "LatchL | BeltL": {
+     "frames": 28,
+     "first": 41,
+     "last": 68,
+     "peak_triangles": 388,
+     "service": false,
+     "parts": [
+      "LatchL Ivory | BeltL Graphite",
+      "LatchL Ivory | BeltL Ivory",
+      "LatchL Graphite | BeltL Graphite",
+      "LatchL Graphite | BeltL Ivory"
+     ]
+    },
+    "LatchL | HoodL": {
+     "frames": 60,
+     "first": 1,
+     "last": 60,
+     "peak_triangles": 297,
+     "service": false,
+     "parts": [
+      "LatchL Ivory | HoodL Ivory",
+      "LatchL Graphite | HoodL Ivory",
+      "LatchL Logic | HoodL Ivory",
+      "LatchL Ivory | HoodL Graphite"
+     ]
+    },
+    "LatchL | BarrelL1": {
+     "frames": 7,
+     "first": 77,
+     "last": 83,
+     "peak_triangles": 151,
+     "service": false,
+     "parts": [
+      "LatchL Ivory | BarrelL1 Black ceramic",
+      "LatchL Graphite | BarrelL1 Black ceramic"
+     ]
+    },
+    "LatchL | BarrelL2": {
+     "frames": 18,
+     "first": 77,
+     "last": 94,
+     "peak_triangles": 274,
+     "service": false,
+     "parts": [
+      "LatchL Ivory | BarrelL2 Black ceramic",
+      "LatchL Graphite | BarrelL2 Black ceramic",
+      "LatchL Logic | BarrelL2 Black ceramic",
+      "LatchL Ivory | BarrelL2 Graphite"
+     ]
+    },
+    "LatchL | BarrelL3": {
+     "frames": 16,
+     "first": 79,
+     "last": 94,
+     "peak_triangles": 199,
+     "service": false,
+     "parts": [
+      "LatchL Graphite | BarrelL3 Black ceramic",
+      "LatchL Ivory | BarrelL3 Black ceramic",
+      "LatchL Logic | BarrelL3 Black ceramic"
+     ]
+    },
+    "LatchL | HoodR": {
+     "frames": 19,
+     "first": 74,
+     "last": 92,
+     "peak_triangles": 916,
+     "service": false,
+     "parts": [
+      "LatchL Ivory | HoodR Ivory",
+      "LatchL Graphite | HoodR Ivory",
+      "LatchL Ivory | HoodR Graphite",
+      "LatchL Graphite | HoodR Graphite"
+     ]
+    },
+    "LatchL | FoldL2_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 153,
+     "service": true,
+     "parts": [
+      "LatchL Ivory | Service FoldL2_1 236",
+      "LatchL Ivory | Service FoldL2_1 235",
+      "LatchL Graphite | Service FoldL2_1 235",
+      "LatchL Graphite | Service FoldL2_1 236"
+     ]
+    },
+    "LatchL | FoldL3_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 160,
+     "service": true,
+     "parts": [
+      "LatchL Graphite | Service FoldL3_0 239",
+      "LatchL Graphite | Service FoldL3_0 238",
+      "LatchL Ivory | Service FoldL3_0 238",
+      "LatchL Ivory | Service FoldL3_0 240"
+     ]
+    },
+    "LatchL | FoldL3_1": {
+     "frames": 64,
+     "first": 82,
+     "last": 145,
+     "peak_triangles": 290,
+     "service": true,
+     "parts": [
+      "LatchL Logic | Service FoldL3_1 245",
+      "LatchL Ivory | Service FoldL3_1 243",
+      "LatchL Graphite | Service FoldL3_1 243",
+      "LatchL Ivory | Service FoldL3_1 245"
+     ]
+    },
+    "LatchL | FoldL4_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 372,
+     "service": true,
+     "parts": [
+      "LatchL Ivory | Service FoldL4_0 249",
+      "LatchL Graphite | Service FoldL4_0 249",
+      "LatchL Ivory | Service FoldL4_0 248",
+      "LatchL Graphite | Service FoldL4_0 248"
+     ]
+    },
+    "LatchL | FoldL4_1": {
+     "frames": 56,
+     "first": 1,
+     "last": 56,
+     "peak_triangles": 120,
+     "service": true,
+     "parts": [
+      "LatchL Ivory | Service FoldL4_1 253",
+      "LatchL Graphite | Service FoldL4_1 254",
+      "LatchL Brass | Service FoldL4_1 254",
+      "LatchL Graphite | Service FoldL4_1 253"
+     ]
+    },
+    "BeltL | ShinL": {
+     "frames": 38,
+     "first": 41,
+     "last": 78,
+     "peak_triangles": 233,
+     "service": false,
+     "parts": [
+      "BeltL Ivory | ShinL Ivory",
+      "BeltL Ivory | ShinL Graphite",
+      "BeltL Graphite | ShinL Ivory"
+     ]
+    },
+    "BeltL | BeltR": {
+     "frames": 5,
+     "first": 38,
+     "last": 42,
+     "peak_triangles": 12,
+     "service": false,
+     "parts": [
+      "BeltL Ivory | BeltR Ivory"
+     ]
+    },
+    "BeltL | BridgeL1": {
+     "frames": 63,
+     "first": 83,
+     "last": 145,
+     "peak_triangles": 64,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeL1 156",
+      "BeltL Ivory | Service BridgeL1 155",
+      "BeltL Ivory | Service BridgeL1 153"
+     ]
+    },
+    "BeltL | BridgeL2": {
+     "frames": 14,
+     "first": 81,
+     "last": 94,
+     "peak_triangles": 64,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeL2 160",
+      "BeltL Ivory | Service BridgeL2 161",
+      "BeltL Ivory | Service BridgeL2 159",
+      "BeltL Ivory | Service BridgeL2 158"
+     ]
+    },
+    "BeltL | BridgeL3": {
+     "frames": 24,
+     "first": 69,
+     "last": 92,
+     "peak_triangles": 96,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeL3 163",
+      "BeltL Ivory | Service BridgeL3 164",
+      "BeltL Ivory | Service BridgeL3 166",
+      "BeltL Ivory | Service BridgeL3 165"
+     ]
+    },
+    "BeltL | BridgeL4": {
+     "frames": 8,
+     "first": 68,
+     "last": 75,
+     "peak_triangles": 92,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeL4 170",
+      "BeltL Ivory | Service BridgeL4 171",
+      "BeltL Ivory | Service BridgeL4 169",
+      "BeltL Ivory | Service BridgeL4 168"
+     ]
+    },
+    "BeltL | BridgeL5": {
+     "frames": 72,
+     "first": 1,
+     "last": 72,
+     "peak_triangles": 48,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeL5 173",
+      "BeltL Ivory | Service BridgeL5 174"
+     ]
+    },
+    "BeltL | BridgeR5": {
+     "frames": 46,
+     "first": 1,
+     "last": 46,
+     "peak_triangles": 10,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeR5 203"
+     ]
+    },
+    "BeltL | FoldL1_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 168,
+     "service": true,
+     "parts": [
+      "BeltL Graphite | Service FoldL1_1 226",
+      "BeltL Graphite | Service FoldL1_1 225",
+      "BeltL Ivory | Service FoldL1_1 225",
+      "BeltL Ivory | Service FoldL1_1 223"
+     ]
+    },
+    "BeltL | FoldL2_0": {
+     "frames": 134,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 44,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service FoldL2_0 229",
+      "BeltL Ivory | Service FoldL2_0 228"
+     ]
+    },
+    "BeltL | FoldL2_1": {
+     "frames": 48,
+     "first": 1,
+     "last": 48,
+     "peak_triangles": 184,
+     "service": true,
+     "parts": [
+      "BeltL Graphite | Service FoldL2_1 233",
+      "BeltL Graphite | Service FoldL2_1 235",
+      "BeltL Ivory | Service FoldL2_1 233",
+      "BeltL Graphite | Service FoldL2_1 236"
+     ]
+    },
+    "BeltL | FoldL4_0": {
+     "frames": 66,
+     "first": 1,
+     "last": 66,
+     "peak_triangles": 56,
+     "service": true,
+     "parts": [
+      "BeltL Graphite | Service FoldL4_0 249",
+      "BeltL Ivory | Service FoldL4_0 249",
+      "BeltL Graphite | Service FoldL4_0 248",
+      "BeltL Ivory | Service FoldL4_0 248"
+     ]
+    },
+    "ShinL | GunGripR": {
+     "frames": 10,
+     "first": 71,
+     "last": 80,
+     "peak_triangles": 716,
+     "service": false,
+     "parts": [
+      "ShinL Ivory | GunGripR Black ceramic",
+      "ShinL Ivory | GunGripR Graphite",
+      "ShinL Graphite | GunGripR Black ceramic",
+      "ShinL Ivory | GunGripR Ivory"
+     ]
+    },
+    "ShinL | ShinR": {
+     "frames": 22,
+     "first": 63,
+     "last": 84,
+     "peak_triangles": 1714,
+     "service": true,
+     "parts": [
+      "ShinL Graphite | ShinR Ivory",
+      "ShinL Ivory | ShinR Graphite",
+      "ShinL Ivory | ShinR Ivory",
+      "ShinL Graphite | ShinR Graphite"
+     ]
+    },
+    "ShinL | FoldL0_0": {
+     "frames": 25,
+     "first": 68,
+     "last": 92,
+     "peak_triangles": 242,
+     "service": true,
+     "parts": [
+      "ShinL Ivory | Service FoldL0_0 208",
+      "ShinL Graphite | Service FoldL0_0 208",
+      "ShinL Ivory | Service FoldL0_0 211",
+      "ShinL Ivory | Service FoldL0_0 209"
+     ]
+    },
+    "ShinL | FoldL0_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 274,
+     "service": true,
+     "parts": [
+      "ShinL Ivory | Service FoldL0_1 216",
+      "ShinL Ivory | Service FoldL0_1 215",
+      "ShinL Ivory | Service FoldL0_1 213",
+      "ShinL Graphite | Service FoldL0_1 213"
+     ]
+    },
+    "ShinL | FoldL1_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 112,
+     "service": true,
+     "parts": [
+      "ShinL Logic | Service FoldL1_0 219",
+      "ShinL Ivory | Service FoldL1_0 219",
+      "ShinL Graphite | Service FoldL1_0 219",
+      "ShinL Ivory | Service FoldL1_0 218"
+     ]
+    },
+    "ShinL | FoldL2_0": {
+     "frames": 57,
+     "first": 1,
+     "last": 57,
+     "peak_triangles": 257,
+     "service": true,
+     "parts": [
+      "ShinL Graphite | Service FoldL2_0 228",
+      "ShinL Ivory | Service FoldL2_0 228",
+      "ShinL Ivory | Service FoldL2_0 231",
+      "ShinL Brass | Service FoldL2_0 231"
+     ]
+    },
+    "ShinL | FoldL2_1": {
+     "frames": 53,
+     "first": 1,
+     "last": 53,
+     "peak_triangles": 137,
+     "service": true,
+     "parts": [
+      "ShinL Ivory | Service FoldL2_1 233",
+      "ShinL Graphite | Service FoldL2_1 233",
+      "ShinL Graphite | Service FoldL2_1 234",
+      "ShinL Brass | Service FoldL2_1 234"
+     ]
+    },
+    "ShinL | FoldR0_0": {
+     "frames": 12,
+     "first": 69,
+     "last": 83,
+     "peak_triangles": 185,
+     "service": true,
+     "parts": [
+      "ShinL Ivory | Service FoldR0_0 258",
+      "ShinL Ivory | Service FoldR0_0 260",
+      "ShinL Ivory | Service FoldR0_0 261",
+      "ShinL Graphite | Service FoldR0_0 258"
+     ]
+    },
+    "ShinL | FoldR0_1": {
+     "frames": 18,
+     "first": 69,
+     "last": 86,
+     "peak_triangles": 248,
+     "service": true,
+     "parts": [
+      "ShinL Graphite | Service FoldR0_1 263",
+      "ShinL Ivory | Service FoldR0_1 263",
+      "ShinL Ivory | Service FoldR0_1 264",
+      "ShinL Ivory | Service FoldR0_1 266"
+     ]
+    },
+    "HoodL | BeltR": {
+     "frames": 18,
+     "first": 72,
+     "last": 89,
+     "peak_triangles": 161,
+     "service": false,
+     "parts": [
+      "HoodL Ivory | BeltR Ivory",
+      "HoodL Ivory | BeltR Graphite",
+      "HoodL Graphite | BeltR Graphite",
+      "HoodL Graphite | BeltR Ivory"
+     ]
+    },
+    "HoodL | HoodR": {
+     "frames": 77,
+     "first": 1,
+     "last": 77,
+     "peak_triangles": 2042,
+     "service": false,
+     "parts": [
+      "HoodL Ivory | HoodR Ivory",
+      "HoodL Graphite | HoodR Ivory",
+      "HoodL Ivory | HoodR Graphite",
+      "HoodL Graphite | HoodR Graphite"
+     ]
+    },
+    "HoodL | FoldL4_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 86,
+     "service": true,
+     "parts": [
+      "HoodL Ivory | Service FoldL4_1 256",
+      "HoodL Ivory | Service FoldL4_1 255",
+      "HoodL Ivory | Service FoldL4_1 253"
+     ]
+    },
+    "GunGripR | GunSpinR": {
+     "frames": 26,
+     "first": 82,
+     "last": 107,
+     "peak_triangles": 1079,
+     "service": false,
+     "parts": [
+      "GunGripR Black ceramic | GunSpinR Ivory",
+      "GunGripR Ivory | GunSpinR Ivory",
+      "GunGripR Graphite | GunSpinR Ivory",
+      "GunGripR Logic | GunSpinR Ivory"
+     ]
+    },
+    "GunGripR | LatchR": {
+     "frames": 2,
+     "first": 92,
+     "last": 93,
+     "peak_triangles": 54,
+     "service": false,
+     "parts": [
+      "GunGripR Ivory | LatchR Graphite"
+     ]
+    },
+    "GunGripR | BeltR": {
+     "frames": 66,
+     "first": 80,
+     "last": 145,
+     "peak_triangles": 951,
+     "service": false,
+     "parts": [
+      "GunGripR Graphite | BeltR Ivory",
+      "GunGripR Ivory | BeltR Ivory",
+      "GunGripR Graphite | BeltR Black ceramic",
+      "GunGripR Logic | BeltR Ivory"
+     ]
+    },
+    "GunGripR | ShinR": {
+     "frames": 58,
+     "first": 50,
+     "last": 107,
+     "peak_triangles": 6846,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | ShinR Ivory",
+      "GunGripR Graphite | ShinR Ivory",
+      "GunGripR Ivory | ShinR Graphite",
+      "GunGripR Graphite | ShinR Graphite"
+     ]
+    },
+    "GunGripR | HoodR": {
+     "frames": 46,
+     "first": 100,
+     "last": 145,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "GunGripR Graphite | HoodR Ivory",
+      "GunGripR Logic | HoodR Ivory",
+      "GunGripR Black ceramic | HoodR Ivory"
+     ]
+    },
+    "GunGripR | BridgeR1": {
+     "frames": 54,
+     "first": 92,
+     "last": 145,
+     "peak_triangles": 176,
+     "service": true,
+     "parts": [
+      "GunGripR Graphite | Service BridgeR1 183",
+      "GunGripR Ivory | Service BridgeR1 183",
+      "GunGripR Graphite | Service BridgeR1 185",
+      "GunGripR Ivory | Service BridgeR1 185"
+     ]
+    },
+    "GunGripR | BridgeR2": {
+     "frames": 62,
+     "first": 84,
+     "last": 145,
+     "peak_triangles": 163,
+     "service": true,
+     "parts": [
+      "GunGripR Graphite | Service BridgeR2 188",
+      "GunGripR Ivory | Service BridgeR2 188",
+      "GunGripR Ivory | Service BridgeR2 190",
+      "GunGripR Graphite | Service BridgeR2 189"
+     ]
+    },
+    "GunGripR | BridgeR3": {
+     "frames": 61,
+     "first": 84,
+     "last": 145,
+     "peak_triangles": 96,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service BridgeR3 193",
+      "GunGripR Graphite | Service BridgeR3 193",
+      "GunGripR Ivory | Service BridgeR3 194",
+      "GunGripR Logic | Service BridgeR3 193"
+     ]
+    },
+    "GunGripR | BridgeR4": {
+     "frames": 62,
+     "first": 83,
+     "last": 145,
+     "peak_triangles": 106,
+     "service": true,
+     "parts": [
+      "GunGripR Graphite | Service BridgeR4 198",
+      "GunGripR Ivory | Service BridgeR4 198",
+      "GunGripR Ivory | Service BridgeR4 200",
+      "GunGripR Logic | Service BridgeR4 198"
+     ]
+    },
+    "GunGripR | BridgeR5": {
+     "frames": 62,
+     "first": 84,
+     "last": 145,
+     "peak_triangles": 178,
+     "service": true,
+     "parts": [
+      "GunGripR Black ceramic | Service BridgeR5 203",
+      "GunGripR Ivory | Service BridgeR5 203",
+      "GunGripR Logic | Service BridgeR5 203",
+      "GunGripR Ivory | Service BridgeR5 204"
+     ]
+    },
+    "GunGripR | FoldL2_0": {
+     "frames": 26,
+     "first": 77,
+     "last": 102,
+     "peak_triangles": 336,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service FoldL2_0 231",
+      "GunGripR Ivory | Service FoldL2_0 230",
+      "GunGripR Ivory | Service FoldL2_0 228",
+      "GunGripR Graphite | Service FoldL2_0 231"
+     ]
+    },
+    "GunGripR | FoldL2_1": {
+     "frames": 32,
+     "first": 76,
+     "last": 107,
+     "peak_triangles": 100,
+     "service": true,
+     "parts": [
+      "GunGripR Graphite | Service FoldL2_1 233",
+      "GunGripR Ivory | Service FoldL2_1 233",
+      "GunGripR Ivory | Service FoldL2_1 234",
+      "GunGripR Graphite | Service FoldL2_1 234"
+     ]
+    },
+    "GunGripR | FoldL4_0": {
+     "frames": 53,
+     "first": 93,
+     "last": 145,
+     "peak_triangles": 248,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service FoldL4_0 248",
+      "GunGripR Graphite | Service FoldL4_0 248",
+      "GunGripR Black ceramic | Service FoldL4_0 248",
+      "GunGripR Ivory | Service FoldL4_0 250"
+     ]
+    },
+    "GunGripR | FoldL4_1": {
+     "frames": 55,
+     "first": 91,
+     "last": 145,
+     "peak_triangles": 192,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service FoldL4_1 253",
+      "GunGripR Graphite | Service FoldL4_1 253",
+      "GunGripR Black ceramic | Service FoldL4_1 253",
+      "GunGripR Logic | Service FoldL4_1 253"
+     ]
+    },
+    "GunGripR | FoldR0_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 416,
+     "service": true,
+     "parts": [
+      "GunGripR Graphite | Service FoldR0_0 258",
+      "GunGripR Graphite | Service FoldR0_0 259",
+      "GunGripR Black ceramic | Service FoldR0_0 258",
+      "GunGripR Ivory | Service FoldR0_0 258"
+     ]
+    },
+    "GunGripR | FoldR0_1": {
+     "frames": 103,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 193,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service FoldR0_1 263",
+      "GunGripR Graphite | Service FoldR0_1 263",
+      "GunGripR Ivory | Service FoldR0_1 264",
+      "GunGripR Black ceramic | Service FoldR0_1 264"
+     ]
+    },
+    "GunGripR | FoldR1_0": {
+     "frames": 58,
+     "first": 81,
+     "last": 145,
+     "peak_triangles": 188,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service FoldR1_0 268",
+      "GunGripR Graphite | Service FoldR1_0 268",
+      "GunGripR Graphite | Service FoldR1_0 270",
+      "GunGripR Ivory | Service FoldR1_0 269"
+     ]
+    },
+    "GunGripR | FoldR1_1": {
+     "frames": 66,
+     "first": 80,
+     "last": 145,
+     "peak_triangles": 138,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service FoldR1_1 275",
+      "GunGripR Ivory | Service FoldR1_1 276",
+      "GunGripR Ivory | Service FoldR1_1 273",
+      "GunGripR Graphite | Service FoldR1_1 273"
+     ]
+    },
+    "GunGripR | FoldR4_1": {
+     "frames": 9,
+     "first": 90,
+     "last": 99,
+     "peak_triangles": 78,
+     "service": true,
+     "parts": [
+      "GunGripR Black ceramic | Service FoldR4_1 303",
+      "GunGripR Ivory | Service FoldR4_1 303"
+     ]
+    },
+    "GunSpinR | LatchR": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 8734,
+     "service": false,
+     "parts": [
+      "GunSpinR Ivory | LatchR Graphite",
+      "GunSpinR Ivory | LatchR Ivory",
+      "GunSpinR Graphite | LatchR Graphite",
+      "GunSpinR Ivory | LatchR Logic"
+     ]
+    },
+    "GunSpinR | BeltR": {
+     "frames": 33,
+     "first": 68,
+     "last": 100,
+     "peak_triangles": 998,
+     "service": false,
+     "parts": [
+      "GunSpinR Ivory | BeltR Ivory",
+      "GunSpinR Ivory | BeltR Graphite",
+      "GunSpinR Graphite | BeltR Graphite",
+      "GunSpinR Graphite | BeltR Ivory"
+     ]
+    },
+    "GunSpinR | BridgeR0": {
+     "frames": 2,
+     "first": 77,
+     "last": 78,
+     "peak_triangles": 30,
+     "service": true,
+     "parts": [
+      "GunSpinR Ivory | Service BridgeR0 179"
+     ]
+    },
+    "GunSpinR | FoldR2_0": {
+     "frames": 23,
+     "first": 70,
+     "last": 92,
+     "peak_triangles": 402,
+     "service": true,
+     "parts": [
+      "GunSpinR Ivory | Service FoldR2_0 278",
+      "GunSpinR Graphite | Service FoldR2_0 278",
+      "GunSpinR Logic | Service FoldR2_0 278",
+      "GunSpinR Ivory | Service FoldR2_0 279"
+     ]
+    },
+    "GunSpinR | FoldR2_1": {
+     "frames": 17,
+     "first": 76,
+     "last": 92,
+     "peak_triangles": 148,
+     "service": true,
+     "parts": [
+      "GunSpinR Ivory | Service FoldR2_1 283",
+      "GunSpinR Graphite | Service FoldR2_1 283",
+      "GunSpinR Ivory | Service FoldR2_1 284",
+      "GunSpinR Graphite | Service FoldR2_1 284"
+     ]
+    },
+    "GunSpinR | FoldR3_0": {
+     "frames": 83,
+     "first": 1,
+     "last": 84,
+     "peak_triangles": 282,
+     "service": true,
+     "parts": [
+      "GunSpinR Ivory | Service FoldR3_0 288",
+      "GunSpinR Ivory | Service FoldR3_0 290",
+      "GunSpinR Ivory | Service FoldR3_0 289",
+      "GunSpinR Ivory | Service FoldR3_0 291"
+     ]
+    },
+    "GunSpinR | FoldR3_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 378,
+     "service": true,
+     "parts": [
+      "GunSpinR Ivory | Service FoldR3_1 295",
+      "GunSpinR Ivory | Service FoldR3_1 296",
+      "GunSpinR Ivory | Service FoldR3_1 293",
+      "GunSpinR Graphite | Service FoldR3_1 296"
+     ]
+    },
+    "GunSpinR | FoldR4_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 308,
+     "service": true,
+     "parts": [
+      "GunSpinR Ivory | Service FoldR4_0 298",
+      "GunSpinR Graphite | Service FoldR4_0 298",
+      "GunSpinR Ivory | Service FoldR4_0 301",
+      "GunSpinR Ivory | Service FoldR4_0 300"
+     ]
+    },
+    "GunSpinR | FoldR4_1": {
+     "frames": 71,
+     "first": 1,
+     "last": 71,
+     "peak_triangles": 208,
+     "service": true,
+     "parts": [
+      "GunSpinR Ivory | Service FoldR4_1 303",
+      "GunSpinR Graphite | Service FoldR4_1 303",
+      "GunSpinR Ivory | Service FoldR4_1 304",
+      "GunSpinR Logic | Service FoldR4_1 303"
+     ]
+    },
+    "LatchR | BeltR": {
+     "frames": 63,
+     "first": 41,
+     "last": 103,
+     "peak_triangles": 1041,
+     "service": false,
+     "parts": [
+      "LatchR Ivory | BeltR Graphite",
+      "LatchR Graphite | BeltR Graphite",
+      "LatchR Ivory | BeltR Ivory",
+      "LatchR Graphite | BeltR Ivory"
+     ]
+    },
+    "LatchR | HoodR": {
+     "frames": 62,
+     "first": 1,
+     "last": 62,
+     "peak_triangles": 337,
+     "service": false,
+     "parts": [
+      "LatchR Ivory | HoodR Ivory",
+      "LatchR Graphite | HoodR Ivory",
+      "LatchR Logic | HoodR Ivory",
+      "LatchR Ivory | HoodR Graphite"
+     ]
+    },
+    "LatchR | BarrelR3": {
+     "frames": 7,
+     "first": 88,
+     "last": 94,
+     "peak_triangles": 158,
+     "service": false,
+     "parts": [
+      "LatchR Graphite | BarrelR3 Black ceramic",
+      "LatchR Logic | BarrelR3 Black ceramic",
+      "LatchR Ivory | BarrelR3 Black ceramic",
+      "LatchR Graphite | BarrelR3 Graphite"
+     ]
+    },
+    "LatchR | FoldR2_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 182,
+     "service": true,
+     "parts": [
+      "LatchR Ivory | Service FoldR2_0 278",
+      "LatchR Graphite | Service FoldR2_0 278",
+      "LatchR Logic | Service FoldR2_0 278",
+      "LatchR Ivory | Service FoldR2_0 279"
+     ]
+    },
+    "LatchR | FoldR2_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 201,
+     "service": true,
+     "parts": [
+      "LatchR Graphite | Service FoldR2_1 283",
+      "LatchR Graphite | Service FoldR2_1 286",
+      "LatchR Graphite | Service FoldR2_1 285",
+      "LatchR Ivory | Service FoldR2_1 283"
+     ]
+    },
+    "LatchR | FoldR3_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 208,
+     "service": true,
+     "parts": [
+      "LatchR Graphite | Service FoldR3_0 289",
+      "LatchR Graphite | Service FoldR3_0 288",
+      "LatchR Graphite | Service FoldR3_0 290",
+      "LatchR Graphite | Service FoldR3_0 291"
+     ]
+    },
+    "LatchR | FoldR3_1": {
+     "frames": 67,
+     "first": 79,
+     "last": 145,
+     "peak_triangles": 166,
+     "service": true,
+     "parts": [
+      "LatchR Ivory | Service FoldR3_1 293",
+      "LatchR Graphite | Service FoldR3_1 293",
+      "LatchR Ivory | Service FoldR3_1 295",
+      "LatchR Graphite | Service FoldR3_1 296"
+     ]
+    },
+    "LatchR | FoldR4_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 262,
+     "service": true,
+     "parts": [
+      "LatchR Ivory | Service FoldR4_0 299",
+      "LatchR Graphite | Service FoldR4_0 299",
+      "LatchR Ivory | Service FoldR4_0 298",
+      "LatchR Graphite | Service FoldR4_0 298"
+     ]
+    },
+    "LatchR | FoldR4_1": {
+     "frames": 72,
+     "first": 1,
+     "last": 72,
+     "peak_triangles": 154,
+     "service": true,
+     "parts": [
+      "LatchR Graphite | Service FoldR4_1 303",
+      "LatchR Ivory | Service FoldR4_1 303",
+      "LatchR Logic | Service FoldR4_1 303",
+      "LatchR Ivory | Service FoldR4_1 305"
+     ]
+    },
+    "BeltR | ShinR": {
+     "frames": 29,
+     "first": 40,
+     "last": 68,
+     "peak_triangles": 115,
+     "service": false,
+     "parts": [
+      "BeltR Ivory | ShinR Ivory",
+      "BeltR Ivory | ShinR Graphite"
+     ]
+    },
+    "BeltR | BridgeL5": {
+     "frames": 50,
+     "first": 1,
+     "last": 50,
+     "peak_triangles": 13,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service BridgeL5 173"
+     ]
+    },
+    "BeltR | BridgeR1": {
+     "frames": 83,
+     "first": 63,
+     "last": 145,
+     "peak_triangles": 66,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service BridgeR1 183",
+      "BeltR Ivory | Service BridgeR1 186",
+      "BeltR Ivory | Service BridgeR1 185"
+     ]
+    },
+    "BeltR | BridgeR2": {
+     "frames": 19,
+     "first": 59,
+     "last": 77,
+     "peak_triangles": 70,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service BridgeR2 190",
+      "BeltR Ivory | Service BridgeR2 191",
+      "BeltR Ivory | Service BridgeR2 189",
+      "BeltR Ivory | Service BridgeR2 188"
+     ]
+    },
+    "BeltR | BridgeR3": {
+     "frames": 31,
+     "first": 56,
+     "last": 86,
+     "peak_triangles": 72,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service BridgeR3 194",
+      "BeltR Ivory | Service BridgeR3 193",
+      "BeltR Ivory | Service BridgeR3 195",
+      "BeltR Ivory | Service BridgeR3 196"
+     ]
+    },
+    "BeltR | BridgeR4": {
+     "frames": 8,
+     "first": 54,
+     "last": 61,
+     "peak_triangles": 100,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service BridgeR4 200",
+      "BeltR Ivory | Service BridgeR4 199",
+      "BeltR Ivory | Service BridgeR4 201",
+      "BeltR Ivory | Service BridgeR4 198"
+     ]
+    },
+    "BeltR | BridgeR5": {
+     "frames": 59,
+     "first": 1,
+     "last": 59,
+     "peak_triangles": 46,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service BridgeR5 203",
+      "BeltR Ivory | Service BridgeR5 204"
+     ]
+    },
+    "BeltR | FoldL4_1": {
+     "frames": 15,
+     "first": 72,
+     "last": 86,
+     "peak_triangles": 128,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service FoldL4_1 253",
+      "BeltR Ivory | Service FoldL4_1 255",
+      "BeltR Ivory | Service FoldL4_1 256",
+      "BeltR Graphite | Service FoldL4_1 256"
+     ]
+    },
+    "BeltR | FoldR1_0": {
+     "frames": 64,
+     "first": 1,
+     "last": 84,
+     "peak_triangles": 40,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service FoldR1_0 269",
+      "BeltR Ivory | Service FoldR1_0 268",
+      "BeltR Ivory | Service FoldR1_0 270",
+      "BeltR Ivory | Service FoldR1_0 271"
+     ]
+    },
+    "BeltR | FoldR1_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 105,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service FoldR1_1 276",
+      "BeltR Ivory | Service FoldR1_1 275",
+      "BeltR Ivory | Service FoldR1_1 273",
+      "BeltR Ivory | Service FoldR1_1 274"
+     ]
+    },
+    "BeltR | FoldR2_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 254,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service FoldR2_0 279",
+      "BeltR Graphite | Service FoldR2_0 279",
+      "BeltR Ivory | Service FoldR2_0 278",
+      "BeltR Graphite | Service FoldR2_0 278"
+     ]
+    },
+    "BeltR | FoldR2_1": {
+     "frames": 8,
+     "first": 47,
+     "last": 54,
+     "peak_triangles": 132,
+     "service": true,
+     "parts": [
+      "BeltR Graphite | Service FoldR2_1 284",
+      "BeltR Ivory | Service FoldR2_1 284",
+      "BeltR Graphite | Service FoldR2_1 283"
+     ]
+    },
+    "ShinR | FoldL2_0": {
+     "frames": 10,
+     "first": 72,
+     "last": 81,
+     "peak_triangles": 260,
+     "service": true,
+     "parts": [
+      "ShinR Graphite | Service FoldL2_0 228",
+      "ShinR Graphite | Service FoldL2_0 230",
+      "ShinR Black ceramic | Service FoldL2_0 230",
+      "ShinR Black ceramic | Service FoldL2_0 231"
+     ]
+    },
+    "ShinR | FoldL2_1": {
+     "frames": 9,
+     "first": 74,
+     "last": 82,
+     "peak_triangles": 164,
+     "service": true,
+     "parts": [
+      "ShinR Graphite | Service FoldL2_1 234",
+      "ShinR Graphite | Service FoldL2_1 233",
+      "ShinR Black ceramic | Service FoldL2_1 234",
+      "ShinR Ivory | Service FoldL2_1 234"
+     ]
+    },
+    "ShinR | FoldR0_0": {
+     "frames": 22,
+     "first": 76,
+     "last": 97,
+     "peak_triangles": 192,
+     "service": true,
+     "parts": [
+      "ShinR Graphite | Service FoldR0_0 258",
+      "ShinR Ivory | Service FoldR0_0 259",
+      "ShinR Ivory | Service FoldR0_0 258",
+      "ShinR Graphite | Service FoldR0_0 259"
+     ]
+    },
+    "ShinR | FoldR0_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 221,
+     "service": true,
+     "parts": [
+      "ShinR Ivory | Service FoldR0_1 266",
+      "ShinR Ivory | Service FoldR0_1 265",
+      "ShinR Ivory | Service FoldR0_1 263",
+      "ShinR Graphite | Service FoldR0_1 264"
+     ]
+    },
+    "ShinR | FoldR1_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 51,
+     "service": true,
+     "parts": [
+      "ShinR Ivory | Service FoldR1_0 269",
+      "ShinR Ivory | Service FoldR1_0 268"
+     ]
+    },
+    "HoodR | FoldL2_0": {
+     "frames": 52,
+     "first": 94,
+     "last": 145,
+     "peak_triangles": 90,
+     "service": true,
+     "parts": [
+      "HoodR Ivory | Service FoldL2_0 228",
+      "HoodR Ivory | Service FoldL2_0 231",
+      "HoodR Ivory | Service FoldL2_0 230"
+     ]
+    },
+    "HoodR | FoldL2_1": {
+     "frames": 53,
+     "first": 93,
+     "last": 145,
+     "peak_triangles": 52,
+     "service": true,
+     "parts": [
+      "HoodR Ivory | Service FoldL2_1 233",
+      "HoodR Ivory | Service FoldL2_1 234"
+     ]
+    },
+    "HoodR | FoldL4_0": {
+     "frames": 22,
+     "first": 71,
+     "last": 92,
+     "peak_triangles": 144,
+     "service": true,
+     "parts": [
+      "HoodR Ivory | Service FoldL4_0 248",
+      "HoodR Ivory | Service FoldL4_0 249",
+      "HoodR Graphite | Service FoldL4_0 250",
+      "HoodR Graphite | Service FoldL4_0 248"
+     ]
+    },
+    "HoodR | FoldL4_1": {
+     "frames": 12,
+     "first": 69,
+     "last": 80,
+     "peak_triangles": 88,
+     "service": true,
+     "parts": [
+      "HoodR Ivory | Service FoldL4_1 253",
+      "HoodR Graphite | Service FoldL4_1 254",
+      "HoodR Ivory | Service FoldL4_1 254"
+     ]
+    },
+    "HoodR | FoldR4_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 87,
+     "service": true,
+     "parts": [
+      "HoodR Ivory | Service FoldR4_1 306",
+      "HoodR Ivory | Service FoldR4_1 305",
+      "HoodR Ivory | Service FoldR4_1 303"
+     ]
+    },
+    "BridgeL5 | BridgeR5": {
+     "frames": 87,
+     "first": 59,
+     "last": 145,
+     "peak_triangles": 444,
+     "service": true,
+     "parts": [
+      "Service BridgeL5 175 | Service BridgeR5 205",
+      "Service BridgeL5 176 | Service BridgeR5 206",
+      "Service BridgeL5 176 | Service BridgeR5 205",
+      "Service BridgeL5 175 | Service BridgeR5 206"
+     ]
+    },
+    "BridgeR3 | FoldL4_1": {
+     "frames": 7,
+     "first": 92,
+     "last": 98,
+     "peak_triangles": 28,
+     "service": true,
+     "parts": [
+      "Service BridgeR3 193 | Service FoldL4_1 253"
+     ]
+    },
+    "FoldL2_1 | FoldR4_1": {
+     "frames": 4,
+     "first": 95,
+     "last": 98,
+     "peak_triangles": 104,
+     "service": true,
+     "parts": [
+      "Service FoldL2_1 233 | Service FoldR4_1 305",
+      "Service FoldL2_1 233 | Service FoldR4_1 306",
+      "Service FoldL2_1 233 | Service FoldR4_1 303"
+     ]
+    },
+    "FoldR2_0 | FoldR4_0": {
+     "frames": 3,
+     "first": 82,
+     "last": 84,
+     "peak_triangles": 24,
+     "service": true,
+     "parts": [
+      "Service FoldR2_0 278 | Service FoldR4_0 298"
+     ]
+    },
+    "FoldR3_0 | FoldR4_1": {
+     "frames": 53,
+     "first": 1,
+     "last": 53,
+     "peak_triangles": 24,
+     "service": true,
+     "parts": [
+      "Service FoldR3_0 288 | Service FoldR4_1 303"
+     ]
+    },
+    "FoldR3_1 | FoldR4_0": {
+     "frames": 1,
+     "first": 61,
+     "last": 61,
+     "peak_triangles": 8,
+     "service": true,
+     "parts": [
+      "Service FoldR3_1 295 | Service FoldR4_0 300"
+     ]
+    },
+    "FoldR3_1 | FoldR4_1": {
+     "frames": 1,
+     "first": 61,
+     "last": 61,
+     "peak_triangles": 138,
+     "service": true,
+     "parts": [
+      "Service FoldR3_1 295 | Service FoldR4_1 304",
+      "Service FoldR3_1 296 | Service FoldR4_1 304",
+      "Service FoldR3_1 295 | Service FoldR4_1 303",
+      "Service FoldR3_1 293 | Service FoldR4_1 304"
+     ]
+    }
+   }
+  },
+  "ToTwin": {
+   "frames": 145,
+   "tested_pairs": 1575,
+   "hit_pairs": 133,
+   "max_pairs_in_a_frame": 65,
+   "pairs": {
+    "GunGripL | GunSpinL": {
+     "frames": 26,
+     "first": 82,
+     "last": 107,
+     "peak_triangles": 1275,
+     "service": false,
+     "parts": [
+      "GunGripL Ivory | GunSpinL Ivory",
+      "GunGripL Black ceramic | GunSpinL Ivory",
+      "GunGripL Graphite | GunSpinL Ivory",
+      "GunGripL Logic | GunSpinL Ivory"
+     ]
+    },
+    "GunGripL | LatchL": {
+     "frames": 24,
+     "first": 76,
+     "last": 99,
+     "peak_triangles": 2194,
+     "service": false,
+     "parts": [
+      "GunGripL Ivory | LatchL Ivory",
+      "GunGripL Graphite | LatchL Ivory",
+      "GunGripL Ivory | LatchL Graphite",
+      "GunGripL Black ceramic | LatchL Ivory"
+     ]
+    },
+    "GunGripL | BeltL": {
+     "frames": 54,
+     "first": 92,
+     "last": 145,
+     "peak_triangles": 172,
+     "service": false,
+     "parts": [
+      "GunGripL Graphite | BeltL Ivory",
+      "GunGripL Logic | BeltL Ivory",
+      "GunGripL Black ceramic | BeltL Ivory"
+     ]
+    },
+    "GunGripL | ShinL": {
+     "frames": 48,
+     "first": 60,
+     "last": 107,
+     "peak_triangles": 6718,
+     "service": true,
+     "parts": [
+      "GunGripL Graphite | ShinL Ivory",
+      "GunGripL Ivory | ShinL Ivory",
+      "GunGripL Ivory | ShinL Graphite",
+      "GunGripL Graphite | ShinL Graphite"
+     ]
+    },
+    "GunGripL | HoodL": {
+     "frames": 57,
+     "first": 89,
+     "last": 145,
+     "peak_triangles": 226,
+     "service": false,
+     "parts": [
+      "GunGripL Graphite | HoodL Ivory",
+      "GunGripL Logic | HoodL Ivory",
+      "GunGripL Ivory | HoodL Ivory",
+      "GunGripL Black ceramic | HoodL Ivory"
+     ]
+    },
+    "GunGripL | BridgeL0": {
+     "frames": 39,
+     "first": 93,
+     "last": 131,
+     "peak_triangles": 258,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service BridgeL0 148",
+      "GunGripL Graphite | Service BridgeL0 148",
+      "GunGripL Graphite | Service BridgeL0 150",
+      "GunGripL Ivory | Service BridgeL0 150"
+     ]
+    },
+    "GunGripL | BridgeL1": {
+     "frames": 38,
+     "first": 88,
+     "last": 134,
+     "peak_triangles": 190,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service BridgeL1 153",
+      "GunGripL Logic | Service BridgeL1 155",
+      "GunGripL Ivory | Service BridgeL1 155",
+      "GunGripL Logic | Service BridgeL1 153"
+     ]
+    },
+    "GunGripL | BridgeL2": {
+     "frames": 49,
+     "first": 88,
+     "last": 136,
+     "peak_triangles": 194,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service BridgeL2 158",
+      "GunGripL Graphite | Service BridgeL2 158",
+      "GunGripL Logic | Service BridgeL2 158",
+      "GunGripL Logic | Service BridgeL2 159"
+     ]
+    },
+    "GunGripL | BridgeL3": {
+     "frames": 28,
+     "first": 97,
+     "last": 137,
+     "peak_triangles": 224,
+     "service": true,
+     "parts": [
+      "GunGripL Graphite | Service BridgeL3 164",
+      "GunGripL Logic | Service BridgeL3 163",
+      "GunGripL Ivory | Service BridgeL3 163",
+      "GunGripL Ivory | Service BridgeL3 164"
+     ]
+    },
+    "GunGripL | BridgeL4": {
+     "frames": 10,
+     "first": 128,
+     "last": 137,
+     "peak_triangles": 136,
+     "service": true,
+     "parts": [
+      "GunGripL Logic | Service BridgeL4 168",
+      "GunGripL Ivory | Service BridgeL4 168",
+      "GunGripL Logic | Service BridgeL4 169",
+      "GunGripL Graphite | Service BridgeL4 169"
+     ]
+    },
+    "GunGripL | BridgeL5": {
+     "frames": 8,
+     "first": 130,
+     "last": 137,
+     "peak_triangles": 290,
+     "service": true,
+     "parts": [
+      "GunGripL Logic | Service BridgeL5 173",
+      "GunGripL Ivory | Service BridgeL5 173",
+      "GunGripL Logic | Service BridgeL5 175",
+      "GunGripL Graphite | Service BridgeL5 175"
+     ]
+    },
+    "GunGripL | FoldL0_0": {
+     "frames": 91,
+     "first": 55,
+     "last": 145,
+     "peak_triangles": 210,
+     "service": true,
+     "parts": [
+      "GunGripL Black ceramic | Service FoldL0_0 208",
+      "GunGripL Graphite | Service FoldL0_0 209",
+      "GunGripL Ivory | Service FoldL0_0 208",
+      "GunGripL Graphite | Service FoldL0_0 208"
+     ]
+    },
+    "GunGripL | FoldL0_1": {
+     "frames": 102,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 116,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service FoldL0_1 213",
+      "GunGripL Graphite | Service FoldL0_1 213",
+      "GunGripL Ivory | Service FoldL0_1 215",
+      "GunGripL Ivory | Service FoldL0_1 216"
+     ]
+    },
+    "GunGripL | FoldL1_0": {
+     "frames": 19,
+     "first": 81,
+     "last": 99,
+     "peak_triangles": 80,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service FoldL1_0 219",
+      "GunGripL Ivory | Service FoldL1_0 218",
+      "GunGripL Logic | Service FoldL1_0 219",
+      "GunGripL Graphite | Service FoldL1_0 218"
+     ]
+    },
+    "GunGripL | FoldL2_0": {
+     "frames": 25,
+     "first": 78,
+     "last": 102,
+     "peak_triangles": 90,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service FoldL2_0 228",
+      "GunGripL Ivory | Service FoldL2_0 231",
+      "GunGripL Graphite | Service FoldL2_0 228",
+      "GunGripL Ivory | Service FoldL2_0 230"
+     ]
+    },
+    "GunGripL | FoldL2_1": {
+     "frames": 26,
+     "first": 76,
+     "last": 101,
+     "peak_triangles": 135,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service FoldL2_1 233",
+      "GunGripL Graphite | Service FoldL2_1 233",
+      "GunGripL Logic | Service FoldL2_1 233",
+      "GunGripL Ivory | Service FoldL2_1 234"
+     ]
+    },
+    "GunGripL | FoldL4_0": {
+     "frames": 70,
+     "first": 76,
+     "last": 145,
+     "peak_triangles": 384,
+     "service": true,
+     "parts": [
+      "GunGripL Graphite | Service FoldL4_0 248",
+      "GunGripL Ivory | Service FoldL4_0 248",
+      "GunGripL Graphite | Service FoldL4_0 251",
+      "GunGripL Graphite | Service FoldL4_0 250"
+     ]
+    },
+    "GunGripL | FoldL4_1": {
+     "frames": 58,
+     "first": 88,
+     "last": 145,
+     "peak_triangles": 170,
+     "service": true,
+     "parts": [
+      "GunGripL Ivory | Service FoldL4_1 253",
+      "GunGripL Graphite | Service FoldL4_1 253",
+      "GunGripL Logic | Service FoldL4_1 253",
+      "GunGripL Ivory | Service FoldL4_1 254"
+     ]
+    },
+    "GunSpinL | LatchL": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 2213,
+     "service": false,
+     "parts": [
+      "GunSpinL Ivory | LatchL Graphite",
+      "GunSpinL Brass | LatchL Graphite",
+      "GunSpinL Ivory | LatchL Ivory",
+      "GunSpinL Graphite | LatchL Graphite"
+     ]
+    },
+    "GunSpinL | BeltL": {
+     "frames": 23,
+     "first": 65,
+     "last": 87,
+     "peak_triangles": 2084,
+     "service": false,
+     "parts": [
+      "GunSpinL Ivory | BeltL Ivory",
+      "GunSpinL Ivory | BeltL Graphite",
+      "GunSpinL Graphite | BeltL Ivory",
+      "GunSpinL Ivory | BeltL Black ceramic"
+     ]
+    },
+    "GunSpinL | BridgeL0": {
+     "frames": 16,
+     "first": 69,
+     "last": 84,
+     "peak_triangles": 74,
+     "service": true,
+     "parts": [
+      "GunSpinL Ivory | Service BridgeL0 151",
+      "GunSpinL Ivory | Service BridgeL0 148",
+      "GunSpinL Ivory | Service BridgeL0 150"
+     ]
+    },
+    "GunSpinL | BridgeL1": {
+     "frames": 14,
+     "first": 70,
+     "last": 83,
+     "peak_triangles": 36,
+     "service": true,
+     "parts": [
+      "GunSpinL Ivory | Service BridgeL1 153",
+      "GunSpinL Ivory | Service BridgeL1 154"
+     ]
+    },
+    "GunSpinL | FoldL2_0": {
+     "frames": 75,
+     "first": 71,
+     "last": 145,
+     "peak_triangles": 62,
+     "service": true,
+     "parts": [
+      "GunSpinL Ivory | Service FoldL2_0 228",
+      "GunSpinL Ivory | Service FoldL2_0 229",
+      "GunSpinL Ivory | Service FoldL2_0 230",
+      "GunSpinL Ivory | Service FoldL2_0 231"
+     ]
+    },
+    "GunSpinL | FoldL2_1": {
+     "frames": 59,
+     "first": 87,
+     "last": 145,
+     "peak_triangles": 32,
+     "service": true,
+     "parts": [
+      "GunSpinL Ivory | Service FoldL2_1 233",
+      "GunSpinL Ivory | Service FoldL2_1 234"
+     ]
+    },
+    "GunSpinL | FoldL3_0": {
+     "frames": 53,
+     "first": 1,
+     "last": 53,
+     "peak_triangles": 18,
+     "service": true,
+     "parts": [
+      "GunSpinL Ivory | Service FoldL3_0 240"
+     ]
+    },
+    "GunSpinL | FoldL3_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 264,
+     "service": true,
+     "parts": [
+      "GunSpinL Logic | Service FoldL3_1 246",
+      "GunSpinL Logic | Service FoldL3_1 245",
+      "GunSpinL Graphite | Service FoldL3_1 245",
+      "GunSpinL Graphite | Service FoldL3_1 243"
+     ]
+    },
+    "GunSpinL | FoldL4_0": {
+     "frames": 95,
+     "first": 51,
+     "last": 145,
+     "peak_triangles": 106,
+     "service": true,
+     "parts": [
+      "GunSpinL Ivory | Service FoldL4_0 248",
+      "GunSpinL Ivory | Service FoldL4_0 250",
+      "GunSpinL Ivory | Service FoldL4_0 251"
+     ]
+    },
+    "GunSpinL | FoldL4_1": {
+     "frames": 46,
+     "first": 51,
+     "last": 96,
+     "peak_triangles": 107,
+     "service": true,
+     "parts": [
+      "GunSpinL Ivory | Service FoldL4_1 253",
+      "GunSpinL Ivory | Service FoldL4_1 254"
+     ]
+    },
+    "LatchL | BeltL": {
+     "frames": 37,
+     "first": 40,
+     "last": 76,
+     "peak_triangles": 2022,
+     "service": false,
+     "parts": [
+      "LatchL Ivory | BeltL Graphite",
+      "LatchL Graphite | BeltL Graphite",
+      "LatchL Graphite | BeltL Ivory",
+      "LatchL Ivory | BeltL Ivory"
+     ]
+    },
+    "LatchL | ShinL": {
+     "frames": 38,
+     "first": 55,
+     "last": 92,
+     "peak_triangles": 2670,
+     "service": false,
+     "parts": [
+      "LatchL Ivory | ShinL Graphite",
+      "LatchL Graphite | ShinL Graphite",
+      "LatchL Ivory | ShinL Ivory",
+      "LatchL Graphite | ShinL Ivory"
+     ]
+    },
+    "LatchL | HoodL": {
+     "frames": 69,
+     "first": 1,
+     "last": 69,
+     "peak_triangles": 297,
+     "service": false,
+     "parts": [
+      "LatchL Ivory | HoodL Ivory",
+      "LatchL Graphite | HoodL Ivory",
+      "LatchL Logic | HoodL Ivory",
+      "LatchL Ivory | HoodL Graphite"
+     ]
+    },
+    "LatchL | BridgeL0": {
+     "frames": 13,
+     "first": 57,
+     "last": 69,
+     "peak_triangles": 168,
+     "service": true,
+     "parts": [
+      "LatchL Ivory | Service BridgeL0 149",
+      "LatchL Ivory | Service BridgeL0 148",
+      "LatchL Graphite | Service BridgeL0 149",
+      "LatchL Graphite | Service BridgeL0 148"
+     ]
+    },
+    "LatchL | BridgeL1": {
+     "frames": 19,
+     "first": 58,
+     "last": 76,
+     "peak_triangles": 160,
+     "service": true,
+     "parts": [
+      "LatchL Ivory | Service BridgeL1 153",
+      "LatchL Graphite | Service BridgeL1 154",
+      "LatchL Ivory | Service BridgeL1 154",
+      "LatchL Graphite | Service BridgeL1 153"
+     ]
+    },
+    "LatchL | BridgeL2": {
+     "frames": 9,
+     "first": 68,
+     "last": 76,
+     "peak_triangles": 102,
+     "service": true,
+     "parts": [
+      "LatchL Graphite | Service BridgeL2 158",
+      "LatchL Brass | Service BridgeL2 158",
+      "LatchL Ivory | Service BridgeL2 158",
+      "LatchL Graphite | Service BridgeL2 159"
+     ]
+    },
+    "LatchL | FoldL2_0": {
+     "frames": 23,
+     "first": 69,
+     "last": 91,
+     "peak_triangles": 120,
+     "service": true,
+     "parts": [
+      "LatchL Ivory | Service FoldL2_0 228",
+      "LatchL Graphite | Service FoldL2_0 228",
+      "LatchL Logic | Service FoldL2_0 231",
+      "LatchL Graphite | Service FoldL2_0 229"
+     ]
+    },
+    "LatchL | FoldL2_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 289,
+     "service": true,
+     "parts": [
+      "LatchL Ivory | Service FoldL2_1 236",
+      "LatchL Ivory | Service FoldL2_1 235",
+      "LatchL Ivory | Service FoldL2_1 233",
+      "LatchL Graphite | Service FoldL2_1 233"
+     ]
+    },
+    "LatchL | FoldL3_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 49,
+     "service": true,
+     "parts": [
+      "LatchL Graphite | Service FoldL3_0 239"
+     ]
+    },
+    "LatchL | FoldL4_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 309,
+     "service": true,
+     "parts": [
+      "LatchL Ivory | Service FoldL4_0 249",
+      "LatchL Ivory | Service FoldL4_0 248",
+      "LatchL Graphite | Service FoldL4_0 249",
+      "LatchL Graphite | Service FoldL4_0 248"
+     ]
+    },
+    "LatchL | FoldL4_1": {
+     "frames": 60,
+     "first": 1,
+     "last": 60,
+     "peak_triangles": 94,
+     "service": true,
+     "parts": [
+      "LatchL Ivory | Service FoldL4_1 253",
+      "LatchL Graphite | Service FoldL4_1 253",
+      "LatchL Ivory | Service FoldL4_1 254",
+      "LatchL Graphite | Service FoldL4_1 254"
+     ]
+    },
+    "BeltL | ShinL": {
+     "frames": 39,
+     "first": 43,
+     "last": 81,
+     "peak_triangles": 369,
+     "service": false,
+     "parts": [
+      "BeltL Ivory | ShinL Ivory",
+      "BeltL Ivory | ShinL Graphite",
+      "BeltL Graphite | ShinL Ivory",
+      "BeltL Graphite | ShinL Graphite"
+     ]
+    },
+    "BeltL | BridgeL0": {
+     "frames": 51,
+     "first": 81,
+     "last": 131,
+     "peak_triangles": 48,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeL0 148",
+      "BeltL Ivory | Service BridgeL0 150",
+      "BeltL Ivory | Service BridgeL0 151"
+     ]
+    },
+    "BeltL | BridgeL1": {
+     "frames": 27,
+     "first": 63,
+     "last": 136,
+     "peak_triangles": 58,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeL1 153",
+      "BeltL Ivory | Service BridgeL1 155",
+      "BeltL Ivory | Service BridgeL1 154",
+      "BeltL Ivory | Service BridgeL1 156"
+     ]
+    },
+    "BeltL | BridgeL2": {
+     "frames": 6,
+     "first": 62,
+     "last": 136,
+     "peak_triangles": 66,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeL2 159",
+      "BeltL Ivory | Service BridgeL2 160",
+      "BeltL Ivory | Service BridgeL2 161",
+      "BeltL Ivory | Service BridgeL2 158"
+     ]
+    },
+    "BeltL | BridgeL3": {
+     "frames": 16,
+     "first": 52,
+     "last": 137,
+     "peak_triangles": 96,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeL3 165",
+      "BeltL Ivory | Service BridgeL3 163",
+      "BeltL Ivory | Service BridgeL3 164",
+      "BeltL Ivory | Service BridgeL3 166"
+     ]
+    },
+    "BeltL | BridgeL4": {
+     "frames": 7,
+     "first": 50,
+     "last": 137,
+     "peak_triangles": 128,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeL4 171",
+      "BeltL Ivory | Service BridgeL4 170",
+      "BeltL Ivory | Service BridgeL4 169",
+      "BeltL Ivory | Service BridgeL4 168"
+     ]
+    },
+    "BeltL | BridgeL5": {
+     "frames": 55,
+     "first": 1,
+     "last": 138,
+     "peak_triangles": 40,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeL5 173",
+      "BeltL Ivory | Service BridgeL5 174",
+      "BeltL Ivory | Service BridgeL5 175",
+      "BeltL Ivory | Service BridgeL5 176"
+     ]
+    },
+    "BeltL | BridgeR5": {
+     "frames": 40,
+     "first": 1,
+     "last": 40,
+     "peak_triangles": 10,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service BridgeR5 203"
+     ]
+    },
+    "BeltL | FoldL1_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 168,
+     "service": true,
+     "parts": [
+      "BeltL Graphite | Service FoldL1_1 226",
+      "BeltL Graphite | Service FoldL1_1 225",
+      "BeltL Ivory | Service FoldL1_1 225",
+      "BeltL Ivory | Service FoldL1_1 223"
+     ]
+    },
+    "BeltL | FoldL2_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 40,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service FoldL2_0 229",
+      "BeltL Ivory | Service FoldL2_0 228"
+     ]
+    },
+    "BeltL | FoldL2_1": {
+     "frames": 54,
+     "first": 1,
+     "last": 54,
+     "peak_triangles": 304,
+     "service": true,
+     "parts": [
+      "BeltL Graphite | Service FoldL2_1 235",
+      "BeltL Graphite | Service FoldL2_1 236",
+      "BeltL Ivory | Service FoldL2_1 236",
+      "BeltL Graphite | Service FoldL2_1 233"
+     ]
+    },
+    "BeltL | FoldL4_0": {
+     "frames": 81,
+     "first": 1,
+     "last": 81,
+     "peak_triangles": 88,
+     "service": true,
+     "parts": [
+      "BeltL Graphite | Service FoldL4_0 248",
+      "BeltL Ivory | Service FoldL4_0 248",
+      "BeltL Graphite | Service FoldL4_0 249",
+      "BeltL Ivory | Service FoldL4_0 249"
+     ]
+    },
+    "BeltL | FoldL4_1": {
+     "frames": 15,
+     "first": 67,
+     "last": 81,
+     "peak_triangles": 56,
+     "service": true,
+     "parts": [
+      "BeltL Ivory | Service FoldL4_1 253",
+      "BeltL Graphite | Service FoldL4_1 253",
+      "BeltL Ivory | Service FoldL4_1 254",
+      "BeltL Graphite | Service FoldL4_1 254"
+     ]
+    },
+    "ShinL | BridgeL1": {
+     "frames": 5,
+     "first": 73,
+     "last": 77,
+     "peak_triangles": 82,
+     "service": true,
+     "parts": [
+      "ShinL Ivory | Service BridgeL1 155",
+      "ShinL Ivory | Service BridgeL1 156",
+      "ShinL Ivory | Service BridgeL1 153",
+      "ShinL Graphite | Service BridgeL1 155"
+     ]
+    },
+    "ShinL | BridgeL2": {
+     "frames": 5,
+     "first": 72,
+     "last": 76,
+     "peak_triangles": 84,
+     "service": true,
+     "parts": [
+      "ShinL Ivory | Service BridgeL2 159",
+      "ShinL Graphite | Service BridgeL2 159",
+      "ShinL Ivory | Service BridgeL2 158"
+     ]
+    },
+    "ShinL | BridgeL4": {
+     "frames": 2,
+     "first": 69,
+     "last": 70,
+     "peak_triangles": 26,
+     "service": true,
+     "parts": [
+      "ShinL Ivory | Service BridgeL4 169"
+     ]
+    },
+    "ShinL | FoldL0_0": {
+     "frames": 20,
+     "first": 79,
+     "last": 98,
+     "peak_triangles": 308,
+     "service": true,
+     "parts": [
+      "ShinL Graphite | Service FoldL0_0 208",
+      "ShinL Graphite | Service FoldL0_0 211",
+      "ShinL Ivory | Service FoldL0_0 209",
+      "ShinL Ivory | Service FoldL0_0 208"
+     ]
+    },
+    "ShinL | FoldL0_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 224,
+     "service": true,
+     "parts": [
+      "ShinL Ivory | Service FoldL0_1 216",
+      "ShinL Ivory | Service FoldL0_1 215",
+      "ShinL Graphite | Service FoldL0_1 214",
+      "ShinL Graphite | Service FoldL0_1 213"
+     ]
+    },
+    "ShinL | FoldL1_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 112,
+     "service": true,
+     "parts": [
+      "ShinL Logic | Service FoldL1_0 219",
+      "ShinL Ivory | Service FoldL1_0 219",
+      "ShinL Graphite | Service FoldL1_0 219",
+      "ShinL Ivory | Service FoldL1_0 218"
+     ]
+    },
+    "ShinL | FoldL2_0": {
+     "frames": 70,
+     "first": 1,
+     "last": 70,
+     "peak_triangles": 264,
+     "service": true,
+     "parts": [
+      "ShinL Graphite | Service FoldL2_0 228",
+      "ShinL Ivory | Service FoldL2_0 228",
+      "ShinL Ivory | Service FoldL2_0 231",
+      "Service ShinL 139 | Service FoldL2_0 231"
+     ]
+    },
+    "ShinL | FoldL2_1": {
+     "frames": 73,
+     "first": 1,
+     "last": 73,
+     "peak_triangles": 185,
+     "service": true,
+     "parts": [
+      "ShinL Ivory | Service FoldL2_1 233",
+      "ShinL Graphite | Service FoldL2_1 233",
+      "ShinL Graphite | Service FoldL2_1 235",
+      "Service ShinL 139 | Service FoldL2_1 234"
+     ]
+    },
+    "ShinL | FoldL4_0": {
+     "frames": 33,
+     "first": 55,
+     "last": 87,
+     "peak_triangles": 138,
+     "service": true,
+     "parts": [
+      "ShinL Graphite | Service FoldL4_0 248",
+      "ShinL Ivory | Service FoldL4_0 248",
+      "ShinL Logic | Service FoldL4_0 248",
+      "ShinL Graphite | Service FoldL4_0 249"
+     ]
+    },
+    "HoodL | HoodR": {
+     "frames": 72,
+     "first": 1,
+     "last": 72,
+     "peak_triangles": 607,
+     "service": false,
+     "parts": [
+      "HoodL Ivory | HoodR Ivory",
+      "HoodL Graphite | HoodR Ivory",
+      "HoodL Ivory | HoodR Graphite",
+      "HoodL Graphite | HoodR Graphite"
+     ]
+    },
+    "HoodL | BridgeL2": {
+     "frames": 26,
+     "first": 98,
+     "last": 123,
+     "peak_triangles": 40,
+     "service": true,
+     "parts": [
+      "HoodL Ivory | Service BridgeL2 160",
+      "HoodL Ivory | Service BridgeL2 158",
+      "HoodL Ivory | Service BridgeL2 161"
+     ]
+    },
+    "HoodL | BridgeL3": {
+     "frames": 46,
+     "first": 82,
+     "last": 127,
+     "peak_triangles": 118,
+     "service": true,
+     "parts": [
+      "HoodL Ivory | Service BridgeL3 163",
+      "HoodL Graphite | Service BridgeL3 163",
+      "HoodL Ivory | Service BridgeL3 165",
+      "HoodL Graphite | Service BridgeL3 165"
+     ]
+    },
+    "HoodL | BridgeL4": {
+     "frames": 34,
+     "first": 73,
+     "last": 129,
+     "peak_triangles": 104,
+     "service": true,
+     "parts": [
+      "HoodL Ivory | Service BridgeL4 168",
+      "HoodL Graphite | Service BridgeL4 168",
+      "HoodL Ivory | Service BridgeL4 169",
+      "HoodL Graphite | Service BridgeL4 169"
+     ]
+    },
+    "HoodL | BridgeL5": {
+     "frames": 14,
+     "first": 74,
+     "last": 131,
+     "peak_triangles": 94,
+     "service": true,
+     "parts": [
+      "HoodL Ivory | Service BridgeL5 173",
+      "HoodL Ivory | Service BridgeL5 174",
+      "HoodL Black ceramic | Service BridgeL5 173",
+      "HoodL Graphite | Service BridgeL5 173"
+     ]
+    },
+    "HoodL | FoldL4_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 81,
+     "service": true,
+     "parts": [
+      "HoodL Ivory | Service FoldL4_1 256",
+      "HoodL Ivory | Service FoldL4_1 255",
+      "HoodL Ivory | Service FoldL4_1 253"
+     ]
+    },
+    "GunGripR | GunSpinR": {
+     "frames": 26,
+     "first": 82,
+     "last": 107,
+     "peak_triangles": 1288,
+     "service": false,
+     "parts": [
+      "GunGripR Ivory | GunSpinR Ivory",
+      "GunGripR Black ceramic | GunSpinR Ivory",
+      "GunGripR Graphite | GunSpinR Ivory",
+      "GunGripR Logic | GunSpinR Ivory"
+     ]
+    },
+    "GunGripR | LatchR": {
+     "frames": 25,
+     "first": 75,
+     "last": 99,
+     "peak_triangles": 2254,
+     "service": false,
+     "parts": [
+      "GunGripR Ivory | LatchR Ivory",
+      "GunGripR Graphite | LatchR Ivory",
+      "GunGripR Black ceramic | LatchR Ivory",
+      "GunGripR Ivory | LatchR Graphite"
+     ]
+    },
+    "GunGripR | BeltR": {
+     "frames": 66,
+     "first": 80,
+     "last": 145,
+     "peak_triangles": 172,
+     "service": false,
+     "parts": [
+      "GunGripR Graphite | BeltR Ivory",
+      "GunGripR Logic | BeltR Ivory",
+      "GunGripR Black ceramic | BeltR Ivory",
+      "GunGripR Ivory | BeltR Ivory"
+     ]
+    },
+    "GunGripR | ShinR": {
+     "frames": 66,
+     "first": 41,
+     "last": 106,
+     "peak_triangles": 6980,
+     "service": true,
+     "parts": [
+      "GunGripR Graphite | ShinR Ivory",
+      "GunGripR Ivory | ShinR Ivory",
+      "GunGripR Ivory | ShinR Graphite",
+      "GunGripR Graphite | ShinR Graphite"
+     ]
+    },
+    "GunGripR | HoodR": {
+     "frames": 61,
+     "first": 85,
+     "last": 145,
+     "peak_triangles": 602,
+     "service": false,
+     "parts": [
+      "GunGripR Graphite | HoodR Ivory",
+      "GunGripR Ivory | HoodR Ivory",
+      "GunGripR Logic | HoodR Ivory",
+      "GunGripR Graphite | HoodR Graphite"
+     ]
+    },
+    "GunGripR | BridgeR0": {
+     "frames": 49,
+     "first": 83,
+     "last": 131,
+     "peak_triangles": 194,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service BridgeR0 178",
+      "GunGripR Graphite | Service BridgeR0 178",
+      "GunGripR Logic | Service BridgeR0 178",
+      "GunGripR Ivory | Service BridgeR0 180"
+     ]
+    },
+    "GunGripR | BridgeR1": {
+     "frames": 25,
+     "first": 83,
+     "last": 135,
+     "peak_triangles": 184,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service BridgeR1 183",
+      "GunGripR Graphite | Service BridgeR1 183",
+      "GunGripR Logic | Service BridgeR1 183",
+      "GunGripR Ivory | Service BridgeR1 184"
+     ]
+    },
+    "GunGripR | BridgeR2": {
+     "frames": 50,
+     "first": 81,
+     "last": 136,
+     "peak_triangles": 328,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service BridgeR2 188",
+      "GunGripR Graphite | Service BridgeR2 188",
+      "GunGripR Ivory | Service BridgeR2 190",
+      "GunGripR Graphite | Service BridgeR2 190"
+     ]
+    },
+    "GunGripR | BridgeR3": {
+     "frames": 39,
+     "first": 81,
+     "last": 137,
+     "peak_triangles": 184,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service BridgeR3 194",
+      "GunGripR Ivory | Service BridgeR3 193",
+      "GunGripR Graphite | Service BridgeR3 193",
+      "GunGripR Logic | Service BridgeR3 193"
+     ]
+    },
+    "GunGripR | BridgeR4": {
+     "frames": 10,
+     "first": 128,
+     "last": 137,
+     "peak_triangles": 118,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service BridgeR4 200",
+      "GunGripR Logic | Service BridgeR4 200",
+      "GunGripR Ivory | Service BridgeR4 198",
+      "GunGripR Logic | Service BridgeR4 198"
+     ]
+    },
+    "GunGripR | BridgeR5": {
+     "frames": 8,
+     "first": 130,
+     "last": 137,
+     "peak_triangles": 146,
+     "service": true,
+     "parts": [
+      "GunGripR Logic | Service BridgeR5 204",
+      "GunGripR Ivory | Service BridgeR5 203",
+      "GunGripR Ivory | Service BridgeR5 204",
+      "GunGripR Graphite | Service BridgeR5 203"
+     ]
+    },
+    "GunGripR | FoldR0_0": {
+     "frames": 143,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 308,
+     "service": true,
+     "parts": [
+      "GunGripR Black ceramic | Service FoldR0_0 258",
+      "GunGripR Graphite | Service FoldR0_0 258",
+      "GunGripR Graphite | Service FoldR0_0 259",
+      "GunGripR Ivory | Service FoldR0_0 258"
+     ]
+    },
+    "GunGripR | FoldR0_1": {
+     "frames": 102,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 172,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service FoldR0_1 263",
+      "GunGripR Graphite | Service FoldR0_1 263",
+      "GunGripR Ivory | Service FoldR0_1 264",
+      "GunGripR Ivory | Service FoldR0_1 265"
+     ]
+    },
+    "GunGripR | FoldR1_0": {
+     "frames": 68,
+     "first": 78,
+     "last": 145,
+     "peak_triangles": 116,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service FoldR1_0 269",
+      "GunGripR Ivory | Service FoldR1_0 268",
+      "GunGripR Ivory | Service FoldR1_0 270",
+      "GunGripR Graphite | Service FoldR1_0 268"
+     ]
+    },
+    "GunGripR | FoldR1_1": {
+     "frames": 59,
+     "first": 87,
+     "last": 145,
+     "peak_triangles": 98,
+     "service": true,
+     "parts": [
+      "GunGripR Ivory | Service FoldR1_1 273",
+      "GunGripR Graphite | Service FoldR1_1 273",
+      "GunGripR Ivory | Service FoldR1_1 274",
+      "GunGripR Graphite | Service FoldR1_1 274"
+     ]
+    },
+    "GunGripR | FoldR4_1": {
+     "frames": 16,
+     "first": 86,
+     "last": 101,
+     "peak_triangles": 111,
+     "service": true,
+     "parts": [
+      "GunGripR Graphite | Service FoldR4_1 303",
+      "GunGripR Ivory | Service FoldR4_1 303",
+      "GunGripR Ivory | Service FoldR4_1 306",
+      "GunGripR Ivory | Service FoldR4_1 305"
+     ]
+    },
+    "GunSpinR | LatchR": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 2585,
+     "service": false,
+     "parts": [
+      "GunSpinR Ivory | LatchR Graphite",
+      "GunSpinR Ivory | LatchR Ivory",
+      "GunSpinR Graphite | LatchR Graphite",
+      "GunSpinR Brass | LatchR Graphite"
+     ]
+    },
+    "GunSpinR | BeltR": {
+     "frames": 10,
+     "first": 74,
+     "last": 83,
+     "peak_triangles": 255,
+     "service": false,
+     "parts": [
+      "GunSpinR Ivory | BeltR Graphite",
+      "GunSpinR Ivory | BeltR Ivory"
+     ]
+    },
+    "GunSpinR | FoldR3_0": {
+     "frames": 98,
+     "first": 1,
+     "last": 98,
+     "peak_triangles": 299,
+     "service": true,
+     "parts": [
+      "GunSpinR Ivory | Service FoldR3_0 288",
+      "GunSpinR Ivory | Service FoldR3_0 290",
+      "GunSpinR Ivory | Service FoldR3_0 291",
+      "GunSpinR Graphite | Service FoldR3_0 288"
+     ]
+    },
+    "GunSpinR | FoldR3_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 402,
+     "service": true,
+     "parts": [
+      "GunSpinR Ivory | Service FoldR3_1 293",
+      "GunSpinR Ivory | Service FoldR3_1 295",
+      "GunSpinR Ivory | Service FoldR3_1 296",
+      "GunSpinR Graphite | Service FoldR3_1 296"
+     ]
+    },
+    "GunSpinR | FoldR4_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 458,
+     "service": true,
+     "parts": [
+      "GunSpinR Ivory | Service FoldR4_0 298",
+      "GunSpinR Ivory | Service FoldR4_0 300",
+      "GunSpinR Graphite | Service FoldR4_0 298",
+      "GunSpinR Ivory | Service FoldR4_0 301"
+     ]
+    },
+    "GunSpinR | FoldR4_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 254,
+     "service": true,
+     "parts": [
+      "GunSpinR Ivory | Service FoldR4_1 303",
+      "GunSpinR Graphite | Service FoldR4_1 303",
+      "GunSpinR Ivory | Service FoldR4_1 304",
+      "GunSpinR Logic | Service FoldR4_1 303"
+     ]
+    },
+    "LatchR | BeltR": {
+     "frames": 33,
+     "first": 46,
+     "last": 78,
+     "peak_triangles": 1278,
+     "service": false,
+     "parts": [
+      "LatchR Ivory | BeltR Graphite",
+      "LatchR Graphite | BeltR Graphite",
+      "LatchR Ivory | BeltR Ivory",
+      "LatchR Graphite | BeltR Ivory"
+     ]
+    },
+    "LatchR | ShinR": {
+     "frames": 24,
+     "first": 68,
+     "last": 91,
+     "peak_triangles": 294,
+     "service": false,
+     "parts": [
+      "LatchR Ivory | ShinR Ivory",
+      "LatchR Graphite | ShinR Ivory",
+      "LatchR Ivory | ShinR Graphite",
+      "LatchR Graphite | ShinR Graphite"
+     ]
+    },
+    "LatchR | HoodR": {
+     "frames": 73,
+     "first": 1,
+     "last": 73,
+     "peak_triangles": 700,
+     "service": false,
+     "parts": [
+      "LatchR Ivory | HoodR Ivory",
+      "LatchR Graphite | HoodR Ivory",
+      "LatchR Ivory | HoodR Graphite",
+      "LatchR Logic | HoodR Ivory"
+     ]
+    },
+    "LatchR | BridgeR0": {
+     "frames": 8,
+     "first": 64,
+     "last": 71,
+     "peak_triangles": 122,
+     "service": true,
+     "parts": [
+      "LatchR Logic | Service BridgeR0 178",
+      "LatchR Ivory | Service BridgeR0 178",
+      "LatchR Graphite | Service BridgeR0 178",
+      "LatchR Ivory | Service BridgeR0 179"
+     ]
+    },
+    "LatchR | FoldR2_0": {
+     "frames": 74,
+     "first": 1,
+     "last": 74,
+     "peak_triangles": 77,
+     "service": true,
+     "parts": [
+      "LatchR Graphite | Service FoldR2_0 278",
+      "LatchR Ivory | Service FoldR2_0 278"
+     ]
+    },
+    "LatchR | FoldR2_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 234,
+     "service": true,
+     "parts": [
+      "LatchR Graphite | Service FoldR2_1 285",
+      "LatchR Graphite | Service FoldR2_1 286",
+      "LatchR Graphite | Service FoldR2_1 283",
+      "LatchR Logic | Service FoldR2_1 283"
+     ]
+    },
+    "LatchR | FoldR3_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 34,
+     "service": true,
+     "parts": [
+      "LatchR Graphite | Service FoldR3_0 289",
+      "LatchR Graphite | Service FoldR3_0 288"
+     ]
+    },
+    "LatchR | FoldR4_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 204,
+     "service": true,
+     "parts": [
+      "LatchR Graphite | Service FoldR4_0 299",
+      "LatchR Ivory | Service FoldR4_0 299",
+      "LatchR Graphite | Service FoldR4_0 298",
+      "LatchR Ivory | Service FoldR4_0 298"
+     ]
+    },
+    "LatchR | FoldR4_1": {
+     "frames": 74,
+     "first": 1,
+     "last": 74,
+     "peak_triangles": 192,
+     "service": true,
+     "parts": [
+      "LatchR Graphite | Service FoldR4_1 303",
+      "LatchR Graphite | Service FoldR4_1 306",
+      "LatchR Logic | Service FoldR4_1 306",
+      "LatchR Logic | Service FoldR4_1 305"
+     ]
+    },
+    "BeltR | ShinR": {
+     "frames": 30,
+     "first": 39,
+     "last": 68,
+     "peak_triangles": 121,
+     "service": false,
+     "parts": [
+      "BeltR Ivory | ShinR Ivory",
+      "BeltR Ivory | ShinR Graphite"
+     ]
+    },
+    "BeltR | BridgeL5": {
+     "frames": 39,
+     "first": 1,
+     "last": 39,
+     "peak_triangles": 10,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service BridgeL5 173"
+     ]
+    },
+    "BeltR | BridgeR0": {
+     "frames": 74,
+     "first": 58,
+     "last": 131,
+     "peak_triangles": 70,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service BridgeR0 178",
+      "BeltR Ivory | Service BridgeR0 181",
+      "BeltR Ivory | Service BridgeR0 180"
+     ]
+    },
+    "BeltR | BridgeR1": {
+     "frames": 18,
+     "first": 51,
+     "last": 135,
+     "peak_triangles": 123,
+     "service": true,
+     "parts": [
+      "BeltR Graphite | Service BridgeR1 185",
+      "BeltR Graphite | Service BridgeR1 186",
+      "BeltR Ivory | Service BridgeR1 185",
+      "BeltR Ivory | Service BridgeR1 183"
+     ]
+    },
+    "BeltR | BridgeR2": {
+     "frames": 14,
+     "first": 51,
+     "last": 136,
+     "peak_triangles": 137,
+     "service": true,
+     "parts": [
+      "BeltR Graphite | Service BridgeR2 189",
+      "BeltR Ivory | Service BridgeR2 189",
+      "BeltR Ivory | Service BridgeR2 188",
+      "BeltR Ivory | Service BridgeR2 190"
+     ]
+    },
+    "BeltR | BridgeR3": {
+     "frames": 14,
+     "first": 46,
+     "last": 137,
+     "peak_triangles": 44,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service BridgeR3 193",
+      "BeltR Ivory | Service BridgeR3 195",
+      "BeltR Ivory | Service BridgeR3 194",
+      "BeltR Ivory | Service BridgeR3 196"
+     ]
+    },
+    "BeltR | BridgeR4": {
+     "frames": 9,
+     "first": 44,
+     "last": 137,
+     "peak_triangles": 64,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service BridgeR4 198",
+      "BeltR Ivory | Service BridgeR4 199",
+      "BeltR Ivory | Service BridgeR4 200",
+      "BeltR Ivory | Service BridgeR4 201"
+     ]
+    },
+    "BeltR | BridgeR5": {
+     "frames": 48,
+     "first": 1,
+     "last": 138,
+     "peak_triangles": 38,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service BridgeR5 203",
+      "BeltR Ivory | Service BridgeR5 204",
+      "BeltR Ivory | Service BridgeR5 205",
+      "BeltR Ivory | Service BridgeR5 206"
+     ]
+    },
+    "BeltR | FoldR1_0": {
+     "frames": 62,
+     "first": 1,
+     "last": 83,
+     "peak_triangles": 30,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service FoldR1_0 269",
+      "BeltR Ivory | Service FoldR1_0 268",
+      "BeltR Ivory | Service FoldR1_0 270",
+      "BeltR Ivory | Service FoldR1_0 271"
+     ]
+    },
+    "BeltR | FoldR1_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 105,
+     "service": true,
+     "parts": [
+      "BeltR Ivory | Service FoldR1_1 276",
+      "BeltR Ivory | Service FoldR1_1 275",
+      "BeltR Ivory | Service FoldR1_1 273",
+      "BeltR Ivory | Service FoldR1_1 274"
+     ]
+    },
+    "BeltR | FoldR2_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 246,
+     "service": true,
+     "parts": [
+      "BeltR Graphite | Service FoldR2_0 279",
+      "BeltR Ivory | Service FoldR2_0 278",
+      "BeltR Ivory | Service FoldR2_0 279",
+      "BeltR Graphite | Service FoldR2_0 278"
+     ]
+    },
+    "BeltR | FoldR2_1": {
+     "frames": 17,
+     "first": 46,
+     "last": 62,
+     "peak_triangles": 122,
+     "service": true,
+     "parts": [
+      "BeltR Graphite | Service FoldR2_1 283",
+      "BeltR Graphite | Service FoldR2_1 284",
+      "BeltR Ivory | Service FoldR2_1 284",
+      "BeltR Ivory | Service FoldR2_1 283"
+     ]
+    },
+    "ShinR | FoldR0_0": {
+     "frames": 10,
+     "first": 72,
+     "last": 81,
+     "peak_triangles": 94,
+     "service": true,
+     "parts": [
+      "ShinR Graphite | Service FoldR0_0 259",
+      "ShinR Ivory | Service FoldR0_0 259",
+      "ShinR Ivory | Service FoldR0_0 258",
+      "ShinR Graphite | Service FoldR0_0 258"
+     ]
+    },
+    "ShinR | FoldR0_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 111,
+     "service": true,
+     "parts": [
+      "ShinR Ivory | Service FoldR0_1 266",
+      "ShinR Ivory | Service FoldR0_1 265",
+      "ShinR Ivory | Service FoldR0_1 263"
+     ]
+    },
+    "ShinR | FoldR1_0": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 49,
+     "service": true,
+     "parts": [
+      "ShinR Ivory | Service FoldR1_0 269"
+     ]
+    },
+    "HoodR | BridgeR2": {
+     "frames": 26,
+     "first": 98,
+     "last": 123,
+     "peak_triangles": 44,
+     "service": true,
+     "parts": [
+      "HoodR Ivory | Service BridgeR2 190",
+      "HoodR Ivory | Service BridgeR2 188",
+      "HoodR Ivory | Service BridgeR2 191"
+     ]
+    },
+    "HoodR | BridgeR3": {
+     "frames": 53,
+     "first": 75,
+     "last": 127,
+     "peak_triangles": 110,
+     "service": true,
+     "parts": [
+      "HoodR Ivory | Service BridgeR3 193",
+      "HoodR Graphite | Service BridgeR3 193",
+      "HoodR Ivory | Service BridgeR3 195",
+      "HoodR Graphite | Service BridgeR3 195"
+     ]
+    },
+    "HoodR | BridgeR4": {
+     "frames": 32,
+     "first": 75,
+     "last": 129,
+     "peak_triangles": 94,
+     "service": true,
+     "parts": [
+      "HoodR Ivory | Service BridgeR4 198",
+      "HoodR Ivory | Service BridgeR4 199",
+      "HoodR Graphite | Service BridgeR4 198",
+      "HoodR Graphite | Service BridgeR4 199"
+     ]
+    },
+    "HoodR | BridgeR5": {
+     "frames": 5,
+     "first": 127,
+     "last": 131,
+     "peak_triangles": 52,
+     "service": true,
+     "parts": [
+      "HoodR Ivory | Service BridgeR5 203",
+      "HoodR Graphite | Service BridgeR5 203",
+      "HoodR Ivory | Service BridgeR5 204",
+      "HoodR Ivory | Service BridgeR5 205"
+     ]
+    },
+    "HoodR | FoldR4_1": {
+     "frames": 145,
+     "first": 1,
+     "last": 145,
+     "peak_triangles": 80,
+     "service": true,
+     "parts": [
+      "HoodR Ivory | Service FoldR4_1 306",
+      "HoodR Ivory | Service FoldR4_1 305"
+     ]
+    },
+    "BridgeL0 | BridgeL1": {
+     "frames": 2,
+     "first": 139,
+     "last": 140,
+     "peak_triangles": 70,
+     "service": true,
+     "parts": [
+      "Service BridgeL0 149 | Service BridgeL1 156"
+     ]
+    },
+    "BridgeL0 | FoldL4_0": {
+     "frames": 5,
+     "first": 63,
+     "last": 67,
+     "peak_triangles": 26,
+     "service": true,
+     "parts": [
+      "Service BridgeL0 148 | Service FoldL4_0 248"
+     ]
+    },
+    "BridgeL1 | BridgeL2": {
+     "frames": 2,
+     "first": 139,
+     "last": 140,
+     "peak_triangles": 70,
+     "service": true,
+     "parts": [
+      "Service BridgeL1 154 | Service BridgeL2 161"
+     ]
+    },
+    "BridgeL2 | BridgeL3": {
+     "frames": 2,
+     "first": 139,
+     "last": 140,
+     "peak_triangles": 70,
+     "service": true,
+     "parts": [
+      "Service BridgeL2 159 | Service BridgeL3 166"
+     ]
+    },
+    "BridgeL3 | BridgeL4": {
+     "frames": 2,
+     "first": 139,
+     "last": 140,
+     "peak_triangles": 70,
+     "service": true,
+     "parts": [
+      "Service BridgeL3 164 | Service BridgeL4 171"
+     ]
+    },
+    "BridgeL4 | BridgeL5": {
+     "frames": 2,
+     "first": 139,
+     "last": 140,
+     "peak_triangles": 70,
+     "service": true,
+     "parts": [
+      "Service BridgeL4 169 | Service BridgeL5 176"
+     ]
+    },
+    "BridgeL5 | BridgeR5": {
+     "frames": 58,
+     "first": 64,
+     "last": 121,
+     "peak_triangles": 436,
+     "service": true,
+     "parts": [
+      "Service BridgeL5 175 | Service BridgeR5 205",
+      "Service BridgeL5 176 | Service BridgeR5 206",
+      "Service BridgeL5 176 | Service BridgeR5 205",
+      "Service BridgeL5 175 | Service BridgeR5 206"
+     ]
+    },
+    "BridgeR0 | BridgeR1": {
+     "frames": 2,
+     "first": 139,
+     "last": 140,
+     "peak_triangles": 70,
+     "service": true,
+     "parts": [
+      "Service BridgeR0 179 | Service BridgeR1 186"
+     ]
+    },
+    "BridgeR1 | BridgeR2": {
+     "frames": 2,
+     "first": 139,
+     "last": 140,
+     "peak_triangles": 70,
+     "service": true,
+     "parts": [
+      "Service BridgeR1 184 | Service BridgeR2 191"
+     ]
+    },
+    "BridgeR2 | BridgeR3": {
+     "frames": 2,
+     "first": 139,
+     "last": 140,
+     "peak_triangles": 70,
+     "service": true,
+     "parts": [
+      "Service BridgeR2 189 | Service BridgeR3 196"
+     ]
+    },
+    "BridgeR3 | BridgeR4": {
+     "frames": 2,
+     "first": 139,
+     "last": 140,
+     "peak_triangles": 70,
+     "service": true,
+     "parts": [
+      "Service BridgeR3 194 | Service BridgeR4 201"
+     ]
+    },
+    "BridgeR4 | BridgeR5": {
+     "frames": 2,
+     "first": 139,
+     "last": 140,
+     "peak_triangles": 70,
+     "service": true,
+     "parts": [
+      "Service BridgeR4 199 | Service BridgeR5 206"
+     ]
+    },
+    "FoldL2_0 | FoldL4_0": {
+     "frames": 48,
+     "first": 98,
+     "last": 145,
+     "peak_triangles": 26,
+     "service": true,
+     "parts": [
+      "Service FoldL2_0 228 | Service FoldL4_0 248"
+     ]
+    },
+    "FoldL2_1 | FoldL4_0": {
+     "frames": 48,
+     "first": 98,
+     "last": 145,
+     "peak_triangles": 28,
+     "service": true,
+     "parts": [
+      "Service FoldL2_1 233 | Service FoldL4_0 248"
+     ]
+    },
+    "FoldR3_0 | FoldR4_1": {
+     "frames": 53,
+     "first": 1,
+     "last": 53,
+     "peak_triangles": 22,
+     "service": true,
+     "parts": [
+      "Service FoldR3_0 288 | Service FoldR4_1 303"
+     ]
+    }
+   }
+  }
+ }
+}
