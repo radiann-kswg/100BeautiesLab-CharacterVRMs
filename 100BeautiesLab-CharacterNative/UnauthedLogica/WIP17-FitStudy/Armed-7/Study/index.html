@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7274　武装の支点と案内面</title>
+<style>
+*{box-sizing:border-box}
+body{background:#edf1f2;color:#122535;font:16px/1.75 "Yu Gothic UI",Meiryo,sans-serif;margin:0}
+main{width:min(1200px,94%);margin:2.2rem auto}
+header,nav,.control,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+header{border-top:4px solid #193d4e;padding-top:.75rem}
+small,footer,button,.control{font-size:.88rem;font-weight:600}
+small{color:#20636a;letter-spacing:.05em}
+h1{font-size:clamp(1.35rem,3vw,2.1rem);margin:.1rem 0}
+p{margin:.45rem 0 1.15rem}
+button{cursor:pointer;color:inherit;font-family:inherit;background:#fff;border:1px solid #a4b3bd;border-radius:5px;padding:.65rem .95rem;min-height:44px}
+button[aria-pressed=true]{color:white;background:#143e4e;border-color:#143e4e}
+button:hover{box-shadow:0 0 0 2px #589598}
+:focus-visible{outline:3px solid #ae5708;outline-offset:3px}
+nav div{display:flex;flex-wrap:wrap;gap:.4rem}
+#pics{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:1rem 0 .6rem;position:relative}
+figure{position:relative;margin:0}
+img{display:block;width:100%;height:auto;border-radius:5px;aspect-ratio:1120/832}
+figcaption{position:absolute;top:10px;left:10px;background:#132633eb;color:white;border-radius:4px;padding:.2rem .6rem;font-size:.84rem}
+figure+figure figcaption{left:auto;right:10px;background:#00645eee}
+#pics.wipe{display:block;max-width:930px;margin-inline:auto}
+.wipe figure+figure{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut,50%))}
+.wipe:after{content:'';position:absolute;inset:0 auto 0 var(--cut,50%);border-left:2px solid #ffa535;pointer-events:none}
+.control{width:min(930px,100%);margin:auto}
+.control[hidden]{display:none}
+input{flex:1;accent-color:#106760;cursor:ew-resize;min-height:36px;min-width:80px}
+article{background:white;border-left:4px solid #14756f;padding:1rem 1.4rem;margin-top:1rem}
+h2{margin:0 0 .4rem;font-size:1.2rem}
+article p{margin:.25rem 0}
+#warning{color:#904608}
+footer{margin-top:1.3rem;border-top:1px solid #c3cdd2;padding-top:.8rem}
+a{color:#145867;text-underline-offset:4px}
+@media(max-width:700px){main{margin:1rem auto}#pics{grid-template-columns:1fr}button{padding:.5rem .65rem}article{padding:.8rem}}
+</style>
+<main>
+<header><small>UNAUTHED LOGICA　 /　7274　 /　WIP 17</small><small>武装姿　・　造形検討 03</small></header>
+<h1>武装をどこで支えるか</h1>
+<p>左の A は検証版VRMから復元した形。B は、同じ角度・照明で取付部を足した静止案だよ。追加部品はまだVRMには入れていないよ。</p>
+<nav aria-label="比較する機体と表示方法">
+<div id="units"><button aria-pressed="true">189　遮断板</button><button aria-pressed="false">225　給弾帯</button><button aria-pressed="false">124　振動刃</button></div>
+<button id="mode" aria-pressed="false">重ねて比較</button>
+</nav>
+<div id="pics">
+<figure><img src="189-A.png" alt="189の胸部　検証版" width="1120" height="832"><figcaption>A　検証版</figcaption></figure>
+<figure><img src="189-B.png" alt="189の胸部　支持部の試案" width="1120" height="832"><figcaption>B　静止案</figcaption></figure>
+</div>
+<div class="control" hidden><span>A</span><input type="range" min="0" max="100" value="50" aria-label="左の検証版を表示する割合"><span>B</span></div>
+<article aria-live="polite"><h2></h2><p id="change"></p><p id="warning"></p></article>
+<footer><a href="../Unity/Armed-7.mp4">7機のUnity再生を見る ↗</a><a href="README.md">18機の検討表と出典</a><span>Blender 5.3.1　/　Cycles・CPU</span></footer>
+</main>
+<script>
+const data=[
+['189','遮断板の両端を段ごとに支える','胸の左右に縦の案内面、各段の両端に小さな受けを追加。中央の16枚と、上下に動く4段のまとまりを同時に見せる。','次の検査　上段を56 mm上げたときの上枠、隣の段との距離。'],
+['225','帯の折れ点と受け口をつなぐ','側枠の折れ点に軸受、手前に5列分の切り欠きを見せた押さえを追加。送りの向きを変える場所と腕側の出口を区別する。','次の検査　1ピッチ送る間の端のローラーと、背面開放時に持ち上がる枠の通り道。'],
+['124','刃の揺れる軸を正面から見せる','前腕の円筒に軸端と押さえを置き、刃をつかむ座で白い前腕と刃をつなぐ。胸のダイヤルと競わないよう、軸端には発光を使わない。','次の検査　左右別周期で±2°振ったときの刃元と固定側、正面での目盛りの読みやすさ。']
+];
+const q=s=>document.querySelector(s), buttons=[...document.querySelectorAll('#units button')];
+function show(i){
+ const [id,title,change,warning]=data[i];
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ document.querySelectorAll('img').forEach((img,j)=>{img.src=id+'-'+(j?'B':'A')+'.png'; img.alt=id+' '+title+(j?' 支持部の試案':' 検証版')});
+ q('h2').textContent='7274IS'+id+'　'+title;
+ q('#change').textContent=change;q('#warning').textContent=warning;
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));
+q('#mode').onclick=()=>{
+ const on=q('#pics').classList.toggle('wipe');
+ q('.control').hidden=!on;q('#mode').setAttribute('aria-pressed',on);
+ q('#mode').textContent=on?'並べて比較':'重ねて比較';
+};
+q('input').oninput=e=>q('#pics').style.setProperty('--cut',e.target.value+'%');
+show(0);
+</script>
+</html>

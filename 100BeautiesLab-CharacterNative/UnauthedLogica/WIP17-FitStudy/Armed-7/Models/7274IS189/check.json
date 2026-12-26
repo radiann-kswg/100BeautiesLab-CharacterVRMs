@@ -1,0 +1,86 @@
+{
+  "seats": [
+    [
+      -75,
+      -45,
+      -151.0722265625,
+      0.04154113769530454
+    ],
+    [
+      75,
+      -45,
+      -150.9134893798828,
+      0.04154113769530454
+    ],
+    [
+      0,
+      83,
+      -137.5364141845703,
+      0.04154113769530454
+    ]
+  ],
+  "unit": "189",
+  "triangles": 333898,
+  "bones": 32,
+  "parts": 83,
+  "materials": 23,
+  "lights": {
+    "mtoon_materials": 1
+  },
+  "sha256": {
+    "7274IS189-WIP.vrm": "02675fedf9b0855bdfea569324c0f6f1500a2036b0618a9058be92d660a9d8ab",
+    "armedC.blend": "31df956a8fbec876c160dd5d7fb46a0c64e52a70ad5871d4ab5328f3a2b4abc8",
+    "7274IS189-Armored-cycle.json": "7a506de1a3252b4dba9b794938fb1184ad811bfa8b46f024b505cea06729fe52",
+    "7274IS189-Armored-jointed.blend": "5d6068b5b4c62843b15a5460b1d4040ecfd29d0de61929e4e604f57b42c32db4",
+    "7274IS189-Armored-lights.json": "6d81516c14ec72e24df77483cba8ddca41fbfeb18907ace3e1e733270645cdff",
+    "7274IS189-Armored-tray.json": "a4875568018c575d57ccf94960ba749937fd01247d21629e60e4c82fdfe076f8",
+    "7274IS189-Armored-WIP.vrm": "6c86f769427ae92acc629964cc352810daf1f703cf56cfff5999ea0dbd2ee395"
+  },
+  "z_mm": [
+    0.0,
+    1539.9999618530273
+  ],
+  "core_radius_mm": 174.14083547592878,
+  "exterior_defects": {},
+  "tray": {
+    "frame_count": 205,
+    "moving": [
+      "Hatch",
+      "Tray",
+      "Slide",
+      "Carrier",
+      "Core"
+    ],
+    "return_error_x1000": 0.0,
+    "core_stroke_mm": 490.0,
+    "clearance_175_mm": 4.0,
+    "min_moving_z_mm": 820.2499747276306,
+    "surface_hits": {}
+  },
+  "cycle": {
+    "frame_count": 96,
+    "moving": [
+      "Row3",
+      "Shutter3",
+      "Row2",
+      "Shutter2",
+      "Row1",
+      "Shutter1",
+      "Row0",
+      "Shutter0"
+    ],
+    "return_error_x1000": 0.0,
+    "core_stroke_mm": 0.0,
+    "clearance_175_mm": 6.0,
+    "min_moving_z_mm": 742.9999709129333,
+    "surface_hits": {}
+  },
+  "sampled": "all integer poses, mirrored return",
+  "reimport": {
+    "version": "1.0",
+    "bones": 32,
+    "humanoid": 19,
+    "custom": {},
+    "mtoon": 1
+  }
+}

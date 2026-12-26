@@ -1,0 +1,92 @@
+{
+  "seats": [
+    [
+      -75,
+      -45,
+      -151.80580810546874,
+      0.04154113769530454
+    ],
+    [
+      75,
+      -45,
+      -151.53765014648437,
+      0.04154113769530454
+    ],
+    [
+      0,
+      83,
+      -145.46094421386718,
+      0.04154113769530454
+    ]
+  ],
+  "unit": "280",
+  "triangles": 468397,
+  "bones": 35,
+  "parts": 107,
+  "materials": 26,
+  "lights": {
+    "mtoon_materials": 4
+  },
+  "sha256": {
+    "7274IS280-WIP.vrm": "3c5fdd82e47aad2b76c26dbd51d3fc7898488f7bb738174060f81e113c8d97e5",
+    "armedC.blend": "31df956a8fbec876c160dd5d7fb46a0c64e52a70ad5871d4ab5328f3a2b4abc8",
+    "7274IS280-Armored-cycle.json": "9d600fa8f98bb89ec76e0e96ad61bdff630ab8f678a0a2219431feacb08ecea8",
+    "7274IS280-Armored-jointed.blend": "130492f9e367acad9a7c0f9f32b144e30e53cb41d57300c9475658371e8df4f2",
+    "7274IS280-Armored-lights.json": "fcc8f7f1eb8bbe8bf444aaee356098c2f1e1427605ad30ad4f827a92c51071f6",
+    "7274IS280-Armored-tray.json": "5723a3e40db7e76c6346c21fb4c2a778b6ed25bcc6a83ab732a659662eca3b83",
+    "7274IS280-Armored-WIP.vrm": "230dc08d65d11516d2eba2fe15fdb6ba327272b36ee279dd773d02dd55d01dd1"
+  },
+  "z_mm": [
+    59.99999865889549,
+    1470.0000286102295
+  ],
+  "core_radius_mm": 173.65058836042155,
+  "exterior_defects": {},
+  "tray": {
+    "frame_count": 205,
+    "moving": [
+      "Hatch",
+      "Tray",
+      "Slide",
+      "Carrier",
+      "Core"
+    ],
+    "return_error_x1000": 0.0,
+    "core_stroke_mm": 490.0,
+    "clearance_175_mm": 4.0,
+    "min_moving_z_mm": 636.2500190734863,
+    "surface_hits": {}
+  },
+  "cycle": {
+    "frame_count": 96,
+    "moving": [
+      "Input6",
+      "Input3",
+      "Input0",
+      "Input7",
+      "Input4",
+      "Input1",
+      "Input8",
+      "Input5",
+      "Input2",
+      "Bank-1",
+      "Bank1"
+    ],
+    "return_error_x1000": 0.0,
+    "core_stroke_mm": 0.0,
+    "clearance_175_mm": 6.0,
+    "min_moving_z_mm": 624.0000128746033,
+    "surface_hits": {}
+  },
+  "sampled": "all integer poses, mirrored return",
+  "reimport": {
+    "version": "1.0",
+    "bones": 35,
+    "humanoid": 19,
+    "custom": {
+      "even": 1,
+      "odd": 1
+    },
+    "mtoon": 4
+  }
+}
