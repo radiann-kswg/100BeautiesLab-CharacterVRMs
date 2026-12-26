@@ -45,7 +45,7 @@ public static partial class CharacterReview
     static void SpringClearance(Vrm10Instance model, SkinnedMeshRenderer[] skins, Result stats,
                                 string directory, string pose, Vector3 view)
     {
-        if(!new[]{6,49,57,85}.Contains(stats.number))return;
+        if(model.SpringBone.Springs.Count==0)return;
         const int size=160;
         var animator=model.GetComponent<Animator>();
         var eyes=new[]{animator.GetBoneTransform(HumanBodyBones.LeftEye),animator.GetBoneTransform(HumanBodyBones.RightEye)};

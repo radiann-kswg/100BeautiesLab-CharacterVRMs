@@ -10,7 +10,7 @@ using Object = UnityEngine.Object;
 
 public static partial class CharacterReview
 {
-    [Serializable] public class Input { public int number; public string asset; public string sha256; public bool check; public bool artwork; public bool angles; public bool mouth; public bool gaze; }
+    [Serializable] public class Input { public int number; public string asset; public string sha256; public bool check; public bool artwork; public bool angles; public bool mouth; public bool gaze; public bool legs; }
     [Serializable] public class Plan { public string output; public Input[] models; }
     [Serializable] public class Motion { public string chain; public int joints, weightedVertices; public float peakTipMeters, peakSkinMeters, finalTipMeters; }
     [Serializable] public class Face { public string expression; public float maxVertexMeters; }
@@ -180,8 +180,9 @@ public static partial class CharacterReview
             foreach (int yaw in new[]{0,-30,30,-90,90,180})
                 Shoot(Path.Combine(dir,"head"+yaw+".png"),headCenter,
                       Quaternion.Euler(0,yaw,0)*Vector3.forward,.50f);
+            if(input.legs) CheckLegs(model,skins,stats,dir);
             if(input.mouth) CheckMouth(model,skins,stats,dir,bounds.center);
-            if(input.gaze || input.mouth) CheckGaze(model, skins, dir, input);
+            if(input.gaze || input.mouth) CheckGaze(model, skins, dir, input, actualHash);
             if (input.artwork || input.angles)
                 foreach(int degree in new[]{-36,-27,-18,-9,0,9,18,27,36})
                     Shoot(Path.Combine(dir,"angle"+degree+".png"),bounds.center,Quaternion.Euler(0,degree,0)*Vector3.forward,stats.orthographicSize);
@@ -205,6 +206,54 @@ public static partial class CharacterReview
             Debug.Log("REVIEW COMPLETE #" + input.number + " expressions=" + stats.expressions.Count + " springs=" + stats.springs.Count);
         }
         finally { Object.DestroyImmediate(obj); }
+    }
+
+    [Serializable] class LegSample
+    {
+        public string joint;
+        public float bodyMM, outfitMM, returnMM;
+    }
+
+    [Serializable] class LegReport
+    {
+        public string sha256;
+        public float rotationDegrees = 15;
+        public List<LegSample> poses = new();
+    }
+
+    // Record the baseline even when a side is unweighted. Outfit motion is
+    // meaningful only for parts expected to move independently of the legs.
+    static void CheckLegs(Vrm10Instance model, SkinnedMeshRenderer[] skins, Result stats, string dir)
+    {
+        var animator = model.GetComponent<Animator>();
+        var report = new LegReport { sha256 = stats.sha256 };
+        var body = skins.Single(r => r.name == "Body");
+        var outfit = skins.SingleOrDefault(r => r.name == "Outfit");
+        Vector3[] World(SkinnedMeshRenderer skin) => Bake(skin).Select(skin.transform.TransformPoint).ToArray();
+        float Travel(SkinnedMeshRenderer skin, Vector3[] rest) =>
+            skin ? rest.Zip(World(skin), Vector3.Distance).Max() * 1000 : 0;
+        foreach (var slot in new[] { HumanBodyBones.LeftUpperLeg, HumanBodyBones.RightUpperLeg,
+                                     HumanBodyBones.LeftToes, HumanBodyBones.RightToes })
+        {
+            var bone = animator.GetBoneTransform(slot);
+            if (!bone) throw new InvalidDataException("Missing joint " + slot);
+            model.Runtime.Process();
+            var rotation = bone.localRotation;
+            var rest = World(body);
+            var clothing = outfit ? World(outfit) : null;
+            var pose = new LegSample { joint = slot.ToString() };
+            try
+            {
+                bone.localRotation = rotation * Quaternion.Euler(report.rotationDegrees, 0, 0);
+                model.Runtime.Process();
+                pose.bodyMM = Travel(body, rest);
+                pose.outfitMM = Travel(outfit, clothing);
+            }
+            finally { bone.localRotation = rotation; model.Runtime.Process(); }
+            pose.returnMM = Mathf.Max(Travel(body, rest), Travel(outfit, clothing));
+            report.poses.Add(pose);
+        }
+        File.WriteAllText(Path.Combine(dir, "legs.json"), JsonUtility.ToJson(report, true));
     }
 
     static void CheckFace(Vrm10Instance model, SkinnedMeshRenderer[] skins, Result stats, string dir, Vector3 center)

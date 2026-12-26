@@ -15,12 +15,13 @@ public static partial class CharacterReview
 
     [Serializable] class GazeEvidence
     {
+        public string sha256;
         public int leftEyeVertices, rightEyeVertices;
         public float returnErrorMm;
         public List<GazeSample> samples = new();
     }
 
-    static void CheckGaze(Vrm10Instance model, SkinnedMeshRenderer[] skins, string dir, Input input)
+    static void CheckGaze(Vrm10Instance model, SkinnedMeshRenderer[] skins, string dir, Input input, string sha256)
     {
         var anim = model.GetComponent<Animator>();
         int[] Indices(SkinnedMeshRenderer skin, HumanBodyBones slot)
@@ -39,7 +40,7 @@ public static partial class CharacterReview
         if (left.Length == 0 || right.Length == 0) throw new InvalidDataException("Missing weighted eye geometry");
         Vector3[] World() => Bake(ocular.skin).Select(ocular.skin.transform.TransformPoint).ToArray();
         var both = left.Concat(right).ToArray();
-        var report = new GazeEvidence { leftEyeVertices=left.Length, rightEyeVertices=right.Length };
+        var report = new GazeEvidence { sha256=sha256, leftEyeVertices=left.Length, rightEyeVertices=right.Length };
         var renderer = model.Runtime.LookAt;
         var previousInput = renderer.LookAtInput;
         renderer.SetYawPitchManually(0, 0);

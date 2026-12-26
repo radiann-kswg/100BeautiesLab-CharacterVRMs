@@ -1,5 +1,7 @@
 # コアフォルダ4体の制作と実機比較
 
+> [8体の現行版と #23・#85 の別版を検査した記録](detail-20261226/README.md)に、原画の利用判定、GPUでの立体比較、UV・左右の脚・首飾りの検査をまとめたよ。以降の旧版の写真や数値を使う前に、VRM の SHA-256 を照合してね。
+
 ムイ、ヨチカ、イズナ、ハッコを、公式 CreationsDB のコアフォルダ立ち絵・表情違い・尾のアトラスに基づいて造形したよ。編集元とVRMはそれぞれの番号の `Modeling/` にある。顔の作りと動きは #4・#16・#20・#22・#25・#93 の制作データと実VRMを基準に比較しているよ。
 
 | キャラクター | 編集用Blender | VRM | 個別の制作記録 |
@@ -90,6 +92,8 @@ Blender 5.3.0・VRM Add-on 4.10.5 で書き出したVRM 0.xを、Unity 6000.3.23
     "asset": "Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Corefolder-85/Corefolder-85.vrm",
     "artwork": true,
     "check": true,
+    "legs": true,
+    "gaze": true,
     "mouth": true
   }]
 }
