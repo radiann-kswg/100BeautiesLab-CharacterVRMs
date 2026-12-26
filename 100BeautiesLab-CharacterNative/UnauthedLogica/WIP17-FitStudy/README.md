@@ -1,5 +1,15 @@
 # 7274　収納・合体の機構見本　WIP17
 
+## Claude・Codex 共有用の参照先
+
+| 用途 | 制作・検証で参照する版 | 比較用に残した資料 |
+|---|---|---|
+| 通常姿 | [381の先行試作](Pilot-381/README.md)・[182・382の腕なしA案](Lukka-A/README.md)・[格納修正7機と9機の再生](Normal-7B/README.md) | [382の旧版](Pilot-382/README.md)・[先行2機の往復](Play-381-382/README.md)・[表示位置の比較](Lukka-IO-study/README.md)・[対象の見直し](Review-13/UPDATE-9.md) |
+| 武装姿 | [27機の実VRMと動画](Armed-27/index.html)・[検査結果と残作業](Armed-27/README.md) | [181・182・381・382の格納経路](Armed-clearance/README.md)・[05・06の銘板幅](Plate-clearance/05-06-fit.svg) |
+| 烙印 | [支給ロゴのベクター原版](Maker-logo/README.md)・[試し彫り](Industry-mark/README.md) | [制作時の一式](WIP17-LR-stamp.zip) |
+
+同名のVRMと動作JSONは同じ版のフォルダから対で使う。武装姿の検査対象は [全27機のファイルとSHA-256](Armed-27/Validation/input.json) に記録した。以下は制作時点の資料。
+
 **2026-12-26　武装姿の追補**　[7274・755IUの27機を見比べる](Armed-Detail/index.html)　／　[取付部と検査範囲](Armed-Detail/README.md)　／　[7機の格納検証版とUnity再生手順](Armed-7/README.md)　／　[先行事例と18機の検討表](Armed-7/Study/README.md)
 
 [回転・コマ送りができる3D見本](index.html)　／　[7種の一斉再生](motion.mp4)　／　[収納・途中・展開の比較図](mechanisms.png)
