@@ -93,6 +93,34 @@ def repair(data,add):
             if key=='Breech' and part=='Central port':
                 v[:,0]*=.75
                 v[:,2]=1107+(v[:,2]-1107)*.75
+        if unit=='124':
+            axis=(i*530,-159,717)
+            if part in ('Pivot','Bearing') and abs(x)>485 and abs(y+159)<2:
+                obj=solid(v,f)
+                lug=obj.trim_by_plane((i,0,0),510)-cylinder(axis,X,240,23)
+                put(side+'Knife',side+' outer '+part,lug,mat)
+                v,f=geom(obj.trim_by_plane((-i,0,0),-471))
+            if part=='Shoulder':
+                v[:,0]=i*(248.5+(abs(v[:,0])-248.5)*.985)
+            if part in ('Hub','Spindle','Hex pin','Key') and abs(x)>597 and abs(y+159)<58 and abs(z-717)<68:
+                key=side+'Knife'
+            if key==side+'Knife' and part in ('Blade','Blade face','Guard','Clamp','Heat trace'):
+                v,f=geom(solid(v,f)-cylinder(axis,X,236,23))
+        if unit=='14':
+            if part in ('Clevis','Elbow'):
+                obj=solid(v,f)-Solid.cube((58,160,160),center=True).translate(c)
+                v,f=geom(obj)
+                # Fixed hollow trunnion reaches just short of the tongue's
+                # circular root; leave the existing blade rack on its own bone.
+                r=44.5
+                put(key,label+' cross pin',cylinder(c,X,58.2,r,16)-cylinder(c,X,60,17,8),'Frame')
+            if part=='Wheel rim' and np.ptp(v[:,0])>165:
+                obj=solid(v,f)
+                for end in (-1,1):obj=obj-cylinder(c+np.array([84*end,0,0]),X,9,40,12)
+                v,f=geom(obj)
+        if unit=='27' and key in ('Elevator','Inlet7') and abs(x)<70 and y>560 and z>920:
+            # Drop the whole centre stack, including the lip, not only its tips.
+            v[:,2]-=14
         if unit=='280' and key==side+'Fan' and part in ('Root','Radiator','Heat pipe','Fin channel','Clevis') and abs(abs(x)-390)<126:
             hole=cylinder((i*390,67,843),Y,230,19)
             v,f=geom(solid(v,f)-hole)
@@ -121,6 +149,23 @@ def repair(data,add):
         if unit=='30' and i==1:
             shaft('Breech','centre sliding boss',(0,-414,1107),Y,60,42,27)
             shaft('Breech','front witness ring',(0,-497,1107),Y,4,125,116,'Frame')
+        if unit=='124':
+            shaft('chest',side+' inner pin',(i*533,-159,717),X,124,20,10)
+            shaft(side+'Knife',side+' end bearing',(i*617,-159,717),X,5,36,23,'Frame')
+        if unit=='27' and i==1:
+            for g in range(3):
+                q=rot(Z,(-60,60,180)[g])
+                for j in range(3):
+                    m=3*g+j
+                    o=q@V(((j-1)*151,(-575 if g==2 else -540)-(96 if j==1 else 0),(1480 if g==2 else 1140)-abs(j-1)*146-(14 if m==7 else 0)))
+                    p=o+q@(Y*62+Z*4)
+                    root='Elevator' if g==2 else 'chest'
+                    shaft(root,'inlet spindle '+str(m),p,q@X,87,1.85)
+                    rotor='Inlet'+str(m)
+                    shaft(rotor,'inlet bush '+str(m),p,q@X,67,3.5,2.25,'Frame')
+                    for k in (-1,1):
+                        arm=Solid.cube((5,83,6),center=True).translate((k*26,22,9.25))
+                        put(rotor,'inlet bridge %s %s'%(m,k),arm.transform(np.c_[np.array(q.to_matrix()),o]))
         if unit=='280':
             p=V((390*i,67,843))
             shaft('chest',side+' fan axle',p,Y,249,16,8)
@@ -135,6 +180,12 @@ def repair(data,add):
             # The central shaft ends below the visible cap of the wrist.
             shaft('chest',side+' spindle',(447*i,-332.5,817),Y,7.3,49,23)
 hulls.support=repair
+if unit=='27':
+    import motion
+    old=motion.rigging
+    def lowered(joint):
+        return old(lambda k,p,parent='chest':joint(k,V(p)-Z*(14 if k=='Inlet7' else 0),parent))
+    motion.rigging=lowered
 if mode=='build':
     sys.argv.insert(-1,'trial')
     runpy.run_path(str(tools/'build.py'))
