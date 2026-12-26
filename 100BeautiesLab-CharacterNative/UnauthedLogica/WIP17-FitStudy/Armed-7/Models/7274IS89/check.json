@@ -1,0 +1,94 @@
+{
+  "seats": [
+    [
+      -75,
+      -45,
+      -150.73779968261718,
+      0.04154113769530454
+    ],
+    [
+      75,
+      -45,
+      -150.57752136230468,
+      0.04154113769530454
+    ],
+    [
+      0,
+      83,
+      -112.01979736328126,
+      0.04154113769531875
+    ]
+  ],
+  "unit": "89",
+  "triangles": 249774,
+  "bones": 40,
+  "parts": 106,
+  "materials": 24,
+  "lights": {
+    "mtoon_materials": 2
+  },
+  "sha256": {
+    "7274IS89-WIP.vrm": "269549e82b3e17aa9f7ab4a4df6652b10d3e28f039136b461823529c179dce52",
+    "armedC.blend": "31df956a8fbec876c160dd5d7fb46a0c64e52a70ad5871d4ab5328f3a2b4abc8",
+    "7274IS89-Armored-cycle.json": "59303e676a1408f581ac3657faefab44e2a020dc070095f82a0184f5ea48783b",
+    "7274IS89-Armored-jointed.blend": "333f955881c0f765fe7a36a272a620d25c16367496e768725b5395dbea00319f",
+    "7274IS89-Armored-lights.json": "0da827a8b220623e2e32d7c0ba5a4b10c5746f3df7ae69c5fe06a2a842a2ff62",
+    "7274IS89-Armored-tray.json": "5fbe3c1f58c66f435bc49e0902fc585b090421e94b3e1c3894ae9f18b5ec087c",
+    "7274IS89-Armored-WIP.vrm": "29a683a39e97127494b12e2526bf02e14b80b047ca0f19c01a66360b39e1b417"
+  },
+  "z_mm": [
+    0.0,
+    1539.9999618530273
+  ],
+  "core_radius_mm": 174.24105296594325,
+  "exterior_defects": {},
+  "tray": {
+    "frame_count": 205,
+    "moving": [
+      "Hatch",
+      "Tray",
+      "Slide",
+      "Carrier",
+      "Core"
+    ],
+    "return_error_x1000": 0.0,
+    "core_stroke_mm": 490.0,
+    "clearance_175_mm": 4.0,
+    "min_moving_z_mm": 820.2499747276306,
+    "surface_hits": {}
+  },
+  "cycle": {
+    "frame_count": 96,
+    "moving": [
+      "Cell12",
+      "Cell13",
+      "Cell14",
+      "Cell15",
+      "Cell08",
+      "Cell09",
+      "Cell10",
+      "Cell11",
+      "Cell04",
+      "Cell05",
+      "Cell06",
+      "Cell07",
+      "Cell00",
+      "Cell01",
+      "Cell02",
+      "Cell03"
+    ],
+    "return_error_x1000": 0.0,
+    "core_stroke_mm": 0.0,
+    "clearance_175_mm": 6.0,
+    "min_moving_z_mm": 732.9999804496765,
+    "surface_hits": {}
+  },
+  "sampled": "all integer poses, mirrored return",
+  "reimport": {
+    "version": "1.0",
+    "bones": 40,
+    "humanoid": 19,
+    "custom": {},
+    "mtoon": 2
+  }
+}

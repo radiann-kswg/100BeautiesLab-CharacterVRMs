@@ -1,0 +1,82 @@
+{
+  "seats": [
+    [
+      -75,
+      -45,
+      -149.20128540039062,
+      0.04154113769530454
+    ],
+    [
+      75,
+      -45,
+      -149.20128540039062,
+      0.04154113769530454
+    ],
+    [
+      0,
+      83,
+      -139.12224487304687,
+      0.04154113769530454
+    ]
+  ],
+  "unit": "82",
+  "triangles": 246885,
+  "bones": 28,
+  "parts": 66,
+  "materials": 24,
+  "lights": {
+    "mtoon_materials": 2
+  },
+  "sha256": {
+    "7274IS82-WIP.vrm": "e0181f23115a648e0d4b78ce8942a168a6caea998068a23f840b6bf8dfaea658",
+    "armedC.blend": "31df956a8fbec876c160dd5d7fb46a0c64e52a70ad5871d4ab5328f3a2b4abc8",
+    "7274IS82-Armored-cycle.json": "5e53947ae09fabca30934ee00709e306101b921af7acd9880ba6f4fdc9ff5fda",
+    "7274IS82-Armored-jointed.blend": "400854c7df6c75fd1290eba23fb56d35f6be09fa3122e07740c232462b43f355",
+    "7274IS82-Armored-lights.json": "dafb46bdfce2ed3b92016c6ad3669c95d90ee3871097cc2b8d68b9170545891e",
+    "7274IS82-Armored-tray.json": "ca5eda7905b11af73d87cf21f73e1728c39cd6220ebaab1a3b7e5216f41e1fcc",
+    "7274IS82-Armored-WIP.vrm": "164ebc4d88b7a937551f11c9b71d21ddc939a798d2397e13988fdcd3b0d59691"
+  },
+  "z_mm": [
+    0.0,
+    1539.9999618530273
+  ],
+  "core_radius_mm": 172.89376831912196,
+  "exterior_defects": {},
+  "tray": {
+    "frame_count": 205,
+    "moving": [
+      "Hatch",
+      "Tray",
+      "Slide",
+      "Carrier",
+      "Core"
+    ],
+    "return_error_x1000": 0.0,
+    "core_stroke_mm": 490.0,
+    "clearance_175_mm": 4.0,
+    "min_moving_z_mm": 805.2499890327454,
+    "surface_hits": {}
+  },
+  "cycle": {
+    "frame_count": 96,
+    "moving": [
+      "CarryCoupling",
+      "Adder0",
+      "Adder1",
+      "Arc"
+    ],
+    "return_error_x1000": 0.0,
+    "core_stroke_mm": 0.0,
+    "clearance_175_mm": 6.0,
+    "min_moving_z_mm": 528.7521893219365,
+    "surface_hits": {}
+  },
+  "sampled": "all integer poses, mirrored return",
+  "reimport": {
+    "version": "1.0",
+    "bones": 28,
+    "humanoid": 19,
+    "custom": {},
+    "mtoon": 2
+  }
+}

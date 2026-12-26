@@ -171,7 +171,7 @@ git submodule status             # 先頭が空白 = 一致 / - = 未取得 / + 
 
 - 作業開始前に `git branch --show-current` で現在ブランチを確認し、作業の種類と一致していることを確認する（Codex の VRM 学習・制作 = `codex-training` ／ Claude の VRM 学習・制作 = `claude-training` ／ その他の Unity 周り = `develop` ／ 創作 DB 側の非 Unity 作業 = `master`）。
 - **`develop`・`master` には基準VRMと完成VRM（User が完成と判断したもの）だけを入れる。** Tripo の生成物、学習データ、比較画像、制作途中の `.blend` / `.vrm`、検証用シーンは `*-training` ブランチに留める。
-- ブランチ間の取り込み（`*-training` → `develop` への完成VRMの選別、`codex-training` ⇔ `claude-training` の相互取り込み、`develop` → `master`）は **User が実施**する。完成VRMの選別取り込みに限り §10.1 を適用する。それ以外のマージ・push をエージェントは代行しない（push は User の明示指示があった場合のみ、そのセッションの作業ブランチに対して行う）。
+- ブランチ間の取り込み（`*-training` → `develop` への完成VRMの選別、`codex-training` ⇔ `claude-training` の相互取り込み、`develop` → `master`）は **User が実施**する。`codex-training` から `develop` への完成VRMの選別取り込みに限り §10.1 を適用する。エージェントの push は User が明示的に指示した場合のみ、そのセッションの作業ブランチに対して行う。
 - 本ファイル・入口ファイル（§11）・`.agents/skills/` は全ブランチで揃っている必要がある。これらを変更したエージェントは、他ブランチへの反映が必要なことを User に伝える（反映は User が行う）。
 - セッションの種類と異なるブランチにいる状態を検出した場合は作業を中断し、User に報告して指示を仰ぐこと。
 - どの作業コピー（チェックアウト）でどのブランチを使うかは、各作業コピーの `CLAUDE.local.md` など git 管理外のローカル設定を優先する。

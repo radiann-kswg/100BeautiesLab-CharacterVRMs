@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7274 ＋ 755IU　武装姿の細部比較</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#172e43;background:#eff3f6;font:16px/1.65 "Yu Gothic UI",Meiryo,sans-serif}
+main{width:min(1440px,95%);margin:auto;padding:1.8rem 0}
+header,footer,.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between}
+header{color:#406678;border-top:4px solid #184b5b;padding:.8rem 0;letter-spacing:.1em;font-size:.85rem;font-weight:700}
+h1{font-size:clamp(1.32rem,2.9vw,2.12rem);margin:0;line-height:1.4}
+#caption{margin:.35rem 0 1rem}
+nav{padding:.6rem 0 .9rem;display:grid;gap:.35rem}
+nav div{display:flex;gap:.28rem;align-items:center;flex-wrap:wrap}
+nav strong{font-size:.85rem;width:5em}
+button{font:inherit;font-size:.93rem;border:1px solid #adc0cb;background:#fff;color:#183955;padding:.42rem .62rem;min-width:3em;border-radius:4px;cursor:pointer;min-height:39px}
+button[aria-pressed=true]{background:#115c63;border-color:#115c63;color:#fff}
+button:hover,button:focus-visible,a:focus-visible{outline:2px solid #cc792c;outline-offset:1px}
+#stage{display:grid;grid-template-columns:.85fr 1fr 1fr;gap:.65rem}
+figure{margin:0;background:linear-gradient(145deg,#dae4ec,#fcfcfa);overflow:hidden;border:1px solid #c0cdd6;border-radius:6px}
+figcaption{display:flex;align-items:center;gap:.6rem;background:#19364a;color:white;font-size:.9rem;padding:.48rem .9rem}
+figure:last-child figcaption{background:#11646a}
+img{width:100%;display:block;aspect-ratio:5/4;object-fit:contain}
+figure:first-child img{height:calc(100% - 2.55rem)}
+#stage.focus{grid-template-columns:1fr 1fr}
+.focus figure:first-child{display:none}
+.row{margin-top:.8rem}
+a{color:#115666;text-underline-offset:4px;font-weight:600}
+#data{font-size:.93rem;font-variant-numeric:tabular-nums;padding:.65rem .9rem;background:white;border-left:4px solid #11646a}
+footer{border-top:1px solid #bbcad4;padding-top:1rem;margin:1rem 0;font-size:.9rem}
+#proof{padding:.25rem .65rem;border:1px solid #7c979f;border-radius:4px;color:#275359;font-size:.88rem}
+@media(max-width:920px){#stage{grid-template-columns:1fr 1fr}figure:first-child{grid-column:1/-1}figure:first-child img{height:33vh}}
+@media(max-width:620px){#stage,#stage.focus{grid-template-columns:1fr}button{min-height:44px}nav strong{width:100%}main{padding:.7rem 0}header{font-size:.72rem}}
+</style>
+<main>
+<header><span>UNAUTHED LOGICA　 /　WIP 17</span><span>武装姿　　22 ＋ 5</span></header>
+<nav aria-label="機体を選択"><div><strong>7274</strong></div><div><strong>755IU</strong></div></nav>
+<div class="row" aria-live="polite"><h1></h1><span id="proof"></span></div>
+<p id="caption"></p>
+<div id="stage">
+<figure><figcaption>全体　 追加後</figcaption><a><img id="Full" alt=""></a></figure>
+<figure><figcaption>A　元の形状</figcaption><a><img id="A" alt=""></a></figure>
+<figure><figcaption>B　取付部を追加</figcaption><a><img id="B" alt=""></a></figure>
+</div>
+<div class="row"><button id="bigger" aria-pressed="false">細部を拡大</button><span id="data"></span><a id="model">Blenderファイルを開く</a><a id="log">検査記録</a></div>
+<footer><span>矢印キーで機体を切替。画像を選ぶと原寸で開くよ。色と発光は形状確認用の表示。</span><a href="README.md">検査の範囲と使い方</a></footer>
+</main>
+<script>
+const units=[["00","胸下の点検蓋","銘板と通気口の間を空け、脚をつなぐ前板の左右に薄い蓋を追加。",67824,640,false],["05","鳥脚の爪先","二股の爪先に独立した踏み板を置き、左右のピンで受ける。",238513,1008,true],["06","六輪のハブ","車軸の周囲を放射状に留め、タイヤと回転する側を分けて見せる。",247247,2592,true],["07","直動部の膝","吸気口の上に縦リブと点検窓を追加。左右の摺動面を隠さない。",41572,992,false],["11","三脚上の旋回台","台座の両側に短い点検蓋。回転する環と静止側の段差を残す。",51044,728,false],["14","踵輪と脛","二つの支点に径の違う留め具。踵の走行輪と脚側の軸を別の骨で受ける。",233232,1296,true],["20","双胴の足元","片足の外側に点検口を二つ。双胴の間をつなぐ部材を増やさない。",73112,1456,false],["27","浮上輪の外縁","三つの噴口の外周に短い押さえを配置。下の発熱環と床との隙間は維持。",61340,1944,false],["30","側面の八輪","八輪のリムに止め板を追加。後輪と中央に集まる8本の管は原案のまま。",77196,4640,false],["82","伸縮脚の脛当て","縦の案内面の内側に二本の止めと蓋。胸の二段に合わせた二本溝。",35864,992,false],["89","開いた接点","左右の縦レールに各4個の受け。上下を分けた端子で189の遮断板と区別。",66780,1408,false],["93","回転部の外枠","中央の3門を支える固定枠を補強。左の段差表示を残し、点検窓は右へ寄せた。",41444,696,false],["112","脚の回転支点","長い腕を支える四脚の付け根に留め具。元の斜めのボルトを避けて配置。",48632,1856,false],["124","踵の外輪","刃を前へ寝かせた姿勢に合わせ、踵の外輪に回転方向を示す7枚の押さえ。",36696,1624,false],["181","履帯の転輪","固定側を避けて、左右各4輪のそれぞれの骨に軸の押さえを配置。",232066,2880,true],["182","四脚の膝","前後四つの支点に鍵溝つきの軸栓とシールを追加。刃先と肩の銘板を維持。",206969,2032,true],["189","四段の遮断板","第2版の回転式よろい戸に合わせ、側板で各段の軸を受ける。留め具は固定側に集約。",83548,1024,false],["225","帯の案内軸","5列の帯が向きを変える場所に段つきの軸端を置き、側板の通気口を残す。",43424,4192,false],["273","四脚の双輪","各脚外側の車輪に押さえを追加。背の8連と共通バーの輪郭は維持。",89704,2320,false],["280","放熱板の付け根","3×3の胸枠の左右に、段ごとに三本の小さな放熱フィン。偶奇の表示を隠さない。",47336,1056,false],["381","履帯の転輪","181とそろえたハブの留め具を左右4輪ずつに固定。表示灯は原形を維持。",243168,2880,true],["382","前後の関節","膝の回転中心に軸栓を重ね、灯火・刃・側面の取付部を維持。",217936,2032,true],["ID1","ニッキーの転輪","四隅の履帯の前後端に防塵蓋とリベット。10基の砲台、ニキシー管、数字の並びは維持。",248672,1184,true],["LD1","左右の脛の格子","橙の縦線の両側に格子。既存の左右の脛に固定し、単砲・二丁でも同じ部品が動く。",228800,1344,true],["LE2","防寒カバーと脛","脚の軸座にリベットを配し、外殻の空き面に格子、爪先に保護板を追加。",229570,1072,true],["LR1","逆関節の軸端","後ろへ張った膝の周囲に留め具。踵の受けと足元の滑り止めで接地を見せる。",230776,984,true],["LR3","四本の脚の覆い","前後の軸座と靴先に小さな押さえ。手首の接続口と後部格納室は原形を維持。",247678,1088,true]];
+const q=s=>document.querySelector(s);
+const btns=units.map(([id])=>{
+ const b=document.createElement('button');b.textContent=id;
+ b.onclick=()=>{location.hash=id};
+ q(/^\d/.test(id)?'nav div:first-child':'nav div:last-child').append(b);return b;
+});
+let picked;
+function loadUnit(){
+ picked=units.findIndex(u=>u[0]===location.hash.slice(1));
+ if(picked<0)picked=units.findIndex(u=>u[0]==='189');
+ const [id,title,cap,base,more,rig]=units[picked],path='Fit/'+id+'/';
+ btns.forEach((b,i)=>b.setAttribute('aria-pressed',i===picked));
+ q('h1').textContent=(/^\d/.test(id)?'7274IS':'755IU.')+id+'　'+title;
+ q('#caption').textContent=cap;q('#proof').textContent=rig?'既存の骨に固定　動作を検査':'第2版ラフ　静止形状を検査';
+ for(const key of ['A','B','Full']){
+  const img=q('#'+key);
+  img.src=path+key+'.png';img.parentElement.href=img.src;
+  img.alt=id+' '+title+' '+key;
+ }
+ q('#data').textContent='三角形　'+base.toLocaleString('ja')+' ＋ '+more.toLocaleString('ja')+' ＝ '+(base+more).toLocaleString('ja');
+ q('#model').href=path+id+'-service.blend';
+ q('#log').href=path+(rig?'motion':'fit')+'.json';
+}
+q('#bigger').onclick=()=>{const b=q('#stage').classList.toggle('focus');q('#bigger').textContent=b?'全体を表示':'細部を拡大';q('#bigger').setAttribute('aria-pressed',b)};
+window.addEventListener('hashchange',loadUnit);
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+ e.preventDefault();location.hash=units[(picked+(e.key==='ArrowRight'?1:-1)+units.length)%units.length][0];
+});
+loadUnit();
+</script></html>

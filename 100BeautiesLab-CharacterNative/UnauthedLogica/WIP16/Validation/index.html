@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7274オートマトン｜WIP16 変形検査</title>
+<style>
+:root{font:15px/1.6 "Yu Gothic UI",Meiryo,sans-serif;color:#1b313c;background:#f5f6f5;--sea:#005f62;--muted:#526875;--line:#c8d4d7}
+*{box-sizing:border-box}body{margin:auto;padding:22px clamp(14px,3vw,58px) 42px;max-width:1390px}
+header,section,.controls,nav,footer,figcaption,.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding-bottom:13px;border-bottom:1px solid var(--line)}h1,h2,p,figure{margin:0}
+h1{font-size:clamp(18px,2.2vw,26px);letter-spacing:.04em;font-weight:650}h2{font:600 clamp(24px,3vw,36px)/1.1 "Bahnschrift",sans-serif;letter-spacing:.03em}
+small,.mono,button,footer{font-variant-numeric:tabular-nums}small{color:var(--muted);font-size:13px}a{color:var(--sea);text-underline-offset:4px}
+nav{justify-content:start;padding:18px 0;gap:6px}nav button{flex:1;min-width:49px}
+button{color:inherit;font:600 15px "Bahnschrift",sans-serif;min-height:42px;padding:7px 13px;background:white;border:1px solid var(--line);border-radius:7px;cursor:pointer;transition:background-color .15s ease,transform .16s ease-out}
+button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}button:focus-visible,a:focus-visible{outline:3px solid #de8824;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){button[aria-pressed=false]:hover{background:#daebeb}button:active{transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+.controls{gap:6px}.controls button{font-size:14px}.top{padding:6px 0 14px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#d1dce6}
+figure>a{display:block}figcaption{padding:12px 16px;gap:7px;font-size:14px}figcaption strong{font-size:17px}figcaption div{display:flex;flex-direction:column}figcaption a{margin-left:12px}
+aside{padding:15px 2px;color:var(--muted);font-size:14px}footer{padding-top:13px;border-top:1px solid var(--line);justify-content:flex-start;gap:18px;font-size:14px}
+#facts{color:var(--sea);font-weight:600}header strong{color:var(--sea);font:600 14px "Bahnschrift",sans-serif;letter-spacing:.13em}
+@media(min-width:800px){figure img{height:min(55vh,620px)}}
+@media(max-width:690px){nav{display:grid;grid-template-columns:repeat(7,1fr)}nav button{min-width:0;padding:6px}main{grid-template-columns:1fr}.controls button{padding:8px 10px}.controls{flex-wrap:nowrap}footer{gap:12px}}
+</style>
+<header><div><strong>UNAUTHED LOGICA　 /　 WIP 16</strong><h1>7274オートマトン　変形検査</h1></div><small>Unity 6.7　Play Mode　／　24 fps　／　13機 × 2形態</small></header>
+<nav aria-label="機番"></nav>
+<div class="top"><h2 id="id" aria-live="polite"></h2>
+<div class="controls" role="group" aria-label="変形段階">
+<button data-f="001">F1　収納</button><button data-f="042">F42　途中</button><button data-f="088">F88　展開</button>
+</div></div>
+<main></main>
+<aside><p id="facts"></p><p>画像を選ぶと原寸で開くよ。各写真は機体が収まるよう画角を変えているよ。再生検査とは別に、装甲同士の干渉は引き続き調整中だよ。</p></aside>
+<footer><a href="181-cycle.mp4">アリスの再生動画</a><a href="181-studio.png">アリスの実寸比</a><a href="play.csv">26体の測定表</a><a href="clearance.json">格納・接触検査</a><a href="../README.md">再生手順</a></footer>
+<script>
+const ids="00 05 06 07 11 14 20 27 30 112 181 182 273".split(" ");
+const heights=[[740,1450],[780,1500],[740,1460],[770,1470],[730,1430],[740,1450],[760,1500],[744,1480],[760,1500],[620,1420],[580,1500],[520,1380],[630,1530]];
+const nav=document.querySelector('nav'),frames=[...document.querySelectorAll('[data-f]')],cards=[];
+let n='181',f='088';
+for(const key of ids){
+  const b=document.createElement('button');b.textContent=key;b.onclick=()=>{n=key;draw()};nav.append(b);
+}
+for(const btn of frames)btn.onclick=()=>{f=btn.dataset.f;draw()};
+for(const label of ['通常姿','武装姿']){
+ const c=document.createElement('figure');
+ c.innerHTML='<a target="_blank" rel="noopener"><img width="960" height="960"></a><figcaption><div><strong>'+label+'</strong><small></small></div><span><a download>VRM</a><a download>動作 JSON</a></span></figcaption>';
+ document.querySelector('main').append(c);cards.push(c);
+}
+function draw(){
+ const k=ids.indexOf(n),tag='7274IS'+n;
+ document.querySelector('h2').textContent=tag;
+ [...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));
+ frames.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+ cards.forEach((c,i)=>{
+  const key=tag+(i?'-Armored':''),path='../series16/'+(i?'Armored/':'')+key+'/'+key;
+  const [photo,vrm,motion]=c.querySelectorAll('a'),image=c.querySelector('img');
+  image.alt=tag+' '+(i?'武装姿':'通常姿')+' F'+f;
+  photo.href=image.src='shots/'+key+'-F'+f+'.png';
+  vrm.href=path+'-WIP.vrm';motion.href=path+'-motion.json';
+  c.querySelector('small').textContent=(i?'コア格納・引き出し':'コア変形')+'　全高 '+heights[k][i]+' mm';
+ });
+ document.querySelector('#facts').textContent='205姿勢を確認　／　コア引き出し 490 mm　／　左右の扉 各198 mm'+(n==='27'?'　／　浮上高 16・60 mm':'');
+}
+draw();
+</script>
+</html>

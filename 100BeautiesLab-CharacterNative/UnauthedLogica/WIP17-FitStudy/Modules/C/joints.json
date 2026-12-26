@@ -1,0 +1,31 @@
+{
+  "name": "C | Z fold",
+  "drives": [
+    {
+      "group": "C_Leaf2",
+      "parent": "C_Leaf1",
+      "channel": "angle",
+      "values": [
+        180,
+        0
+      ],
+      "frames": [
+        1,
+        49
+      ]
+    },
+    {
+      "group": "C_Leaf3",
+      "parent": "C_Leaf2",
+      "channel": "angle",
+      "values": [
+        -180,
+        0
+      ],
+      "frames": [
+        42,
+        88
+      ]
+    }
+  ]
+}

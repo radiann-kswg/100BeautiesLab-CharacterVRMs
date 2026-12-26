@@ -31,6 +31,23 @@ For usage permissions and derivative-work rules, see the canonical guideline fil
 
 ---
 
+## VRMモデルの作成手順
+
+手順書は作品ごとの非公開リポジトリにあります。GitHubのリンクは各 `main` の最新版です。このプロジェクトが指定する版は、右欄のファイルをローカルで開いてください。
+
+| 作品 | 手順書（GitHub） | このプロジェクトでの参照先 |
+| --- | --- | --- |
+| ナンバーテールズ | [コアフォルダの資料準備・造形・VRM出力・Unity検証](https://github.com/radiann-kswg/NumberTales-GeneratorsAI/blob/main/docs/vrm-modeling.md) | `numbertales-assist/docs/vrm-modeling.md` |
+| アンオースドロジカ | [7274オートマトンの仮メカデザイン・変形機構・VRM出力](https://github.com/radiann-kswg/UnauthedLogica-GeneratorsAI/blob/main/docs/7274-design-and-vrm-method.md) | `unauthed-logica-assist/docs/7274-design-and-vrm-method.md` |
+
+7274オートマトンは、同じフォルダの[作者の指示](https://github.com/radiann-kswg/UnauthedLogica-GeneratorsAI/blob/main/docs/7274-modeling-guide.md)と[試作ごとの検査手順](https://github.com/radiann-kswg/UnauthedLogica-GeneratorsAI/blob/main/docs/7274-vrm.md)も参照してください。VRMの読み込みと、動作データを使う変形の再生は別々に確認します。
+
+新しくクローンしたときは、両リポジトリの読み取り権限があるアカウントで次を実行します。手順書を読むだけなら直下の2件で足ります。既存の作業コピーでの更新は [AGENTS.md §9.2](AGENTS.md) を参照してください。
+
+```powershell
+git submodule update --init -- numbertales-assist unauthed-logica-assist
+```
+
 ## Unity Editor でのプレビュー
 
 **Tools → 100BtysLabVRM → Review** で共通タブを開き、上部のボタンで作品を選びます。プレビュー専用のシーンを使うため、編集中のシーンにモデルを置く必要はありません。
@@ -56,7 +73,7 @@ For usage permissions and derivative-work rules, see the canonical guideline fil
 .\scripts\restore-numbertales-assets.ps1
 ```
 
-16 個の Prefab が参照する [Unity 生成ファイル 189 組](Assets/100BeautiesLab-CharacterVRM/NumberTales/.gitignore) は、`.asset` と対応する `.asset.meta` を両方とも Git の追跡対象から外しています。
+完成版のムイ・ヨチカ・イズナ・ハッコは、Prefab が参照するメッシュとアバターを元の `.meta` と一緒に Git で管理しています。規範モデルと試作版の復元対象は [NumberTales の除外一覧](Assets/100BeautiesLab-CharacterVRM/NumberTales/.gitignore) にある `.asset` と `.asset.meta` の組です。
 スクリプトは履歴内の `2e019f3` から不足分だけを復元します。Prefab の参照に必要な GUID は元の `.asset.meta` に入っているため、Unity が新しい GUID を発行する前に実行してください。既存ファイルとステージ内容はそのままです。浅いクローンでは、このコミットを含む履歴が必要です。
 
 #### 収録一覧
@@ -69,10 +86,10 @@ For usage permissions and derivative-work rules, see the canonical guideline fil
 | `NumberTales/Corefolder-25` | `vrm_corefolder25.vrm` | `vrm_corefolder25.png` | 導入済み |
 | `NumberTales/Corefolder-22` | `VRCModel_CoreFloder-22.vrm` | — | 導入済み（サムネイル未整備） |
 | `NumberTales/Corefolder-93` | `VRCModel_CoreFloder-93.vrm` | — | 導入済み（サムネイル未整備） |
-| `NumberTales/Corefolder-6` | [Corefolder-6.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-6/Corefolder-6.vrm) | — | ムイ |
-| `NumberTales/Corefolder-49` | [Corefolder-49.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-49/Corefolder-49.vrm) | — | ヨチカ |
-| `NumberTales/Corefolder-57` | [Corefolder-57.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-57/Corefolder-57.vrm) | — | イズナ |
-| `NumberTales/Corefolder-85` | [Corefolder-85.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-85/Corefolder-85.vrm) | — | ハッコ |
+| `NumberTales/Corefolder-6` | [Corefolder-6.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-6/Corefolder-6.vrm) | — | ムイ（[Corefolder-6.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-6/Corefolder-6.prefab)） |
+| `NumberTales/Corefolder-49` | [Corefolder-49.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-49/Corefolder-49.vrm) | — | ヨチカ（[Corefolder-49.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-49/Corefolder-49.prefab)） |
+| `NumberTales/Corefolder-57` | [Corefolder-57.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-57/Corefolder-57.vrm) | — | イズナ（[Corefolder-57.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-57/Corefolder-57.prefab)） |
+| `NumberTales/Corefolder-85` | [Corefolder-85.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-85/Corefolder-85.vrm) | — | ハッコ（[Corefolder-85.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-85/Corefolder-85.prefab)） |
 
 各キャラクターの公式設定は [100BeautiesLab_CreationsDB](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB) のデータベース（Works_NumberTales）を参照してください。
 

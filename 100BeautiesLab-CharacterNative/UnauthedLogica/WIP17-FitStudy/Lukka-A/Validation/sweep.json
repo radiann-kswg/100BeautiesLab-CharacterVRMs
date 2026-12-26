@@ -1,0 +1,61 @@
+{
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "torch": "2.11.0+cu128",
+  "samples": 817,
+  "reference": "WIP17",
+  "units": {
+    "182": {
+      "source": "7274IS182",
+      "sha256": "d098805ac3624c0d0af725b1c65b736f6a3c3f6a8472520bad87dbc59d690690",
+      "vertices": 182150,
+      "radius_mm": [
+        174.9756505605889,
+        174.9756505605889
+      ],
+      "return_mm": 0.0,
+      "floor_min_mm": -6.415739588015754e-05,
+      "floor_min_frame": 52.0,
+      "stand_floor_mm": 4.9554264468727713e-05,
+      "stand_span_mm": 520.0000207792164,
+      "ortho_error": 1.3134797698377554e-06,
+      "mounts": {},
+      "side_radius_mm": 171.74258065417857,
+      "top_mm": 520.0000703334808,
+      "mesh_count": 539,
+      "inverted_closed": [],
+      "retained_meshes": 426,
+      "side_members": {
+        "L": 57,
+        "R": 56
+      },
+      "passes": true
+    },
+    "382": {
+      "source": "7274IS382",
+      "sha256": "221626bd939173a2994b474b77366c3ad1f955885543414202de613f003c9d68",
+      "vertices": 224307,
+      "radius_mm": [
+        174.9756505605889,
+        174.9756505605889
+      ],
+      "return_mm": 0.0,
+      "floor_min_mm": -6.415739588015754e-05,
+      "floor_min_frame": 52.0,
+      "stand_floor_mm": 4.9554264468727713e-05,
+      "stand_span_mm": 520.0000207792164,
+      "ortho_error": 1.3134797698377554e-06,
+      "mounts": {},
+      "side_radius_mm": 171.74258065417857,
+      "top_mm": 520.0000703334808,
+      "mesh_count": 556,
+      "inverted_closed": [],
+      "retained_meshes": 443,
+      "side_members": {
+        "L": 57,
+        "R": 56
+      },
+      "passes": true
+    }
+  },
+  "peak_MiB": 535.16455078125
+}

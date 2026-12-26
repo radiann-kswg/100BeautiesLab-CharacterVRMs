@@ -1,0 +1,31 @@
+{
+  "name": "A | Double slide",
+  "drives": [
+    {
+      "group": "A_Intermediate",
+      "parent": "A_Base",
+      "channel": "X",
+      "values": [
+        0,
+        76
+      ],
+      "frames": [
+        1,
+        63
+      ]
+    },
+    {
+      "group": "A_Tray",
+      "parent": "A_Intermediate",
+      "channel": "X",
+      "values": [
+        0,
+        76
+      ],
+      "frames": [
+        24,
+        88
+      ]
+    }
+  ]
+}

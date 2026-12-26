@@ -1,0 +1,31 @@
+{
+  "name": "F | Split shell",
+  "drives": [
+    {
+      "group": "F_Leaf-1",
+      "parent": "F_Base",
+      "channel": "yaw",
+      "values": [
+        0,
+        -110
+      ],
+      "frames": [
+        9,
+        88
+      ]
+    },
+    {
+      "group": "F_Leaf1",
+      "parent": "F_Base",
+      "channel": "yaw",
+      "values": [
+        0,
+        110
+      ],
+      "frames": [
+        1,
+        80
+      ]
+    }
+  ]
+}
