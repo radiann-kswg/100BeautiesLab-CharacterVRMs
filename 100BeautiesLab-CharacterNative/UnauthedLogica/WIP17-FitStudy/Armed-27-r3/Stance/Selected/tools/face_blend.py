@@ -7,7 +7,7 @@ from ports_blend import read,compare,unpack,renew,digest,File,out,tag,r3
 
 def transfer(n):
     name=tag(n)
-    folder=out/name
+    folder=out.parent/'Supports/82/BaseA' if n=='82' else out/name
     base=next((r3/'Axis'/name).glob('*.vrm'))
     src=next((r3/'Blender/Axis'/name).glob('*.blend'))
     info=json.loads((folder/'faces.json').read_bytes())

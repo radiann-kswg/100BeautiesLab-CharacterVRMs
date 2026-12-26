@@ -2,7 +2,9 @@
 
 ## 7274IS82
 
-[VRM](7274IS82/7274IS82-Armored-WIP.vrm) ／ [Blender原本](7274IS82/7274IS82-Armored-jointed.blend) ／ [選定前の比較](../Blade82/README.md)
+[AのVRM](../Supports/82/BaseA/7274IS82-Armored-WIP.vrm) ／ [AのBlender原本](../Supports/82/BaseA/7274IS82-Armored-jointed.blend) ／ [選定前の比較](../Blade82/README.md) ／ [折衷案の新版](7274IS82/)
+
+元のAを `Supports/82/BaseA` に保存した。左の一体刃を保ち、右の後方の二股を加えた選定版は `Selected/7274IS82` に置いた。以下の A の再生成手順は保存した入力を更新するため、再生成は作業コピーを分けて行う。
 
 刃長830 mm、峰の最大厚54 mm、刃先側の厚み約3 mm。白い面と暗い背を両面に残し、発熱線を刃の面に一体化した。左手の元の IS Heat と発光係数を引き継ぐ。発光を時間変化させるキーは配置版に存在せず、元と同じ常時発光。刃は左手と一緒に62°振れる。胸の二段は60 mm離し、間に右継手の支えを残した。右の Carry は81 mm、上下の砲は各36 mm。可動キーと支点は同一。
 
