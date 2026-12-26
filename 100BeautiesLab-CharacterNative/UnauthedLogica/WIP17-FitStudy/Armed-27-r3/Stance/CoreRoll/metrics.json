@@ -1,0 +1,610 @@
+{
+  "181": {
+    "source": "Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/7274Automatons/Normal/7274IS181/7274IS181-WIP.vrm",
+    "sha256": "70e76f83f9032a6f8dc7a6f1169410129cab705bd57c7c605ca3150af2b524b3",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+    "files": {
+      "181.json": "0446cfb1c3f94fa395c2962b1c77259fefc8c1c9d887f834c8965c6cd15855aa",
+      "181-F88.json": "f2d7940a65bfa767fdf0bfdd635eea734048cb9a64b2bce89e24d6a9c992b18c"
+    },
+    "base": {
+      "R3_mm": 174.520037,
+      "range_mm": [
+        165.0435,
+        174.52002
+      ],
+      "variation_mm": 9.47652,
+      "max_projected_step_mm": 59.193088,
+      "owners": [
+        "Rail dock port under",
+        "V2_L bit lamp1",
+        "V2_L bit lamp3",
+        "V2_L hub lamp",
+        "V2_L tyre",
+        "V2_L wheel cap",
+        "V2_R bit lamp1",
+        "V2_R bit lamp3",
+        "V2_R hub lamp",
+        "V2_R tyre",
+        "V2_R wheel cap",
+        "V2_helmet B",
+        "V2_pelvis A"
+      ],
+      "sweep720": [
+        {
+          "tilt_deg": 0,
+          "lamp_leads": 206,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 232
+        },
+        {
+          "tilt_deg": -1,
+          "lamp_leads": 206,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 173
+        },
+        {
+          "tilt_deg": 1,
+          "lamp_leads": 206,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 171
+        },
+        {
+          "tilt_deg": -2,
+          "lamp_leads": 206,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": 2,
+          "lamp_leads": 206,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 2
+        },
+        {
+          "tilt_deg": -5,
+          "lamp_leads": 162,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": 5,
+          "lamp_leads": 162,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 2
+        }
+      ]
+    },
+    "A": {
+      "R3_mm": 174.96,
+      "range_mm": [
+        173.11565,
+        174.96
+      ],
+      "variation_mm": 1.84435,
+      "max_projected_step_mm": 10.686037,
+      "owners": [
+        "V2_L hub rim",
+        "V2_L tyre",
+        "V2_L wheel cap",
+        "V2_R hub rim",
+        "V2_R tyre",
+        "V2_R wheel cap",
+        "V2_helmet B",
+        "V2_pelvis A"
+      ],
+      "sweep720": [
+        {
+          "tilt_deg": 0,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.129242,
+          "port_margin_mm": 0.440793,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": -1,
+          "lamp_leads": 24,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.437465,
+          "paired_within_0.1mm": 72
+        },
+        {
+          "tilt_deg": 1,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.283207,
+          "port_margin_mm": 0.443987,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": -2,
+          "lamp_leads": 88,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.434003,
+          "paired_within_0.1mm": 24
+        },
+        {
+          "tilt_deg": 2,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.399913,
+          "port_margin_mm": 0.447046,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": -5,
+          "lamp_leads": 158,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.422829,
+          "paired_within_0.1mm": 36
+        },
+        {
+          "tilt_deg": 5,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.536879,
+          "port_margin_mm": 0.455402,
+          "paired_within_0.1mm": 0
+        }
+      ],
+      "F88_keel": [
+        {
+          "keel_y_retract_mm": 10.0,
+          "hits": [
+            [
+              "L",
+              0,
+              2.0,
+              4.0,
+              "V2_dock port under key"
+            ]
+          ],
+          "AABB_max_axis_gap_mm": {
+            "Rail dock port under": -3.53618,
+            "Shoe dock port under": 3.71294,
+            "V2_dock port under": -4.80604,
+            "V2_dock port under key": -4.80604,
+            "V2_L hip drive": 15.62767,
+            "V2_R hip drive": 15.29211
+          },
+          "outside": 0
+        },
+        {
+          "keel_y_retract_mm": 34.0,
+          "hits": [],
+          "AABB_max_axis_gap_mm": {
+            "Rail dock port under": 2.45188,
+            "Shoe dock port under": 12.21989,
+            "V2_dock port under": 19.19396,
+            "V2_dock port under key": 19.19396,
+            "V2_L hip drive": 15.62767,
+            "V2_R hip drive": 15.29211
+          },
+          "outside": 0
+        }
+      ]
+    },
+    "B": {
+      "R3_mm": 174.96,
+      "range_mm": [
+        173.11565,
+        174.673987
+      ],
+      "variation_mm": 1.558337,
+      "max_projected_step_mm": 10.668568,
+      "owners": [
+        "V2_L hub rim",
+        "V2_L tyre",
+        "V2_L wheel cap",
+        "V2_R hub rim",
+        "V2_R tyre",
+        "V2_R wheel cap",
+        "V2_helmet A",
+        "V2_helmet B",
+        "V2_pelvis A"
+      ],
+      "sweep720": [
+        {
+          "tilt_deg": 0,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.129242,
+          "port_margin_mm": 0.154878,
+          "paired_within_0.1mm": 720
+        },
+        {
+          "tilt_deg": -1,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.283205,
+          "port_margin_mm": 0.326117,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": 1,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.283207,
+          "port_margin_mm": 0.33264,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": -2,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.3999,
+          "port_margin_mm": 0.497257,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": 2,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.399913,
+          "port_margin_mm": 0.5103,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": -5,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.536861,
+          "port_margin_mm": 1.009559,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": 5,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.536879,
+          "port_margin_mm": 1.042133,
+          "paired_within_0.1mm": 0
+        }
+      ],
+      "F88_keel": [
+        {
+          "keel_y_retract_mm": 10.0,
+          "hits": [
+            [
+              "L",
+              1,
+              0.0,
+              2.0,
+              "Shoe dock port under"
+            ],
+            [
+              "R",
+              1,
+              354.0,
+              356.0,
+              "Shoe dock port under"
+            ]
+          ],
+          "AABB_max_axis_gap_mm": {
+            "Rail dock port under": -13.53618,
+            "Shoe dock port under": -6.28706,
+            "V2_dock port under": -4.59349,
+            "V2_dock port under key": -4.59349,
+            "V2_L hip drive": 15.87537,
+            "V2_R hip drive": 15.53981
+          },
+          "outside": 0
+        },
+        {
+          "keel_y_retract_mm": 34.0,
+          "hits": [],
+          "AABB_max_axis_gap_mm": {
+            "Rail dock port under": 2.66443,
+            "Shoe dock port under": 12.43244,
+            "V2_dock port under": 19.40651,
+            "V2_dock port under key": 19.40651,
+            "V2_L hip drive": 15.87537,
+            "V2_R hip drive": 15.53981
+          },
+          "outside": 0
+        }
+      ]
+    }
+  },
+  "381": {
+    "source": "Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/7274Automatons/Normal/7274IS381/7274IS381-WIP.vrm",
+    "sha256": "a76c89b492435c1f64191664ef23493e64c396bbdf7eedc23ce90d6f8203b181",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+    "files": {
+      "381.json": "eaa434d4686ceb1aa7477f6c712e1228f8cf554420bae4e015cb778f670cd5ab",
+      "381-F88.json": "37ea8be1a5ae4d5d0159b55cac0b038a67c42ea7762321de2ac5b062c02e6489"
+    },
+    "base": {
+      "R3_mm": 174.520037,
+      "range_mm": [
+        165.0435,
+        174.52002
+      ],
+      "variation_mm": 9.47652,
+      "max_projected_step_mm": 59.193088,
+      "owners": [
+        "Rail dock port under",
+        "V2_L bit lamp1",
+        "V2_L bit lamp3",
+        "V2_L hub lamp",
+        "V2_L tyre",
+        "V2_L wheel cap",
+        "V2_R bit lamp1",
+        "V2_R bit lamp3",
+        "V2_R hub lamp",
+        "V2_R tyre",
+        "V2_R wheel cap",
+        "V2_helmet B",
+        "V2_pelvis A"
+      ],
+      "sweep720": [
+        {
+          "tilt_deg": 0,
+          "lamp_leads": 206,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 232
+        },
+        {
+          "tilt_deg": -1,
+          "lamp_leads": 206,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 173
+        },
+        {
+          "tilt_deg": 1,
+          "lamp_leads": 206,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 171
+        },
+        {
+          "tilt_deg": -2,
+          "lamp_leads": 206,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": 2,
+          "lamp_leads": 206,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 2
+        },
+        {
+          "tilt_deg": -5,
+          "lamp_leads": 162,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": 5,
+          "lamp_leads": 162,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.0,
+          "paired_within_0.1mm": 2
+        }
+      ]
+    },
+    "A": {
+      "R3_mm": 174.96,
+      "range_mm": [
+        173.11565,
+        174.96
+      ],
+      "variation_mm": 1.84435,
+      "max_projected_step_mm": 10.686037,
+      "owners": [
+        "V2_L hub rim",
+        "V2_L tyre",
+        "V2_L wheel cap",
+        "V2_R hub rim",
+        "V2_R tyre",
+        "V2_R wheel cap",
+        "V2_helmet B",
+        "V2_pelvis A"
+      ],
+      "sweep720": [
+        {
+          "tilt_deg": 0,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.129242,
+          "port_margin_mm": 0.440793,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": -1,
+          "lamp_leads": 24,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.437465,
+          "paired_within_0.1mm": 72
+        },
+        {
+          "tilt_deg": 1,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.283207,
+          "port_margin_mm": 0.443987,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": -2,
+          "lamp_leads": 88,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.434003,
+          "paired_within_0.1mm": 24
+        },
+        {
+          "tilt_deg": 2,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.399913,
+          "port_margin_mm": 0.447046,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": -5,
+          "lamp_leads": 158,
+          "lamp_margin_mm": 0.0,
+          "port_margin_mm": 0.422829,
+          "paired_within_0.1mm": 36
+        },
+        {
+          "tilt_deg": 5,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.536879,
+          "port_margin_mm": 0.455402,
+          "paired_within_0.1mm": 0
+        }
+      ],
+      "F88_keel": [
+        {
+          "keel_y_retract_mm": 10.0,
+          "hits": [
+            [
+              "L",
+              0,
+              2.0,
+              4.0,
+              "V2_dock port under key"
+            ]
+          ],
+          "AABB_max_axis_gap_mm": {
+            "Rail dock port under": -3.53618,
+            "Shoe dock port under": 3.71294,
+            "V2_dock port under": -4.80604,
+            "V2_dock port under key": -4.80604,
+            "V2_L hip drive": 15.62767,
+            "V2_R hip drive": 15.29211
+          },
+          "outside": 0
+        },
+        {
+          "keel_y_retract_mm": 34.0,
+          "hits": [],
+          "AABB_max_axis_gap_mm": {
+            "Rail dock port under": 2.45188,
+            "Shoe dock port under": 12.21989,
+            "V2_dock port under": 19.19396,
+            "V2_dock port under key": 19.19396,
+            "V2_L hip drive": 15.62767,
+            "V2_R hip drive": 15.29211
+          },
+          "outside": 0
+        }
+      ]
+    },
+    "B": {
+      "R3_mm": 174.96,
+      "range_mm": [
+        173.11565,
+        174.673987
+      ],
+      "variation_mm": 1.558337,
+      "max_projected_step_mm": 10.668568,
+      "owners": [
+        "V2_L hub rim",
+        "V2_L tyre",
+        "V2_L wheel cap",
+        "V2_R hub rim",
+        "V2_R tyre",
+        "V2_R wheel cap",
+        "V2_helmet A",
+        "V2_helmet B",
+        "V2_pelvis A"
+      ],
+      "sweep720": [
+        {
+          "tilt_deg": 0,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.129242,
+          "port_margin_mm": 0.154878,
+          "paired_within_0.1mm": 720
+        },
+        {
+          "tilt_deg": -1,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.283205,
+          "port_margin_mm": 0.326117,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": 1,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.283207,
+          "port_margin_mm": 0.33264,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": -2,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.3999,
+          "port_margin_mm": 0.497257,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": 2,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.399913,
+          "port_margin_mm": 0.5103,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": -5,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.536861,
+          "port_margin_mm": 1.009559,
+          "paired_within_0.1mm": 0
+        },
+        {
+          "tilt_deg": 5,
+          "lamp_leads": 0,
+          "lamp_margin_mm": 0.536879,
+          "port_margin_mm": 1.042133,
+          "paired_within_0.1mm": 0
+        }
+      ],
+      "F88_keel": [
+        {
+          "keel_y_retract_mm": 10.0,
+          "hits": [
+            [
+              "L",
+              1,
+              0.0,
+              2.0,
+              "Shoe dock port under"
+            ],
+            [
+              "R",
+              1,
+              354.0,
+              356.0,
+              "Shoe dock port under"
+            ]
+          ],
+          "AABB_max_axis_gap_mm": {
+            "Rail dock port under": -13.53618,
+            "Shoe dock port under": -6.28706,
+            "V2_dock port under": -4.59349,
+            "V2_dock port under key": -4.59349,
+            "V2_L hip drive": 15.87537,
+            "V2_R hip drive": 15.53981
+          },
+          "outside": 0
+        },
+        {
+          "keel_y_retract_mm": 34.0,
+          "hits": [],
+          "AABB_max_axis_gap_mm": {
+            "Rail dock port under": 2.66443,
+            "Shoe dock port under": 12.43244,
+            "V2_dock port under": 19.40651,
+            "V2_dock port under key": 19.40651,
+            "V2_L hip drive": 15.87537,
+            "V2_R hip drive": 15.53981
+          },
+          "outside": 0
+        }
+      ]
+    }
+  }
+}
