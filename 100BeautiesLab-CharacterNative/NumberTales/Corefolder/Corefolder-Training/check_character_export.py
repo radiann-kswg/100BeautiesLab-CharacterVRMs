@@ -132,6 +132,18 @@ def canonical_stats():
     return result
 
 
+def used_vertices(glb, primitive, seen, key):
+    """Count only referenced accessor rows, once across shared material slots."""
+    if "indices" in primitive:
+        rows = np.unique(glb.array(primitive["indices"])).astype(int)
+    else:
+        rows = np.arange(glb.doc["accessors"][primitive["attributes"]["POSITION"]]["count"])
+    previous = seen.setdefault(key, set())
+    unique = np.array([i for i in rows if i not in previous], dtype=int)
+    previous.update(rows)
+    return unique
+
+
 def skinning(glb, errors):
     doc = glb.doc
     weighted = {}
@@ -144,14 +156,20 @@ def skinning(glb, errors):
             unskinned.append(node["name"])
             continue
         joints = np.array(doc["skins"][node["skin"]]["joints"])
+        seen = {}
         for p in doc["meshes"][node["mesh"]]["primitives"]:
             attr = p["attributes"]
-            n = doc["accessors"][attr["POSITION"]]["count"]
+            key = tuple(sorted((name, index) for name, index in attr.items()
+                               if name.startswith(("WEIGHTS_", "JOINTS_")) or name == "POSITION"))
+            rows = used_vertices(glb, p, seen, key)
+            n = len(rows)
+            if not n:
+                continue
             total = np.zeros(n)
             influences = np.zeros(n, dtype=int)
             for suffix in sorted(k[8:] for k in attr if k.startswith("WEIGHTS_")):
-                weights = glb.array(attr["WEIGHTS_" + suffix])
-                joint_nodes = joints[glb.array(attr["JOINTS_" + suffix])]
+                weights = glb.array(attr["WEIGHTS_" + suffix])[rows]
+                joint_nodes = joints[glb.array(attr["JOINTS_" + suffix])[rows]]
                 mask = weights > 1e-6
                 if not np.isfinite(weights).all() or (weights < 0).any():
                     errors.append(f"Invalid skin weights in {node['name']}")
@@ -226,10 +244,14 @@ def expressions(glb, errors):
                 continue
             mesh = glb.doc["meshes"][bind["mesh"]]
             max_distance, vertices = 0.0, 0
+            seen = {}
             for prim in mesh["primitives"]:
                 target = (prim.get("targets") or [])[bind["index"]]
                 if "POSITION" in target:
-                    length = np.linalg.norm(glb.array(target["POSITION"]), axis=1)
+                    rows = used_vertices(glb, prim, seen, (prim["attributes"]["POSITION"], target["POSITION"]))
+                    if not len(rows):
+                        continue
+                    length = np.linalg.norm(glb.array(target["POSITION"])[rows], axis=1)
                     max_distance = max(max_distance, float(length.max()))
                     vertices += int((length > 1e-6).sum())
             if not vertices:

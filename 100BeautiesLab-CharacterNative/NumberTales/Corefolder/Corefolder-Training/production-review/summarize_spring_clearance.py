@@ -29,6 +29,11 @@ def read_capture(folder, number, native=None):
         visible = (source["leftEyePixels"], source["rightEyePixels"])
         if not min(visible):
             raise ValueError(f"Missing weighted eye surface: #{number}")
+        expected = [s["chain"] for s in report["springs"]]
+        measured = [s["chain"] for s in source["springs"]]
+        if (not expected or len(set(expected)) != len(expected) or sorted(measured) != sorted(expected)
+                or any(s["weightedVertices"] <= 0 for s in source["springs"])):
+            raise ValueError(f"Missing, repeated or unweighted spring: #{number}, {name}")
         nonzero = []
         for spring in source["springs"]:
             key = spring["chain"]
@@ -48,8 +53,6 @@ def read_capture(folder, number, native=None):
             if left or right or crossed:
                 nonzero.append({"chain":key,"left_px":left,"right_px":right,"hair_across_midline":crossed})
         data[name] = {"left_eye_px":visible[0],"right_eye_px":visible[1],"nonzero_samples":nonzero}
-    if {s["chain"] for s in report["springs"]} != set(per_chain):
-        raise ValueError("Spring clearance and motion probes report different sets of chains")
     for motion in report["springs"]:
         rec = per_chain[motion["chain"]]
         rec["peak_weighted_vertex_motion_mm"] = motion["peakSkinMeters"]*1000
