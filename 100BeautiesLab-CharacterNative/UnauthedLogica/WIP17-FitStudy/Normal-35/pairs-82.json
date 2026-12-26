@@ -1,0 +1,3746 @@
+{
+ "file": "7274IS82-WIP.vrm",
+ "sha256": "166786853adc6d9e3da76498c62dce6d2c7750d715c98e0e0dbe19d0def67879",
+ "bones_with_mesh": 107,
+ "clips": {
+  "CoreDeploy": {
+   "frames": 205,
+   "tested_pairs": 5510,
+   "hit_pairs": 344,
+   "max_pairs_in_a_frame": 247,
+   "pairs": {
+    "Guide048 | Guide069": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 625,
+     "service": false,
+     "parts": [
+      "Armour pelvis G048 | V2_L hip",
+      "Rail hip shaft | V2_L hip cap",
+      "Armour pelvis G048 | Rail shank rod L-15",
+      "Rail hip shaft | V2_L hip"
+     ]
+    },
+    "Guide048 | Guide071": {
+     "frames": 133,
+     "first": 37,
+     "last": 169,
+     "peak_triangles": 1140,
+     "service": false,
+     "parts": [
+      "Armour pelvis G048 | V2_L thigh",
+      "Armour pelvis G048 | V2_L input0",
+      "Armour pelvis G048 | V2_L input2",
+      "Armour pelvis G048 | V2_L input1"
+     ]
+    },
+    "Guide048 | Guide050": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 683,
+     "service": false,
+     "parts": [
+      "Armour pelvis G048 | V2_R hip",
+      "Rail hip shaft | V2_R hip cap",
+      "Armour pelvis G048 | Rail shank rod R+15",
+      "Rail hip shaft | V2_R hip"
+     ]
+    },
+    "Guide048 | Guide052": {
+     "frames": 133,
+     "first": 37,
+     "last": 169,
+     "peak_triangles": 1146,
+     "service": false,
+     "parts": [
+      "Armour pelvis G048 | V2_R thigh",
+      "Armour pelvis G048 | V2_R input2",
+      "Armour pelvis G048 | V2_R input0",
+      "Armour pelvis G048 | V2_R input1"
+     ]
+    },
+    "Guide048 | Guide015": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 73,
+     "service": false,
+     "parts": [
+      "Rail hip shaft | V2_rail bottom A",
+      "Armour pelvis G048 | V2_rail bottom A",
+      "Shoe hip bearing R | V2_rail bottom A"
+     ]
+    },
+    "Guide048 | Guide016": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 79,
+     "service": false,
+     "parts": [
+      "Armour pelvis G048 | V2_rail bottom B",
+      "Rail hip shaft | V2_rail bottom B",
+      "Shoe hip bearing L | V2_rail bottom B"
+     ]
+    },
+    "Guide048 | RailB mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 234,
+     "service": false,
+     "parts": [
+      "Rail waist rod -7 | Shoe waist sleeve -7",
+      "Rail waist rod +7 | Shoe waist sleeve +7",
+      "Armour pelvis G048 | Shoe waist sleeve +7",
+      "Armour pelvis G048 | Shoe waist sleeve -7"
+     ]
+    },
+    "Guide049 | RailB mid": {
+     "frames": 112,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 98,
+     "service": false,
+     "parts": [
+      "Armour pelvis plate G049 | Shoe waist bracket",
+      "Armour pelvis plate G049 | Shoe waist sleeve -7",
+      "Armour pelvis plate G049 | Shoe waist sleeve +7"
+     ]
+    },
+    "Guide069 | Flank L": {
+     "frames": 108,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 6,
+     "service": false,
+     "parts": [
+      "Rail shank rod L+15 | Armour L shin armour Flank L 1"
+     ]
+    },
+    "Guide069 | Guide075": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 192,
+     "service": false,
+     "parts": [
+      "Rail shank rod L+15 | Shoe shank sleeve L+15",
+      "Rail shank rod L-15 | Shoe shank sleeve L-15"
+     ]
+    },
+    "Collar L | Flank L": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 217,
+     "service": false,
+     "parts": [
+      "Armour L calf Collar L | Armour L calf Flank L",
+      "Armour L shin armour Collar L 1 | Armour L shin armour Flank L 1",
+      "Armour L shin armour Collar L 1 | Armour L calf Flank L"
+     ]
+    },
+    "Collar L | Guide075": {
+     "frames": 93,
+     "first": 57,
+     "last": 149,
+     "peak_triangles": 12,
+     "service": false,
+     "parts": [
+      "Armour L shin armour Collar L 1 | Armour L shin armour G075"
+     ]
+    },
+    "Collar L | Guide076": {
+     "frames": 95,
+     "first": 56,
+     "last": 150,
+     "peak_triangles": 6,
+     "service": false,
+     "parts": [
+      "Armour L shin armour Collar L 1 | Armour L calf G076"
+     ]
+    },
+    "Collar L | Guide039": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 70,
+     "service": false,
+     "parts": [
+      "Armour L calf Collar L | Rail hand rail L",
+      "Armour L shin armour Collar L 1 | Rail hand rail L"
+     ]
+    },
+    "Flank L | Guide075": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 208,
+     "service": false,
+     "parts": [
+      "Rail drawer rod L 175 | Shoe drawer sleeve L 175",
+      "Rail drawer rod L 111 | Shoe drawer sleeve L 111",
+      "Armour L shin armour Flank L 1 | Shoe drawer sleeve L 111",
+      "Armour L shin armour Flank L 1 | Shoe drawer sleeve L 175"
+     ]
+    },
+    "Flank L | Guide076": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 42,
+     "service": false,
+     "parts": [
+      "Armour L calf Flank L | Armour L calf G076"
+     ]
+    },
+    "Flank L | Guide039": {
+     "frames": 4,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 20,
+     "service": false,
+     "parts": [
+      "Armour L shin armour Flank L 1 | Rail hand rail L"
+     ]
+    },
+    "Flank L | Hand slide L": {
+     "frames": 4,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 16,
+     "service": false,
+     "parts": [
+      "Armour L shin armour Flank L 1 | Shoe hand slide L"
+     ]
+    },
+    "Flank L | Link hand L0 rod": {
+     "frames": 4,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 11,
+     "service": false,
+     "parts": [
+      "Armour L calf Flank L | Rail hand rod L0"
+     ]
+    },
+    "Flank L | Link hand L0": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 45,
+     "service": false,
+     "parts": [
+      "Armour L calf Flank L | Shoe hand tube L0"
+     ]
+    },
+    "Guide075 | Cheek L": {
+     "frames": 4,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 27,
+     "service": false,
+     "parts": [
+      "Armour L shin armour G075 | Armour helmet A Cheek L",
+      "Armour L shin armour G075 | Cheek L | V2_helmet B"
+     ]
+    },
+    "Guide076 | Link hand L0 rod": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 70,
+     "service": false,
+     "parts": [
+      "Armour L calf G076 | Rail hand rod L0"
+     ]
+    },
+    "Guide076 | Link hand L0": {
+     "frames": 14,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 74,
+     "service": false,
+     "parts": [
+      "Armour L calf G076 | Shoe hand tube L0"
+     ]
+    },
+    "Guide076 | Link hand L1 rod": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 67,
+     "service": false,
+     "parts": [
+      "Armour L calf G076 | Rail hand rod L1"
+     ]
+    },
+    "Guide076 | Link hand L1": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 63,
+     "service": false,
+     "parts": [
+      "Armour L calf G076 | Shoe hand tube L1"
+     ]
+    },
+    "Guide076 | Cheek L": {
+     "frames": 2,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 8,
+     "service": false,
+     "parts": [
+      "Armour L calf G076 | Cheek L | V2_helmet B"
+     ]
+    },
+    "Guide077 | Cheek L": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 69,
+     "service": false,
+     "parts": [
+      "V2_L window | Cheek L | V2_helmet B",
+      "V2_L window | Armour helmet A Cheek L"
+     ]
+    },
+    "Guide079 | Rail mid": {
+     "frames": 18,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 27,
+     "service": false,
+     "parts": [
+      "V2_L press pad-1 | Lid rail middle 79"
+     ]
+    },
+    "Guide082 | Cheek L": {
+     "frames": 4,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 177,
+     "service": false,
+     "parts": [
+      "V2_L conductor1 | Cheek L | V2_helmet B",
+      "V2_L conductor1 | Armour helmet A Cheek L"
+     ]
+    },
+    "Guide083 | Cheek L": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 41,
+     "service": false,
+     "parts": [
+      "V2_L press pad1 | Armour helmet A Cheek L"
+     ]
+    },
+    "Guide084 | Guide001": {
+     "frames": 4,
+     "first": 11,
+     "last": 195,
+     "peak_triangles": 33,
+     "service": false,
+     "parts": [
+      "Armour L sole G084 | Shoe helmet sleeve +14",
+      "Armour L sole G084 | Pin visor pivot L1"
+     ]
+    },
+    "Guide084 | Rail mid": {
+     "frames": 6,
+     "first": 14,
+     "last": 192,
+     "peak_triangles": 43,
+     "service": false,
+     "parts": [
+      "Armour L sole G084 | Lid rail middle 79",
+      "Armour L sole G084 | Shoe upper rail sleeve +27"
+     ]
+    },
+    "Guide050 | Flank R": {
+     "frames": 108,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 6,
+     "service": false,
+     "parts": [
+      "Rail shank rod R-15 | Armour R shin armour Flank R 1"
+     ]
+    },
+    "Guide050 | Guide056": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 192,
+     "service": false,
+     "parts": [
+      "Rail shank rod R-15 | Shoe shank sleeve R-15",
+      "Rail shank rod R+15 | Shoe shank sleeve R+15"
+     ]
+    },
+    "Collar R | Flank R": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 218,
+     "service": false,
+     "parts": [
+      "Armour R calf Collar R | Armour R calf Flank R",
+      "Armour R shin armour Collar R 1 | Armour R shin armour Flank R 1",
+      "Armour R shin armour Collar R 1 | Armour R calf Flank R"
+     ]
+    },
+    "Collar R | Guide056": {
+     "frames": 93,
+     "first": 57,
+     "last": 149,
+     "peak_triangles": 8,
+     "service": false,
+     "parts": [
+      "Armour R shin armour Collar R 1 | Armour R shin armour G056"
+     ]
+    },
+    "Collar R | Guide057": {
+     "frames": 95,
+     "first": 56,
+     "last": 150,
+     "peak_triangles": 7,
+     "service": false,
+     "parts": [
+      "Armour R shin armour Collar R 1 | Armour R calf G057"
+     ]
+    },
+    "Collar R | Guide025": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 71,
+     "service": false,
+     "parts": [
+      "Armour R calf Collar R | Rail hand rail R",
+      "Armour R shin armour Collar R 1 | Rail hand rail R"
+     ]
+    },
+    "Flank R | Guide056": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 210,
+     "service": false,
+     "parts": [
+      "Rail drawer rod R 175 | Shoe drawer sleeve R 175",
+      "Rail drawer rod R 111 | Shoe drawer sleeve R 111",
+      "Armour R shin armour Flank R 1 | Shoe drawer sleeve R 111",
+      "Armour R shin armour Flank R 1 | Shoe drawer sleeve R 175"
+     ]
+    },
+    "Flank R | Guide057": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 44,
+     "service": false,
+     "parts": [
+      "Armour R calf Flank R | Armour R calf G057"
+     ]
+    },
+    "Flank R | Guide025": {
+     "frames": 4,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 22,
+     "service": false,
+     "parts": [
+      "Armour R shin armour Flank R 1 | Rail hand rail R"
+     ]
+    },
+    "Flank R | Hand slide R": {
+     "frames": 4,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 22,
+     "service": false,
+     "parts": [
+      "Armour R shin armour Flank R 1 | Shoe hand slide R"
+     ]
+    },
+    "Flank R | Link hand R0 rod": {
+     "frames": 4,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 11,
+     "service": false,
+     "parts": [
+      "Armour R calf Flank R | Rail hand rod R0"
+     ]
+    },
+    "Flank R | Link hand R0": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 45,
+     "service": false,
+     "parts": [
+      "Armour R calf Flank R | Shoe hand tube R0"
+     ]
+    },
+    "Guide056 | Cheek R": {
+     "frames": 4,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 35,
+     "service": false,
+     "parts": [
+      "Armour R shin armour G056 | Armour helmet A Cheek R",
+      "Armour R shin armour G056 | Cheek R | V2_helmet A"
+     ]
+    },
+    "Guide057 | Cheek R": {
+     "frames": 2,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 9,
+     "service": false,
+     "parts": [
+      "Armour R calf G057 | Cheek R | V2_helmet A"
+     ]
+    },
+    "Guide057 | Link hand R0 rod": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 70,
+     "service": false,
+     "parts": [
+      "Armour R calf G057 | Rail hand rod R0"
+     ]
+    },
+    "Guide057 | Link hand R0": {
+     "frames": 14,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 74,
+     "service": false,
+     "parts": [
+      "Armour R calf G057 | Shoe hand tube R0"
+     ]
+    },
+    "Guide057 | Link hand R1 rod": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 67,
+     "service": false,
+     "parts": [
+      "Armour R calf G057 | Rail hand rod R1"
+     ]
+    },
+    "Guide057 | Link hand R1": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 60,
+     "service": false,
+     "parts": [
+      "Armour R calf G057 | Shoe hand tube R1"
+     ]
+    },
+    "Guide058 | Cheek R": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 60,
+     "service": false,
+     "parts": [
+      "V2_R window | Cheek R | V2_helmet A",
+      "V2_R window | Armour helmet A Cheek R"
+     ]
+    },
+    "Guide059 | Cheek R": {
+     "frames": 4,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 188,
+     "service": false,
+     "parts": [
+      "V2_R conductor-1 | Cheek R | V2_helmet A",
+      "V2_R conductor-1 | Armour helmet A Cheek R"
+     ]
+    },
+    "Guide060 | Cheek R": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 45,
+     "service": false,
+     "parts": [
+      "V2_R press pad-1 | Armour helmet A Cheek R"
+     ]
+    },
+    "Guide064 | Rail mid": {
+     "frames": 18,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 27,
+     "service": false,
+     "parts": [
+      "V2_R press pad1 | Lid rail middle 79"
+     ]
+    },
+    "Guide065 | Guide001": {
+     "frames": 4,
+     "first": 11,
+     "last": 195,
+     "peak_triangles": 33,
+     "service": false,
+     "parts": [
+      "Armour R sole G065 | Shoe helmet sleeve -14",
+      "Armour R sole G065 | Pin visor pivot R1"
+     ]
+    },
+    "Guide065 | Rail mid": {
+     "frames": 6,
+     "first": 14,
+     "last": 192,
+     "peak_triangles": 39,
+     "service": false,
+     "parts": [
+      "Armour R sole G065 | Lid rail middle 79",
+      "Armour R sole G065 | Shoe upper rail sleeve -27"
+     ]
+    },
+    "Door A L | Door A R": {
+     "frames": 105,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 35,
+     "service": false,
+     "parts": [
+      "Armour back shell A Door A L | Armour back shell A Door A R"
+     ]
+    },
+    "Door A L | Door B L": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 670,
+     "service": false,
+     "parts": [
+      "Armour back shell A Door A L | Armour back shell B Door B L",
+      "Rail shell rod L30 | Shoe shell shoe L30",
+      "Rail shell rod L62 | Shoe shell shoe L62",
+      "Rail shell rod L30 | Armour back shell B Door B L"
+     ]
+    },
+    "Door A L | Door B R": {
+     "frames": 95,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 18,
+     "service": false,
+     "parts": [
+      "Armour back shell A Door A L | Armour back shell B Door B R"
+     ]
+    },
+    "Door A L | Door carriage L": {
+     "frames": 20,
+     "first": 6,
+     "last": 200,
+     "peak_triangles": 90,
+     "service": false,
+     "parts": [
+      "Armour back shell A Door A L | Shoe hinge arm L 384",
+      "Pin door knuckle L 384 | Shoe hinge arm L 384",
+      "Pin door knuckle L 430 | Shoe hinge arm L 430",
+      "Armour back shell A Door A L | Shoe hinge arm L 430"
+     ]
+    },
+    "Door A L | Door hinge L": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 577,
+     "service": false,
+     "parts": [
+      "Armour back shell A Door A L | Pin hinge pin L",
+      "Armour back shell A Door A L | Rail hinge rod L 430",
+      "Pin door knuckle L 430 | Pin hinge pin L",
+      "Armour back shell A Door A L | Rail hinge rod L 384"
+     ]
+    },
+    "Door A R | Door B L": {
+     "frames": 97,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 22,
+     "service": false,
+     "parts": [
+      "Armour back shell A Door A R | Armour back shell B Door B L"
+     ]
+    },
+    "Door A R | Door B R": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 682,
+     "service": false,
+     "parts": [
+      "Armour back shell A Door A R | Armour back shell B Door B R",
+      "Rail shell rod R62 | Shoe shell shoe R62",
+      "Rail shell rod R30 | Shoe shell shoe R30",
+      "Rail shell rod R30 | Armour back shell B Door B R"
+     ]
+    },
+    "Door A R | Door carriage R": {
+     "frames": 109,
+     "first": 6,
+     "last": 200,
+     "peak_triangles": 89,
+     "service": false,
+     "parts": [
+      "Pin door knuckle R 384 | Shoe hinge arm R 384",
+      "Armour back shell A Door A R | Shoe hinge arm R 384",
+      "Pin door knuckle R 430 | Shoe hinge arm R 430",
+      "Armour back shell A Door A R | Shoe hinge arm R 430"
+     ]
+    },
+    "Door A R | Door hinge R": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 582,
+     "service": false,
+     "parts": [
+      "Armour back shell A Door A R | Pin hinge pin R",
+      "Armour back shell A Door A R | Rail hinge rod R 430",
+      "Pin door knuckle R 430 | Pin hinge pin R",
+      "Pin door knuckle R 384 | Pin hinge pin R"
+     ]
+    },
+    "Door B L | Door B R": {
+     "frames": 105,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 207,
+     "service": false,
+     "parts": [
+      "Armour back shell B Door B L | Armour back shell B Door B R"
+     ]
+    },
+    "Door B L | Door carriage L": {
+     "frames": 30,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 54,
+     "service": false,
+     "parts": [
+      "Armour back shell B Door B L | Shoe hinge arm L 430",
+      "Armour back shell B Door B L | Shoe hinge arm L 384"
+     ]
+    },
+    "Door B L | Door hinge L": {
+     "frames": 124,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 200,
+     "service": false,
+     "parts": [
+      "Armour back shell B Door B L | Rail hinge rod L 430",
+      "Armour back shell B Door B L | Rail hinge rod L 384",
+      "Armour back shell B Door B L | Pin hinge pin L"
+     ]
+    },
+    "Door B R | Door carriage R": {
+     "frames": 22,
+     "first": 3,
+     "last": 203,
+     "peak_triangles": 57,
+     "service": false,
+     "parts": [
+      "Armour back shell B Door B R | Shoe hinge arm R 430",
+      "Armour back shell B Door B R | Shoe hinge arm R 384"
+     ]
+    },
+    "Door B R | Door hinge R": {
+     "frames": 126,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 208,
+     "service": false,
+     "parts": [
+      "Armour back shell B Door B R | Rail hinge rod R 430",
+      "Armour back shell B Door B R | Rail hinge rod R 384",
+      "Armour back shell B Door B R | Pin hinge pin R"
+     ]
+    },
+    "Door carriage L | Door hinge L": {
+     "frames": 121,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 151,
+     "service": false,
+     "parts": [
+      "Shoe hinge arm L 384 | Rail hinge rod L 384",
+      "Shoe hinge arm L 430 | Rail hinge rod L 430",
+      "Shoe hinge arm L 384 | Pin hinge pin L",
+      "Shoe hinge arm L 430 | Pin hinge pin L"
+     ]
+    },
+    "Door carriage L | Door sleeve L": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 288,
+     "service": false,
+     "parts": [
+      "Rail door rod L 430 | Shoe rod sleeve L 430",
+      "Rail door rod L 384 | Shoe rod sleeve L 384",
+      "Rail door rod L 430 | Shoe door sleeve L 430",
+      "Rail door rod L 384 | Shoe door sleeve L 384"
+     ]
+    },
+    "Door carriage L | Guide006": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 244,
+     "service": false,
+     "parts": [
+      "Rail door rod L 384 | Armour core frame B G006",
+      "Rail door rod L 430 | Armour core frame B G006",
+      "Rail door rod L 384 | Lid bay wall L",
+      "Rail door rod L 430 | Lid bay wall L"
+     ]
+    },
+    "Door carriage L | Guide009": {
+     "frames": 112,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 153,
+     "service": false,
+     "parts": [
+      "Rail door rod L 430 | Armour side shell1 G009",
+      "Rail door rod L 384 | Armour side shell1 G009"
+     ]
+    },
+    "Door carriage L | Guide034": {
+     "frames": 80,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 144,
+     "service": false,
+     "parts": [
+      "Rail door rod L 430 | Armour L cap G034",
+      "Rail door rod L 384 | Armour L cap G034"
+     ]
+    },
+    "Door carriage L | Cheek L": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 41,
+     "service": false,
+     "parts": [
+      "Rail door rod L 430 | Cheek L | V2_helmet B"
+     ]
+    },
+    "Door carriage R | Door hinge R": {
+     "frames": 121,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 151,
+     "service": false,
+     "parts": [
+      "Shoe hinge arm R 384 | Rail hinge rod R 384",
+      "Shoe hinge arm R 430 | Rail hinge rod R 430",
+      "Shoe hinge arm R 384 | Pin hinge pin R",
+      "Shoe hinge arm R 430 | Pin hinge pin R"
+     ]
+    },
+    "Door carriage R | Door sleeve R": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 288,
+     "service": false,
+     "parts": [
+      "Rail door rod R 430 | Shoe rod sleeve R 430",
+      "Rail door rod R 384 | Shoe rod sleeve R 384",
+      "Rail door rod R 430 | Shoe door sleeve R 430",
+      "Rail door rod R 384 | Shoe door sleeve R 384"
+     ]
+    },
+    "Door carriage R | Guide005": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 244,
+     "service": false,
+     "parts": [
+      "Rail door rod R 384 | Armour core frame A G005",
+      "Rail door rod R 430 | Armour core frame A G005",
+      "Rail door rod R 384 | Lid bay wall R",
+      "Rail door rod R 430 | Lid bay wall R"
+     ]
+    },
+    "Door carriage R | Guide007": {
+     "frames": 112,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 153,
+     "service": false,
+     "parts": [
+      "Rail door rod R 430 | Armour side shell-1 G007",
+      "Rail door rod R 384 | Armour side shell-1 G007"
+     ]
+    },
+    "Door carriage R | Cheek R": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 39,
+     "service": false,
+     "parts": [
+      "Rail door rod R 430 | Cheek R | V2_helmet A"
+     ]
+    },
+    "Door carriage R | Guide020": {
+     "frames": 80,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 144,
+     "service": false,
+     "parts": [
+      "Rail door rod R 430 | Armour R cap G020",
+      "Rail door rod R 384 | Armour R cap G020"
+     ]
+    },
+    "Door sleeve L | Guide006": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 490,
+     "service": false,
+     "parts": [
+      "Shoe door sleeve L 430 | Rail door post L",
+      "Shoe door sleeve L 384 | Rail door post L",
+      "Shoe rod sleeve L 430 | Rail door post L",
+      "Shoe rod sleeve L 384 | Rail door post L"
+     ]
+    },
+    "Door sleeve L | Guide034": {
+     "frames": 80,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 85,
+     "service": false,
+     "parts": [
+      "Shoe rod sleeve L 430 | Armour L cap G034",
+      "Shoe door sleeve L 430 | Armour L cap G034"
+     ]
+    },
+    "Door sleeve R | Guide005": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 484,
+     "service": false,
+     "parts": [
+      "Shoe door sleeve R 430 | Rail door post R",
+      "Shoe door sleeve R 384 | Rail door post R",
+      "Shoe rod sleeve R 430 | Rail door post R",
+      "Shoe rod sleeve R 384 | Rail door post R"
+     ]
+    },
+    "Door sleeve R | Guide020": {
+     "frames": 80,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 85,
+     "service": false,
+     "parts": [
+      "Shoe rod sleeve R 430 | Armour R cap G020",
+      "Shoe door sleeve R 430 | Armour R cap G020"
+     ]
+    },
+    "Gate L | Guide006": {
+     "frames": 18,
+     "first": 5,
+     "last": 201,
+     "peak_triangles": 4,
+     "service": false,
+     "parts": [
+      "Shoe gate knuckle L | V2_core frame B"
+     ]
+    },
+    "Gate L | Guide016": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 426,
+     "service": false,
+     "parts": [
+      "Gate L | V2_rail bottom B | V2_rail bottom B",
+      "Shoe gate knuckle L | Pin gate pin L",
+      "Gate L | V2_rail bottom B | Pin gate pin L",
+      "Shoe gate knuckle L | V2_rail bottom B"
+     ]
+    },
+    "Gate R | Guide005": {
+     "frames": 18,
+     "first": 5,
+     "last": 201,
+     "peak_triangles": 5,
+     "service": false,
+     "parts": [
+      "Shoe gate knuckle R | V2_core frame A"
+     ]
+    },
+    "Gate R | Guide015": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 318,
+     "service": false,
+     "parts": [
+      "Shoe gate knuckle R | Pin gate pin R",
+      "Gate R | V2_rail bottom A | V2_rail bottom A",
+      "Gate R | V2_rail bottom A | Pin gate pin R",
+      "Shoe gate knuckle R | V2_rail bottom A"
+     ]
+    },
+    "Guide005 | Guide006": {
+     "frames": 201,
+     "first": 3,
+     "last": 203,
+     "peak_triangles": 244,
+     "service": false,
+     "parts": [
+      "V2_core frame A | V2_core frame B"
+     ]
+    },
+    "Guide005 | Guide007": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 84,
+     "service": false,
+     "parts": [
+      "Rail door post R | Armour side shell-1 G007",
+      "Lid bay wall R | Armour side shell-1 G007"
+     ]
+    },
+    "Guide005 | Guide008": {
+     "frames": 129,
+     "first": 39,
+     "last": 167,
+     "peak_triangles": 318,
+     "service": false,
+     "parts": [
+      "Pin vent pin -1 404 | Shoe vent strap -1",
+      "Pin vent pin -1 372 | Shoe vent strap -1",
+      "Lid bay wall R | V2_vents-1",
+      "Pin vent pin -1 404 | V2_vents-1"
+     ]
+    },
+    "Guide005 | Guide013": {
+     "frames": 203,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 1258,
+     "service": false,
+     "parts": [
+      "Lid bay wall R | V2_rail top A",
+      "Armour core frame A G005 | V2_rail top A",
+      "V2_core frame A | V2_rail top A",
+      "V2_core frame A | Armour rail top A G013"
+     ]
+    },
+    "Guide005 | Guide014": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 28,
+     "service": false,
+     "parts": [
+      "V2_core frame A | V2_rail top B"
+     ]
+    },
+    "Guide005 | Guide015": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 105,
+     "service": false,
+     "parts": [
+      "V2_core frame A | V2_rail bottom A"
+     ]
+    },
+    "Guide005 | Guide016": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 47,
+     "service": false,
+     "parts": [
+      "V2_core frame A | V2_rail bottom B"
+     ]
+    },
+    "Guide005 | Guide017": {
+     "frames": 203,
+     "first": 2,
+     "last": 204,
+     "peak_triangles": 128,
+     "service": false,
+     "parts": [
+      "V2_core frame A | V2_door-1"
+     ]
+    },
+    "Guide005 | Guide018": {
+     "frames": 203,
+     "first": 2,
+     "last": 204,
+     "peak_triangles": 72,
+     "service": false,
+     "parts": [
+      "V2_core frame A | V2_door1"
+     ]
+    },
+    "Guide005 | Guide040": {
+     "frames": 8,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 10,
+     "service": false,
+     "parts": [
+      "V2_core frame A | V2_L connector"
+     ]
+    },
+    "Guide005 | Lid R2": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 22,
+     "service": false,
+     "parts": [
+      "Lid bay wall R | Lid lid R1"
+     ]
+    },
+    "Guide005 | Lid R": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 22,
+     "service": false,
+     "parts": [
+      "Lid bay wall R | Lid lid R0"
+     ]
+    },
+    "Guide005 | Cheek R": {
+     "frames": 30,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 669,
+     "service": false,
+     "parts": [
+      "Lid bay wall R | Cheek R | V2_helmet A",
+      "Lid bay wall R | Armour helmet A Cheek R",
+      "Lid bay wall R | Armour helmet A Cheek R 1",
+      "Lid bay wall R | Cheek R | V2_helmet A.001"
+     ]
+    },
+    "Guide005 | Guide001": {
+     "frames": 26,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 406,
+     "service": false,
+     "parts": [
+      "V2_core frame A | V2_helmet A",
+      "V2_core frame A | Armour helmet A G001",
+      "V2_core frame A | V2_helmet B",
+      "Lid bay wall R | V2_helmet A"
+     ]
+    },
+    "Guide005 | Link visor R0": {
+     "frames": 2,
+     "first": 15,
+     "last": 191,
+     "peak_triangles": 52,
+     "service": false,
+     "parts": [
+      "V2_core frame A | Link visor R0"
+     ]
+    },
+    "Guide005 | Link visor R1": {
+     "frames": 2,
+     "first": 14,
+     "last": 192,
+     "peak_triangles": 31,
+     "service": false,
+     "parts": [
+      "V2_core frame A | Link visor R1"
+     ]
+    },
+    "Guide005 | Rail mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 85,
+     "service": false,
+     "parts": [
+      "V2_core frame A | Lid rail middle -110",
+      "V2_core frame A | Lid rail middle 79",
+      "V2_core frame A | Shoe upper rail lug -27",
+      "V2_core frame A | Shoe upper rail lug +27"
+     ]
+    },
+    "Guide005 | RailB mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 156,
+     "service": false,
+     "parts": [
+      "V2_core frame A | Lid rail middle low",
+      "V2_core frame A | Shoe waist bracket"
+     ]
+    },
+    "Guide005 | Cap in R": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 265,
+     "service": false,
+     "parts": [
+      "Lid bay wall R | Armour R cap Cap in R",
+      "Rail shoulder arm R | Armour R cap Cap in R",
+      "Pin shoulder R ball a | Armour R cap Cap in R"
+     ]
+    },
+    "Guide005 | Guide020": {
+     "frames": 86,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 550,
+     "service": false,
+     "parts": [
+      "Lid bay wall R | Armour R cap G020",
+      "Pin shoulder R ball a | Armour R cap G020",
+      "Rail shoulder arm R | Armour R cap G020",
+      "Armour core frame A G005 | Armour R cap G020"
+     ]
+    },
+    "Guide005 | Link shoulder R upper": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 140,
+     "service": false,
+     "parts": [
+      "Pin shoulder R ball a | Link shoulder R upper",
+      "Rail shoulder arm R | Link shoulder R upper",
+      "Lid bay wall R | Pin shoulder R elbow"
+     ]
+    },
+    "Guide005 | Guide025": {
+     "frames": 80,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 211,
+     "service": false,
+     "parts": [
+      "Lid bay wall R | Armour R forearm G025",
+      "Lid bay wall R | Rail hand rail R"
+     ]
+    },
+    "Guide005 | Hand slide R": {
+     "frames": 4,
+     "first": 45,
+     "last": 161,
+     "peak_triangles": 18,
+     "service": false,
+     "parts": [
+      "Lid bay wall R | Shoe hand slide R"
+     ]
+    },
+    "Guide005 | Link hand R0": {
+     "frames": 8,
+     "first": 46,
+     "last": 160,
+     "peak_triangles": 46,
+     "service": false,
+     "parts": [
+      "Lid bay wall R | Shoe hand tube R0"
+     ]
+    },
+    "Guide005 | Link hand R1 rod": {
+     "frames": 2,
+     "first": 43,
+     "last": 163,
+     "peak_triangles": 44,
+     "service": false,
+     "parts": [
+      "Lid bay wall R | Rail hand rod R1"
+     ]
+    },
+    "Guide005 | Link hand R1": {
+     "frames": 6,
+     "first": 42,
+     "last": 164,
+     "peak_triangles": 48,
+     "service": false,
+     "parts": [
+      "Lid bay wall R | Shoe hand tube R1"
+     ]
+    },
+    "Guide006 | Guide009": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 86,
+     "service": false,
+     "parts": [
+      "Rail door post L | Armour side shell1 G009"
+     ]
+    },
+    "Guide006 | Guide010": {
+     "frames": 129,
+     "first": 39,
+     "last": 167,
+     "peak_triangles": 330,
+     "service": false,
+     "parts": [
+      "Pin vent pin +1 404 | Shoe vent strap +1",
+      "Pin vent pin +1 372 | Shoe vent strap +1",
+      "Lid bay wall L | V2_vents1",
+      "Pin vent pin +1 404 | V2_vents1"
+     ]
+    },
+    "Guide006 | Guide013": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 31,
+     "service": false,
+     "parts": [
+      "V2_core frame B | V2_rail top A"
+     ]
+    },
+    "Guide006 | Guide014": {
+     "frames": 203,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 1231,
+     "service": false,
+     "parts": [
+      "Lid bay wall L | V2_rail top B",
+      "Armour core frame B G006 | V2_rail top B",
+      "V2_core frame B | V2_rail top B",
+      "V2_core frame B | Armour rail top B G014"
+     ]
+    },
+    "Guide006 | Guide015": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 19,
+     "service": false,
+     "parts": [
+      "V2_core frame B | V2_rail bottom A"
+     ]
+    },
+    "Guide006 | Guide016": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 88,
+     "service": false,
+     "parts": [
+      "V2_core frame B | V2_rail bottom B"
+     ]
+    },
+    "Guide006 | Guide017": {
+     "frames": 203,
+     "first": 2,
+     "last": 204,
+     "peak_triangles": 58,
+     "service": false,
+     "parts": [
+      "V2_core frame B | V2_door-1"
+     ]
+    },
+    "Guide006 | Guide018": {
+     "frames": 203,
+     "first": 2,
+     "last": 204,
+     "peak_triangles": 118,
+     "service": false,
+     "parts": [
+      "V2_core frame B | V2_door1"
+     ]
+    },
+    "Guide006 | Cap in L": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 262,
+     "service": false,
+     "parts": [
+      "Lid bay wall L | Armour L cap Cap in L",
+      "Rail shoulder arm L | Armour L cap Cap in L",
+      "Pin shoulder L ball a | Armour L cap Cap in L"
+     ]
+    },
+    "Guide006 | Guide034": {
+     "frames": 86,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 615,
+     "service": false,
+     "parts": [
+      "Lid bay wall L | Armour L cap G034",
+      "Pin shoulder L ball a | Armour L cap G034",
+      "Rail shoulder arm L | Armour L cap G034",
+      "Armour core frame B G006 | Armour L cap G034"
+     ]
+    },
+    "Guide006 | Guide039": {
+     "frames": 80,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 205,
+     "service": false,
+     "parts": [
+      "Lid bay wall L | Armour L forearm G039",
+      "Lid bay wall L | Rail hand rail L"
+     ]
+    },
+    "Guide006 | Hand slide L": {
+     "frames": 4,
+     "first": 45,
+     "last": 161,
+     "peak_triangles": 18,
+     "service": false,
+     "parts": [
+      "Lid bay wall L | Shoe hand slide L"
+     ]
+    },
+    "Guide006 | Link hand L0": {
+     "frames": 8,
+     "first": 46,
+     "last": 160,
+     "peak_triangles": 46,
+     "service": false,
+     "parts": [
+      "Lid bay wall L | Shoe hand tube L0"
+     ]
+    },
+    "Guide006 | Link hand L1 rod": {
+     "frames": 2,
+     "first": 43,
+     "last": 163,
+     "peak_triangles": 44,
+     "service": false,
+     "parts": [
+      "Lid bay wall L | Rail hand rod L1"
+     ]
+    },
+    "Guide006 | Link hand L1": {
+     "frames": 6,
+     "first": 42,
+     "last": 164,
+     "peak_triangles": 48,
+     "service": false,
+     "parts": [
+      "Lid bay wall L | Shoe hand tube L1"
+     ]
+    },
+    "Guide006 | Link shoulder L upper": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 138,
+     "service": false,
+     "parts": [
+      "Pin shoulder L ball a | Link shoulder L upper",
+      "Rail shoulder arm L | Link shoulder L upper",
+      "Lid bay wall L | Pin shoulder L elbow"
+     ]
+    },
+    "Guide006 | Lid L2": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 20,
+     "service": false,
+     "parts": [
+      "Lid bay wall L | Lid lid L1"
+     ]
+    },
+    "Guide006 | Lid L": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 20,
+     "service": false,
+     "parts": [
+      "Lid bay wall L | Lid lid L0"
+     ]
+    },
+    "Guide006 | Cheek L": {
+     "frames": 30,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 721,
+     "service": false,
+     "parts": [
+      "Lid bay wall L | Cheek L | V2_helmet B",
+      "Lid bay wall L | Armour helmet A Cheek L",
+      "Lid bay wall L | Armour helmet A Cheek L 1",
+      "Lid bay wall L | Cheek L | V2_helmet B.001"
+     ]
+    },
+    "Guide006 | Guide001": {
+     "frames": 26,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 446,
+     "service": false,
+     "parts": [
+      "V2_core frame B | V2_helmet B",
+      "V2_core frame B | Armour helmet A G001",
+      "Rail door post L | V2_helmet B",
+      "Lid bay wall L | V2_helmet B"
+     ]
+    },
+    "Guide006 | Link visor L0": {
+     "frames": 2,
+     "first": 15,
+     "last": 191,
+     "peak_triangles": 42,
+     "service": false,
+     "parts": [
+      "V2_core frame B | Link visor L0"
+     ]
+    },
+    "Guide006 | Link visor L1": {
+     "frames": 2,
+     "first": 14,
+     "last": 192,
+     "peak_triangles": 18,
+     "service": false,
+     "parts": [
+      "V2_core frame B | Link visor L1"
+     ]
+    },
+    "Guide006 | Rail mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 126,
+     "service": false,
+     "parts": [
+      "V2_core frame B | Lid rail middle -110",
+      "V2_core frame B | Lid rail middle 79",
+      "V2_core frame B | Shoe upper rail lug +27",
+      "V2_core frame B | Shoe upper rail lug -27"
+     ]
+    },
+    "Guide006 | RailB mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 141,
+     "service": false,
+     "parts": [
+      "V2_core frame B | Lid rail middle low",
+      "V2_core frame B | Shoe waist bracket"
+     ]
+    },
+    "Guide006 | Guide026": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 8,
+     "service": false,
+     "parts": [
+      "V2_core frame B | V2_R connector"
+     ]
+    },
+    "Guide007 | Guide013": {
+     "frames": 32,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 606,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | V2_rail top A"
+     ]
+    },
+    "Guide007 | Guide015": {
+     "frames": 28,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 351,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | V2_rail bottom A"
+     ]
+    },
+    "Guide007 | Guide017": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 259,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | V2_door-1"
+     ]
+    },
+    "Guide007 | Cheek R": {
+     "frames": 4,
+     "first": 12,
+     "last": 194,
+     "peak_triangles": 50,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | Cheek R | V2_helmet A.001",
+      "Armour side shell-1 G007 | Armour helmet A Cheek R 1"
+     ]
+    },
+    "Guide007 | Guide001": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 25,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | V2_helmet A"
+     ]
+    },
+    "Guide007 | Guide020": {
+     "frames": 74,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 39,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | Armour R cap G020"
+     ]
+    },
+    "Guide007 | Guide021": {
+     "frames": 84,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 142,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | Rail arm rod R"
+     ]
+    },
+    "Guide007 | Fore in R": {
+     "frames": 93,
+     "first": 57,
+     "last": 149,
+     "peak_triangles": 103,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | Armour R forearm Fore in R"
+     ]
+    },
+    "Guide007 | Guide025": {
+     "frames": 109,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 24,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | Armour R forearm G025",
+      "Armour side shell-1 G007 | Rail hand rail R"
+     ]
+    },
+    "Guide007 | Hand slide R": {
+     "frames": 79,
+     "first": 64,
+     "last": 142,
+     "peak_triangles": 37,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | Shoe hand slide R"
+     ]
+    },
+    "Guide007 | Link hand R0 rod": {
+     "frames": 91,
+     "first": 42,
+     "last": 164,
+     "peak_triangles": 113,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | Rail hand rod R0"
+     ]
+    },
+    "Guide007 | Link hand R0": {
+     "frames": 123,
+     "first": 42,
+     "last": 164,
+     "peak_triangles": 124,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | Shoe hand tube R0"
+     ]
+    },
+    "Guide007 | Link hand R1 rod": {
+     "frames": 60,
+     "first": 23,
+     "last": 183,
+     "peak_triangles": 100,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | Rail hand rod R1"
+     ]
+    },
+    "Guide007 | Link hand R1": {
+     "frames": 99,
+     "first": 51,
+     "last": 155,
+     "peak_triangles": 108,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | Shoe hand tube R1"
+     ]
+    },
+    "Guide007 | Guide026": {
+     "frames": 119,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 264,
+     "service": false,
+     "parts": [
+      "Armour side shell-1 G007 | V2_R connector",
+      "Armour side shell-1 G007 | Pin hand pin R1"
+     ]
+    },
+    "Guide008 | Guide025": {
+     "frames": 111,
+     "first": 48,
+     "last": 158,
+     "peak_triangles": 133,
+     "service": false,
+     "parts": [
+      "V2_vents-1 | Rail hand rail R"
+     ]
+    },
+    "Guide008 | Hand slide R": {
+     "frames": 18,
+     "first": 54,
+     "last": 152,
+     "peak_triangles": 30,
+     "service": false,
+     "parts": [
+      "V2_vents-1 | Shoe hand slide R"
+     ]
+    },
+    "Guide009 | Guide014": {
+     "frames": 32,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 575,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | V2_rail top B"
+     ]
+    },
+    "Guide009 | Guide016": {
+     "frames": 26,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 430,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | V2_rail bottom B"
+     ]
+    },
+    "Guide009 | Guide018": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 295,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | V2_door1"
+     ]
+    },
+    "Guide009 | Guide034": {
+     "frames": 74,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 10,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | Armour L cap G034"
+     ]
+    },
+    "Guide009 | Guide035": {
+     "frames": 84,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 149,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | Rail arm rod L"
+     ]
+    },
+    "Guide009 | Fore in L": {
+     "frames": 93,
+     "first": 57,
+     "last": 149,
+     "peak_triangles": 101,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | Armour L forearm Fore in L"
+     ]
+    },
+    "Guide009 | Guide039": {
+     "frames": 107,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 29,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | Armour L forearm G039",
+      "Armour side shell1 G009 | Rail hand rail L"
+     ]
+    },
+    "Guide009 | Hand slide L": {
+     "frames": 79,
+     "first": 64,
+     "last": 142,
+     "peak_triangles": 48,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | Shoe hand slide L"
+     ]
+    },
+    "Guide009 | Guide040": {
+     "frames": 119,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 240,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | V2_L connector",
+      "Armour side shell1 G009 | Pin hand pin L1"
+     ]
+    },
+    "Guide009 | Link hand L0 rod": {
+     "frames": 91,
+     "first": 42,
+     "last": 164,
+     "peak_triangles": 101,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | Rail hand rod L0"
+     ]
+    },
+    "Guide009 | Link hand L0": {
+     "frames": 123,
+     "first": 42,
+     "last": 164,
+     "peak_triangles": 104,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | Shoe hand tube L0"
+     ]
+    },
+    "Guide009 | Link hand L1 rod": {
+     "frames": 60,
+     "first": 23,
+     "last": 183,
+     "peak_triangles": 103,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | Rail hand rod L1"
+     ]
+    },
+    "Guide009 | Link hand L1": {
+     "frames": 99,
+     "first": 51,
+     "last": 155,
+     "peak_triangles": 102,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | Shoe hand tube L1"
+     ]
+    },
+    "Guide009 | Cheek L": {
+     "frames": 4,
+     "first": 12,
+     "last": 194,
+     "peak_triangles": 49,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | Cheek L | V2_helmet B.001",
+      "Armour side shell1 G009 | Armour helmet A Cheek L 1"
+     ]
+    },
+    "Guide009 | Guide001": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 20,
+     "service": false,
+     "parts": [
+      "Armour side shell1 G009 | V2_helmet B"
+     ]
+    },
+    "Guide010 | Guide039": {
+     "frames": 111,
+     "first": 48,
+     "last": 158,
+     "peak_triangles": 142,
+     "service": false,
+     "parts": [
+      "V2_vents1 | Rail hand rail L"
+     ]
+    },
+    "Guide010 | Hand slide L": {
+     "frames": 18,
+     "first": 54,
+     "last": 152,
+     "peak_triangles": 33,
+     "service": false,
+     "parts": [
+      "V2_vents1 | Shoe hand slide L"
+     ]
+    },
+    "Guide013 | Guide017": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 249,
+     "service": false,
+     "parts": [
+      "V2_rail top A | V2_door-1"
+     ]
+    },
+    "Guide013 | Guide018": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 321,
+     "service": false,
+     "parts": [
+      "V2_rail top A | V2_door1"
+     ]
+    },
+    "Guide013 | Lid R2": {
+     "frames": 100,
+     "first": 4,
+     "last": 202,
+     "peak_triangles": 16,
+     "service": false,
+     "parts": [
+      "Armour rail top A G013 | Lid lid R1"
+     ]
+    },
+    "Guide013 | Lid R": {
+     "frames": 102,
+     "first": 4,
+     "last": 202,
+     "peak_triangles": 16,
+     "service": false,
+     "parts": [
+      "Armour rail top A G013 | Lid lid R0"
+     ]
+    },
+    "Guide013 | Cheek R": {
+     "frames": 52,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 1862,
+     "service": false,
+     "parts": [
+      "V2_rail top A | Armour helmet A Cheek R 1",
+      "V2_rail top A | Cheek R | V2_helmet A.001",
+      "V2_rail top A | Armour helmet A Cheek R",
+      "V2_rail top A | Cheek R | V2_helmet A"
+     ]
+    },
+    "Guide013 | Guide001": {
+     "frames": 18,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 1361,
+     "service": false,
+     "parts": [
+      "V2_rail top A | Armour helmet A G001",
+      "V2_rail top A | V2_helmet A",
+      "V2_rail top A | Pin visor pivot R0",
+      "V2_rail top A | Shoe helmet sleeve -14"
+     ]
+    },
+    "Guide013 | Link visor R0": {
+     "frames": 4,
+     "first": 8,
+     "last": 198,
+     "peak_triangles": 83,
+     "service": false,
+     "parts": [
+      "V2_rail top A | Link visor R0"
+     ]
+    },
+    "Guide013 | Link visor R1": {
+     "frames": 8,
+     "first": 6,
+     "last": 200,
+     "peak_triangles": 138,
+     "service": false,
+     "parts": [
+      "V2_rail top A | Link visor R1"
+     ]
+    },
+    "Guide013 | Neck post": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 77,
+     "service": false,
+     "parts": [
+      "V2_rail top A | Rail rail column -27",
+      "V2_rail top A | Rail neck column -14"
+     ]
+    },
+    "Guide013 | Rail mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 203,
+     "service": false,
+     "parts": [
+      "V2_rail top A | Lid rail middle -110",
+      "V2_rail top A | Shoe upper rail lug -27",
+      "V2_rail top A | Shoe upper rail sleeve -27"
+     ]
+    },
+    "Guide013 | Cap in R": {
+     "frames": 141,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 351,
+     "service": false,
+     "parts": [
+      "V2_rail top A | Armour R cap Cap in R"
+     ]
+    },
+    "Guide013 | Guide020": {
+     "frames": 36,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 377,
+     "service": false,
+     "parts": [
+      "V2_rail top A | Armour R cap G020"
+     ]
+    },
+    "Guide013 | Link shoulder R fore": {
+     "frames": 16,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 35,
+     "service": false,
+     "parts": [
+      "V2_rail top A | Link shoulder R fore"
+     ]
+    },
+    "Guide013 | Link shoulder R upper": {
+     "frames": 10,
+     "first": 4,
+     "last": 202,
+     "peak_triangles": 29,
+     "service": false,
+     "parts": [
+      "V2_rail top A | Pin shoulder R elbow"
+     ]
+    },
+    "Guide014 | Guide017": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 203,
+     "service": false,
+     "parts": [
+      "V2_rail top B | V2_door-1"
+     ]
+    },
+    "Guide014 | Guide018": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 195,
+     "service": false,
+     "parts": [
+      "V2_rail top B | V2_door1"
+     ]
+    },
+    "Guide014 | Cap in L": {
+     "frames": 141,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 375,
+     "service": false,
+     "parts": [
+      "V2_rail top B | Armour L cap Cap in L"
+     ]
+    },
+    "Guide014 | Guide034": {
+     "frames": 36,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 466,
+     "service": false,
+     "parts": [
+      "V2_rail top B | Armour L cap G034"
+     ]
+    },
+    "Guide014 | Link shoulder L fore": {
+     "frames": 16,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 30,
+     "service": false,
+     "parts": [
+      "V2_rail top B | Link shoulder L fore"
+     ]
+    },
+    "Guide014 | Link shoulder L upper": {
+     "frames": 18,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 27,
+     "service": false,
+     "parts": [
+      "V2_rail top B | Pin shoulder L elbow"
+     ]
+    },
+    "Guide014 | Lid L2": {
+     "frames": 100,
+     "first": 4,
+     "last": 202,
+     "peak_triangles": 16,
+     "service": false,
+     "parts": [
+      "Armour rail top B G014 | Lid lid L1"
+     ]
+    },
+    "Guide014 | Lid L": {
+     "frames": 102,
+     "first": 4,
+     "last": 202,
+     "peak_triangles": 16,
+     "service": false,
+     "parts": [
+      "Armour rail top B G014 | Lid lid L0"
+     ]
+    },
+    "Guide014 | Cheek L": {
+     "frames": 52,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 1768,
+     "service": false,
+     "parts": [
+      "V2_rail top B | Armour helmet A Cheek L 1",
+      "V2_rail top B | Armour helmet A Cheek L",
+      "V2_rail top B | Cheek L | V2_helmet B.001",
+      "V2_rail top B | Cheek L | V2_helmet B"
+     ]
+    },
+    "Guide014 | Guide001": {
+     "frames": 18,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 1003,
+     "service": false,
+     "parts": [
+      "V2_rail top B | Armour helmet A G001",
+      "V2_rail top B | V2_helmet B",
+      "V2_rail top B | Pin visor pivot L0",
+      "V2_rail top B | Shoe helmet sleeve +14"
+     ]
+    },
+    "Guide014 | Link visor L0": {
+     "frames": 4,
+     "first": 8,
+     "last": 198,
+     "peak_triangles": 100,
+     "service": false,
+     "parts": [
+      "V2_rail top B | Link visor L0"
+     ]
+    },
+    "Guide014 | Link visor L1": {
+     "frames": 8,
+     "first": 6,
+     "last": 200,
+     "peak_triangles": 128,
+     "service": false,
+     "parts": [
+      "V2_rail top B | Link visor L1"
+     ]
+    },
+    "Guide014 | Neck post": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 85,
+     "service": false,
+     "parts": [
+      "V2_rail top B | Rail rail column +27",
+      "V2_rail top B | Rail neck column +14"
+     ]
+    },
+    "Guide014 | Rail mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 193,
+     "service": false,
+     "parts": [
+      "V2_rail top B | Lid rail middle -110",
+      "V2_rail top B | Shoe upper rail lug +27",
+      "V2_rail top B | Shoe upper rail sleeve +27"
+     ]
+    },
+    "Guide015 | RailB mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 133,
+     "service": false,
+     "parts": [
+      "V2_rail bottom A | Lid rail middle low"
+     ]
+    },
+    "Guide016 | RailB mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 127,
+     "service": false,
+     "parts": [
+      "V2_rail bottom B | Lid rail middle low"
+     ]
+    },
+    "Guide017 | Guide018": {
+     "frames": 203,
+     "first": 2,
+     "last": 204,
+     "peak_triangles": 358,
+     "service": false,
+     "parts": [
+      "V2_door-1 | V2_door1"
+     ]
+    },
+    "Guide017 | Guide019": {
+     "frames": 4,
+     "first": 4,
+     "last": 202,
+     "peak_triangles": 31,
+     "service": false,
+     "parts": [
+      "V2_door-1 | Rail display rod 528 20",
+      "V2_door-1 | Rail display rod 352 20"
+     ]
+    },
+    "Guide017 | Guide040": {
+     "frames": 8,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 92,
+     "service": false,
+     "parts": [
+      "V2_door-1 | V2_L connector"
+     ]
+    },
+    "Guide017 | Guide001": {
+     "frames": 10,
+     "first": 2,
+     "last": 204,
+     "peak_triangles": 158,
+     "service": false,
+     "parts": [
+      "V2_door-1 | V2_helmet A",
+      "V2_door-1 | V2_helmet B"
+     ]
+    },
+    "Guide017 | Guide002": {
+     "frames": 2,
+     "first": 10,
+     "last": 196,
+     "peak_triangles": 8,
+     "service": false,
+     "parts": [
+      "V2_door-1 | Pin visor pin R1"
+     ]
+    },
+    "Guide017 | Link visor R0": {
+     "frames": 8,
+     "first": 11,
+     "last": 195,
+     "peak_triangles": 52,
+     "service": false,
+     "parts": [
+      "V2_door-1 | Link visor R0"
+     ]
+    },
+    "Guide017 | Link visor R1": {
+     "frames": 8,
+     "first": 10,
+     "last": 196,
+     "peak_triangles": 44,
+     "service": false,
+     "parts": [
+      "V2_door-1 | Link visor R1"
+     ]
+    },
+    "Guide017 | Rail mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 122,
+     "service": false,
+     "parts": [
+      "V2_door-1 | Lid rail middle -110",
+      "V2_door-1 | Shoe upper rail lug +27"
+     ]
+    },
+    "Guide017 | RailB mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 117,
+     "service": false,
+     "parts": [
+      "V2_door-1 | Lid rail middle low"
+     ]
+    },
+    "Guide017 | Link hand R0 rod": {
+     "frames": 8,
+     "first": 41,
+     "last": 165,
+     "peak_triangles": 105,
+     "service": false,
+     "parts": [
+      "V2_door-1 | Rail hand rod R0"
+     ]
+    },
+    "Guide017 | Link hand R1 rod": {
+     "frames": 28,
+     "first": 27,
+     "last": 179,
+     "peak_triangles": 135,
+     "service": false,
+     "parts": [
+      "V2_door-1 | Rail hand rod R1"
+     ]
+    },
+    "Guide017 | Guide026": {
+     "frames": 110,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 180,
+     "service": false,
+     "parts": [
+      "V2_door-1 | V2_R connector",
+      "V2_door-1 | Pin hand pin R1"
+     ]
+    },
+    "Guide018 | Guide019": {
+     "frames": 4,
+     "first": 4,
+     "last": 202,
+     "peak_triangles": 21,
+     "service": false,
+     "parts": [
+      "V2_door1 | Rail display rod 528 -20",
+      "V2_door1 | Rail display rod 352 -20"
+     ]
+    },
+    "Guide018 | Guide040": {
+     "frames": 110,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 152,
+     "service": false,
+     "parts": [
+      "V2_door1 | V2_L connector",
+      "V2_door1 | Pin hand pin L1"
+     ]
+    },
+    "Guide018 | Link hand L0 rod": {
+     "frames": 8,
+     "first": 41,
+     "last": 165,
+     "peak_triangles": 99,
+     "service": false,
+     "parts": [
+      "V2_door1 | Rail hand rod L0"
+     ]
+    },
+    "Guide018 | Link hand L1 rod": {
+     "frames": 28,
+     "first": 27,
+     "last": 179,
+     "peak_triangles": 123,
+     "service": false,
+     "parts": [
+      "V2_door1 | Rail hand rod L1"
+     ]
+    },
+    "Guide018 | Guide001": {
+     "frames": 12,
+     "first": 2,
+     "last": 204,
+     "peak_triangles": 192,
+     "service": false,
+     "parts": [
+      "V2_door1 | V2_helmet B",
+      "V2_door1 | V2_helmet A"
+     ]
+    },
+    "Guide018 | Guide002": {
+     "frames": 2,
+     "first": 10,
+     "last": 196,
+     "peak_triangles": 8,
+     "service": false,
+     "parts": [
+      "V2_door1 | Pin visor pin L1"
+     ]
+    },
+    "Guide018 | Link visor L0": {
+     "frames": 8,
+     "first": 11,
+     "last": 195,
+     "peak_triangles": 56,
+     "service": false,
+     "parts": [
+      "V2_door1 | Link visor L0"
+     ]
+    },
+    "Guide018 | Link visor L1": {
+     "frames": 8,
+     "first": 10,
+     "last": 196,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "V2_door1 | Link visor L1"
+     ]
+    },
+    "Guide018 | Rail mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 161,
+     "service": false,
+     "parts": [
+      "V2_door1 | Lid rail middle -110",
+      "V2_door1 | Shoe upper rail lug -27"
+     ]
+    },
+    "Guide018 | RailB mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 110,
+     "service": false,
+     "parts": [
+      "V2_door1 | Lid rail middle low"
+     ]
+    },
+    "Guide018 | Guide026": {
+     "frames": 8,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 125,
+     "service": false,
+     "parts": [
+      "V2_door1 | V2_R connector"
+     ]
+    },
+    "Guide019 | Guide040": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 109,
+     "service": false,
+     "parts": [
+      "82 Adder bank | V2_L pin00",
+      "82 Adder bank | Seat L pin00"
+     ]
+    },
+    "Guide019 | Guide002": {
+     "frames": 6,
+     "first": 6,
+     "last": 200,
+     "peak_triangles": 212,
+     "service": false,
+     "parts": [
+      "Rail display rod 528 20 | V2_visor",
+      "Rail display rod 528 -20 | V2_visor"
+     ]
+    },
+    "Guide019 | Guide026": {
+     "frames": 8,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 98,
+     "service": false,
+     "parts": [
+      "82 Adder bank | V2_R pin00",
+      "82 Right carry tube | V2_R pin00",
+      "82 Right carry tube | Seat R pin00",
+      "82 Adder bank | Seat R pin00"
+     ]
+    },
+    "Cap in L | Guide034": {
+     "frames": 82,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 579,
+     "service": false,
+     "parts": [
+      "Armour L cap Cap in L | Armour L cap G034",
+      "Armour L cap Cap in L | Pin shoulder L ball b"
+     ]
+    },
+    "Cap in L | Fore in L": {
+     "frames": 84,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 26,
+     "service": false,
+     "parts": [
+      "Armour L cap Cap in L | Armour L forearm Fore in L"
+     ]
+    },
+    "Cap in L | Guide039": {
+     "frames": 84,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 45,
+     "service": false,
+     "parts": [
+      "Armour L cap Cap in L | Armour L forearm G039"
+     ]
+    },
+    "Cap in L | Link shoulder L fore": {
+     "frames": 8,
+     "first": 41,
+     "last": 165,
+     "peak_triangles": 71,
+     "service": false,
+     "parts": [
+      "Armour L cap Cap in L | Link shoulder L fore"
+     ]
+    },
+    "Cap in L | Link shoulder L upper": {
+     "frames": 90,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 152,
+     "service": false,
+     "parts": [
+      "Armour L cap Cap in L | Link shoulder L upper",
+      "Armour L cap Cap in L | Pin shoulder L elbow"
+     ]
+    },
+    "Cap in L | Lid L2": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 112,
+     "service": false,
+     "parts": [
+      "Armour L cap Cap in L | Lid lid L1"
+     ]
+    },
+    "Cap in L | Lid L": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 116,
+     "service": false,
+     "parts": [
+      "Armour L cap Cap in L | Lid lid L0"
+     ]
+    },
+    "Cap in L | Cheek L": {
+     "frames": 20,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 643,
+     "service": false,
+     "parts": [
+      "Armour L cap Cap in L | Cheek L | V2_helmet B",
+      "Armour L cap Cap in L | Cheek L | V2_ear1",
+      "Armour L cap Cap in L | Armour helmet A Cheek L",
+      "Armour L cap Cap in L | Cheek L | V2_ear slots1"
+     ]
+    },
+    "Guide034 | Guide035": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 96,
+     "service": false,
+     "parts": [
+      "Shoe cap shoe L | Rail cap slide L"
+     ]
+    },
+    "Guide034 | Guide037": {
+     "frames": 84,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 326,
+     "service": false,
+     "parts": [
+      "Armour L cap G034 | V2_L elbow",
+      "Armour L cap G034 | V2_L elbow cap",
+      "Shoe cap shoe L | V2_L elbow"
+     ]
+    },
+    "Guide034 | Guide039": {
+     "frames": 12,
+     "first": 45,
+     "last": 161,
+     "peak_triangles": 44,
+     "service": false,
+     "parts": [
+      "Shoe cap shoe L | Shoe arm sleeve L"
+     ]
+    },
+    "Guide034 | Link shoulder L fore": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 57,
+     "service": false,
+     "parts": [
+      "Pin shoulder L ball b | Link shoulder L fore"
+     ]
+    },
+    "Guide034 | Link shoulder L upper": {
+     "frames": 78,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 41,
+     "service": false,
+     "parts": [
+      "Armour L cap G034 | Link shoulder L upper"
+     ]
+    },
+    "Guide034 | Lid L2": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 63,
+     "service": false,
+     "parts": [
+      "Pin shoulder L ball b | Lid lid L1"
+     ]
+    },
+    "Guide034 | Cheek L": {
+     "frames": 26,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 827,
+     "service": false,
+     "parts": [
+      "Armour L cap G034 | Cheek L | V2_ear1",
+      "Armour L cap G034 | Cheek L | V2_helmet B",
+      "Armour L cap G034 | Armour helmet A Cheek L",
+      "Armour L cap G034 | Armour helmet A Cheek L 1"
+     ]
+    },
+    "Guide034 | Guide001": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 75,
+     "service": false,
+     "parts": [
+      "Armour L cap G034 | V2_helmet B"
+     ]
+    },
+    "Guide035 | Fore in L": {
+     "frames": 90,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 143,
+     "service": false,
+     "parts": [
+      "V2_L upper arm | Armour L forearm Fore in L"
+     ]
+    },
+    "Guide035 | Guide037": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 362,
+     "service": false,
+     "parts": [
+      "V2_L conductor | V2_L elbow",
+      "V2_L upper arm | V2_L elbow",
+      "Rail arm rod L | V2_L elbow",
+      "Rail cap slide L | V2_L elbow"
+     ]
+    },
+    "Guide035 | Guide039": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 101,
+     "service": false,
+     "parts": [
+      "Rail arm rod L | Shoe arm sleeve L",
+      "Rail arm rod L | Armour L forearm G039",
+      "Rail cap slide L | Shoe arm sleeve L",
+      "V2_L upper arm | Armour L forearm G039"
+     ]
+    },
+    "Fore in L | Guide039": {
+     "frames": 119,
+     "first": 44,
+     "last": 162,
+     "peak_triangles": 453,
+     "service": false,
+     "parts": [
+      "Armour L forearm Fore in L | Armour L forearm G039"
+     ]
+    },
+    "Fore in L | Guide040": {
+     "frames": 2,
+     "first": 72,
+     "last": 134,
+     "peak_triangles": 47,
+     "service": false,
+     "parts": [
+      "Armour L forearm Fore in L | V2_L connector"
+     ]
+    },
+    "Fore in L | Link hand L1": {
+     "frames": 97,
+     "first": 55,
+     "last": 151,
+     "peak_triangles": 99,
+     "service": false,
+     "parts": [
+      "Armour L forearm Fore in L | Shoe hand tube L1"
+     ]
+    },
+    "Guide037 | Guide039": {
+     "frames": 203,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 313,
+     "service": false,
+     "parts": [
+      "V2_L elbow | Armour L forearm G039",
+      "V2_L elbow | Shoe arm sleeve L",
+      "V2_L elbow cap | Armour L forearm G039"
+     ]
+    },
+    "Guide039 | Hand slide L": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 68,
+     "service": false,
+     "parts": [
+      "Rail hand rail L | Shoe hand slide L"
+     ]
+    },
+    "Guide039 | Guide040": {
+     "frames": 85,
+     "first": 61,
+     "last": 145,
+     "peak_triangles": 196,
+     "service": false,
+     "parts": [
+      "Armour L forearm G039 | V2_L connector",
+      "Armour L forearm G039 | Pin hand pin L0"
+     ]
+    },
+    "Guide039 | Link hand L0 rod": {
+     "frames": 83,
+     "first": 62,
+     "last": 144,
+     "peak_triangles": 184,
+     "service": false,
+     "parts": [
+      "Armour L forearm G039 | Rail hand rod L0"
+     ]
+    },
+    "Guide039 | Link hand L0": {
+     "frames": 83,
+     "first": 62,
+     "last": 144,
+     "peak_triangles": 139,
+     "service": false,
+     "parts": [
+      "Armour L forearm G039 | Shoe hand tube L0"
+     ]
+    },
+    "Guide039 | Link hand L1 rod": {
+     "frames": 89,
+     "first": 59,
+     "last": 147,
+     "peak_triangles": 174,
+     "service": false,
+     "parts": [
+      "Armour L forearm G039 | Rail hand rod L1"
+     ]
+    },
+    "Guide039 | Link hand L1": {
+     "frames": 93,
+     "first": 57,
+     "last": 149,
+     "peak_triangles": 195,
+     "service": false,
+     "parts": [
+      "Armour L forearm G039 | Shoe hand tube L1"
+     ]
+    },
+    "Guide039 | Cheek L": {
+     "frames": 8,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 220,
+     "service": false,
+     "parts": [
+      "Armour L forearm G039 | Cheek L | V2_helmet B",
+      "Armour L forearm G039 | Armour helmet A Cheek L"
+     ]
+    },
+    "Hand slide L | Link hand L0 rod": {
+     "frames": 61,
+     "first": 73,
+     "last": 133,
+     "peak_triangles": 34,
+     "service": false,
+     "parts": [
+      "Shoe hand slide L | Rail hand rod L0"
+     ]
+    },
+    "Hand slide L | Link hand L0": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 72,
+     "service": false,
+     "parts": [
+      "Shoe hand slide L | Shoe hand tube L0"
+     ]
+    },
+    "Hand slide L | Link hand L1": {
+     "frames": 112,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 13,
+     "service": false,
+     "parts": [
+      "Shoe hand slide L | Shoe hand tube L1"
+     ]
+    },
+    "Guide040 | Link hand L0 rod": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 92,
+     "service": false,
+     "parts": [
+      "Pin hand pin L0 | Rail hand rod L0",
+      "V2_L connector | Rail hand rod L0"
+     ]
+    },
+    "Guide040 | Link hand L0": {
+     "frames": 147,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 44,
+     "service": false,
+     "parts": [
+      "V2_L connector | Shoe hand tube L0"
+     ]
+    },
+    "Guide040 | Link hand L1 rod": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 96,
+     "service": false,
+     "parts": [
+      "Pin hand pin L1 | Rail hand rod L1",
+      "V2_L connector | Rail hand rod L1"
+     ]
+    },
+    "Guide040 | Link hand L1": {
+     "frames": 135,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 44,
+     "service": false,
+     "parts": [
+      "V2_L connector | Shoe hand tube L1"
+     ]
+    },
+    "Link hand L0 rod | Link hand L0": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 48,
+     "service": false,
+     "parts": [
+      "Rail hand rod L0 | Shoe hand tube L0"
+     ]
+    },
+    "Link hand L1 rod | Link hand L1": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 48,
+     "service": false,
+     "parts": [
+      "Rail hand rod L1 | Shoe hand tube L1"
+     ]
+    },
+    "Link shoulder L fore | Link shoulder L upper": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 80,
+     "service": false,
+     "parts": [
+      "Link shoulder L fore | Pin shoulder L elbow",
+      "Link shoulder L fore | Link shoulder L upper"
+     ]
+    },
+    "Link shoulder L fore | Lid L2": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 52,
+     "service": false,
+     "parts": [
+      "Link shoulder L fore | Lid lid L1"
+     ]
+    },
+    "Link shoulder L fore | Lid L": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 50,
+     "service": false,
+     "parts": [
+      "Link shoulder L fore | Lid lid L0"
+     ]
+    },
+    "Link shoulder L fore | Cheek L": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 87,
+     "service": false,
+     "parts": [
+      "Link shoulder L fore | Armour helmet A Cheek L",
+      "Link shoulder L fore | Cheek L | V2_helmet B"
+     ]
+    },
+    "Link shoulder L upper | Cheek L": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 63,
+     "service": false,
+     "parts": [
+      "Pin shoulder L elbow | Cheek L | V2_helmet B",
+      "Pin shoulder L elbow | Cheek L | V2_ear1",
+      "Pin shoulder L elbow | Armour helmet A Cheek L"
+     ]
+    },
+    "Lid L2 | Cheek L": {
+     "frames": 18,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 497,
+     "service": false,
+     "parts": [
+      "Lid lid L1 | Armour helmet A Cheek L",
+      "Lid lid L1 | Cheek L | V2_helmet B",
+      "Lid lid L1 | Armour helmet A Cheek L 1",
+      "Lid lid L1 | Cheek L | V2_helmet B.001"
+     ]
+    },
+    "Lid L | Cheek L": {
+     "frames": 18,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 294,
+     "service": false,
+     "parts": [
+      "Lid lid L0 | Armour helmet A Cheek L",
+      "Lid lid L0 | Cheek L | V2_helmet B",
+      "Lid lid L0 | Armour helmet A Cheek L 1",
+      "Lid lid L0 | Cheek L | V2_helmet B.001"
+     ]
+    },
+    "Lid R2 | Cheek R": {
+     "frames": 18,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 436,
+     "service": false,
+     "parts": [
+      "Lid lid R1 | Armour helmet A Cheek R",
+      "Lid lid R1 | Cheek R | V2_helmet A",
+      "Lid lid R1 | Armour helmet A Cheek R 1",
+      "Lid lid R1 | Cheek R | V2_helmet A.001"
+     ]
+    },
+    "Lid R2 | Cap in R": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 111,
+     "service": false,
+     "parts": [
+      "Lid lid R1 | Armour R cap Cap in R"
+     ]
+    },
+    "Lid R2 | Guide020": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 56,
+     "service": false,
+     "parts": [
+      "Lid lid R1 | Pin shoulder R ball b"
+     ]
+    },
+    "Lid R2 | Link shoulder R fore": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 52,
+     "service": false,
+     "parts": [
+      "Lid lid R1 | Link shoulder R fore"
+     ]
+    },
+    "Lid R | Cheek R": {
+     "frames": 18,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 317,
+     "service": false,
+     "parts": [
+      "Lid lid R0 | Armour helmet A Cheek R",
+      "Lid lid R0 | Cheek R | V2_helmet A",
+      "Lid lid R0 | Armour helmet A Cheek R 1",
+      "Lid lid R0 | Cheek R | V2_helmet A.001"
+     ]
+    },
+    "Lid R | Cap in R": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 116,
+     "service": false,
+     "parts": [
+      "Lid lid R0 | Armour R cap Cap in R"
+     ]
+    },
+    "Lid R | Link shoulder R fore": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 50,
+     "service": false,
+     "parts": [
+      "Lid lid R0 | Link shoulder R fore"
+     ]
+    },
+    "Guide000 | Guide001": {
+     "frames": 173,
+     "first": 17,
+     "last": 189,
+     "peak_triangles": 288,
+     "service": false,
+     "parts": [
+      "Rail neck bridge | Shoe helmet sleeve -14",
+      "Rail neck bridge | Shoe helmet sleeve +14",
+      "Rail neck bridge | V2_helmet B",
+      "V2_neck | Armour helmet A G001"
+     ]
+    },
+    "Guide000 | Neck post": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 198,
+     "service": false,
+     "parts": [
+      "Rail neck bridge | Rail neck column +14",
+      "Rail neck bridge | Rail neck column -14",
+      "Rail neck bridge | Rail rail column +27",
+      "Rail neck bridge | Rail rail column -27"
+     ]
+    },
+    "Guide000 | Rail mid": {
+     "frames": 123,
+     "first": 42,
+     "last": 164,
+     "peak_triangles": 83,
+     "service": false,
+     "parts": [
+      "Rail neck bridge | Shoe upper rail sleeve +27",
+      "Rail neck bridge | Shoe upper rail sleeve -27",
+      "Rail neck bridge | Lid rail middle -110"
+     ]
+    },
+    "Cheek L | Guide001": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 300,
+     "service": false,
+     "parts": [
+      "Shoe cheek knuckle L | Pin cheek hinge L20",
+      "Shoe cheek knuckle L | Pin cheek hinge L-20",
+      "Armour helmet A Cheek L 1 | Armour helmet A G001",
+      "Armour helmet A Cheek L 1 | Pin visor pivot L1"
+     ]
+    },
+    "Cheek L | Link visor L0": {
+     "frames": 147,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 110,
+     "service": false,
+     "parts": [
+      "Armour helmet A Cheek L 1 | Link visor L0",
+      "Cheek L | V2_helmet B.001 | Link visor L0"
+     ]
+    },
+    "Cheek L | Link visor L1": {
+     "frames": 143,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 112,
+     "service": false,
+     "parts": [
+      "Armour helmet A Cheek L 1 | Link visor L1",
+      "Cheek L | V2_helmet B.001 | Link visor L1"
+     ]
+    },
+    "Cheek R | Guide001": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 305,
+     "service": false,
+     "parts": [
+      "Shoe cheek knuckle R | Pin cheek hinge R-20",
+      "Shoe cheek knuckle R | Pin cheek hinge R20",
+      "Armour helmet A Cheek R 1 | Armour helmet A G001",
+      "Armour helmet A Cheek R 1 | Pin visor pivot R1"
+     ]
+    },
+    "Cheek R | Link visor R0": {
+     "frames": 147,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 112,
+     "service": false,
+     "parts": [
+      "Armour helmet A Cheek R 1 | Link visor R0",
+      "Cheek R | V2_helmet A.001 | Link visor R0"
+     ]
+    },
+    "Cheek R | Link visor R1": {
+     "frames": 143,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 112,
+     "service": false,
+     "parts": [
+      "Armour helmet A Cheek R 1 | Link visor R1",
+      "Cheek R | V2_helmet A.001 | Link visor R1"
+     ]
+    },
+    "Cheek R | Cap in R": {
+     "frames": 20,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 609,
+     "service": false,
+     "parts": [
+      "Cheek R | V2_helmet A | Armour R cap Cap in R",
+      "Armour helmet A Cheek R | Armour R cap Cap in R",
+      "Cheek R | V2_ear-1 | Armour R cap Cap in R",
+      "Cheek R | V2_ear slots-1 | Armour R cap Cap in R"
+     ]
+    },
+    "Cheek R | Guide020": {
+     "frames": 26,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 766,
+     "service": false,
+     "parts": [
+      "Cheek R | V2_ear-1 | Armour R cap G020",
+      "Cheek R | V2_helmet A | Armour R cap G020",
+      "Armour helmet A Cheek R | Armour R cap G020",
+      "Armour helmet A Cheek R 1 | Armour R cap G020"
+     ]
+    },
+    "Cheek R | Link shoulder R fore": {
+     "frames": 12,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 89,
+     "service": false,
+     "parts": [
+      "Armour helmet A Cheek R | Link shoulder R fore",
+      "Cheek R | V2_helmet A | Link shoulder R fore"
+     ]
+    },
+    "Cheek R | Link shoulder R upper": {
+     "frames": 10,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 59,
+     "service": false,
+     "parts": [
+      "Cheek R | V2_ear-1 | Pin shoulder R elbow",
+      "Cheek R | V2_helmet A | Pin shoulder R elbow",
+      "Armour helmet A Cheek R | Pin shoulder R elbow"
+     ]
+    },
+    "Cheek R | Guide025": {
+     "frames": 8,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 221,
+     "service": false,
+     "parts": [
+      "Cheek R | V2_helmet A | Armour R forearm G025",
+      "Armour helmet A Cheek R | Armour R forearm G025"
+     ]
+    },
+    "Guide001 | Guide002": {
+     "frames": 165,
+     "first": 20,
+     "last": 186,
+     "peak_triangles": 36,
+     "service": false,
+     "parts": [
+      "Lid visor recess | Pin visor pin L1",
+      "Lid visor recess | Pin visor pin R1",
+      "V2_helmet B | Pin visor pin L0",
+      "V2_helmet B | V2_visor"
+     ]
+    },
+    "Guide001 | Link visor L0": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 50,
+     "service": false,
+     "parts": [
+      "Pin visor pivot L0 | Link visor L0",
+      "V2_helmet B | Link visor L0"
+     ]
+    },
+    "Guide001 | Link visor L1": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 114,
+     "service": false,
+     "parts": [
+      "Pin visor pivot L1 | Link visor L1",
+      "Lid visor recess | Link visor L1",
+      "V2_helmet B | Link visor L1"
+     ]
+    },
+    "Guide001 | Link visor R0": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 52,
+     "service": false,
+     "parts": [
+      "Pin visor pivot R0 | Link visor R0",
+      "V2_helmet A | Link visor R0"
+     ]
+    },
+    "Guide001 | Link visor R1": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 116,
+     "service": false,
+     "parts": [
+      "Pin visor pivot R1 | Link visor R1",
+      "Lid visor recess | Link visor R1",
+      "V2_helmet A | Link visor R1"
+     ]
+    },
+    "Guide001 | Neck post": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 1279,
+     "service": false,
+     "parts": [
+      "V2_helmet B | Rail neck column +14",
+      "Shoe helmet sleeve +14 | Rail neck column +14",
+      "Shoe helmet sleeve -14 | Rail neck column -14",
+      "Armour helmet A G001 | Rail neck column -14"
+     ]
+    },
+    "Guide001 | Rail mid": {
+     "frames": 18,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 866,
+     "service": false,
+     "parts": [
+      "V2_helmet B | Lid rail middle -110",
+      "V2_helmet B | Lid rail middle 79",
+      "V2_helmet B | Shoe upper rail sleeve +27",
+      "Armour helmet A G001 | Lid rail middle 79"
+     ]
+    },
+    "Guide001 | Guide020": {
+     "frames": 6,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 47,
+     "service": false,
+     "parts": [
+      "V2_helmet A | Armour R cap G020"
+     ]
+    },
+    "Guide002 | Link visor L0": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 111,
+     "service": false,
+     "parts": [
+      "Pin visor pin L0 | Link visor L0"
+     ]
+    },
+    "Guide002 | Link visor L1": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 111,
+     "service": false,
+     "parts": [
+      "Pin visor pin L1 | Link visor L1"
+     ]
+    },
+    "Guide002 | Link visor R0": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 111,
+     "service": false,
+     "parts": [
+      "Pin visor pin R0 | Link visor R0"
+     ]
+    },
+    "Guide002 | Link visor R1": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 111,
+     "service": false,
+     "parts": [
+      "Pin visor pin R1 | Link visor R1"
+     ]
+    },
+    "Neck post | Rail mid": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 312,
+     "service": false,
+     "parts": [
+      "Rail rail column +27 | Shoe upper rail sleeve +27",
+      "Rail rail column -27 | Shoe upper rail sleeve -27",
+      "Rail neck column -14 | Lid rail middle -110",
+      "Rail neck column +14 | Lid rail middle -110"
+     ]
+    },
+    "Cap in R | Guide020": {
+     "frames": 189,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 561,
+     "service": false,
+     "parts": [
+      "Armour R cap Cap in R | Armour R cap G020",
+      "Armour R cap Cap in R | Pin shoulder R ball b"
+     ]
+    },
+    "Cap in R | Link shoulder R fore": {
+     "frames": 8,
+     "first": 41,
+     "last": 165,
+     "peak_triangles": 73,
+     "service": false,
+     "parts": [
+      "Armour R cap Cap in R | Link shoulder R fore"
+     ]
+    },
+    "Cap in R | Link shoulder R upper": {
+     "frames": 90,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 150,
+     "service": false,
+     "parts": [
+      "Armour R cap Cap in R | Link shoulder R upper",
+      "Armour R cap Cap in R | Pin shoulder R elbow"
+     ]
+    },
+    "Cap in R | Fore in R": {
+     "frames": 84,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 26,
+     "service": false,
+     "parts": [
+      "Armour R cap Cap in R | Armour R forearm Fore in R"
+     ]
+    },
+    "Cap in R | Guide025": {
+     "frames": 84,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 44,
+     "service": false,
+     "parts": [
+      "Armour R cap Cap in R | Armour R forearm G025"
+     ]
+    },
+    "Guide020 | Link shoulder R fore": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 57,
+     "service": false,
+     "parts": [
+      "Pin shoulder R ball b | Link shoulder R fore"
+     ]
+    },
+    "Guide020 | Link shoulder R upper": {
+     "frames": 78,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 35,
+     "service": false,
+     "parts": [
+      "Armour R cap G020 | Link shoulder R upper"
+     ]
+    },
+    "Guide020 | Guide021": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 96,
+     "service": false,
+     "parts": [
+      "Shoe cap shoe R | Rail cap slide R"
+     ]
+    },
+    "Guide020 | Guide023": {
+     "frames": 84,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 320,
+     "service": false,
+     "parts": [
+      "Armour R cap G020 | V2_R elbow",
+      "Armour R cap G020 | V2_R elbow cap",
+      "Shoe cap shoe R | V2_R elbow"
+     ]
+    },
+    "Guide020 | Guide025": {
+     "frames": 12,
+     "first": 45,
+     "last": 161,
+     "peak_triangles": 50,
+     "service": false,
+     "parts": [
+      "Shoe cap shoe R | Shoe arm sleeve R"
+     ]
+    },
+    "Link shoulder R fore | Link shoulder R upper": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 80,
+     "service": false,
+     "parts": [
+      "Link shoulder R fore | Pin shoulder R elbow",
+      "Link shoulder R fore | Link shoulder R upper"
+     ]
+    },
+    "Guide021 | Fore in R": {
+     "frames": 90,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 134,
+     "service": false,
+     "parts": [
+      "V2_R upper arm | Armour R forearm Fore in R"
+     ]
+    },
+    "Guide021 | Guide023": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 329,
+     "service": false,
+     "parts": [
+      "V2_R conductor | V2_R elbow",
+      "V2_R upper arm | V2_R elbow",
+      "Rail arm rod R | V2_R elbow",
+      "Rail cap slide R | V2_R elbow"
+     ]
+    },
+    "Guide021 | Guide025": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 110,
+     "service": false,
+     "parts": [
+      "Rail arm rod R | Shoe arm sleeve R",
+      "Rail arm rod R | Armour R forearm G025",
+      "Rail cap slide R | Shoe arm sleeve R",
+      "V2_R upper arm | Armour R forearm G025"
+     ]
+    },
+    "Fore in R | Guide025": {
+     "frames": 119,
+     "first": 44,
+     "last": 162,
+     "peak_triangles": 472,
+     "service": false,
+     "parts": [
+      "Armour R forearm Fore in R | Armour R forearm G025"
+     ]
+    },
+    "Fore in R | Link hand R1": {
+     "frames": 97,
+     "first": 55,
+     "last": 151,
+     "peak_triangles": 97,
+     "service": false,
+     "parts": [
+      "Armour R forearm Fore in R | Shoe hand tube R1"
+     ]
+    },
+    "Fore in R | Guide026": {
+     "frames": 2,
+     "first": 72,
+     "last": 134,
+     "peak_triangles": 47,
+     "service": false,
+     "parts": [
+      "Armour R forearm Fore in R | V2_R connector"
+     ]
+    },
+    "Guide023 | Guide025": {
+     "frames": 203,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 323,
+     "service": false,
+     "parts": [
+      "V2_R elbow | Armour R forearm G025",
+      "V2_R elbow | Shoe arm sleeve R",
+      "V2_R elbow cap | Armour R forearm G025"
+     ]
+    },
+    "Guide025 | Hand slide R": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 68,
+     "service": false,
+     "parts": [
+      "Rail hand rail R | Shoe hand slide R"
+     ]
+    },
+    "Guide025 | Link hand R0 rod": {
+     "frames": 83,
+     "first": 62,
+     "last": 144,
+     "peak_triangles": 184,
+     "service": false,
+     "parts": [
+      "Armour R forearm G025 | Rail hand rod R0"
+     ]
+    },
+    "Guide025 | Link hand R0": {
+     "frames": 83,
+     "first": 62,
+     "last": 144,
+     "peak_triangles": 135,
+     "service": false,
+     "parts": [
+      "Armour R forearm G025 | Shoe hand tube R0"
+     ]
+    },
+    "Guide025 | Link hand R1 rod": {
+     "frames": 89,
+     "first": 59,
+     "last": 147,
+     "peak_triangles": 172,
+     "service": false,
+     "parts": [
+      "Armour R forearm G025 | Rail hand rod R1"
+     ]
+    },
+    "Guide025 | Link hand R1": {
+     "frames": 93,
+     "first": 57,
+     "last": 149,
+     "peak_triangles": 197,
+     "service": false,
+     "parts": [
+      "Armour R forearm G025 | Shoe hand tube R1"
+     ]
+    },
+    "Guide025 | Guide026": {
+     "frames": 85,
+     "first": 61,
+     "last": 145,
+     "peak_triangles": 195,
+     "service": false,
+     "parts": [
+      "Armour R forearm G025 | V2_R connector",
+      "Armour R forearm G025 | Pin hand pin R0"
+     ]
+    },
+    "Hand slide R | Link hand R0 rod": {
+     "frames": 61,
+     "first": 73,
+     "last": 133,
+     "peak_triangles": 34,
+     "service": false,
+     "parts": [
+      "Shoe hand slide R | Rail hand rod R0"
+     ]
+    },
+    "Hand slide R | Link hand R0": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 72,
+     "service": false,
+     "parts": [
+      "Shoe hand slide R | Shoe hand tube R0"
+     ]
+    },
+    "Hand slide R | Link hand R1": {
+     "frames": 112,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 13,
+     "service": false,
+     "parts": [
+      "Shoe hand slide R | Shoe hand tube R1"
+     ]
+    },
+    "Link hand R0 rod | Link hand R0": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 48,
+     "service": false,
+     "parts": [
+      "Rail hand rod R0 | Shoe hand tube R0"
+     ]
+    },
+    "Link hand R0 rod | Guide026": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 96,
+     "service": false,
+     "parts": [
+      "Rail hand rod R0 | Pin hand pin R0",
+      "Rail hand rod R0 | V2_R connector"
+     ]
+    },
+    "Link hand R0 | Guide026": {
+     "frames": 147,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 44,
+     "service": false,
+     "parts": [
+      "Shoe hand tube R0 | V2_R connector"
+     ]
+    },
+    "Link hand R1 rod | Link hand R1": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 48,
+     "service": false,
+     "parts": [
+      "Rail hand rod R1 | Shoe hand tube R1"
+     ]
+    },
+    "Link hand R1 rod | Guide026": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 96,
+     "service": false,
+     "parts": [
+      "Rail hand rod R1 | Pin hand pin R1",
+      "Rail hand rod R1 | V2_R connector"
+     ]
+    },
+    "Link hand R1 | Guide026": {
+     "frames": 135,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 44,
+     "service": false,
+     "parts": [
+      "Shoe hand tube R1 | V2_R connector"
+     ]
+    }
+   }
+  }
+ }
+}
