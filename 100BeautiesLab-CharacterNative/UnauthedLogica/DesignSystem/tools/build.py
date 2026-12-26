@@ -1,5 +1,7 @@
 import json,re,datetime
 from units import U
+from motion import M
+from status import S
 rd=lambda p:open(p,encoding='utf8').read()
 def w(p,s):
     open('project/'+p,'w',encoding='utf8',newline='\n').write(s.strip()+'\n')
@@ -142,6 +144,52 @@ for k,(u,ic,hero,quiet,add) in enumerate(U):
     rows+='<tr><th><b>%s</b><br><span class="m">%s</span></th>%s%s<td>%s</td><td>%s</td><td>%s</td>%s%s<td class="n">%s</td></tr>'%(u,ic,im('normal','通常姿'),im('armed','武装姿'),hero,quiet,add,left(n),left(a),'約 '+r(round(hid[u],-3)) if u in hid else '計測中')
 card('Units','機体',3560,'27機の主役、静かな面、足す所、三角形の余裕','body{padding:0}table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px;line-height:1.5}th,td{padding:8px;text-align:left;vertical-align:middle;border-top:1px solid var(--page-line)}thead th{position:sticky;top:0;background:var(--page-ground);vertical-align:bottom;z-index:1;border:0}tbody th{font-weight:400;min-width:104px}tbody th b{font:26px/1 var(--font-stamp)}.im{width:112px;height:112px;background-size:672px 560px}.normal{background-image:url(./normal.webp)}.armed{background-image:url(./armed.webp)}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.over{font-weight:700;color:#9B1C1C}.low{font-weight:700}',
  '<table><thead><tr><th>機番<th>通常姿<th>武装姿<th>主役（武装姿）<th>静かに残す面<th>足すならここ<th class="n">通常姿<br>の余裕<th class="n">武装姿<br>の余裕<th class="n">武装姿で<br>見えない面</thead><tbody>'+rows+'</tbody></table>')
+r2=''
+for k,(u,*_) in enumerate(U):
+    im='<div class="im armed" role="img" aria-label="%s 武装姿" style="background-position:-%dpx -%dpx"></div>'%(u,k%6*112,k//6*112)
+    r2+='<tr><th><b>%s</b></th><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'%(u,im,*M[u],S[u])
+card('Motions','動きと光',3560,'27機の、収納と武装の動きで見せること','body{padding:0}table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px;line-height:1.55}th,td{padding:8px;text-align:left;vertical-align:middle;border-top:1px solid var(--page-line)}thead th{position:sticky;top:0;background:var(--page-ground);border:0}tbody th{font:26px/1 var(--font-stamp)}td:last-child{white-space:nowrap}.im{width:112px;height:112px;background-size:672px 560px;background-image:url(../Units/armed.webp)}','<table><thead><tr><th>機番<th>武装姿<th>通常姿・収納（候補）<th>武装・駆動<th>武装姿の状態</thead><tbody>'+r2+'</tbody></table>')
+w('components/Motions/README.md','''27機それぞれの、収納と武装の動きで見せることの一覧。Codex が先行事例と照らし合わせてまとめた表（2026-12-26 12:28）を取り込んだ。
+
+- 通常姿・収納の欄は**候補**で、まだモデルに入っていない。武装・駆動の欄は、多くが試作に入っている。すでにある部品に重ねて足さない。
+- 状態は次の3つ。**配置済み**：Unity の再生と交差の検査に通り、`Armed` へ置いた版に入っている。**検査中**：Codex の試作が届き、Claude が確かめている。**試作**：まだ直す所がある。
+- 数値は Codex の計測。機体の版が変わったら、測り直してから使う。
+- 外板が半径175mm にほぼ接する 14・124・182・382 は、内側だけに足す。''')
+w('mechanisms.md','''# 先行事例から取り入れる機構の考え方
+
+Codex が調べた先行事例から、機構の**考え方だけ**を取り入れます。画像・3Dデータ・固有の外形・配色・手順は写しません。作者の決定（12/26 11:45・11:48）により、LD1 の動作の採用は Codex が先行事例と比べて決めました。ほかの項目は案です。
+
+## 6つの考え方
+
+| 考え方 | 先行事例 | このシリーズでの使い方 |
+| --- | --- | --- |
+| **外装を畳んで、中の走る部品を出す** | [SORA-Q](https://www.ihub-tansa.jaxa.jp/assets/prev/files/poster/SORA-Q.pdf)（球から、車輪・カメラ・安定板を展開する月面ロボット） | 通常姿とコアモード。球の外板を、走る時の脚や車輪の覆いとして使い切る。別の球面カバーを足さない |
+| **受けてから、引き寄せ、最後に固定する** | [国際ドッキング規格（NASA）](https://ntrs.nasa.gov/api/citations/20220011643/downloads/IDSS%20IDD%20Rev%20F%20Final_07262022.pdf)（緩くつかむ → 揺れを収めて位置を合わせる → 構造として結ぶ） | LD1 の受け渡し、181＋182 の合体。案内面 → ピン → 固定爪の順に見せる |
+| **固定を確かめてから、次を外す** | [GX-109 のロック](https://tamashiiweb.com/topics/detail/tn_blog_149.html?wovn=en)、[バンダイの変形模型の記事](https://bandaicandy.hateblo.jp/entry/20231119_sentai) | LD1 は、両手の固定が成り立つまで橋を外さない。固定が遅れたら、コマの進みも待つ |
+| **高さを合わせる動きと、奥へ運ぶ動きを分ける** | [JAXA「きぼう」の子アーム搬出](https://iss.jaxa.jp/iss/jaxa_exp/noguchi/news/100310_status.html)、[THK の機構ユニット](https://www.thk.com/jp/ja/journal/products/article-17042024-1.html) | コアの出し入れと、使い手の後ろの部屋への受け渡し。昇降と水平送りに別の案内を付ける |
+| **左右の相対位置を合わせて動かす** | [川崎重工の双腕ロボット](https://kawasakirobotics.com/jp/blog/story_8/) | LR3 が二丁を受け取る時。片側だけで引っ張らない |
+| **支えを当ててから、締める** | [Römheld の支持具](https://ws.roemheld.de/en/o/6JNMjLqOA3)（ばねで当て、油圧で止める方式がある） | コアの三点の受け。00 で試してから、07・11、182・382 へ広げる候補 |
+
+Codex は、軸と装甲の連動の参考に GX-77 も挙げています。Claude の検索では、その仕組みの説明を確かめられなかったので、上の表には入れていません。先行事例は見せ方の手がかりで、このモデルの強度や安定を保証するものではありません。
+
+## 部品にする時の決まり（案）
+
+1. **固定側と可動側に、対になる印を付ける。** 回った角度や動いた長さは、印のずれで読ませる。文字や灯を足さない。
+2. **印の数や間隔は、IC の働きに合わせる。** ÷2 は180°の対、÷8 は45°ごと、3回路は120°ごと。
+3. **軸は、内側と外側の2つの部品で見せる。** 中空の受けの中で軸が回る形にする。受けと軸が同じ骨で一緒に回らないようにする。
+4. **動く長さの端に、当て面を置く。** どこで止まるかが、止まる前から分かるようにする。
+5. **通り道は、灯や印まで含めて空ける。** 部品だけの幅で測らない。
+6. **印や受けは、静かな面へ広げない。** 軸のまわりで終える。
+
+## 進める順番（Codex の提案）
+
+| 順 | 内容 |
+| --- | --- |
+| P0 | LD1 と、受け取る3機（LE2・LR1・LR3）。橋を帯の内側に収め、使い手と一緒に再生する |
+| P1 | コアの三点の受けを 00 で確かめ、07・11、182・382 へ。181＋182 の合体 |
+| P2 | 残りの17機と、全機の通常姿・収納。届いている r2・r3 の直しを優先する |
+| P3 | 全機の再確認。通常の変形、武装の出し入れ、武装の動き、受け渡しを、別々に再生する |
+''')
 over=[u for u in bud if bud[u][0]>250000]; low=[u for u in bud if 0<=250000-bud[u][2]<5000]
 w('components/Units/README.md','''27機それぞれの主役、静かに残す面、部品を足す所、三角形の余裕をまとめた一覧。
 
@@ -167,7 +215,7 @@ w('README.md','''この資料は、7274 と 755IU のオートマトンをディ
 - 182・382・ID1 に腕を付けない。27・280 は床から60mm浮かせる。
 - 国旗、国章、赤い星、実在の兵器やほかの作品の形は使わない。
 
-## ディテールアップの6つの方針（案）
+## ディテールアップの7つの方針（案）
 
 1. **輪郭が先。** 黒塗りにして機番が分かることを確かめてから、板、細部の順に進む。
 2. **主役は1機に1つ。** IC の働きを見せる所を主役にし、ほかはそれより静かにする。主役は `Units` の表に書いた。
@@ -175,6 +223,7 @@ w('README.md','''この資料は、7274 と 755IU のオートマトンをディ
 4. **仕事のある部品だけ足す。** 留める・開ける・支える・逃がす・通す・回す・示す。言えない部品は足さない。
 5. **足すより、作り直す。** 三角形の余裕が少ない。見えない面を減らし、浅い部品を彫りの深い部品へ置き換える。
 6. **動きの理由を見せる。** 動く所には軸と受けを、止まる所には当て面を付ける。空中で止まった部品を作らない。
+7. **動いた分が読める。** 固定側と可動側に対の印を付ける。詳しくは「先行事例から取り入れる機構の考え方」（`mechanisms.md`）と `Motions` の表。
 
 ## シリーズごとの作り分け（案）
 
@@ -192,7 +241,7 @@ w('README.md','''この資料は、7274 と 755IU のオートマトンをディ
 
 | 姿 | 方向 | 注意 |
 | --- | --- | --- |
-| 通常姿 | 丸い外板の間から、胸の窓と脚の線の回路が見える。武装姿より静かに | コアの半径は 175mm に対して最大で約 174.98mm。外板の外へは足せないので、彫り込みと継ぎ目の質だけを上げる |
+| 通常姿 | 丸い外板の間から、胸の窓と脚の線の回路が見える。武装姿より静かに | コアの半径は 175mm に対して最大で約 174.98mm。外板の外へは足せない。彫り込み・継ぎ目・内側の受けの質を上げる |
 | コアモード | 頭頂の番号とロゴが主役。ほかの面は無地 | 通常姿の外板がそのまま球の面になる。片方だけを直さない |
 | 武装姿 | 厚い平板と、IC の主役を見せる武器。働く面を深くする | 扉、コアの通り道、銘板には足さない |
 | LD1 の武器形態 | 武装した装甲が、つながったまま武器へ畳まれる理由を蝶番で見せる | 橋は腰の帯の内側。通常形態の体は使わない |
@@ -238,5 +287,5 @@ w('components/Cover/preview.html','''<!-- @dsCard height=300 -->
  ''.join('<circle class="%s" cx="%d" cy="%d" r="14"/>'%('ou' if (i,j) in((1,2),) else 'sh',540+i*40,76+j*40) for i in range(4) for j in range(4)),
  ''.join('<rect class="in iu" x="%d" y="%d" width="16" height="64"/>'%(772+k*40,y) for k in range(4) for y in(52,184))))
 now=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-w('design-system.json',json.dumps({'v':3,'layout':'files','createdOnFiles':{'v':1,'at':now},'title':'7274・755IU オートマトン デザインシステム','namespace':'UALAutomata','libraries':[],'sections':{},'groups':[],'assetGroups':{},'blobs':{},'docs':{'readme':'project/README.md','sections':[]},'lastChange':{'by':'ラジアン扇二春','at':now,'via':'Claude Code','note':'最初の版'}},ensure_ascii=False,indent=1))
+w('design-system.json',json.dumps({'v':3,'layout':'files','createdOnFiles':{'v':1,'at':'2026-12-26T03:27:16Z'},'title':'7274・755IU オートマトン デザインシステム','namespace':'UALAutomata','libraries':[],'sections':{},'groups':[],'assetGroups':{},'blobs':{},'docs':{'readme':'project/README.md','sections':[]},'lastChange':{'by':'ラジアン扇二春','at':now,'via':'Claude Code','note':'Codex の先行事例の調査を取り込んだ'}},ensure_ascii=False,indent=1))
 print(len(over),over,low,sorted(set(bud)-set(hid)))
