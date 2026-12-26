@@ -1,0 +1,27 @@
+{
+  "source": "0eb354a671fa01bff5139250f1bb6579fddbecab9a83459d93fcd79e2fe5349a",
+  "design": "605198bae8c34af86c51df3af21a4d843fdb3d65b273d09e936c0613ce8ee34e",
+  "animations": [
+    [
+      "CoreTray",
+      205
+    ],
+    [
+      "ArmsCycle",
+      96
+    ]
+  ],
+  "variants": {
+    "A": {
+      "added": 30,
+      "movingSurfaceHits": [],
+      "noStaticSurfacePath": []
+    },
+    "B": {
+      "added": 58,
+      "movingSurfaceHits": [],
+      "noStaticSurfacePath": []
+    }
+  },
+  "scope": "Added parts only. Relative motion at saved keys, surface overlap. Static attachments by connected overlaps. Containment, coplanar contacts and inter-key motion are not resolved."
+}

@@ -1,0 +1,67 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+  "clip": "ArmsCycle",
+  "description": "Mean of unique vertices at maximum rest Z of each knife. Millimetres.",
+  "variants": {
+    "base": {
+      "rightKnife": {
+        "tipMm": [
+          -606.265,
+          747.198,
+          1024.802
+        ],
+        "deltaY20mm": -28.754,
+        "strokeMm": 60.424
+      },
+      "leftKnife": {
+        "tipMm": [
+          606.265,
+          747.198,
+          1024.802
+        ],
+        "deltaY20mm": 28.721,
+        "strokeMm": 60.424
+      }
+    },
+    "A": {
+      "rightKnife": {
+        "tipMm": [
+          -711.0,
+          727.0,
+          1148.0
+        ],
+        "deltaY20mm": -32.832,
+        "strokeMm": 69.022
+      },
+      "leftKnife": {
+        "tipMm": [
+          711.0,
+          727.0,
+          1148.0
+        ],
+        "deltaY20mm": 32.821,
+        "strokeMm": 69.022
+      }
+    },
+    "B": {
+      "rightKnife": {
+        "tipMm": [
+          -828.0,
+          713.0,
+          1244.0
+        ],
+        "deltaY20mm": -36.011,
+        "strokeMm": 75.722
+      },
+      "leftKnife": {
+        "tipMm": [
+          828.0,
+          713.0,
+          1244.0
+        ],
+        "deltaY20mm": 36.016,
+        "strokeMm": 75.722
+      }
+    }
+  }
+}
