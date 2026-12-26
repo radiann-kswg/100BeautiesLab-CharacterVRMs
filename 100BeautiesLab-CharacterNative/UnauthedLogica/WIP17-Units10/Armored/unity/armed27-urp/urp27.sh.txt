@@ -1,0 +1,10 @@
+# 使い方: urp27.sh <機番か型>...   Codex の Armed-27 を URP だけで再生検査（Built-in は Codex が検査済み）。1本ずつ低い優先度
+cd "$(dirname "$0")/../.."; renice -n 10 $$ >/dev/null; P=$(cygpath -m "$PWD"); D=.cache/units10/UnityURP; M=100BeautiesLab-CharacterNative/UnauthedLogica/WIP17-FitStudy/Armed-27
+declare -A T=([05]=1500.22 [06]=1460.3 [14]=1450 [20]=1500 [27]=1480 [30]=1500 [112]=1420 [273]=1530 [93]=1460 [124]=1460 [225]=1550 [280]=1469.8 [181]=1500 [381]=1500 [182]=1380 [382]=1380 [LD1]=1300 [LE2]=1510 [LR1]=1510 [LR3]=1510 [ID1]=1510)
+declare -A C=([LD1]=gatling,twin [LE2]=dock [LR1]=dock [LR3]=dock); declare -A H=([27]=60 [280]=60)
+cp 100BeautiesLab-CharacterNative/UnauthedLogica/WIP17-Units10/Armored/unity/ArmedPlayAll.cs.txt $D/Assets/ArmedPlayAll.cs; mkdir -p .cache/units10/urp27
+n(){ case $1 in L*|ID*) echo 755IU-$1;; *) echo 7274IS$1;; esac; }
+for u in "$@"; do b=$(n $u); cp $M/Models/$b/$b-Armored-*.vrm $M/Models/$b/$b-Armored-*.json $D/Assets/Units/; done
+for u in "$@"; do U=$(n $u)-Armored; G=.cache/units10/urp27/$U.log; rm -f $D/ArmedPlayAll/$U/play.json
+ UNIT=$U TALL=${T[$u]} HOVER=${H[$u]} CLIPS=${C[$u]} "C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Unity.exe" -batchmode -force-d3d11 -job-worker-count 2 -projectPath "$P/$D" -executeMethod ArmedPlayAll.Begin -logFile "$P/$G"; r=$?
+ echo "$u exit $r $(cp $D/ArmedPlayAll/$U/play.json .cache/units10/urp27/$U.json 2>/dev/null; tr -d '\n' <$D/ArmedPlayAll/$U/play.json 2>/dev/null | grep -oE '"(ok|heightMm|floorMm|trayMoveMm|trayReturnMm|trayHoldMm|cycleReturnMm|clipHoldMm|clips|expressions|scaleError|cyclePeak|lampsOk|overlap)": [^,}]*' | paste -sd' ') $(grep -m2 -E 'error CS|Exception:' $G)"; done
