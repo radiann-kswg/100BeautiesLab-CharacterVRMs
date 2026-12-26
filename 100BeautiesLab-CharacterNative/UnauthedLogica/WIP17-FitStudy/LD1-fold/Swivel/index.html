@@ -55,7 +55,7 @@ function show(j){
  byId('phase').textContent=titles[i];
  const end=twin?['左右の固定がそろうまで、両側の橋をつないで待つ。','F121で橋の中央を分離。折り畳んだリンクがそれぞれの腰帯に戻る。','左右それぞれ全長800 mm。二丁が手首の動きに追従する。']:['右手の固定信号を待つ。帯の内側から展開した橋で左右をつなぎ続ける。','右手で持ち上げる。中央の結合はそのまま維持する。','単砲の全長は1,100 mm。前腕の延長量は225 mm。'];
  byId('note').textContent=phases[i]||end[i-5];
- byId('tests').textContent=(twin?370:366)+'姿勢。使い手とLD1の表面交差は0組。LD1の内部には'+(twin?3:9)+'組の交差が残る。';
+ byId('tests').textContent=(twin?370:366)+'姿勢。使い手とLD1の表面交差は0組。LD1の内部には'+(twin?2:9)+'組の交差が残る。';
  shots.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
  byId('prev').disabled=i===0;byId('next').disabled=i===7;
 }
