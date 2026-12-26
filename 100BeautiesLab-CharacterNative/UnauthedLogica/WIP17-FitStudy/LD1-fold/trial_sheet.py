@@ -14,7 +14,8 @@ def load():
 def sheet(mode,items):
     twin=mode=='ToTwin'
     p=s.pose(mode)
-    frames=[1,36,51,69,89,111,120,145]
+    compact='BridgeL5' not in p
+    frames=[1,36,52,67,83,111,120,145] if compact else [1,36,51,69,89,111,120,145]
     W,H=2740,1840
     page=Image.new('RGB',(W,H),'white')
     g=ImageDraw.Draw(page)
@@ -23,13 +24,17 @@ def sheet(mode,items):
     def label(x,y,string,size,c=ink,b=True):
         g.text((x,y),string,font=font(size,b),fill=c,anchor='lt')
     label(54,37,'755IU    /    ЛД1     •     VRM   1.0       /      '+('TWIN     2 × 800 mm' if twin else 'SINGLE     1100 mm'),28,teal)
-    label(52,95,'両手の位置で分ける' if twin else '中央をつないだまま持ち上げる',47)
+    label(52,95,('両腕を寄せ、橋を畳んでから開く' if compact else '両手の位置で分ける') if twin else '中央をつないだまま持ち上げる',47)
     label(1340,48,'腰帯の橋',29,'#b7590f')
     label(1610,48,'折り畳みリンク',29,teal)
     label(1960,48,'コアと受け台',29,cool)
     label(2350,48,'24 fps    /    WIP',28)
     label(1340,110,'実機VRMの関節を色分け。緑の短線は蝶番の軸、橙の丸は中央の継手。',25,ink,False)
     stages=['装甲を保持','コアを受け渡す','コアを125 mm上げる','接地したまま寄せる','腰帯の橋を開く','握りを左右にそろえる' if twin else '握りを中央にそろえる','両手の保持を待つ' if twin else '右手の保持を待つ','左右へ畳み戻す' if twin else '中央の固定を保つ']
+    if compact:
+        stages[2]='受け台が125 mm上昇'
+        stages[5]='左右290 mmで受け取る' if twin else '右の握りと位置を合わせる'
+        stages[7]='橋を畳み、両腕を開く' if twin else '中央を固定して持ち上げる'
     for i,F in enumerate(frames):
         x=52+665*(i%4);y=195+750*(i//4);f=F-1
         fb.use();fb.clear(239/255,243/255,247/255,1.)
@@ -57,7 +62,7 @@ def sheet(mode,items):
             if k.startswith('Bridge'):
                 v=p[k][f,:3,3];w=v+.129*p[k][f,:3,2]
                 segment(v,w,'#c86718',6)
-                if k.endswith('5'):
+                if k[-1]==str(sum(n.startswith(k[:-1]) for n in p)-1):
                     a,b=pt(w)
                     dr.ellipse((a-13,b-13,a+13,b+13),fill='#b9540d',outline='white',width=4)
         page.paste(panel.resize((canvas,canvas),Image.Resampling.LANCZOS),(x,y))
@@ -68,7 +73,7 @@ def sheet(mode,items):
     label(54,1726,'立体試作',27,coral)
     label(252,1726,'受け側は省略。固定成功を仮定して再生。握りは床上462 mmから860 mmへ。リンクと外装の干渉は調整中。',26,ink,False)
     label(54,1783,'WIP17    /    LD1     ·     '+mode+'     /    145 FRAMES     ·     ORTHOGRAPHIC     /     2.03 m',19,teal)
-    page.save(here/(mode+'-Trial.png'),compress_level=4)
+    page.save(here/(mode+('-Four.png' if 'BridgeL5' not in p else '-Trial.png')),compress_level=4)
 if __name__=='__main__':
     items=load()
     for name in ['ToGatling','ToTwin']:sheet(name,items)
