@@ -34,7 +34,7 @@ def _stock(v, normals, faces):
     return solid
 
 
-def _cut(model, pr, s):
+def _cut(model, pr, s, relief=None):
     # Only the first connected ivory component is the actual band.
     # All later components in this primitive are ornaments and retain their
     # original vertices, normals, weights and triangle order.
@@ -47,6 +47,8 @@ def _cut(model, pr, s):
     stock = original['POSITION'][:nv]*1000
     solid = _stock(stock,original['NORMAL'][:nv],F[:nf])
     tool = _cutter(s)
+    if relief is not None:
+        tool = tool + relief(s)
     result = solid - tool
     assert result.genus() == 0 and len(result.decompose()) == 1
     # Chamfer relief at the two inward lips. The outer corner and the
@@ -57,7 +59,12 @@ def _cut(model, pr, s):
     tri = cut.vert_properties[cut.tri_verts].astype(float)
     xyz, normal = tri[:,:,:3], tri[:,:,3:]
     keep = {tuple(q) for q in xyz.reshape(-1,3)}
-    assert all(tuple(q) in keep for q in stock if abs(q[0])>39 or q[1]<531 or q[1]>576)
+    for x,y,z in stock:
+        if abs(x)<=39 and 531<=y<=576:
+            continue
+        if relief is not None and -1<=s*x<=38 and 515<=y<=537 and 26<=s*z<=94:
+            continue
+        assert (x,y,z) in keep, (x,y,z)
     # On the milling surfaces the operand has no normal attributes.
     # Keep sharp internal corners and the original exterior shading.
     blank = norm(normal) < .5
@@ -82,7 +89,7 @@ def _cut(model, pr, s):
                 added_triangles=len(tri)-nf, inner_triangles=int(blank[:,0].sum()))
 
 
-def recess(model):
+def recess(model, relief=None):
     """Open both inward ends in the existing primitives before writing the VRM."""
     report = {}
     for obj in model.nodes:
@@ -92,7 +99,7 @@ def recess(model):
         joint = model.get(pr['attributes']['JOINTS_0'])[0,0]
         k = model.nodes[model.joints[joint]]['name']
         assert obj['name'] == k+' Ivory' and k not in report
-        report[k] = _cut(model,pr,1 if k=='BeltL' else -1)
+        report[k] = _cut(model,pr,1 if k=='BeltL' else -1,relief)
     assert set(report) == {'BeltL','BeltR'}
     return report
 

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>755IU.LD1　装甲の受け渡し</title>
+<style>
+:root{color-scheme:dark;--line:#3c495c;--hi:#ffbc72;--pale:#b7c7d3}
+*{box-sizing:border-box}body{margin:auto;padding:clamp(14px,3vw,36px);max-width:1400px;background:#101927;color:#f3f5fa;font:15px/1.65 "Yu Gothic UI",Meiryo,sans-serif}
+header,nav,footer,#tools{display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap}
+header{margin:0 0 1rem}small,.code,button{font:600 13px/1.45 Consolas,monospace;letter-spacing:.035em}
+small,.code{color:var(--hi)}h1{font-size:clamp(19px,2.5vw,32px);margin:3px 0 0;line-height:1.4}
+button{border:1px solid var(--line);border-radius:6px;color:inherit;background:#1d293c;min-height:44px;min-width:44px;cursor:pointer;padding:8px 14px}
+button:focus-visible,a:focus-visible{outline:3px solid #95e7ff;outline-offset:3px}
+button[aria-pressed=true]{background:var(--hi);color:#151e2b;border-color:var(--hi)}
+button:disabled{opacity:.38;cursor:default}
+@media(hover:hover){button:enabled:hover{border-color:var(--hi)}}
+@media(prefers-reduced-motion:no-preference){button{transition:border-color 120ms ease-out}button:enabled:active{transform:scale(.985)}}
+main{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:16px}
+figure{margin:0;background:var(--pale);position:relative;border-radius:8px;overflow:hidden}
+#photo{width:100%;height:100%;object-fit:contain;display:block;max-height:63vh}
+figcaption{position:absolute;top:14px;left:16px;font:bold 13px Consolas,monospace;color:#243449}
+aside{align-self:center}h2{font-size:21px;margin:.3em 0}
+aside p{margin:.4em 0 1.1em}p,footer{color:#c3cfde}
+aside div+div{border-top:1px solid var(--line);padding-top:14px}#tools{margin-top:16px}
+#frames{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:14px}
+#frames button{padding:3px;position:relative;background:#223044;font-size:13px}
+#frames [aria-pressed=true]{color:var(--hi);box-shadow:0 0 0 2px var(--hi)}
+#frames img{display:block;width:100%;border-radius:3px;margin-bottom:3px}
+a{color:#a9e4f9;text-underline-offset:3px}footer{font-size:13px;margin-top:20px;padding-top:13px;border-top:1px solid var(--line)}
+@media(max-width:780px){main{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:16px}aside div+div{border:0;padding:0}#frames{grid-template-columns:repeat(4,1fr)}nav{gap:6px}button{padding:6px 10px}figure{aspect-ratio:1.875}#photo{max-height:none}figcaption{font-size:11px;top:5px;left:7px}}
+</style>
+<header><div><small>755IU.LD1　／　WIP 17</small><h1>チェティラッシレの合体　／　継ぎ手改修</h1></div>
+<nav aria-label="使い手"><button data-id="LR3">LR3・二丁</button><button data-id="LR1">LR1・単砲</button><button data-id="LE2">LE2・単砲</button></nav></header>
+<main><figure><a id="large" href="Unity/LR3-145.png" title="原寸で見る"><img id="photo" alt="LR3とLD1の合体後" src="Unity/LR3-145.png"></a><figcaption id="stamp">LR3　/　F145</figcaption></figure>
+<aside><div aria-live="polite"><span class="code" id="step"></span><h2 id="phase"></h2><p id="note"></p></div>
+<div><small>検査の範囲</small><p id="tests"></p><a href="755IU-LD1/pairs.json">LD1内部の残る交差</a></div></aside></main>
+<div id="frames" role="group" aria-label="撮影位置"></div>
+<div id="tools"><button id="prev">← 前へ</button><span>左右キーで移動　／　画像を選んで拡大</span><button id="next">次へ →</button></div>
+<footer><span>Unity 6000.7.0f1　／　RTX 5060 Ti　／　実機再生の記録から8場面を抜粋</span><a href="../Receiver/README.md">再生手順</a><a href="../../Armed-27-r3/Tray/comparison.png" id="tray">三点支持の比較</a></footer>
+<script>
+const byId=id=>document.getElementById(id),frames=[1,36,51,83,111,120,134,145];
+const titles=['向かい合う','コアを渡す','台を持ち上げる','装甲を寄せる','握りへ近づく','固定を待つ','持ち上げる','装着完了'];
+const phases=['2機の位置と、腰帯の内側で重なるリンクを確認。','台の位置がそろい、受け取りの応答が来るまで待つ。','使い手へ渡ったコアが上がり、装甲の旋回経路が空く。','隣接する装甲を連結したまま、腰帯の左右を寄せる。','握りが床に近い位置にそろい、使い手が腕を伸ばす。'];
+const tabs=[...document.querySelectorAll('nav button')];let unit='LR3',i=7;
+const shots=frames.map((f,j)=>{
+ const b=document.createElement('button'),img=document.createElement('img');
+ img.alt='';b.append(img,'F'+f);b.setAttribute('aria-label','F'+f+' '+titles[j]);
+ b.onclick=()=>show(j);byId('frames').append(b);return b;
+});
+function show(j){
+ i=Math.max(0,Math.min(j,frames.length-1));const twin=unit==='LR3',f=frames[i];
+ const url='Unity/'+unit+'-'+f+'.png';
+ byId('large').href=url;byId('photo').src=url;byId('photo').alt=unit+'とLD1　'+titles[i];
+ byId('stamp').textContent=unit+'　/　F'+f;byId('step').textContent='0'+(i+1)+' / 08';
+ byId('phase').textContent=titles[i];
+ const end=twin?['左右の固定がそろうまで、両側の橋をつないで待つ。','F121で橋の中央を分離。折り畳んだリンクがそれぞれの腰帯に戻る。','左右それぞれ全長800 mm。二丁が手首の動きに追従する。']:['右手の固定信号を待つ。帯の内側から展開した橋で左右をつなぎ続ける。','右手で持ち上げる。中央の結合はそのまま維持する。','単砲の全長は1,100 mm。前腕の延長量は225 mm。'];
+ byId('note').textContent=phases[i]||end[i-5];
+ byId('tests').textContent=(twin?370:366)+'姿勢。使い手とLD1の表面交差は0組。LD1の内部には'+(twin?7:17)+'組の交差が残る。';
+ shots.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+ byId('prev').disabled=i===0;byId('next').disabled=i===7;
+}
+function select(id){unit=id;tabs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));shots.forEach((b,j)=>b.firstChild.src='Unity/'+unit+'-'+frames[j]+'.png');show(i)}
+tabs.forEach(b=>b.onclick=()=>select(b.dataset.id));byId('prev').onclick=()=>show(i-1);byId('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(i+(e.key==='ArrowLeft'?-1:1))}});
+select('LR3');
+</script></html>

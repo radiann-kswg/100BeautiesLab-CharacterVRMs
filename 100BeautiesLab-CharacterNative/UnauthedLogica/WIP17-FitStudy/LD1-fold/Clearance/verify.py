@@ -7,7 +7,9 @@ source=here/'755IU-LD1'
 receiver=here.parent/'Receiver'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def read(path):return json.loads(path.read_bytes())
-def check():
+def check(folder=here):
+    source=folder/'755IU-LD1'
+    records=receiver/'Verification' if folder==here else folder/'Unity'
     vrm=sha(next(source.glob('*.vrm')))
     g=read(source/'cuda.json')
     dims=read(source/'dimensions.json')
@@ -25,14 +27,14 @@ def check():
             assert dim['lengthMm']==([800,800] if name=='ToTwin' else [1100])
             assert dim['axisGapMaxMm']<.001 and dim['supportErrorMm']<.002
             assert dim['initialMatrixMaxDelta']<1e-5
-            assert str(clip['hit_pairs']) in (here/'index.html').read_text(encoding='utf8')
+            assert str(clip['hit_pairs']) in (folder/'index.html').read_text(encoding='utf8')
         else:
             assert clip['hit_pairs']==0
         print(name,clip['frames'],'frames, internal pairs',clip['hit_pairs'])
     for unit in ('LE2','LR1','LR3'):
         host=paired/('755IU-'+unit)
-        a=read(receiver/'Verification'/(unit+'-vs-LD1.json'))
-        b=read(here/'Unity'/(unit+'.json'))
+        a=read(records/(unit+'-vs-LD1.json'))
+        b=read(folder/'Unity'/(unit+'.json'))
         assert a['guestSha256']==vrm and sha(next(host.glob('*.vrm')))==a['hostSha256']
         assert a['surfaceClear'] and a['samples']==b['steps']+1 and b==a['playMode']
         assert b['ok'] and b['waitHands'] and b['waitCore'] and b['attached']
@@ -41,6 +43,6 @@ def check():
             path,=[p/name for p in (here,here.parent,receiver,source,host) if (p/name).is_file()]
             assert sha(path)==expected,name
         for i in (1,36,51,83,111,120,134,145):
-            assert (here/'Unity'/f'{unit}-{i}.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
+            assert (folder/'Unity'/f'{unit}-{i}.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
         print(unit,a['samples'],'poses, inter-unit and hardware surface pairs zero')
 if __name__=='__main__':check()
