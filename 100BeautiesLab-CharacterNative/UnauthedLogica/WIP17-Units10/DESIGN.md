@@ -470,3 +470,5 @@ LD1 の変形について、浮いたまま組み替えるか、つながった�
 Codex の武装姿27機（`510e2da`・`5d95211`）を `claude-training` に取り込んだ（2026-12-26）。Codex は27機を Built-in で、Claude は新しい21機を URP で再生した。27 の上端が、決まった 1480 mm より 14 mm 高い。交差が残るのは 14・20・30・112・124・280（Codex の記録）。結果は `Armored/unity/armed27-urp/README.md`。
 
 181・381・182・382 と 755IU の5機に足した留め具・格子・点検蓋を、この足し方でいいかと聞いた質問への作者の回答（2026-12-26 10:30 JST）：「それで問題ないよ。」 → `WIP17-FitStudy/Armed-27/Models` の9機のディテールを採用する。
+
+作者の指示（2026-12-26 10:29〜10:34 JST）で、最新の VRM と原本を `UnauthedLogica/{7274Automatons,755IUAutomatons}/{Normal,Armed}/<機番>/` に並べた。`Assets` と `100BeautiesLab-CharacterNative` の両方。WIP の場所は変えていない。

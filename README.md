@@ -52,9 +52,9 @@ git submodule update --init -- numbertales-assist unauthed-logica-assist
 
 **Tools → 100BtysLabVRM → Review** で共通タブを開き、上部のボタンで作品を選びます。プレビュー専用のシーンを使うため、編集中のシーンにモデルを置く必要はありません。
 
-- **7274 オートマトン**では機種と形態を選び、変形の再生やコマ送りができます。
-  `Assets/100BeautiesLab-CharacterVRM/7274Automata/<機番>/` に通常・武装のVRM、動作用JSON、プレハブをまとめています。例として `7274IS181/` にアリスの両形態があります。共通スクリプトは親フォルダとその `Editor/` にあります。
-  [試作12の変形・格納と検査記録](100BeautiesLab-CharacterNative/UnauthedLogica/WIP12/README.md) から、各機の収納寸法と残る干渉を確認できます。
+- **アンオースドロジカ**では機体と形態を選び、変形の再生やコマ送りができます。7274オートマトン22機と755IUの5機を収録しています。
+  `Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/<7274Automatons|755IUAutomatons>/<Normal|Armed>/<機番>/` にVRM、動作用JSON、プレハブをまとめています。例としてアリスは `7274Automatons/Normal/7274IS181/` と `7274Automatons/Armed/7274IS181/` にあります。共通スクリプトは `UnauthedLogica/` とその `Editor/` にあります。
+  Blender 原本の置き場と、残っている作業は [アンオースドロジカの制作フォルダ](100BeautiesLab-CharacterNative/UnauthedLogica/README.md) にあります。
 - **ナンバーテールズ**では番号と制作段階を一覧から選びます。正面・側面・背面などの視点、自動回転、表情とその強さを切り替えられます。初回は[生成ファイルの復元手順](#新しくクローンしたとき追跡解除を初めて取り込んだとき)を確認してください。
 
 どちらもドラッグで回転、ホイールで拡大・縮小し、**PNG** で現在の角度から 1440 × 1440 px の画像を保存できます。
@@ -73,23 +73,23 @@ git submodule update --init -- numbertales-assist unauthed-logica-assist
 .\scripts\restore-numbertales-assets.ps1
 ```
 
-完成版のムイ・ヨチカ・イズナ・ハッコは、Prefab が参照するメッシュとアバターを元の `.meta` と一緒に Git で管理しています。規範モデルと試作版の復元対象は [NumberTales の除外一覧](Assets/100BeautiesLab-CharacterVRM/NumberTales/.gitignore) にある `.asset` と `.asset.meta` の組です。
+完成版のムイ・ヨチカ・イズナ・ハッコは、Prefab が参照するメッシュとアバターを元の `.meta` と一緒に Git で管理しています。規範モデルと試作版の復元対象は [NumberTales の除外一覧](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/.gitignore) にある `.asset` と `.asset.meta` の組です。
 スクリプトは履歴内の `2e019f3` から不足分だけを復元します。Prefab の参照に必要な GUID は元の `.asset.meta` に入っているため、Unity が新しい GUID を発行する前に実行してください。既存ファイルとステージ内容はそのままです。浅いクローンでは、このコミットを含む履歴が必要です。
 
 #### 収録一覧
 
 | フォルダ | VRM ファイル | サムネイル | 備考 |
 | --- | --- | --- | --- |
-| `NumberTales/Corefolder-4` | `vrm_corefolder4.vrm` | `vrm_corefolder4.png` | 導入済み |
-| `NumberTales/Corefolder-16` | `vrm_corefolder16.vrm` | `vrm_corefolder16.png` | 導入済み |
-| `NumberTales/Corefolder-20` | `vrm_corefolder20.vrm` | `vrm_corefolder20.png` | 導入済み |
-| `NumberTales/Corefolder-25` | `vrm_corefolder25.vrm` | `vrm_corefolder25.png` | 導入済み |
-| `NumberTales/Corefolder-22` | `VRCModel_CoreFloder-22.vrm` | — | 導入済み（サムネイル未整備） |
-| `NumberTales/Corefolder-93` | `VRCModel_CoreFloder-93.vrm` | — | 導入済み（サムネイル未整備） |
-| `NumberTales/Corefolder-6` | [Corefolder-6.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-6/Corefolder-6.vrm) | — | ムイ（[Corefolder-6.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-6/Corefolder-6.prefab)） |
-| `NumberTales/Corefolder-49` | [Corefolder-49.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-49/Corefolder-49.vrm) | — | ヨチカ（[Corefolder-49.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-49/Corefolder-49.prefab)） |
-| `NumberTales/Corefolder-57` | [Corefolder-57.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-57/Corefolder-57.vrm) | — | イズナ（[Corefolder-57.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-57/Corefolder-57.prefab)） |
-| `NumberTales/Corefolder-85` | [Corefolder-85.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-85/Corefolder-85.vrm) | — | ハッコ（[Corefolder-85.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder-85/Corefolder-85.prefab)） |
+| `NumberTales/Corefolder/Corefolder-4` | `vrm_corefolder4.vrm` | `vrm_corefolder4.png` | 導入済み |
+| `NumberTales/Corefolder/Corefolder-16` | `vrm_corefolder16.vrm` | `vrm_corefolder16.png` | 導入済み |
+| `NumberTales/Corefolder/Corefolder-20` | `vrm_corefolder20.vrm` | `vrm_corefolder20.png` | 導入済み |
+| `NumberTales/Corefolder/Corefolder-25` | `vrm_corefolder25.vrm` | `vrm_corefolder25.png` | 導入済み |
+| `NumberTales/Corefolder/Corefolder-22` | `VRCModel_CoreFloder-22.vrm` | — | 導入済み（サムネイル未整備） |
+| `NumberTales/Corefolder/Corefolder-93` | `VRCModel_CoreFloder-93.vrm` | — | 導入済み（サムネイル未整備） |
+| `NumberTales/Corefolder/Corefolder-6` | [Corefolder-6.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Corefolder-6/Corefolder-6.vrm) | — | ムイ（[Corefolder-6.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Corefolder-6/Corefolder-6.prefab)） |
+| `NumberTales/Corefolder/Corefolder-49` | [Corefolder-49.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Corefolder-49/Corefolder-49.vrm) | — | ヨチカ（[Corefolder-49.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Corefolder-49/Corefolder-49.prefab)） |
+| `NumberTales/Corefolder/Corefolder-57` | [Corefolder-57.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Corefolder-57/Corefolder-57.vrm) | — | イズナ（[Corefolder-57.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Corefolder-57/Corefolder-57.prefab)） |
+| `NumberTales/Corefolder/Corefolder-85` | [Corefolder-85.vrm](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Corefolder-85/Corefolder-85.vrm) | — | ハッコ（[Corefolder-85.prefab](Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Corefolder-85/Corefolder-85.prefab)） |
 
 各キャラクターの公式設定は [100BeautiesLab_CreationsDB](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB) のデータベース（Works_NumberTales）を参照してください。
 
@@ -108,10 +108,10 @@ git submodule update --init -- numbertales-assist unauthed-logica-assist
 
 ## ローカル3D追加学習
 
-新しい子を作るときは、[公式設定画と規範VRMからの制作手順](100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/PRODUCTION-WORKFLOW.md)から始めてね。共通素体を起こすコマンド、Tripoに渡す資料の選び方、個別造形とUnity検証の順番をまとめているよ。
+新しい子を作るときは、[公式設定画と規範VRMからの制作手順](100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-Training/PRODUCTION-WORKFLOW.md)から始めてね。共通素体を起こすコマンド、Tripoに渡す資料の選び方、個別造形とUnity検証の順番をまとめているよ。
 
 既存VRM6体と創作DBのコアフォルダ画像を使った追加学習の試験基盤は、
-[Corefolder-Training](100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/README.md) を参照してください。
+[Corefolder-Training](100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-Training/README.md) を参照してください。
 Point-Eの色付き点群生成・学習重みの保存と再利用を検証済みです。完成VRMの自動生成は未対応です。
 
 ---
@@ -121,17 +121,19 @@ Point-Eの色付き点群生成・学習重みの保存と再利用を検証済�
 - **Unity**: 6000.3.23f1（Unity 6）
 - **VRM**: [UniVRM](https://github.com/vrm-c/UniVRM) v0.131.1（UniGLTF / VRM 0.x / VRM 1.0）
 
-Blender 5.3 と VRM Add-on 4.10.5 で、番号を指定してコアフォルダの編集用素体を作り、規範6体と同条件の三面図を撮影できるよ。公式資料の読み込み、部位別の MToon 継承、ウェイトと表情の検査、#6・#49 の試験結果は制作手順にまとめたよ。[規範6体を使ったVRM派生制作の手順](100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/VRM-REUSE-WORKFLOW.md)
+Blender 5.3 と VRM Add-on 4.10.5 で、番号を指定してコアフォルダの編集用素体を作り、規範6体と同条件の三面図を撮影できるよ。公式資料の読み込み、部位別の MToon 継承、ウェイトと表情の検査、#6・#49 の試験結果は制作手順にまとめたよ。[規範6体を使ったVRM派生制作の手順](100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-Training/VRM-REUSE-WORKFLOW.md)
 
-ムイ（#6）、ヨチカ（#49）、イズナ（#57）、ハッコ（#85）のVRM、編集用Blenderファイル、原画との比較、Unity Play Modeの表情と揺れ物は、[4体の制作・検証記録](100BeautiesLab-CharacterNative/NumberTales/Corefolder-Training/production-review/README.md)から開けるよ。
+ムイ（#6）、ヨチカ（#49）、イズナ（#57）、ハッコ（#85）のVRM、編集用Blenderファイル、原画との比較、Unity Play Modeの表情と揺れ物は、[4体の制作・検証記録](100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-Training/production-review/README.md)から開けるよ。
 
 ### ディレクトリ構成（抜粋）
 
 ```
 Assets/
 ├── 100BeautiesLab-CharacterVRM/   # キャラクター VRM アセット（作品シリーズ別）
-│   └── NumberTales/
-│       └── Corefolder-<番号>/     # モデル本体・マテリアル・テクスチャ等
+│   ├── NumberTales/
+│   │   └── Corefolder/Corefolder-<番号>/  # モデル本体・マテリアル・テクスチャ等
+│   └── UnauthedLogica/
+│       └── <7274Automatons|755IUAutomatons>/<Normal|Armed>/<機番>/
 ├── Scenes/                        # シーン
 └── Settings/                      # レンダリング設定等
 ```
@@ -139,7 +141,7 @@ Assets/
 ### Tripo AI によるベースメッシュ生成（2026-09-09 新設）
 
 イラスト・三面図からのベースメッシュ生成に [Tripo AI](https://studio.tripo3d.ai) を利用します。
-入口は `Tools/Tripo/tripo.py`、成果物は `100BeautiesLab-CharacterNative/<作品>/Corefolder-<番号>/TripoGenerated/` に保存されます
+入口は `Tools/Tripo/tripo.py`、成果物は `100BeautiesLab-CharacterNative/<作品>/Corefolder/Corefolder-<番号>/TripoGenerated/` に保存されます
 （詳細: [Tools/Tripo/README.md](./Tools/Tripo/README.md)、運用ルール: [AGENTS.md](./AGENTS.md) §12）。
 
 ```powershell

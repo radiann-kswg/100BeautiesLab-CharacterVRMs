@@ -1,0 +1,37 @@
+using System; using System.IO; using System.Linq; using System.Collections.Generic; using UnityEditor; using UnityEngine; using UnauthedLogica.Editor;
+// 機番ごとのフォルダにある VRM と JSON から -cycle.prefab を作り、全部を開いて確かめる。
+public static class LayoutBuild {
+    const string Root="Assets/100BeautiesLab-CharacterVRM/UnauthedLogica";
+    static TextAsset Json(string p)=>AssetDatabase.LoadAssetAtPath<TextAsset>(p);
+    public static void Run(){
+        var log=new List<string>(); int bad=0;
+        foreach(var u in AutomatonReview.FindUnits()) foreach(var tag in new[]{u,u+"-Armored"}) {
+            var dir=$"{Root}/{(u.StartsWith("7274IS")?"7274Automatons":"755IUAutomatons")}/{(tag==u?"Normal":"Armed")}/{u}"; var b=$"{dir}/{tag}"; GameObject go=null;
+            try{
+                var vrm=AssetDatabase.LoadAssetAtPath<GameObject>(b+"-WIP.vrm");
+                if(!vrm){AssetDatabase.ImportAsset(b+"-WIP.vrm",ImportAssetOptions.ForceUpdate);vrm=AssetDatabase.LoadAssetAtPath<GameObject>(b+"-WIP.vrm");}
+                if(!vrm)throw new Exception("VRM import failed");
+                go=(GameObject)PrefabUtility.InstantiatePrefab(vrm); go.name=tag+"-cycle";
+                if(tag==u){var d=go.AddComponent<AutomatonDeployment>();d.motion=Json(b+"-motion.json");d.autoCycle=true;if(!d.motion)throw new Exception("motion");}
+                else{var d=go.AddComponent<ArmedMotion>();d.tray=Json(b+"-tray.json");d.cycle=Json(b+"-cycle.json");d.lights=Json(b+"-lights.json");
+                    d.dock=Json(b+"-dock.json");d.gatling=Json(b+"-gatling.json");d.twin=Json(b+"-twin.json");
+                    if(!d.tray||!d.cycle||!d.lights)throw new Exception("clips");
+                    int n=new[]{d.tray,d.cycle,d.lights,d.dock,d.gatling,d.twin}.Count(x=>x);
+                    if(n!=Directory.GetFiles(dir,tag+"-*.json").Length)throw new Exception("unassigned json");}
+                PrefabUtility.SaveAsPrefabAsset(go,b+"-cycle.prefab",out bool ok); if(!ok)throw new Exception("save");
+                var s=AutomatonReview.Inspect(tag);
+                var missing=AssetDatabase.GetDependencies(b+"-cycle.prefab",true).Count(p=>!File.Exists(p)&&!p.StartsWith("Packages/")&&!p.StartsWith("Resources/"));
+                if(missing>0)throw new Exception("missing deps "+missing);
+                log.Add("OK "+s);
+            }catch(Exception e){bad++;log.Add("NG "+tag+" "+e.Message);}
+            finally{if(go)UnityEngine.Object.DestroyImmediate(go);}
+        }
+        foreach(var g in AssetDatabase.FindAssets("t:Prefab",new[]{"Assets/100BeautiesLab-CharacterVRM/NumberTales"})) {
+            var p=AssetDatabase.GUIDToAssetPath(g); var o=AssetDatabase.LoadAssetAtPath<GameObject>(p);
+            var skins=o?o.GetComponentsInChildren<SkinnedMeshRenderer>(true):new SkinnedMeshRenderer[0];
+            bool good=skins.Length>0&&skins.All(r=>r.sharedMesh&&r.sharedMaterials.All(m=>m)); if(!good)bad++;
+            log.Add((good?"OK ":"NG ")+p.Substring(47)+" "+skins.Length);
+        }
+        AssetDatabase.SaveAssets(); log.Add($"bad {bad}"); File.WriteAllLines(".cache/layout/result.txt",log); EditorApplication.Exit(bad);
+    }
+}
