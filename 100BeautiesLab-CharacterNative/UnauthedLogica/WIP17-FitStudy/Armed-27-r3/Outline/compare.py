@@ -95,7 +95,7 @@ def main(form):
     for p,q in itertools.combinations(sorted(old),2):
         before=score(old[p],old[q])
         narrow=score(*[[a[:,256:768] for a in old[n]] for n in [p,q]])
-        assert abs(narrow['mean']-oldvals[p,q])<.0011,(p,q,narrow,oldvals[p,q])
+        assert abs(before['mean']-oldvals[p,q])<.0011,(p,q,before,oldvals[p,q])
         stats[p+' / '+q]=dict(current=before,old512=narrow)
         if p in new or q in new:stats[p+' / '+q]['study']=score(new.get(p,old[p]),new.get(q,old[q]))
     print(form,ctx.info['GL_RENDERER'],len(stats),'pairs, 512 clip',[(n,r['clipped512']) for n,r in proof.items() if any(r['clipped512'])])
