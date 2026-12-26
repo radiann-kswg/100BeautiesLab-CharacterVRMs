@@ -1,0 +1,51 @@
+{
+ "unit": "7274IS182",
+ "blend": "a63a8dd30fbfed5fdc8b2f584ce76e5561ceb66f6b13deae321734b7d0f97e07",
+ "source_blend": "99c86f404280bb8827911863108acafedc0f525fa4b2f081152fee50b91c9178",
+ "base_vrm": "c8d9fba23841da2156ce023265dcad8a79f8c5b092b9bb6f0e0a7ae994427827",
+ "previous_vrm": "2e67bdc03aae209353abe925a64044404e8d96db27e546e37b7f7d3dfe84bccb",
+ "paired_vrm": "9fbea3923b3c68376192395963a99f8fb637107bd25cd0270e80385d031abb3d",
+ "previous_fittings": 20,
+ "r3_fittings": 56,
+ "triangles": 215113,
+ "max_bind_axis_error_mm": 0.0,
+ "max_fitting_normal_error_deg": 0.02080074058971135,
+ "action_signatures": {
+  "BladeCycle": [
+   28,
+   "2f4d18d7c4bd73bdaf75289e1fb5450d978e6baa13c5d8337d12c318eebad439"
+  ],
+  "CoreTray": [
+   10,
+   "2c08c49f1f099a1fe16eccb538e85f77f656b737bac01649803e0420eb68e619"
+  ]
+ },
+ "clips": {
+  "CoreTray": {
+   "frame_count": 205,
+   "channels": 3,
+   "max_channel_error": 0.0,
+   "sampled": [
+    1,
+    33,
+    88,
+    118,
+    205
+   ],
+   "max_fitting_error_mm": 4.7706993203109864e-05
+  },
+  "BladeCycle": {
+   "frame_count": 96,
+   "channels": 8,
+   "max_channel_error": 1.4551915228366852e-08,
+   "sampled": [
+    1,
+    24,
+    48,
+    72,
+    96
+   ],
+   "max_fitting_error_mm": 4.7706993203109864e-05
+  }
+ }
+}

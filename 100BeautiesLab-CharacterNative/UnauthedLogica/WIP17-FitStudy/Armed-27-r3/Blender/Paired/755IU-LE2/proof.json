@@ -1,0 +1,68 @@
+{
+ "unit": "755IU-LE2",
+ "blend": "f07388cc691b1a1394686e1f9605541ec5533c654a807993af11a738fde5c4d8",
+ "source_blend": "ba8b11338270276fb99314818811344568a75996d0e7d640f0c20872fd3574a8",
+ "base_vrm": "744aa4d6a0e49d617ba99022cadd29b676a6b0fc48f75c297f7cbb76626b3a62",
+ "previous_vrm": "572e0b094ca9d8096cfaeddffc405d7d97460b0bebab0fb6b1296dffe4128520",
+ "paired_vrm": "5a5d65ecd1bc25427e39e57c7c7fee622497605b6f101722e2a9e7a30d0b2d79",
+ "previous_fittings": 36,
+ "r3_fittings": 22,
+ "triangles": 232050,
+ "max_bind_axis_error_mm": 0.0,
+ "max_fitting_normal_error_deg": 0.010522220537257421,
+ "action_signatures": {
+  "ArmsCycle": [
+   7,
+   "603a96b46c2ac3b263df3632e5ca263fe14746070338d1ea66fcc164340da665"
+  ],
+  "CoreTray": [
+   16,
+   "aae1ae6c75bc0db32d8c748b7a4369358e2458940f9f3bc04758ec41214c2b26"
+  ],
+  "GuestDock": [
+   15,
+   "363bab82bf4bebf0ddc02f806580302ffc23447cd07df68f4829c76783cac140"
+  ]
+ },
+ "clips": {
+  "CoreTray": {
+   "frame_count": 205,
+   "channels": 5,
+   "max_channel_error": 1.4901161193847656e-08,
+   "sampled": [
+    1,
+    33,
+    88,
+    118,
+    205
+   ],
+   "max_fitting_error_mm": 0.000173775908140202
+  },
+  "ArmsCycle": {
+   "frame_count": 96,
+   "channels": 2,
+   "max_channel_error": 7.450580596923828e-09,
+   "sampled": [
+    1,
+    24,
+    48,
+    72,
+    96
+   ],
+   "max_fitting_error_mm": 9.785545551798159e-05
+  },
+  "GuestDock": {
+   "frame_count": 145,
+   "channels": 5,
+   "max_channel_error": 2.9802322387695312e-08,
+   "sampled": [
+    1,
+    36,
+    76,
+    120,
+    145
+   ],
+   "max_fitting_error_mm": 1.4901161193847656e-05
+  }
+ }
+}
