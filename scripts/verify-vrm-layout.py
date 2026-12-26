@@ -82,6 +82,8 @@ def verify(root):
                     clips.append("dock")
                 if armed and key == "755IU-LD1":
                     clips.extend(["gatling", "twin"])
+                if armed and key == "755IU-ID1":
+                    clips.append("drive")
                 links = {k: base / (tag + "-" + k + ".json") for k in clips}
                 expected = {vrm, prefab, *links.values()}
                 check(files == expected, f"Unexpected packet: {base} {files ^ expected}")
