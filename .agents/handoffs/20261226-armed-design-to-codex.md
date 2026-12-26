@@ -26,7 +26,7 @@
 
 | 機体 | 形 | VRM | 次にすること |
 | --- | --- | --- | --- |
-| 82・89・189 | 2版で決定 | 2版の形で完成（`W/Armored/`、`README-v1.md`） | Claude が Unity で検査する |
+| 82・89・189 | 2版で決定 | 2版の形で完成（`W/Armored/`、`README-v1.md`） | なし（Unity 検査は合格） |
 | 00・07・11 | 2版で決定 | 2版の形で完成（`README-v3.md`） | なし（Unity 検査は合格） |
 | 225・280 | 2版で決定 | 未着手 | **Codex**：`20261226-armed-vrm-v2.md` |
 | 93・124 | 2版で決定 | 未着手 | **Codex**：`20261226-armed-vrm-v4.md` |
@@ -65,7 +65,7 @@
 
 ## Claude に残る仕事
 
-- 82・89・189・00・07・11 の Unity 検査。そのあと、Codex が仕上げた VRM も Unity（URP と Built-in）で再生して検査する
+- 82・89・189・00・07・11 の Unity 検査は終わった。Codex が仕上げた VRM も Unity（URP と Built-in）で再生して検査する
 - 制作手順書（`UnauthedLogica-GeneratorsAI`）への決定と結果の記録
 - Claude は、武装姿の形とメッシュには手を出さない
 
