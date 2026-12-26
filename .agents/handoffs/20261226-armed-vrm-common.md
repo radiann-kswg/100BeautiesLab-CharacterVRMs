@@ -6,6 +6,10 @@
 - 作業フォルダ: `D:/Unity UserFile/Claude Cowork Projects/100BeautiesLab-CharacterVRMs`（`claude-training`）。以下 W は `100BeautiesLab-CharacterNative/UnauthedLogica/WIP17-Units10`
 - 必読: `W/DESIGN.md`（「武装姿の方向」以降で受け持ちの機体に関わる節）、`W/Armored/README.md`・`README-lukka.md` と `Armored/tools/`・`tools-lukka/`（昨日できた 181・381・182・382 の道具。複写して自分の組に合わせる）、`W/fromCodex/Industry-mark/README.md`（銘板とロゴの彫り型）、組の依頼書が挙げるラフの .py と .blend
 
+## 使うスキル
+
+作者の指示（2026-12-26 09:27 JST）：「ディテールアップはCodexで導入したスキルを活用して行うようお願いするよ。」 `C:/Users/s-chi/.codex/skills/` の `blender-rigging-and-animation`（骨と動き）、`blender-hard-surface-modeling`（足す実体の作り）、`blender-materials-and-texturing`（材質）、`mechanical-design-review`（扉・台・蝶番の荷重の流れと余裕）の SKILL.md を先に読む。4.x 前提の手順は 5.3.1 に読み替え、この文書の決まりと食い違う所はこの文書を優先する
+
 ## 作り
 
 1. VRM 1.0。全高、体つき、輪郭、脚の数、武装の数と位置、配色は、ラフの .blend のまま。仕上げの密度（面取り、装甲の分割線、ボルト、砲口の穴、排熱の溝）は 181・381 にそろえる。新しい装備、突起、灯の色は足さない。ラフの部品どうしが動きでぶつかる所だけ、輪郭を変えない範囲で直し、直した所を所見に書く
