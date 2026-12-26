@@ -29,7 +29,7 @@ def check(mode):
         extent.append(round(length,4))
     ends=[];errors=[]
     for side in 'LR':
-        bars=[world(p,'Bridge'+side+str(i)) for i in range(6)]
+        bars=[world(p,'Bridge'+side+str(i)) for i in range(sum(k.startswith('Bridge'+side) for k in p))]
         def end(x):return x[:,:3,3]+x[:,:3,2]*.129
         for a,b in zip(bars,bars[1:]):errors.append(np.linalg.norm(end(a)-b[:,:3,3],axis=1))
         ends.append(end(bars[-1]))

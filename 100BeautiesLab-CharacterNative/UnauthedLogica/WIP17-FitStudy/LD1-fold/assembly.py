@@ -65,8 +65,8 @@ def bridges(mode,p):
         for j in range(6):
             seq['Bridge'+side+str(j)]=(q[j],q[j+1],normal,j)
     return seq
-def rails(paths):
-    allbars={mode:bridges(mode,p) for mode,p in paths.items()}
+def rails(paths,bridge_fn=bridges):
+    allbars={mode:bridge_fn(mode,p) for mode,p in paths.items()}
     for i,(a,b,A,B) in enumerate(seams):
         # Same fixed link pair for both paths, not per-clip lengths.
         pts={mode:(points(p,a,A),points(p,b,B)) for mode,p in paths.items()}
@@ -132,7 +132,7 @@ def matrices(a,b,x):
     z=row(b-a);y=row(np.cross(z,x))
     return np.stack([row(np.cross(y,z)),y,z],axis=-1)
 
-def build():
+def build(route=prepare,linkage=rails):
     for obj in m.nodes:
         if not obj.get('name','').startswith('Service Shin'):continue
         for pr in m.doc['meshes'][obj['mesh']]['primitives']:
@@ -141,19 +141,20 @@ def build():
             model.add(k,m.doc['materials'][pr['material']]['name'],m.get(a['POSITION']),m.get(a['NORMAL']),m.get(pr['indices']))
     sides=[json.loads(next(origin('LD1').glob('*-'+s+'.json')).read_bytes()) for s in files]
     clips=model.doc['animations']
-    paths={mode:prepare(mode) for mode in modes}
-    bars=rails(paths)
+    paths={mode:route(mode) for mode in modes}
+    bars=linkage(paths)
     report={}
     for idx,mode in enumerate(modes,2):
         p=paths[mode]
         for j in model.joints:
             k=model.nodes[j]['name']
-            if not (body(k) or k in ('Core','Tray')) or k.startswith('Barrel'):continue
+            if not (body(k) or k in ('Core','Tray','BaseRail','SlideA','SlideB')) or k.startswith('Barrel'):continue
             def w(i):return p[model.nodes[i]['name']]@bind[model.joints.index(i)]
             local=np.linalg.inv(w(parent[j]))@w(j)
             transform(clips[idx],sides[idx],k,local[:,:3,:3],local[:,:3,3])
         last=bars[mode]
-        gap=np.linalg.norm(last['BridgeL5'][1]-last['BridgeR5'][1],axis=1)
+        tip=str(sum(k.startswith('BridgeL') for k in last)-1)
+        gap=np.linalg.norm(last['BridgeL'+tip][1]-last['BridgeR'+tip][1],axis=1)
         support=floor(p)
         pair=np.linalg.norm(last['BridgeL0'][0]-last['BridgeR0'][0],axis=1)
         report[mode]=dict(heldGapMm=float(1e3*gap[:120].max()),finalGapMm=float(1e3*gap[-1]),
