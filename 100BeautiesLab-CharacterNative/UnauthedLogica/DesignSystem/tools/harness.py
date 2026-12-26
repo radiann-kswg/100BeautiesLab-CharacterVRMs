@@ -6,7 +6,7 @@ for k,t in enumerate(T['color']['themes']):
     c+=('%s[data-theme="%s"]{'%(':root,' if k==0 else '',t['id']))+''.join('--%s:%s;'%(x['name'],v(x['value'][t['id']])) for x in T['color']['tokens'] if t['id'] in x['value'])+'}'
 c+=':root{'+''.join('--font-%s:%s;'%i for i in T['type']['families'].items())+''.join('--%s:%s;'%(x['name'],x['value']) for f in('radius','spacing') for x in T[f]['tokens'])+'}'
 J=[]
-for n,h in(('Cover',300),('SeriesContrast',580),('DetailZones',330),('Nameplate',300),('Lights',270),('Units',1100),('Motions',900)):
+for n,h in(('Cover',300),('SeriesContrast',580),('DetailZones',330),('Nameplate',300),('Lights',270),('Units',1100),('Motions',900),('Silhouettes',900)):
     s=open('project/components/%s/preview.html'%n,encoding='utf8').read().replace('<style>','<style>'+c+'</style><style>',1).replace('<html lang','<html data-theme="us7274" lang').replace('loading="lazy"','')
     p='project/components/%s/_t.html'%n;open(p,'w',encoding='utf8').write(s);J.append((n,h,os.path.abspath(p)))
 E="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"

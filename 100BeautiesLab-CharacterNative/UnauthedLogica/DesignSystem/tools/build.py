@@ -144,6 +144,13 @@ for k,(u,ic,hero,quiet,add) in enumerate(U):
     rows+='<tr><th><b>%s</b><br><span class="m">%s</span></th>%s%s<td>%s</td><td>%s</td><td>%s</td>%s%s<td class="n">%s</td></tr>'%(u,ic,im('normal','通常姿'),im('armed','武装姿'),hero,quiet,add,left(n),left(a),'約 '+r(round(hid[u],-3)) if u in hid else '計測中')
 card('Units','機体',3560,'27機の主役、静かな面、足す所、三角形の余裕','body{padding:0}table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px;line-height:1.5}th,td{padding:8px;text-align:left;vertical-align:middle;border-top:1px solid var(--page-line)}thead th{position:sticky;top:0;background:var(--page-ground);vertical-align:bottom;z-index:1;border:0}tbody th{font-weight:400;min-width:104px}tbody th b{font:26px/1 var(--font-stamp)}.im{width:112px;height:112px;background-size:672px 560px}.normal{background-image:url(./normal.webp)}.armed{background-image:url(./armed.webp)}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.over{font-weight:700;color:#9B1C1C}.low{font-weight:700}',
  '<table><thead><tr><th>機番<th>通常姿<th>武装姿<th>主役（武装姿）<th>静かに残す面<th>足すならここ<th class="n">通常姿<br>の余裕<th class="n">武装姿<br>の余裕<th class="n">武装姿で<br>見えない面</thead><tbody>'+rows+'</tbody></table>')
+card('Silhouettes','輪郭',1500,'27機を黒塗りにして、似ている組を見る','body{padding:12px}h3{font-size:15px;margin:12px 0 6px}img{width:100%;min-width:900px;display:block;background:#fff}','<h3>武装姿（左が正面、右が側面）</h3><img src="armed.webp" alt="27機の武装姿の黒塗りの輪郭"><h3>通常姿</h3><img src="normal.webp" alt="27機の通常姿の黒塗りの輪郭">')
+w('components/Silhouettes/README.md','''27機を黒塗りにして、背の高さと床をそろえて並べた図。2026-12-26 に配置していた版。
+
+- 武装姿で似ている組：189／89（重なり82%）、LE2／LR1（72%）。ここから見直す。
+- 通常姿は体の型を共有しているので、似た組が多い（11／93、112／89、189／273、27／280、07／82、225／30、124／14、LE2／LR1）。体躯は作者が確認済みなので、変えるときは先に絵を見せる。
+- 181／381 と 182／382 は、外見を引き継ぐ姉妹機。作者の決定なので離さない。
+- 重なりの数値は静止の姿だけのもので、合否ではない。武装の種類・腕と脚の数・身長は、輪郭のために変えない。''')
 r2=''
 for k,(u,*_) in enumerate(U):
     im='<div class="im armed" role="img" aria-label="%s 武装姿" style="background-position:-%dpx -%dpx"></div>'%(u,k%6*112,k//6*112)
@@ -287,5 +294,5 @@ w('components/Cover/preview.html','''<!-- @dsCard height=300 -->
  ''.join('<circle class="%s" cx="%d" cy="%d" r="14"/>'%('ou' if (i,j) in((1,2),) else 'sh',540+i*40,76+j*40) for i in range(4) for j in range(4)),
  ''.join('<rect class="in iu" x="%d" y="%d" width="16" height="64"/>'%(772+k*40,y) for k in range(4) for y in(52,184))))
 now=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-w('design-system.json',json.dumps({'v':3,'layout':'files','createdOnFiles':{'v':1,'at':'2026-12-26T03:27:16Z'},'title':'7274・755IU オートマトン デザインシステム','namespace':'UALAutomata','libraries':[],'sections':{},'groups':[],'assetGroups':{},'blobs':{},'docs':{'readme':'project/README.md','sections':[]},'lastChange':{'by':'ラジアン扇二春','at':now,'via':'Claude Code','note':'Codex の先行事例の調査を取り込んだ'}},ensure_ascii=False,indent=1))
+w('design-system.json',json.dumps({'v':3,'layout':'files','createdOnFiles':{'v':1,'at':'2026-12-26T03:27:16Z'},'title':'7274・755IU オートマトン デザインシステム','namespace':'UALAutomata','libraries':[],'sections':{},'groups':[],'assetGroups':{},'blobs':{},'docs':{'readme':'project/README.md','sections':[]},'lastChange':{'by':'ラジアン扇二春','at':now,'via':'Claude Code','note':'武装姿18機の新しい版と、輪郭の比べを入れた'}},ensure_ascii=False,indent=1))
 print(len(over),over,low,sorted(set(bud)-set(hid)))
