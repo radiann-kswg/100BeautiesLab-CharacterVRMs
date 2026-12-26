@@ -1,7 +1,7 @@
 if(EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Editor busy");
 var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-if(scene.path!="Assets/100BeautiesLab-CharacterVRM/NumberTales/Refined/Corefolder-57-85-Refined.unity")throw new System.Exception("Expected refined scene");
-var folder="Assets/100BeautiesLab-CharacterVRM/NumberTales/Refined/DBReferences";
+if(scene.path!="Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Refined/Corefolder-57-85-Refined.unity")throw new System.Exception("Expected refined scene");
+var folder="Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Refined/DBReferences";
 foreach(var id in new[]{57,85}) {
  var generated=GameObject.Find(id+" official sheet - reference only");if(generated!=null)generated.SetActive(false);
  for(int i=0;i<2;i++) {

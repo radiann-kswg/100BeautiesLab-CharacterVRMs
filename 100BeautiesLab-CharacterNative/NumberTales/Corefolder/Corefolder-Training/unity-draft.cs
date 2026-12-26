@@ -1,11 +1,11 @@
 if(EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode) throw new System.Exception("Editor busy");
 var current=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
 if(current.isDirty)throw new System.Exception("Preserve current unsaved scene first");
-var folder="Assets/100BeautiesLab-CharacterVRM/NumberTales/ModelingDraft";
+var folder="Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/ModelingDraft";
 var path=folder+"/Corefolder-57-85-ModelingDraft.unity";
-if(!AssetDatabase.IsValidFolder(folder))AssetDatabase.CreateFolder("Assets/100BeautiesLab-CharacterVRM/NumberTales","ModelingDraft");
+if(!AssetDatabase.IsValidFolder(folder))AssetDatabase.CreateFolder("Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder","ModelingDraft");
 if(AssetDatabase.LoadAssetAtPath<SceneAsset>(path)!=null)throw new System.Exception("Draft review exists; open instead of recreating");
-if(!AssetDatabase.CopyAsset("Assets/100BeautiesLab-CharacterVRM/NumberTales/ModelingFoundation/Corefolder-57-85-ModelingFoundation.unity",path))throw new System.Exception("Scene copy failed");
+if(!AssetDatabase.CopyAsset("Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/ModelingFoundation/Corefolder-57-85-ModelingFoundation.unity",path))throw new System.Exception("Scene copy failed");
 var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Single);
 foreach(var id in new[]{57,85}) {
     var old=GameObject.Find("Corefolder-"+id+" | common body foundation");

@@ -9,7 +9,7 @@
 | 57 イズナ | [Corefolder-57-Refined.blend](../Corefolder-57/Corefolder-57-Refined.blend) | `Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Corefolder-57/Refined/` |
 | 85 ハッコ | [Corefolder-85-Refined.blend](../Corefolder-85/Corefolder-85-Refined.blend) | `Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Corefolder-85/Refined/` |
 
-Unity比較シーン: `Assets/100BeautiesLab-CharacterVRM/NumberTales/Refined/Corefolder-57-85-Refined.unity`
+Unity比較シーン: `Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Refined/Corefolder-57-85-Refined.unity`
 
 ![公式DBと実VRM](targets/Refined-Unity-overview.png)
 

@@ -6,7 +6,7 @@
 
 - Blender: `../../Corefolder-57/Corefolder-57-ModelingFoundation.blend`
 - Blender: `../../Corefolder-85/Corefolder-85-ModelingFoundation.blend`
-- Unity: `Assets/100BeautiesLab-CharacterVRM/NumberTales/ModelingFoundation/Corefolder-57-85-ModelingFoundation.unity`
+- Unity: `Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/ModelingFoundation/Corefolder-57-85-ModelingFoundation.unity`
 - 各キャラの `Assets/.../Corefolder-N/ModelingFoundation/` に素体VRMと確認用Prefab。
 
 **完成した57・85のVRMではない。** 共通素体 `100BeautiesLab-CharacterNative/Basis/Corefolder/VRCModel_CoreFloder-Base.blend` の胴体に、#4の骨格・顔・表情を組み合わせた編集用ベース（v2）。モチの肩衣装を含む元Bodyは置き換え済み。顔はまだ#4由来で、各キャラの公式資料に合わせた調整が必要。

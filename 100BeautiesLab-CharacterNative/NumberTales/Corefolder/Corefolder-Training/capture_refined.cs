@@ -1,7 +1,7 @@
 // Capture the actual refined VRMs with the same neutral lighting used for canonical models.
 if(EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Editor busy");
 var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-if(scene.path!="Assets/100BeautiesLab-CharacterVRM/NumberTales/Refined/Corefolder-57-85-Refined.unity")throw new System.Exception("Expected refined review scene");
+if(scene.path!="Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/Refined/Corefolder-57-85-Refined.unity")throw new System.Exception("Expected refined review scene");
 var cameraObject=new GameObject("Temporary Refined Capture Camera");var cam=cameraObject.AddComponent<Camera>();
 cam.orthographic=true;cam.aspect=1;cam.cullingMask=1<<30;cam.backgroundColor=new Color(.75f,.75f,.75f,1);cam.clearFlags=CameraClearFlags.SolidColor;cam.nearClipPlane=.01f;cam.farClipPlane=20;cam.allowHDR=false;
 var light=UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).First(l=>l.type==LightType.Directional);var oldRot=light.transform.rotation;

@@ -1,11 +1,11 @@
 if(EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isUpdating) throw new System.InvalidOperationException("Editor busy");
 // Execute this method body with OSS Unity MCP execute_code on codex-training.
 // Existing scenes stay open. Run once per review scene; reopening the saved scene needs no rebuild.
-var folder = "Assets/100BeautiesLab-CharacterVRM/NumberTales/ModelingFoundation";
+var folder = "Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder/ModelingFoundation";
 if (AssetDatabase.LoadAssetAtPath<SceneAsset>(folder + "/Corefolder-57-85-ModelingFoundation.unity") != null)
     throw new System.InvalidOperationException("Review scene already exists; open it instead.");
 if (!AssetDatabase.IsValidFolder(folder))
-    AssetDatabase.CreateFolder("Assets/100BeautiesLab-CharacterVRM/NumberTales", "ModelingFoundation");
+    AssetDatabase.CreateFolder("Assets/100BeautiesLab-CharacterVRM/NumberTales/Corefolder", "ModelingFoundation");
 var current = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
 var mode = UnityEditor.SceneManagement.NewSceneMode.Additive;
 if (string.IsNullOrEmpty(current.path)) {
