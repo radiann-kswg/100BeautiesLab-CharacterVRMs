@@ -295,5 +295,5 @@ w('components/Cover/preview.html','''<!-- @dsCard height=300 -->
  ''.join('<circle class="%s" cx="%d" cy="%d" r="14"/>'%('ou' if (i,j) in((1,2),) else 'sh',540+i*40,76+j*40) for i in range(4) for j in range(4)),
  ''.join('<rect class="in iu" x="%d" y="%d" width="16" height="64"/>'%(772+k*40,y) for k in range(4) for y in(52,184))))
 now=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-w('design-system.json',json.dumps({'v':3,'layout':'files','createdOnFiles':{'v':1,'at':'2026-12-26T03:27:16Z'},'title':'7274・755IU オートマトン デザインシステム','namespace':'UALAutomata','libraries':[],'sections':{},'groups':[],'assetGroups':{},'blobs':{},'docs':{'readme':'project/README.md','sections':[]},'lastChange':{'by':'ラジアン扇二春','at':now,'via':'Claude Code','note':'先行事例に、関節と外板の連動を足した'}},ensure_ascii=False,indent=1))
+w('design-system.json',json.dumps({'v':3,'layout':'files','createdOnFiles':{'v':1,'at':'2026-12-26T03:27:16Z'},'title':'7274・755IU オートマトン デザインシステム','namespace':'UALAutomata','libraries':[],'sections':{},'groups':[],'assetGroups':{},'blobs':{},'docs':{'readme':'project/README.md','sections':[]},'lastChange':{'by':'ラジアン扇二春','at':now,'via':'Claude Code','note':'輪郭の図を、長い機体も端まで入る幅で描き直した'}},ensure_ascii=False,indent=1))
 print(len(over),over,low,sorted(set(bud)-set(hid)))
