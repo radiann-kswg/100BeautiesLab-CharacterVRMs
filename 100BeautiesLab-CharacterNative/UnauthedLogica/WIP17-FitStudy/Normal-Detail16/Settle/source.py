@@ -21,4 +21,3 @@ def protect(m):
     pairs.update((m.nodes[m.j[i]]['name'],m.nodes[m.j[j]]['name'])for i,j in rigid(m))
     pairs.update(tuple(row)for row in read(prev/'rigidPairs.json').get(m.n,{}).get('parentChanges',[]))
     return set(x for pair in pairs for x in pair)
-
