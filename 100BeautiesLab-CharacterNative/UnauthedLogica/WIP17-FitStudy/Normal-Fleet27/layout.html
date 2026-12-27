@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通常27機 ｜ 展開・収納の検証</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf1f3;color:#173343;font:15px/1.65 system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main,nav,section{max-width:1130px;margin:auto;padding:16px 24px}
+section{padding-top:36px}small,b,dt{color:#506877}small{letter-spacing:.08em}
+h1{margin:8px 0;font-size:clamp(23px,4vw,35px);letter-spacing:.03em}p{margin:.7em 0}
+a{color:#03656c}nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+aside{position:sticky;top:0;background:#193643;color:white;z-index:2}
+button{background:#274a5b;color:white;border:1px solid #72929e;border-radius:5px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+button[aria-pressed=true]{background:#acf0db;color:#113c3e;border-color:#acf0db}
+output{margin-left:auto}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:20px;align-items:start}
+article{background:white;border-radius:9px;padding:18px;box-shadow:0 2px 4px #16314512}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+h2{font-size:18px;margin:0}header span{margin-left:auto;font-weight:600}
+.ok{color:#126b60}.alert{color:#a53d16}
+.photos{display:flex;gap:1px}.photos a{width:33.333%;text-decoration:none;font-size:13px;text-align:center}
+img{width:100%;height:auto;display:block;background:#d2dce6;margin-bottom:4px}
+dl{margin:15px 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+dt,summary,b{font-size:13px}dd{margin:0;font-weight:600}
+.note{font-size:14px;color:#435463}details{border-top:1px solid #dae3e6;margin-top:12px;padding-top:10px;overflow-wrap:anywhere;font-size:13px}
+summary{cursor:pointer;color:#006873}
+@media(max-width:590px){main,section,nav{padding:12px}button{font-size:12px;padding:5px}article{padding:12px}output{font-size:12px}dd{font-size:13px}}
+</style>
+<section>
+<small>UNAUTHED LOGICA　 /　7274 + 755IU　 /　2026.12.27</small>
+<h1>通常27機の展開と収納</h1>
+<p>Unity 6000.7.0f1　·　RTX 5060 Ti　·　24 fps　·　205 コマ</p>
+<p><strong>全27機が再生を通過。</strong> 最低点が −0.001 mm を下回った <strong class="alert"><!-- review --></strong> の5機は着地を再確認。
+GPUは0.25コマ、内蔵動作は0.05コマごとに測定。展開側と収納側で同じ深さの場合も、各計算で最も低かった時刻を表示。</p>
+<p>画像はクリックで拡大。姿勢ごとに画角を調整しているよ。27・280の浮上は仕様。接触の強さや自立、全身の干渉は別の検査が必要だよ。</p>
+<p><a href="results.csv">一覧 CSV</a>　<a href="input.json">入力台帳</a>　<a href="play.json">Unity の測定記録</a>　<a href="README.md">手順と残課題</a>　<a href="rebuilt/README.md">別検査 82・93・225・280</a></p>
+</section>
+<aside><nav aria-label="検査グループ">
+<button aria-pressed="true" data-scope="all">全機</button>
+<button aria-pressed="false" data-scope="通常コア">通常コア 16</button>
+<button aria-pressed="false" data-scope="Claude">Claude 6</button>
+<button aria-pressed="false" data-scope="制作">制作 5</button>
+<button aria-pressed="false" data-scope="alert">床を再確認</button>
+<output aria-live="polite">27 機</output>
+</nav></aside>
+<main>
+<!-- units -->
+</main>
+<script>
+const buttons=document.querySelectorAll('button'), cards=document.querySelectorAll('article');
+for(const button of buttons)button.onclick=()=>{
+  const scope=button.dataset.scope;
+  for(const b of buttons)b.setAttribute('aria-pressed',b===button);
+  let shown=0;
+  for(const card of cards){
+    card.hidden=!(scope==='all'||scope===card.dataset.owner||scope===card.dataset.status);
+    if(!card.hidden)shown++;
+  }
+  document.querySelector('output').textContent=shown+' 機';
+  document.querySelector('aside').scrollIntoView();
+};
+</script>
+</html>

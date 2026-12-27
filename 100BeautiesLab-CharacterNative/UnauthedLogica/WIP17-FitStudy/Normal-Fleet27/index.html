@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通常27機 ｜ 展開・収納の検証</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf1f3;color:#173343;font:15px/1.65 system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main,nav,section{max-width:1130px;margin:auto;padding:16px 24px}
+section{padding-top:36px}small,b,dt{color:#506877}small{letter-spacing:.08em}
+h1{margin:8px 0;font-size:clamp(23px,4vw,35px);letter-spacing:.03em}p{margin:.7em 0}
+a{color:#03656c}nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+aside{position:sticky;top:0;background:#193643;color:white;z-index:2}
+button{background:#274a5b;color:white;border:1px solid #72929e;border-radius:5px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+button[aria-pressed=true]{background:#acf0db;color:#113c3e;border-color:#acf0db}
+output{margin-left:auto}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:20px;align-items:start}
+article{background:white;border-radius:9px;padding:18px;box-shadow:0 2px 4px #16314512}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+h2{font-size:18px;margin:0}header span{margin-left:auto;font-weight:600}
+.ok{color:#126b60}.alert{color:#a53d16}
+.photos{display:flex;gap:1px}.photos a{width:33.333%;text-decoration:none;font-size:13px;text-align:center}
+img{width:100%;height:auto;display:block;background:#d2dce6;margin-bottom:4px}
+dl{margin:15px 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+dt,summary,b{font-size:13px}dd{margin:0;font-weight:600}
+.note{font-size:14px;color:#435463}details{border-top:1px solid #dae3e6;margin-top:12px;padding-top:10px;overflow-wrap:anywhere;font-size:13px}
+summary{cursor:pointer;color:#006873}
+@media(max-width:590px){main,section,nav{padding:12px}button{font-size:12px;padding:5px}article{padding:12px}output{font-size:12px}dd{font-size:13px}}
+</style>
+<section>
+<small>UNAUTHED LOGICA　 /　7274 + 755IU　 /　2026.12.27</small>
+<h1>通常27機の展開と収納</h1>
+<p>Unity 6000.7.0f1　·　RTX 5060 Ti　·　24 fps　·　205 コマ</p>
+<p><strong>全27機が再生を通過。</strong> 最低点が −0.001 mm を下回った <strong class="alert">00・14・20・112・225</strong> の5機は着地を再確認。
+GPUは0.25コマ、内蔵動作は0.05コマごとに測定。展開側と収納側で同じ深さの場合も、各計算で最も低かった時刻を表示。</p>
+<p>画像はクリックで拡大。姿勢ごとに画角を調整しているよ。27・280の浮上は仕様。接触の強さや自立、全身の干渉は別の検査が必要だよ。</p>
+<p><a href="results.csv">一覧 CSV</a>　<a href="input.json">入力台帳</a>　<a href="play.json">Unity の測定記録</a>　<a href="README.md">手順と残課題</a>　<a href="rebuilt/README.md">別検査 82・93・225・280</a></p>
+</section>
+<aside><nav aria-label="検査グループ">
+<button aria-pressed="true" data-scope="all">全機</button>
+<button aria-pressed="false" data-scope="通常コア">通常コア 16</button>
+<button aria-pressed="false" data-scope="Claude">Claude 6</button>
+<button aria-pressed="false" data-scope="制作">制作 5</button>
+<button aria-pressed="false" data-scope="alert">床を再確認</button>
+<output aria-live="polite">27 機</output>
+</nav></aside>
+<main>
+<article data-owner="Claude" data-status="alert" id="u00">
+<header><h2>7274IS00</h2><b>Detail-6</b><span class="alert">床 再確認</span></header>
+<div class="photos"><a href="plates/7274IS00-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS00-F088.png" alt="7274IS00 通常"><span>F88　通常</span></a><a href="plates/7274IS00-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS00-F163.png" alt="7274IS00 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS00-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS00-F205.png" alt="7274IS00 コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>740.0 mm</dd></div><div><dt>収納半径</dt><dd>174.300 mm</dd></div>
+<div><dt>GPU 最低点　F49.5</dt><dd class="alert">-0.02152 mm</dd></div>
+<div><dt>内蔵最低点　F156.5</dt><dd>-0.021471 mm</dd></div></dl>
+<div class="note">着地後の浮きと、F55〜58の後足底板・つま先を確認。</div>
+<details><summary>測定箇所と版　4b4a82d1a506</summary>
+<p>内蔵の最下部は Armour LH sole G103。配置版の参考値は -0.315135 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000234 mm ／ 色・金属度の対 0 組</p><p>内蔵動作で −0.001 mm を下回る標本範囲<br>F49.2–49.8　F156.2–156.8</p>
+<p>VRM　4b4a82d1a5063d524ea775c68fff23c6f30d7762907bfa88eeef22e0768986b8<br>JSON　95e3e802e455ff8c39cf63a9e229ae225e6a886480882ff4c57fd8077d074169</p><a href="readback/00.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="u05">
+<header><h2>7274IS05-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS05-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS05-Finish-F088.png" alt="7274IS05-Finish 通常"><span>F88　通常</span></a><a href="plates/7274IS05-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS05-Finish-F163.png" alt="7274IS05-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS05-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS05-Finish-F205.png" alt="7274IS05-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>780.0 mm</dd></div><div><dt>収納半径</dt><dd>174.468 mm</dd></div>
+<div><dt>GPU 最低点　F69.75</dt><dd class="ok">-0.00010 mm</dd></div>
+<div><dt>内蔵最低点　F16</dt><dd>-0.000004 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　cf3943ea8351</summary>
+<p>内蔵の最下部は Armour pelvis G050。配置版の参考値は -0.237977 mm。<br>
+最終キー差 0.0000682 mm ／ GPUと内蔵の最大差 0.001920 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　cf3943ea83518b60169977293e8a5df88085e0e340d12e75144d869041c1beef<br>JSON　5d2eae0437ab9d1d268f1c3767961f5b52b97107bdcea1097095a4547eae03c4</p><a href="readback/05.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="u06">
+<header><h2>7274IS06-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS06-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS06-Finish-F088.png" alt="7274IS06-Finish 通常"><span>F88　通常</span></a><a href="plates/7274IS06-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS06-Finish-F163.png" alt="7274IS06-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS06-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS06-Finish-F205.png" alt="7274IS06-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>740.0 mm</dd></div><div><dt>収納半径</dt><dd>174.546 mm</dd></div>
+<div><dt>GPU 最低点　F62.75</dt><dd class="ok">-0.00011 mm</dd></div>
+<div><dt>内蔵最低点　F16</dt><dd>-0.000025 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　5722fcf6c405</summary>
+<p>内蔵の最下部は Armour pelvis G054。配置版の参考値は -0.062097 mm。<br>
+最終キー差 0.0000682 mm ／ GPUと内蔵の最大差 0.001225 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　5722fcf6c4053e9a135381dedc87b338462cc49159c4caee297c676f80dc9dc3<br>JSON　958cc00342ee0c275328539de2dc139752689c6bae4e2ff6669f6e82614174d8</p><a href="readback/06.json">内蔵動作の記録</a></details></article>
+<article data-owner="Claude" data-status="ok" id="u07">
+<header><h2>7274IS07</h2><b>Detail-6</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS07-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS07-F088.png" alt="7274IS07 通常"><span>F88　通常</span></a><a href="plates/7274IS07-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS07-F163.png" alt="7274IS07 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS07-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS07-F205.png" alt="7274IS07 コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>770.0 mm</dd></div><div><dt>収納半径</dt><dd>174.824 mm</dd></div>
+<div><dt>GPU 最低点　F60.5</dt><dd class="ok">-0.00034 mm</dd></div>
+<div><dt>内蔵最低点　F60.55</dt><dd>-0.000494 mm</dd></div></dl>
+<div class="note">床下判定は範囲内。受けから靴底への荷重移動は別途確認。</div>
+<details><summary>測定箇所と版　49e03926be5b</summary>
+<p>内蔵の最下部は Armour R sole tread G065。配置版の参考値は -0.315832 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000958 mm ／ 色・金属度の対 0 組</p>
+<p>VRM　49e03926be5ba3d01279afc4456418ad719bf2007415259b7669519f8f9ce9ca<br>JSON　3ad7640a80fba0ec6a15e558f663b9cc799ba1afea23e6d8b98c3085165bf908</p><a href="readback/07.json">内蔵動作の記録</a></details></article>
+<article data-owner="制作" data-status="ok" id="u11">
+<header><h2>7274IS11</h2><b>Normal-Surface</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS11-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS11-F088.png" alt="7274IS11 通常"><span>F88　通常</span></a><a href="plates/7274IS11-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS11-F163.png" alt="7274IS11 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS11-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS11-F205.png" alt="7274IS11 コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>730.0 mm</dd></div><div><dt>収納半径</dt><dd>174.400 mm</dd></div>
+<div><dt>GPU 最低点　F78.75</dt><dd class="ok">-0.00008 mm</dd></div>
+<div><dt>内蔵最低点　F80</dt><dd>-0.000003 mm</dd></div></dl>
+<div class="note">三脚の支持交代は接触帯の幅で評価が変化。</div>
+<details><summary>測定箇所と版　b22bfdd8d7b9</summary>
+<p>内蔵の最下部は V2_gate1 omni rollers。配置版の参考値は -0.178080 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000612 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　b22bfdd8d7b946cebe83a38e8ccf6726338910340185476ceb0272abed8a480c<br>JSON　96fab5ab4e2fc690e936f7941c647dbf406f6bc14c1b1e1e4869a050be65c14d</p><a href="readback/11.json">内蔵動作の記録</a></details></article>
+<article data-owner="Claude" data-status="alert" id="u14">
+<header><h2>7274IS14</h2><b>Detail-6</b><span class="alert">床 再確認</span></header>
+<div class="photos"><a href="plates/7274IS14-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS14-F088.png" alt="7274IS14 通常"><span>F88　通常</span></a><a href="plates/7274IS14-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS14-F163.png" alt="7274IS14 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS14-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS14-F205.png" alt="7274IS14 コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>740.0 mm</dd></div><div><dt>収納半径</dt><dd>174.969 mm</dd></div>
+<div><dt>GPU 最低点　F50.5</dt><dd class="alert">-0.05881 mm</dd></div>
+<div><dt>内蔵最低点　F155.5</dt><dd>-0.058740 mm</dd></div></dl>
+<div class="note">窓がF38〜40で最下部。F9とF30の新規接触候補も確認。</div>
+<details><summary>測定箇所と版　6f35e0d66bbd</summary>
+<p>内蔵の最下部は V2_R sole。配置版の参考値は -0.203176 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000405 mm ／ 色・金属度の対 0 組</p><p>内蔵動作で −0.001 mm を下回る標本範囲<br>F38.3–38.7　F50.05–50.95　F51.05–51.95　F52.05–52.95　F53.05–53.95　F54.05–54.95　F55.2–55.3　F56.2–56.8　F149.2–149.8　F150.7–150.8　F151.05–151.95　F152.05–152.95　F153.05–153.95　F154.05–154.95　F155.05–155.95　F167.3–167.7</p>
+<p>VRM　6f35e0d66bbd57f6bd54d079ef95ef164694d22b853e681e7bc84157e8b55cc2<br>JSON　fe61f0b092daaba9cc7b2847912e2746eec361e8c5ea97a044b95e4563618970</p><a href="readback/14.json">内蔵動作の記録</a></details></article>
+<article data-owner="Claude" data-status="alert" id="u20">
+<header><h2>7274IS20</h2><b>Detail-6</b><span class="alert">床 再確認</span></header>
+<div class="photos"><a href="plates/7274IS20-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS20-F088.png" alt="7274IS20 通常"><span>F88　通常</span></a><a href="plates/7274IS20-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS20-F163.png" alt="7274IS20 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS20-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS20-F205.png" alt="7274IS20 コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>760.0 mm</dd></div><div><dt>収納半径</dt><dd>174.300 mm</dd></div>
+<div><dt>GPU 最低点　F51.5</dt><dd class="alert">-0.01050 mm</dd></div>
+<div><dt>内蔵最低点　F51.5</dt><dd>-0.010422 mm</dd></div></dl>
+<div class="note">入力線がF34〜36で最下部。線の保護と足の順序を確認。</div>
+<details><summary>測定箇所と版　3a0014716247</summary>
+<p>内蔵の最下部は Armour L sole tread G086。配置版の参考値は -0.179300 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.001455 mm ／ 色・金属度の対 0 組</p><p>内蔵動作で −0.001 mm を下回る標本範囲<br>F51.05–51.95　F52.05–52.95　F53.1–53.9　F54.25–54.75　F151.25–151.75　F152.1–152.9　F153.05–153.95　F154.05–154.95</p>
+<p>VRM　3a0014716247e1fcf69a596d0276a9ff27e31d4fdb794767cc0ef83f3e044fc3<br>JSON　0da89954bfe0bbd656d98044464b2909ced71016c196e79ce8a1485d103dcb3f</p><a href="readback/20.json">内蔵動作の記録</a></details></article>
+<article data-owner="制作" data-status="ok" id="u27">
+<header><h2>7274IS27</h2><b>Normal-Surface</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS27-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS27-F088.png" alt="7274IS27 通常"><span>F88　通常</span></a><a href="plates/7274IS27-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS27-F163.png" alt="7274IS27 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS27-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS27-F205.png" alt="7274IS27 コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>744.0 mm</dd></div><div><dt>収納半径</dt><dd>174.515 mm</dd></div>
+<div><dt>GPU 最低点　F1</dt><dd class="ok">+6.98140 mm</dd></div>
+<div><dt>内蔵最低点　F1</dt><dd>+6.981393 mm</dd></div></dl>
+<div class="note">浮上機。通常姿の床上高は 16.00 mm。静止降下は別動作。</div>
+<details><summary>測定箇所と版　95551547f040</summary>
+<p>内蔵の最下部は Runner0 Shoe。配置版の参考値は +10.305303 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000545 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　95551547f04081c50919dfc1dcdb662d8622d6cc5c6a0301118dd05acb9f528d<br>JSON　d2551e17034e99eb4dc64981df5e3eba76d96ec57f34868a191a0725cc106811</p><a href="readback/27.json">内蔵動作の記録</a></details></article>
+<article data-owner="制作" data-status="ok" id="u30">
+<header><h2>7274IS30</h2><b>Normal-Surface</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS30-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS30-F088.png" alt="7274IS30 通常"><span>F88　通常</span></a><a href="plates/7274IS30-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS30-F163.png" alt="7274IS30 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS30-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS30-F205.png" alt="7274IS30 コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>760.0 mm</dd></div><div><dt>収納半径</dt><dd>174.374 mm</dd></div>
+<div><dt>GPU 最低点　F80.75</dt><dd class="ok">-0.00016 mm</dd></div>
+<div><dt>内蔵最低点　F81</dt><dd>-0.000024 mm</dd></div></dl>
+<div class="note">先端の保護と、膝に移る際の左右支持は別に評価。</div>
+<details><summary>測定箇所と版　eb0d6601a18e</summary>
+<p>内蔵の最下部は V2_L input3 tyre。配置版の参考値は -0.146406 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000817 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　eb0d6601a18ef28da0735075027cad14ff989437c7da4d10d92f58829c59ea9e<br>JSON　cad0365f1731c12297a2764b6fa2b4922485ddacc6a3303256667b294d84ab27</p><a href="readback/30.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="u82">
+<header><h2>7274IS82-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS82-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS82-Finish-F088.png" alt="7274IS82-Finish 通常"><span>F88　通常</span></a><a href="plates/7274IS82-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS82-Finish-F163.png" alt="7274IS82-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS82-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS82-Finish-F205.png" alt="7274IS82-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>620.0 mm</dd></div><div><dt>収納半径</dt><dd>174.824 mm</dd></div>
+<div><dt>GPU 最低点　F68.25</dt><dd class="ok">-0.00009 mm</dd></div>
+<div><dt>内蔵最低点　F69</dt><dd>-0.000141 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　784c092f6ccf</summary>
+<p>内蔵の最下部は Armour L sole G084。配置版の参考値は -0.057210 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.001146 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　784c092f6ccfe5d14f2e6d2e300b4a00160030859181348a4646f5110a345e71<br>JSON　5646037a63aeeef24d7da878c5676ee44e8f1c76067c0b78e8e7c547af96ffac</p><a href="readback/82.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="u89">
+<header><h2>7274IS89-35I</h2><b>Normal35-I</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS89-35I-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS89-35I-F088.png" alt="7274IS89-35I 通常"><span>F88　通常</span></a><a href="plates/7274IS89-35I-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS89-35I-F163.png" alt="7274IS89-35I 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS89-35I-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS89-35I-F205.png" alt="7274IS89-35I コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>600.0 mm</dd></div><div><dt>収納半径</dt><dd>174.944 mm</dd></div>
+<div><dt>GPU 最低点　F85</dt><dd class="ok">-0.00005 mm</dd></div>
+<div><dt>内蔵最低点　F85.05</dt><dd>+0.000041 mm</dd></div></dl>
+<div class="note">35Iの仮受け。横方向の支持を確認。</div>
+<details><summary>測定箇所と版　dfecc03f6a46</summary>
+<p>内蔵の最下部は Armour LF sole G070。配置版の参考値は -0.000061 mm。<br>
+最終キー差 0.0000629 mm ／ GPUと内蔵の最大差 0.001076 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　dfecc03f6a46515599811abe6b0b08438154cc9f5e1821cb2541a13e511190fe<br>JSON　dfc9fbcdc8505ea13b301262a6a77fa3fb3b8a914d6e1365d69cbca50c649174</p><a href="readback/89.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="u93">
+<header><h2>7274IS93-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS93-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS93-Finish-F088.png" alt="7274IS93-Finish 通常"><span>F88　通常</span></a><a href="plates/7274IS93-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS93-Finish-F163.png" alt="7274IS93-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS93-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS93-Finish-F205.png" alt="7274IS93-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>610.0 mm</dd></div><div><dt>収納半径</dt><dd>174.399 mm</dd></div>
+<div><dt>GPU 最低点　F86</dt><dd class="ok">-0.00017 mm</dd></div>
+<div><dt>内蔵最低点　F86</dt><dd>-0.000126 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　dc1c1780c57e</summary>
+<p>内蔵の最下部は V2_gate2 omni rollers。配置版の参考値は -0.067677 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000162 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　dc1c1780c57e60244d4ba9eb1d8465986edf66ed8e46cd24997c246602da7a7f<br>JSON　0ae6e43c1b249dc0990aa6583185ee42272b66ab4d4fe5481c1d993bed445393</p><a href="readback/93.json">内蔵動作の記録</a></details></article>
+<article data-owner="Claude" data-status="alert" id="u112">
+<header><h2>7274IS112</h2><b>Detail-6</b><span class="alert">床 再確認</span></header>
+<div class="photos"><a href="plates/7274IS112-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS112-F088.png" alt="7274IS112 通常"><span>F88　通常</span></a><a href="plates/7274IS112-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS112-F163.png" alt="7274IS112 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS112-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS112-F205.png" alt="7274IS112 コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>620.0 mm</dd></div><div><dt>収納半径</dt><dd>174.300 mm</dd></div>
+<div><dt>GPU 最低点　F58.5</dt><dd class="alert">-0.00491 mm</dd></div>
+<div><dt>内蔵最低点　F147.5</dt><dd>-0.004886 mm</dd></div></dl>
+<div class="note">丸め前の最低点に注意。着地後の浮きとF25の襟足を確認。</div>
+<details><summary>測定箇所と版　af540b3e65f0</summary>
+<p>内蔵の最下部は Armour LH sole G121。配置版の参考値は -0.297216 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000892 mm ／ 色・金属度の対 0 組</p><p>内蔵動作で −0.001 mm を下回る標本範囲<br>F58.1–58.9　F147.1–147.9</p>
+<p>VRM　af540b3e65f0bf4223abafbfba695bc871acbbffa18a44c9eb06f8303dd837d9<br>JSON　d25860b8881282355263380056629a9debdc3aa26627174ccf9fa4432c1842af</p><a href="readback/112.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="u124">
+<header><h2>7274IS124-35I</h2><b>Normal35-I</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS124-35I-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS124-35I-F088.png" alt="7274IS124-35I 通常"><span>F88　通常</span></a><a href="plates/7274IS124-35I-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS124-35I-F163.png" alt="7274IS124-35I 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS124-35I-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS124-35I-F205.png" alt="7274IS124-35I コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>780.0 mm</dd></div><div><dt>収納半径</dt><dd>174.969 mm</dd></div>
+<div><dt>GPU 最低点　F85</dt><dd class="ok">-0.00011 mm</dd></div>
+<div><dt>内蔵最低点　F85</dt><dd>+0.000026 mm</dd></div></dl>
+<div class="note">35Iの締結部を確認。</div>
+<details><summary>測定箇所と版　46d92ebd82ff</summary>
+<p>内蔵の最下部は V2_L sole。配置版の参考値は -0.000186 mm。<br>
+最終キー差 0.0000634 mm ／ GPUと内蔵の最大差 0.000946 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　46d92ebd82ffb8b33ffbeb5d76012dad25083bb10ffaad0346e41801f195fa9f<br>JSON　3dbec50f7d93c0369971a684c4007028c026b75eaffe80262ab08be155dc0b9b</p><a href="readback/124.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="u181">
+<header><h2>7274IS181-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS181-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS181-Finish-F088.png" alt="7274IS181-Finish 通常"><span>F88　通常</span></a><a href="plates/7274IS181-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS181-Finish-F163.png" alt="7274IS181-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS181-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS181-Finish-F205.png" alt="7274IS181-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>580.0 mm</dd></div><div><dt>収納半径</dt><dd>174.520 mm</dd></div>
+<div><dt>GPU 最低点　F88</dt><dd class="ok">+0.00000 mm</dd></div>
+<div><dt>内蔵最低点　F88</dt><dd>+0.000000 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　f1c4aff9c570</summary>
+<p>内蔵の最下部は V2_stay1 tyre。配置版の参考値は +0.000000 mm。<br>
+最終キー差 0.0000877 mm ／ GPUと内蔵の最大差 0.000030 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　f1c4aff9c570d11a65a112130151b24ba777b111e8f076d6dc054e7885538b19<br>JSON　d134fcf544c4a39d7d578b748c6760c6fe4ad3fd58a04f40b27e537c6ee8cf5d</p><a href="readback/181.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="u182">
+<header><h2>7274IS182-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS182-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS182-Finish-F088.png" alt="7274IS182-Finish 通常"><span>F88　通常</span></a><a href="plates/7274IS182-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS182-Finish-F163.png" alt="7274IS182-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS182-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS182-Finish-F205.png" alt="7274IS182-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>520.0 mm</dd></div><div><dt>収納半径</dt><dd>174.976 mm</dd></div>
+<div><dt>GPU 最低点　F43.5</dt><dd class="ok">-0.00010 mm</dd></div>
+<div><dt>内蔵最低点　F52</dt><dd>-0.000059 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　e37402048aab</summary>
+<p>内蔵の最下部は V2_group0 shoe。配置版の参考値は -0.000059 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000400 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　e37402048aab1f5bbc75053da963e418586dc7ef222d4911f660249459d34959<br>JSON　a54de93396743a81cfd422040ef82220b186dd29de11092f0a7ea030240e6813</p><a href="readback/182.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="u189">
+<header><h2>7274IS189-35I</h2><b>Normal35-I</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS189-35I-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS189-35I-F088.png" alt="7274IS189-35I 通常"><span>F88　通常</span></a><a href="plates/7274IS189-35I-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS189-35I-F163.png" alt="7274IS189-35I 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS189-35I-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS189-35I-F205.png" alt="7274IS189-35I コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>600.0 mm</dd></div><div><dt>収納半径</dt><dd>174.944 mm</dd></div>
+<div><dt>GPU 最低点　F85</dt><dd class="ok">-0.00013 mm</dd></div>
+<div><dt>内蔵最低点　F85.05</dt><dd>+0.000002 mm</dd></div></dl>
+<div class="note">35Iの22・23・25以外の退避経路を確認。</div>
+<details><summary>測定箇所と版　be34dd1673d1</summary>
+<p>内蔵の最下部は V2_LF bit1 tyre。配置版の参考値は -0.000014 mm。<br>
+最終キー差 0.0000464 mm ／ GPUと内蔵の最大差 0.000640 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　be34dd1673d147b7e61b2ff53832da861470b53e55b0cce4968a099b0cdc5548<br>JSON　b1f5bb4c08aabdbc987bcd72b3b938f5a532a04794c2a45ca7ff37a8251d669e</p><a href="readback/189.json">内蔵動作の記録</a></details></article>
+<article data-owner="Claude" data-status="alert" id="u225">
+<header><h2>7274IS225</h2><b>Detail-6</b><span class="alert">床 再確認</span></header>
+<div class="photos"><a href="plates/7274IS225-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS225-F088.png" alt="7274IS225 通常"><span>F88　通常</span></a><a href="plates/7274IS225-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS225-F163.png" alt="7274IS225 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS225-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS225-F205.png" alt="7274IS225 コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>620.0 mm</dd></div><div><dt>収納半径</dt><dd>174.574 mm</dd></div>
+<div><dt>GPU 最低点　F55.5</dt><dd class="alert">-0.04587 mm</dd></div>
+<div><dt>内蔵最低点　F55.5</dt><dd>-0.046002 mm</dd></div></dl>
+<div class="note">出力支柱を維持。F52の骨盤と膝、着地時の車輪を確認。</div>
+<details><summary>測定箇所と版　3b49dc6f54ad</summary>
+<p>内蔵の最下部は V2_R input0 tyre。配置版の参考値は -0.112744 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.001226 mm ／ 色・金属度の対 0 組</p><p>内蔵動作で −0.001 mm を下回る標本範囲<br>F11.35–11.7　F16.25–16.75　F17.45–17.95　F53.7–53.95　F54.2–54.95　F55.05–55.95　F56.1–56.95　F57.85–57.9　F58.1–58.2　F147.8–147.9　F148.1–148.15　F149.05–149.9　F150.05–150.95　F151.05–151.8　F152.05–152.3　F188.05–188.55　F189.25–189.75　F194.3–194.65</p>
+<p>VRM　3b49dc6f54ad6a96e74d154cd6f9d1a86fee074aace3f1c30517947c8ae7abbc<br>JSON　1cdec8fa9b9fc9c9503b5fdc1ddb020285b3595c5e861d2f93e11d7c9cfc72bf</p><a href="readback/225.json">内蔵動作の記録</a></details></article>
+<article data-owner="制作" data-status="ok" id="u273">
+<header><h2>7274IS273</h2><b>Normal-Surface</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS273-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS273-F088.png" alt="7274IS273 通常"><span>F88　通常</span></a><a href="plates/7274IS273-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS273-F163.png" alt="7274IS273 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS273-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS273-F205.png" alt="7274IS273 コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>630.0 mm</dd></div><div><dt>収納半径</dt><dd>174.191 mm</dd></div>
+<div><dt>GPU 最低点　F79.5</dt><dd class="ok">-0.00023 mm</dd></div>
+<div><dt>内蔵最低点　F81</dt><dd>-0.000007 mm</dd></div></dl>
+<div class="note">脚から車輪への受け渡し後の横滑りは別途確認。</div>
+<details><summary>測定箇所と版　7eaa651627f5</summary>
+<p>内蔵の最下部は V2_LF bit1 tyre。配置版の参考値は -0.164570 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000474 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　7eaa651627f502fe5b600c001e101e5999b9b347647e2dd841e1c1064e3a6ae4<br>JSON　78b74512c6f630aebcb182024b68ad593bbbec1644a0fa729b80b36c06067d09</p><a href="readback/273.json">内蔵動作の記録</a></details></article>
+<article data-owner="制作" data-status="ok" id="u280">
+<header><h2>7274IS280</h2><b>Normal-Surface</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS280-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS280-F088.png" alt="7274IS280 通常"><span>F88　通常</span></a><a href="plates/7274IS280-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS280-F163.png" alt="7274IS280 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS280-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS280-F205.png" alt="7274IS280 コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>604.0 mm</dd></div><div><dt>収納半径</dt><dd>174.515 mm</dd></div>
+<div><dt>GPU 最低点　F1</dt><dd class="ok">+6.61283 mm</dd></div>
+<div><dt>内蔵最低点　F1</dt><dd>+6.612832 mm</dd></div></dl>
+<div class="note">浮上機。通常姿の床上高は 16.00 mm。静止降下は別動作。</div>
+<details><summary>測定箇所と版　653a60ea96e8</summary>
+<p>内蔵の最下部は Runner0 Shoe。配置版の参考値は +10.847653 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000355 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　653a60ea96e8666952fcfc2762279342f7f80c2fc774d24d259c75f8173acea6<br>JSON　2ed09b3193b51353b9b5d7099bebf45a43ef54dc5561e6fa70ef3f2cdb143278</p><a href="readback/280.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="u381">
+<header><h2>7274IS381-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS381-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS381-Finish-F088.png" alt="7274IS381-Finish 通常"><span>F88　通常</span></a><a href="plates/7274IS381-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS381-Finish-F163.png" alt="7274IS381-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS381-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS381-Finish-F205.png" alt="7274IS381-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>580.0 mm</dd></div><div><dt>収納半径</dt><dd>174.520 mm</dd></div>
+<div><dt>GPU 最低点　F88</dt><dd class="ok">+0.00000 mm</dd></div>
+<div><dt>内蔵最低点　F88</dt><dd>+0.000000 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　b76b1ffcf5bc</summary>
+<p>内蔵の最下部は V2_stay1 tyre。配置版の参考値は +0.000000 mm。<br>
+最終キー差 0.0000877 mm ／ GPUと内蔵の最大差 0.000030 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　b76b1ffcf5bcca9c96e840c0a30275bda0fa8cf590f7802568b7953cc0752121<br>JSON　587cda70b5523aca33b999d57283ebe3fb4d98c592f1a2112f295ecc3961865b</p><a href="readback/381.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="u382">
+<header><h2>7274IS382-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/7274IS382-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/7274IS382-Finish-F088.png" alt="7274IS382-Finish 通常"><span>F88　通常</span></a><a href="plates/7274IS382-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/7274IS382-Finish-F163.png" alt="7274IS382-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/7274IS382-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/7274IS382-Finish-F205.png" alt="7274IS382-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>520.0 mm</dd></div><div><dt>収納半径</dt><dd>174.976 mm</dd></div>
+<div><dt>GPU 最低点　F43.5</dt><dd class="ok">-0.00010 mm</dd></div>
+<div><dt>内蔵最低点　F52</dt><dd>-0.000059 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　48da3d87a9b8</summary>
+<p>内蔵の最下部は V2_group0 shoe。配置版の参考値は -0.000059 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000400 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　48da3d87a9b88a305ad39f3c7f0358c8ee58650b6a7f738752a54227a6a20eb0<br>JSON　47e1a25b3e63b81e2e421e268f44f7ae0fb8420b5d922ce0424feee22461c246</p><a href="readback/382.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="uID1">
+<header><h2>755IU-ID1-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/755IU-ID1-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/755IU-ID1-Finish-F088.png" alt="755IU-ID1-Finish 通常"><span>F88　通常</span></a><a href="plates/755IU-ID1-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/755IU-ID1-Finish-F163.png" alt="755IU-ID1-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/755IU-ID1-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/755IU-ID1-Finish-F205.png" alt="755IU-ID1-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>650.0 mm</dd></div><div><dt>収納半径</dt><dd>174.941 mm</dd></div>
+<div><dt>GPU 最低点　F74.25</dt><dd class="ok">-0.00003 mm</dd></div>
+<div><dt>内蔵最低点　F173.15</dt><dd>-0.000009 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　7f824ba33b63</summary>
+<p>内蔵の最下部は rightRearLeaf2 petal。配置版の参考値は -0.010941 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000035 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　7f824ba33b63ebc1d19ed64e487ea5b07974257d352a33060ab7e524b1afa8f4<br>JSON　cad2e27186952c786a019a7651f1888c39a919ba50879d44beba051107146679</p><a href="readback/ID1.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="uLD1">
+<header><h2>755IU-LD1-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/755IU-LD1-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/755IU-LD1-Finish-F088.png" alt="755IU-LD1-Finish 通常"><span>F88　通常</span></a><a href="plates/755IU-LD1-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/755IU-LD1-Finish-F163.png" alt="755IU-LD1-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/755IU-LD1-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/755IU-LD1-Finish-F205.png" alt="755IU-LD1-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>620.0 mm</dd></div><div><dt>収納半径</dt><dd>174.789 mm</dd></div>
+<div><dt>GPU 最低点　F56.5</dt><dd class="ok">-0.00003 mm</dd></div>
+<div><dt>内蔵最低点　F133.05</dt><dd>-0.000007 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　25da932b7a48</summary>
+<p>内蔵の最下部は rightFoot sole。配置版の参考値は -0.016857 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000042 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　25da932b7a4838d797b32aabf0102b69000c338842ff4a93747de27ce1247678<br>JSON　742b7b249ec45c85f097447e6919e02f1210498cbd64eddedbcec15b4c6ddb8b</p><a href="readback/LD1.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="uLE2">
+<header><h2>755IU-LE2-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/755IU-LE2-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/755IU-LE2-Finish-F088.png" alt="755IU-LE2-Finish 通常"><span>F88　通常</span></a><a href="plates/755IU-LE2-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/755IU-LE2-Finish-F163.png" alt="755IU-LE2-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/755IU-LE2-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/755IU-LE2-Finish-F205.png" alt="755IU-LE2-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>630.0 mm</dd></div><div><dt>収納半径</dt><dd>174.789 mm</dd></div>
+<div><dt>GPU 最低点　F56.5</dt><dd class="ok">-0.00003 mm</dd></div>
+<div><dt>内蔵最低点　F133.05</dt><dd>-0.000007 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　709c5eb175db</summary>
+<p>内蔵の最下部は rightFoot sole。配置版の参考値は -0.016857 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000042 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　709c5eb175db799083e1ec269887448d4330b5aa1457034dd798e974e05d5b43<br>JSON　c5991aaf31a06d8cdf7201c26000d75a95c25339e6ade92ade94db256feef68b</p><a href="readback/LE2.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="uLR1">
+<header><h2>755IU-LR1-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/755IU-LR1-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/755IU-LR1-Finish-F088.png" alt="755IU-LR1-Finish 通常"><span>F88　通常</span></a><a href="plates/755IU-LR1-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/755IU-LR1-Finish-F163.png" alt="755IU-LR1-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/755IU-LR1-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/755IU-LR1-Finish-F205.png" alt="755IU-LR1-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>630.0 mm</dd></div><div><dt>収納半径</dt><dd>174.789 mm</dd></div>
+<div><dt>GPU 最低点　F56.5</dt><dd class="ok">-0.00003 mm</dd></div>
+<div><dt>内蔵最低点　F133.05</dt><dd>-0.000007 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　f4e1ebadc039</summary>
+<p>内蔵の最下部は rightFoot sole。配置版の参考値は -0.016857 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000042 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　f4e1ebadc03912b34c7bbc172205b336d279d0d8d00f496ce828987400b209ff<br>JSON　e0a1e3da8878d1081401b6516d47ff89990759a82465727ad7872fa1878d4fe0</p><a href="readback/LR1.json">内蔵動作の記録</a></details></article>
+<article data-owner="通常コア" data-status="ok" id="uLR3">
+<header><h2>755IU-LR3-Finish</h2><b>Finish-13</b><span class="ok">床 範囲内</span></header>
+<div class="photos"><a href="plates/755IU-LR3-Finish-F088.png"><img loading="lazy" width="800" height="800" src="plates/755IU-LR3-Finish-F088.png" alt="755IU-LR3-Finish 通常"><span>F88　通常</span></a><a href="plates/755IU-LR3-Finish-F163.png"><img loading="lazy" width="800" height="800" src="plates/755IU-LR3-Finish-F163.png" alt="755IU-LR3-Finish 収納途中"><span>F163　収納途中</span></a><a href="plates/755IU-LR3-Finish-F205.png"><img loading="lazy" width="800" height="800" src="plates/755IU-LR3-Finish-F205.png" alt="755IU-LR3-Finish コア"><span>F205　コア</span></a></div>
+<dl><div><dt>通常全高</dt><dd>650.0 mm</dd></div><div><dt>収納半径</dt><dd>174.789 mm</dd></div>
+<div><dt>GPU 最低点　F61.75</dt><dd class="ok">-0.00003 mm</dd></div>
+<div><dt>内蔵最低点　F56.1</dt><dd>-0.000014 mm</dd></div></dl>
+<div class="note"></div>
+<details><summary>測定箇所と版　455d596f8e90</summary>
+<p>内蔵の最下部は rightRearLeaf0 petal。配置版の参考値は -0.026136 mm。<br>
+最終キー差 0.0000000 mm ／ GPUと内蔵の最大差 0.000103 mm ／ 色・金属度の対 1 組</p>
+<p>VRM　455d596f8e90780cf2ebebd8f65e0b20a02621e10edf5ce49db15237baa38aa2<br>JSON　6efeeaaaa2406ff94b12581ed1630afe7b973bfb778356f5673e37745a4d9255</p><a href="readback/LR3.json">内蔵動作の記録</a></details></article>
+</main>
+<script>
+const buttons=document.querySelectorAll('button'), cards=document.querySelectorAll('article');
+for(const button of buttons)button.onclick=()=>{
+  const scope=button.dataset.scope;
+  for(const b of buttons)b.setAttribute('aria-pressed',b===button);
+  let shown=0;
+  for(const card of cards){
+    card.hidden=!(scope==='all'||scope===card.dataset.owner||scope===card.dataset.status);
+    if(!card.hidden)shown++;
+  }
+  document.querySelector('output').textContent=shown+' 機';
+  document.querySelector('aside').scrollIntoView();
+};
+</script>
+</html>
