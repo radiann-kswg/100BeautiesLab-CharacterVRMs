@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>82・225 / 755IU.LD1　武装姿の動作確認</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111922;color:#edf3f6;font:16px/1.7 system-ui,"Yu Gothic UI",sans-serif}main{width:min(1180px,93%);margin:36px auto 72px}h1,h2,p{margin:0 0 .6em}h1{font-size:clamp(26px,4vw,44px);letter-spacing:.02em}h2{font-size:22px}small,figcaption{color:#b8c7d4}small{font:14px monospace;letter-spacing:.09em}section{padding-top:24px;border-top:1px solid #3a4858;margin-top:26px}nav,.shots{display:flex;gap:10px;flex-wrap:wrap}nav{margin:12px 0}button,a{color:#83dfd1}button{background:#1c2936;border:1px solid #405266;padding:7px 14px;font:inherit;cursor:pointer;border-radius:5px}button[aria-pressed=true]{background:#aceee2;color:#14232d;border-color:#aceee2}figure{flex:1 1 255px;margin:0;min-width:0}img{width:100%;display:block;border-radius:6px;background:#2a3949}figcaption{font-size:14px;padding:7px 0}strong{color:#aceee2}a{text-underline-offset:4px}.film{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}footer{margin-top:18px;color:#b8c7d4;font-size:14px}
+</style>
+<main>
+<small>UNAUTHED LOGICA　 /　 2026.12.27　 /　 CODEX-TRAINING</small>
+<h1>武装姿のコアと変形</h1>
+<p>Unity 6.7 の再生記録から撮影。各画像を選ぶと原寸で開けるよ。<a href="README.md">検査範囲と再現手順</a></p>
+<section>
+<h2>7274IS　コア台と武装動作</h2>
+<p>コアの最大半径は82が <strong>174.824 mm</strong>、225が <strong>174.574 mm</strong>。どちらも台の移動量は490 mm。</p>
+<nav id="poses" aria-label="表示する動作"></nav>
+<div class="shots" id="units"></div>
+<p>同じ版のVRMとJSONを一緒に使うよ。 <a href="7274IS82/">82 折衷案</a>　<a href="7274IS225/">225 A案</a></p>
+</section>
+<section>
+<h2>755IU.LD1　受け渡しから固定まで</h2>
+<p>F36でコアを渡し、F120で手の固定を確認。二丁のLR3のみF121から左右を分離する。</p>
+<nav id="hosts" aria-label="使い手"></nav>
+<div class="film" id="film"></div>
+<footer><a href="755IU-LD1/">LD1の再生一式</a>　<a href="clearance.json">橋の検査</a>　<a href="joints.json">接続点のずれ</a><br>LD1は配置前の試作だよ。整数コマの合同再生とVRM内の補間検査では、確認した時刻が異なるよ。</footer>
+</section>
+</main>
+<script>
+function controls(id,titles,draw){
+ const nav=document.getElementById(id)
+ titles.forEach((title,i)=>{
+  const b=document.createElement('button')
+  b.textContent=title
+  b.onclick=()=>{for(const x of nav.children)x.setAttribute('aria-pressed',String(x===b));draw(i)}
+  nav.append(b)
+ })
+ nav.firstChild.click()
+}
+function shot(parent,path,label){
+ const f=document.createElement('figure'),a=document.createElement('a'),img=new Image(),cap=document.createElement('figcaption')
+ a.href=img.src=path;img.alt=cap.textContent=label;a.append(img);f.append(a,cap);parent.append(f)
+}
+controls('poses',['コア台を引き出す','武装を動かす'],i=>{
+ const v=document.getElementById('units');v.replaceChildren()
+ shot(v,'Unity/82-'+(i?'ArmsCycle-69':'CoreTray')+'.png',i?'82　左の一体刃と右継手　F69':'82　コア台　F88')
+ shot(v,'Unity/225-'+(i?'ArmsCycle':'CoreTray')+'.png',i?'225　5列の出口と送り台　F31':'225　コア台　F88')
+})
+controls('hosts',['LE2　単砲','LR1　単砲','LR3　二丁'],i=>{
+ const v=document.getElementById('film'),host=['LE2','LR1','LR3'][i];v.replaceChildren()
+ for(const f of [1,36,51,83,111,120,134,145])shot(v,'Unity/'+host+'-'+f+'.png',host+'　F'+f)
+})
+</script>
+</html>

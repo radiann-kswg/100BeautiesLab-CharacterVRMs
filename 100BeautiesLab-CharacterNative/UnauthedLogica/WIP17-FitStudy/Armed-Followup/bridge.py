@@ -167,6 +167,18 @@ def animate(model,clip,N):
         mate = np.where(active[:,None],pin,h)
         flips = np.where(dot(mate[:-1],mate[1:])<0,-1,1)
         mate[1:] *= np.cumprod(flips,axis=0)
+        # At rest the two final bars are coaxial. Establish their shared pin
+        # direction gradually before the bend, keeping both endpoints fixed.
+        if a=='L5':
+            start = s.ts<=36
+            assert norm(z[start]+w[start]).max()<1.e-5
+            goal = perpendicular(pin[np.flatnonzero(~start)[0]], z[start])
+            initial = pin[start]
+            angle = np.arctan2(dot(z[start],np.cross(initial,goal)),dot(initial,goal))
+            t = np.clip((s.ts[start,None]-30.)/6.,0.,1.)
+            roll = angle*t*t*(3.-2.*t)
+            pin[start] = initial*np.cos(roll)+np.cross(z[start],initial)*np.sin(roll)
+            mate[start] = pin[start]
         data['Clevis'+a] = p,z,pin
         data['Clevis'+b] = v,w,mate
     anim = next(a for a in model.doc['animations'] if a['name']==clip)
