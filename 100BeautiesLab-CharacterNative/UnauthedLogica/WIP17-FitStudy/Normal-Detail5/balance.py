@@ -107,7 +107,7 @@ def bake(n):
     file.doc['animations'].append(clip)
     file.write(src)
     uid=digest(src)
-    old=read(name(n,'surface'));old.update(trial=uid,deploySource=digest(path(n,OUT.parent/'Deploy-35/Models')) if n=='280' else digest(ground(n)))
+    old=read(name(n,'surface'));old.update(trial=uid,deploySource=digest(path(n,FUSED)) if n=='280' else digest(ground(n)))
     save(name(n,'surface'),old)
     save(name(n,'balance'),dict(model='7274IS'+n,trial=uid,fps=24,sub=SUB,
         position=(offset*[-.001,.001,.001]).round(10).ravel().tolist(),

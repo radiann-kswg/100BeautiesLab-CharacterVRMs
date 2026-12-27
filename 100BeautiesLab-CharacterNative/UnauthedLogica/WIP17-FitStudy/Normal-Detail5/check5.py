@@ -41,7 +41,7 @@ def closed(m,n):
 
 def main(n,ctx):
     a=Rig(ground(n));m=Rig(path(n,MODELS))
-    origin=Rig(path(n,OUT.parent/'Deploy-35/Models' if n=='280' else sf.SOURCE))
+    origin=Rig(path(n,FUSED if n=='280' else sf.SOURCE))
     assert len(m.d['materials'])==len(a.d['materials'])+2
     assert m.d['materials'][:-2]==a.d['materials']
     assert [c['name'] for c in m.d['animations']]==['CoreDeploy','CoreRest','CoreBalance']

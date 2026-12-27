@@ -10,6 +10,11 @@ def verify():
     assert play['playMode'] and play['graphics']!='Null' and play['fps']==24
     assert play['screens']==69 and play['updateIntervals']==276 and play['maxStepError']<1e-5
     assert [r['model'][6:] for r in play['results']]==['11','273','30','27','280']
+    if play.get('combined'):
+        for row in play['results']:
+            source=play['sources'].get(row['model'],play['sources']['others'])
+            original=read(HERE/source)
+            assert row in original['results'] and original['playMode'] and original['device']==play['device']
     frames=[46,48,50,43,47]
     expected=set()
     proof={}
@@ -33,7 +38,7 @@ def verify():
         assert not supp['shifted'][1]['outside']
         if '--staged' in sys.argv:
             root=next(r for r in HERE.parents if (r/'.git').exists())
-            copies=root/'.cache/pr8-core35/DetailResults'
+            copies=root/'.cache/pr8-core35'/('ParentResults' if play.get('combined') and n=='280' else 'DetailResults')
             for key in ['motion','balance']:assert f[key]==read(copies/files[key].name)
             assert game in read(copies/'play.json')['results']
         if n=='280':
@@ -56,7 +61,9 @@ def verify():
             assert image.size==(960,960) and image.format=='PNG'
             assert sum(a!=b for a,b in image.getextrema())==3
         photos[name]=digest(path)
-        if '--staged' in sys.argv:assert photos[name]==digest(copies/name)
+        if '--staged' in sys.argv:
+            folder='ParentResults' if play.get('combined') and name.startswith('7274IS280-') else 'DetailResults'
+            assert photos[name]==digest(root/'.cache/pr8-core35'/folder/name)
     manifest=HERE/'hashes.json'
     data=dict(models=proof,photos=photos)
     if '--record' in sys.argv and '--staged' in sys.argv:

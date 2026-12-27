@@ -1,6 +1,6 @@
 """Five normal units. Only the staged copies are written."""
 from pathlib import Path
-import sys, json, hashlib
+import sys, json, hashlib, os
 OUT=Path(__file__).resolve().parent
 SURFACE=OUT.parent/'Normal-Surface'
 sys.path[:0]=[str(SURFACE),str(OUT.parent/'Ground-5')]
@@ -10,6 +10,8 @@ sys.path.insert(0,str(HERE))
 import skids, inlay, build
 BUILD=ROOT/'.cache/detail5'
 MODELS=OUT/'Models'
+# Read only the verified 733a14f input, in a sibling checkout if necessary.
+FUSED=Path(os.environ.get('DETAIL5_FIT',OUT.parent))/'Deploy-35/Models'
 def save(p,d):
     p.write_text(json.dumps(d,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
 def read(p):return json.loads(p.read_bytes())
@@ -20,9 +22,10 @@ def ground(n):
 
 def hover():
     # Use the recomputed common-motion source, not Ground-5's former Deploy-35.
-    src=path('280',OUT.parent/'Deploy-35/Models')
+    src=path('280',FUSED)
     a=Rig(src)
-    assert a.sha.startswith('3a5e0d3563f1')
+    if a.sha!='07f9f941f03ecd0446cdfb7d677baa2ff1f676f561849cff9ff0e3a7bd16430c':
+        raise ValueError('Set DETAIL5_FIT to the WIP17-FitStudy directory of 733a14f')
     # Resolve the change of support between F46 and 47; F87 is a near-still hold.
     # Derive transforms from the source's rigid groups before correcting clearance.
     from scipy.spatial.transform import RigidTransform

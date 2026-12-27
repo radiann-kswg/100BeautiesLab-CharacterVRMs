@@ -14,7 +14,7 @@ footer{border-top:1px solid #b6c6cd;margin-top:28px;padding-top:14px}#stats{font
 @media(max-width:520px){main{padding:19px 14px}nav{gap:5px}button{padding:5px 10px}section{gap:7px}figcaption{display:block;font-size:13px}figcaption span{display:block}#strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
 </style>
 <main>
-<header><div><small>UNAUTHED LOGICA　 /　 7274　 •　 WIP 17</small><h1>通常姿とコアの接地動作</h1></div><small>UNITY 6.7　 /　 RTX 5060 Ti　 /　 24 FPS</small></header>
+<header><div><small>UNAUTHED LOGICA　 /　 7274　 •　 WIP 17　 /　 280 R2</small><h1>通常姿とコアの接地動作</h1></div><small>UNITY 6.7　 /　 RTX 5060 Ti　 /　 24 FPS</small></header>
 <nav aria-label="機番" id="units"></nav>
 <div class="row"><h2 id="title"></h2><div id="modes"></div></div>
 <section id="pair"></section>
@@ -23,7 +23,7 @@ footer{border-top:1px solid #b6c6cd;margin-top:28px;padding-top:14px}#stats{font
 <footer><a id="vrm">VRM</a><a id="deploy">展開と収納</a><a id="balance">接地と往復</a><a id="check">横支持の試算</a><a href="play.json">Unity 検査</a><a href="README.md">再生手順と検査範囲</a></footer>
 </main>
 <script>
-const data={"11":{"radius":174.4,"span":0.309,"yaw":63.5,"height":730,"half":10,"title":"三脚の受け渡し","swap":"046","note":"3本の脚を残し、脛の点検口と底の二列の接地面を見せたよ。横方向の釣り合いには全体重心を5 mm寄せる仮定が必要だよ。"},"27":{"radius":174.515,"span":0.54,"yaw":2,"height":744,"half":5,"title":"三つの浮上部","swap":"043","note":"通常時の浮上高は16 mm。腕に触れる幅広の板は避けて、既存の収納幅のまま機体の前後に近い方向へ転がしたよ。"},"30":{"radius":174.374,"span":0.259,"yaw":80.5,"height":760,"half":15,"title":"分割板と中央の支柱","swap":"050","note":"6段の板が滑り込む様子はF1〜10の4枚で追えるよ。0.8°傾け、質量の仮定別に重心を動かす条件での比較だよ。0.05 mm以内に絞ると1,201点中246点で横の支えが不足するよ。"},"273":{"radius":174.191,"span":0.045,"yaw":72.75,"height":630,"half":7,"title":"四脚と8輪","swap":"048","note":"足回りに合わせ、点検口を2列4段にしたよ。3通りの質量分布で横の余裕が残る範囲を左右7°に絞ったよ。"},"280":{"radius":174.515,"span":0.544,"yaw":5.5,"height":604,"half":5,"title":"3×3の表示と浮上部","swap":"047","note":"F46付近の支持の交代に中間姿勢を入れたよ。通常時の浮上高は16 mm。固定部のコマ間のずれは最大0.219 mm残っているよ。"}};
+const data={"11":{"radius":174.4,"span":0.309,"yaw":63.5,"height":730,"half":10,"title":"三脚の受け渡し","swap":"046","note":"3本の脚を残し、脛の点検口と底の二列の接地面を見せたよ。横方向の釣り合いには全体重心を5 mm寄せる仮定が必要だよ。"},"27":{"radius":174.515,"span":0.54,"yaw":2,"height":744,"half":5,"title":"三つの浮上部","swap":"043","note":"通常時の浮上高は16 mm。腕に触れる幅広の板は避けて、既存の収納幅のまま機体の前後に近い方向へ転がしたよ。"},"30":{"radius":174.374,"span":0.259,"yaw":80.5,"height":760,"half":15,"title":"分割板と中央の支柱","swap":"050","note":"6段の板が滑り込む様子はF1〜10の4枚で追えるよ。0.8°傾け、質量の仮定別に重心を動かす条件での比較だよ。0.05 mm以内に絞ると1,201点中246点で横の支えが不足するよ。"},"273":{"radius":174.191,"span":0.045,"yaw":72.75,"height":630,"half":7,"title":"四脚と8輪","swap":"048","note":"足回りに合わせ、点検口を2列4段にしたよ。3通りの質量分布で横の余裕が残る範囲を左右7°に絞ったよ。"},"280":{"radius":174.515,"span":0.544,"yaw":5.5,"height":604,"half":5,"title":"3×3の表示と浮上部","swap":"047","note":"F46付近の支持の交代に中間姿勢を入れたよ。通常時の浮上高は16 mm。固定部のコマ間のずれは最大0.00076 mmまで減ったよ。"}};
 const ids=['11','273','30','27','280'];
 const groups=[
  ['全身','088','205'],['側面','088-Side','205-Side'],['細部','088-Bearing','205-Shoe'],['支持の交代','037','handover'],['転動の両端','229-Rock','253-Rock']

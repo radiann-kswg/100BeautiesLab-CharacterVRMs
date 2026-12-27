@@ -17,7 +17,7 @@ def compare(a,b,first,last,div,key):
                 added=sorted(set(new)-set(old)),removed=sorted(set(old)-set(new)),counts=changes)
 
 if __name__=='__main__':
-    src=Rig(path('280',OUT.parent/'Deploy-35/Models'))
+    src=Rig(path('280',FUSED))
     dst=Rig(path('280',MODELS))
     report=dict(source=src.sha,trial=dst.sha)
     for key,start,end,sub in [('cheeks',1,31,32),('handover',45,49,32),('hold',86,88,32)]:
