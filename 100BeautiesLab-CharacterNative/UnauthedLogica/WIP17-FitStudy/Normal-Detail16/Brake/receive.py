@@ -2,6 +2,28 @@
 from mask import *
 from contact import sweep
 from inspect16 import intervals
+def check_keys(a,b):
+    f=b.path.parent
+    file,=f.glob('*-motion.json')
+    roll,=f.glob('*-roll.json')
+    m=read(file)
+    assert m['frames']==205 and m['fps']==24
+    assert digest(next(a.path.parent.glob('*-roll.json')))==digest(roll)
+    local={(v['bone'],v['rotation']):np.array(v['data']) for v in m['tracks']}
+    delta=0.
+    for (i,k),v in b.tracks.items():
+        r=k=='rotation'
+        values=v(np.arange(1,206)).as_quat() if isinstance(v,Slerp) else v
+        if len(values)==1:continue
+        name=b.nodes[i]['name']
+        expected=values*([1,-1,-1,1] if r else [-1,1,1])
+        stored=local.pop((name,r)).reshape(expected.shape)
+        if r:stored*=np.where((expected*stored).sum(1,keepdims=True)<0,-1,1)
+        delta=max(delta,float(abs(expected-stored).max()))
+    assert delta<1e-6 and not local,(delta,len(local))
+    q=np.r_[1,88:119,205]
+    return dict(motion=digest(file),roll=digest(roll),maxKeyDelta=delta,unchangedEnds=bool(np.array_equal(a.fk(q),b.fk(q))))
+
 def inspect(directory,n):
     assert n in ('LR3','ID1','LD1','LE2','LR1')
     candidate,=(directory/n).glob('*.vrm')
@@ -10,7 +32,10 @@ def inspect(directory,n):
     assert b.path==candidate
     assert a.doc['skins']==b.doc['skins'] and a.j==b.j
     result=dict(id=n,sha=originalSHA,reference=digest(a.path),baselineOnly=originalSHA==digest(a.path))
-    if result['baselineOnly'] and '--selftest' not in sys.argv:raise ValueError('Unmodified baseline')
+    result.update(check_keys(a,b))
+    if result['baselineOnly']:
+        assert result['motion']==digest(next(a.path.parent.glob('*-motion.json')))
+    result['retime']=digest(candidate.parent/'retime.json') if (candidate.parent/'retime.json').exists() else None
     if set(a.geom)!=set(b.geom):raise ValueError('Reconcile renamed or split parts before pair comparison')
     f=np.arange(4,821)/4
     fixed=protect(a)
@@ -47,7 +72,7 @@ def inspect(directory,n):
         before=sum(old.values()),after=sum(new.values()))
     assert digest(candidate)==originalSHA
     print(n,originalSHA[:12],result['masks'],len(result['cleared']),len(result['added']),len(result['longer']),drift)
-    if not result['baselineOnly']:
+    if '--selftest' not in sys.argv:
         dest=folder/'Incoming';dest.mkdir(exist_ok=True)
         save(dest/(n+'-'+originalSHA[:12]+'.json'),result)
 if __name__=='__main__':
