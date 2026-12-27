@@ -1,11 +1,11 @@
 {
  "file": "7274IS181-182-Docked-WIP.vrm",
- "sha256": "c0101b6b220d9683cbed9d6adcba5f4be5934c72730a8f3bd21b8387f4abd3f0",
- "bones_with_mesh": 65,
+ "sha256": "6deb98e283e2b1913cc52d7392b225ed98898822b69d82f5da255824c4c560fa",
+ "bones_with_mesh": 63,
  "clips": {
   "Dock": {
    "frames": 205,
-   "tested_pairs": 1436,
+   "tested_pairs": 1352,
    "hit_pairs": 13,
    "max_pairs_in_a_frame": 13,
    "pairs": {
@@ -123,29 +123,31 @@
      "frames": 205,
      "first": 1,
      "last": 205,
-     "peak_triangles": 161,
+     "peak_triangles": 190,
      "service": false,
      "parts": [
       "L182_leftShoulder Plate | L182_leftUpperArm Frame",
-      "L182_leftShoulder Plate | L182_leftUpperArm Armor"
+      "L182_leftShoulder Plate | L182_leftUpperArm Armor",
+      "L182_leftShoulder Frame | L182_leftUpperArm Frame"
      ]
     },
     "L182_rightShoulder | L182_rightUpperArm": {
      "frames": 205,
      "first": 1,
      "last": 205,
-     "peak_triangles": 159,
+     "peak_triangles": 192,
      "service": false,
      "parts": [
       "L182_rightShoulder Plate | L182_rightUpperArm Frame",
-      "L182_rightShoulder Plate | L182_rightUpperArm Armor"
+      "L182_rightShoulder Plate | L182_rightUpperArm Armor",
+      "L182_rightShoulder Frame | L182_rightUpperArm Frame"
      ]
     },
     "L182_leftLowerArm | L182_leftHand": {
      "frames": 205,
      "first": 1,
      "last": 205,
-     "peak_triangles": 828,
+     "peak_triangles": 826,
      "service": true,
      "parts": [
       "L182_leftLowerArm Frame | L182_leftHand Steel",
@@ -158,7 +160,7 @@
      "frames": 205,
      "first": 1,
      "last": 205,
-     "peak_triangles": 821,
+     "peak_triangles": 833,
      "service": true,
      "parts": [
       "L182_rightLowerArm Frame | L182_rightHand Steel",
@@ -171,7 +173,7 @@
   },
   "GunCycle": {
    "frames": 96,
-   "tested_pairs": 801,
+   "tested_pairs": 773,
    "hit_pairs": 0,
    "max_pairs_in_a_frame": 0,
    "pairs": {}

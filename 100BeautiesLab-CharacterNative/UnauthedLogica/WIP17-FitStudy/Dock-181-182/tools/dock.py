@@ -211,7 +211,7 @@ def hinge(k0,d,b,near=0.,w=1.):
         if best is None or c<best[0]:best=(c,R,ang)
     return best and best[1:]            # None＝膝の軸の向きのせいで届かない
 FINAL={ # 合体後の四肢。ルッカ胴の座標で腿の向き、刃の向き、膝の角の目安
- 1:(lambda s:unit([s,-.5,1.8]),lambda s:unit([s*.4,.8,-.93]),82.),
+ 1:(lambda s:unit([s,-.2,1.4]),lambda s:unit([s*.1,-.3,-.93]),87.),
  -1:(lambda s:unit([s,-.9,-.25]),lambda s:unit([s,.1,-.93]),78.)}
 VIA=(.6468,-.054,-.3907,.6527)   # 前脚の腿が自分の肩を避ける途中の向き（左、wxyz）。乱数探索で当たり 0 の道から選んだ
 REAR=(64,92,81,110);RVIA=None      # 後脚の時刻（腿の始終、膝の始終）と途中の向き
@@ -269,8 +269,10 @@ def build():
     for b in L.org:bones[P+b]=((P+L.up[b]) if L.up[b] else 'chest',(end[P+b]@np.append(L.org[b],1))[:3])
     for b,u,o in BONES:bones[b]=(u,np.array(o,float))
     parts=[]
-    for x in A.parts():parts.append(x)
+    for x in A.parts():
+        if x['bone']!='Core':parts.append(x)   # 軽量化：扉を開けない合体 VRM では見えないコア 2 個（約 33 万三角形）を入れない
     for x in L.parts():
+        if x['bone']=='Core':continue
         m=end[P+x['bone']];x.update(name=P+x['name'],bone=P+x['bone'],v=x['v']@m[:3,:3].T+m[:3,3],n=x['n']@m[:3,:3].T);parts.append(x)
     mats={m['name']:m for m in A.d['materials']};acc={}
     for bone,mat,shapes in gear():acc.setdefault((bone,mat),[]).extend(shapes)
@@ -386,11 +388,11 @@ def scan(t,turn):
     j1=names(tree([(p,I) for p in U]),rest);j2=names(lo,tree([(p,I) for p in H]));j3=names(tree([(p,I) for p in box_]),tree([(p,I) for p in hull]))
     sb=tree([(p,sm) for p in box_]);print('肩の箱',turn,'胴',cross(sb,tree([(p,I) for p in hull]),j3),'181と金具',cross(sb,al))
     body=tree([(p,I) for p in hull]+[(p,sm) for p in box_]);top=sm if t>0 else I;res=[]
-    for y in((-.5,-.3,-.1,.1) if t>0 else(-.6,-.45,-.3,-.1,.1)):
+    for y in((-.5,-.2,.1,.4,.8) if t>0 else(-.6,-.45,-.3,-.1,.1)):
         for z in((1.,1.4,1.8,2.4) if t>0 else(-.4,-.2,0,.2)):
             d=unit([1,y,z])
-            for by in((0,.4,.8,1.4) if t>0 else(-.5,-.3,-.1)):
-                for bx in(.1,.25,.4):
+            for by in((-.3,-.1,.1,.3) if t>0 else(-.5,-.3,-.1)):
+                for bx in(-.2,.1,.4):
                     b=unit([bx,by,-.93])
                     for near in(-120,-30,40,100):
                         r=hinge(k-h,top[:3,:3].T@d,top[:3,:3].T@b,near,.2)
