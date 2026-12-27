@@ -9,8 +9,8 @@ layout(std430,binding=1) readonly buffer B {Bounds box[];};
 layout(std430,binding=2) readonly buffer M {uvec4 info[];};
 layout(std430,binding=3) readonly buffer P {Probe jobs[];};
 layout(std430,binding=4) readonly buffer D {vec4 delta[];};
-layout(std430,binding=5) writeonly buffer O {uint hits[];};
-uniform uint steps,firstJob,firstCandidate,total;
+layout(std430,binding=5) buffer O {uint hits[];};
+uniform uint steps,firstJob,firstCandidate,total,compact;
 shared uint found;
 bool edge(vec3 a,vec3 b,vec3 p,vec3 e,vec3 f){
     vec3 d=b-a,r=a-p,h=cross(d,f),q=cross(r,e);
@@ -34,9 +34,9 @@ void main(){
     uint lane=gl_LocalInvocationID.x;
     Probe q=jobs[j];
     vec3 off=delta[c*steps+uint(q.row0.w)].xyz;
-    uint outId=c*total+j;
+    uint outId=c*total+(compact!=0u?uint(q.row1.w):j);
     if(any(greaterThanEqual(q.lo.xyz+off,vec3(0)))||any(lessThanEqual(q.hi.xyz+off,vec3(0)))){
-        if(lane==0u)hits[outId]=0u;return;
+        if(compact==0u && lane==0u)hits[outId]=0u;return;
     }
     if(lane==0u)found=0u;
     barrier();
@@ -67,5 +67,8 @@ void main(){
         barrier();
         if(found!=0u)break;
     }
-    if(lane==0u)hits[outId]=found;
+    if(lane==0u){
+        if(compact==0u)hits[outId]=found;
+        else if(found!=0u)atomicAdd(hits[outId],1u);
+    }
 }

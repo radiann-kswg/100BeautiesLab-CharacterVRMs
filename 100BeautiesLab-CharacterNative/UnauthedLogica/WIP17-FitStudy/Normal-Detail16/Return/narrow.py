@@ -41,7 +41,7 @@ class Narrow:
         self.w=w
         self.ctx=ctx=current_context()
         self.shader=ctx.compute_shader(Path(__file__).with_name('overlap.comp').read_text(encoding='utf8'))
-        self.calls=self.jobs=self.time=0
+        self.calls=self.jobs=self.time=self.download=0
         triangles=[];bounds=[];meta=[]
         ti=bi=0
         for _,vertices,faces in w.m.geom.values():
@@ -56,7 +56,7 @@ class Narrow:
     def release(self):
         for t in self.buffers:t.release()
         self.shader.release()
-    def test(self,T,ii,uu,left,right,offsets):
+    def test(self,T,ii,uu,left,right,offsets,compact=True):
         """offsets[candidate,frame,xyz], return contact counts per pair."""
         clock=time.perf_counter()
         nt,nj=left.shape[:2]
@@ -78,11 +78,21 @@ class Narrow:
         v[:,5:,:3]=inv*np.where(small,1,-1)[:,None,None]
         v[:,5:,3]=(inv@(X[:,:3,3:4]-Y[:,:3,3:4]))[:,:,0]
         deltas=np.zeros((nc,nt,4),'f4');deltas[:,:,:3]=offsets
+        # The GPU can accumulate frames directly by compact pair ID. Keep per-frame
+        # output available to validate the reduction against the original code.
+        if compact:
+            ids,mapped=np.unique(p,return_inverse=True)
+            width=len(ids)
+            assert width<2**24
+            v[:,3,3]=mapped
+        else:width=len(t)
         ctx=self.ctx
-        data=[ctx.buffer(v),ctx.buffer(deltas),ctx.buffer(reserve=4*nc*len(t))]
+        data=[ctx.buffer(v),ctx.buffer(deltas),ctx.buffer(reserve=4*nc*width)]
         for k,b in enumerate(data):b.bind_to_storage_buffer(k+3)
         prog=self.shader
-        prog['total']=len(t);prog['steps']=nt
+        prog['compact']=int(compact)
+        if compact:data[2].clear()
+        prog['total']=width;prog['steps']=nt
         # Bound individual dispatches and flush batches on display devices.
         for a in range(0,nc,16):
             prog['firstCandidate']=a
@@ -92,8 +102,12 @@ class Narrow:
             ctx.memory_barrier()
         raw=np.frombuffer(data[2].read(),dtype='u4').reshape(nc,-1)
         for b in data:b.release()
-        assert ctx.error=='GL_NO_ERROR' and raw.max()<=1
-        result=np.stack([np.bincount(p,weights=row,minlength=nj) for row in raw]).astype(int)
+        self.download+=raw.nbytes
+        assert ctx.error=='GL_NO_ERROR' and raw.max()<=(nt if compact else 1)
+        if compact:
+            result=np.zeros((nc,nj),dtype=int)
+            result[:,ids]=raw
+        else:
+            result=np.stack([np.bincount(p,weights=row,minlength=nj) for row in raw]).astype(int)
         self.time+=time.perf_counter()-clock; self.jobs+=len(t)*nc
         return result
-

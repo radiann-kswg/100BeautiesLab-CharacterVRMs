@@ -37,7 +37,7 @@ def rank(m):
             covered.update(range(a,d+1))
             work.append((sc,j,by[j],a,b,c,d))
     return sorted(work,reverse=True)
-def explore(n,maxgroups):
+def explore(n,maxgroups,verification=None):
     start=time.time()
     m=original(n);w=Check(m,np.arange(1,88.01,.5));T=m.fk(w.F,True)
     V=np.array([t for t in itertools.product((-1.,0.,1.),repeat=3)if any(t)])
@@ -88,7 +88,20 @@ def explore(n,maxgroups):
                 params.append(p);offsets.append(off)
         if len(params)<2:continue
         previous=gpu.time
-        predicted=gpu.test(X,ii,uu,left,right,np.asarray(offsets))
+        args=(X,ii,uu,left,right,np.asarray(offsets))
+        if verification is not None:
+            raw=None
+            for reduced in ([True,False] if count%2 else [False,True]):
+                tick,byte=gpu.time,gpu.download
+                cur=gpu.test(*args,compact=reduced)
+                if raw is not None:assert np.array_equal(cur,raw),(n,count)
+                raw=cur
+                item=verification['compact' if reduced else 'original']
+                item['seconds']+=gpu.time-tick
+                item['bytes']+=gpu.download-byte
+            verification['counts']+=cur.size
+            predicted=cur
+        else:predicted=gpu.test(*args,compact='--per-frame' not in sys.argv)
         before=predicted[0]
         if check and before.sum()>0:
             started=time.perf_counter()
@@ -112,10 +125,13 @@ def explore(n,maxgroups):
             opts.sort(reverse=True)
             ans.append([int(j),opts[:8]])
             print(n,count,j,opts[0],round(time.time()-start,2),flush=True)
-            save(dest/(n+'.json'),ans)
+            if verification is None:save(dest/(n+'.json'),ans)
         if len(ans)>=14:break
     stats=dict(device=gpu.device,part=n,calls=gpu.calls,jobs=gpu.jobs,seconds=gpu.time,benchmarks=benchmarks)
     gpu.release()
+    if verification is not None:
+        verification.update(jobs=gpu.jobs//2,device=gpu.device,part=n)
+        return
     if check:
         save(folder/'benchmark.json',stats)
         return
