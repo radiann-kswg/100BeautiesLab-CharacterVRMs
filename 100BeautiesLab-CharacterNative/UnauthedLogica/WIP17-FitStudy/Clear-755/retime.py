@@ -10,12 +10,14 @@ here=Path(__file__).resolve().parent; W=here.parent
 os.environ.setdefault('NORMAL16',str(W/'Normal-Detail16')); sys.path.append(os.environ['FCL']); sys.path.insert(0,str(W/'Normal-Detail16'/'Mechanics'))
 from contact import *   # Codex の道具(読むだけ)
 sys.path.insert(0,str(W/'GpuHit')); from trihit import Gpu,tasks   # 三角面の交差は GPU で解く(Unity のコンピュートシェーダー)
-n=sys.argv[1]; src=W/'Normal-Detail16'/'Stability'/'Models'; out=here/'Models'/n; m=Model(n,src); J=m.j; Fi=np.arange(1,206.); tt=np.minimum(Fi,206-Fi); t0=time.time()
+n=sys.argv[1]; src=Path(os.environ.get('SRC',W/'Normal-Detail16'/'Stability'/'Models')); out=Path(os.environ.get('OUT',here/'Models'))/n   # SRC=元にする Models、OUT=書き出す Models
+m=Model(n,src); J=m.j; Fi=np.arange(1,206.); tt=np.minimum(Fi,206-Fi); t0=time.time()
 by=defaultdict(list)
 for k,(j,_,_) in m.geom.items(): by[J[j]].append(k)
 kids=defaultdict(list)
 for c_,p_ in m.parent.items(): kids[p_].append(c_)
 sub=lambda x:[x]+[y for c_ in kids[x] for y in sub(c_)]
+human={v['node'] for v in m.doc['extensions']['VRMC_vrm']['humanoid']['humanBones'].values()}
 orig={}; log=[]; state={}   # state[骨]=(s,L,A0,A1): 組の区間 [A0,A1] を [s,s+L] へ写す
 def put(x,s,L,A0,A1):
     T,R=orig[x]; u=np.clip(A0+(tt-s)*(A1-A0)/L,A0,A1)
@@ -28,13 +30,13 @@ always=cnt==len(F)   # 初めから終わりまで触れている組(リンク�
 for spec in sys.argv[2:]:   # 「正規表現」(1本ずつ)、「正規表現=t」(合う骨を1組に)、「正規表現=k」(正規表現の ( ) で取れた文字が同じ骨を1組に)。順に重ねる
     pat,mode=(spec[:-2],spec[-1]) if spec[-2:] in('=t','=k') else (spec,''); grp=defaultdict(list)
     for x in J:
-        g_=re.search(pat,m.nodes[x]['name'])
+        g_=re.search(pat,m.nodes[x]['name']) if pat!='auto' else (not human&set(sub(x)) and sum(len(by[y]) for y in sub(x))<=40)   # auto: 人型の骨を下に持たない、40 メッシュ以下の骨を1本ずつ
         if not g_ or not by[x] or x in orig: continue
         T=m.tracks.get((x,'translation'),np.zeros((1,3))); R=m.tracks.get((x,'rotation')); q=R(Fi).as_quat() if isinstance(R,Slerp) else np.zeros((205,4)); q*=np.sign((q*q[0]).sum(1))[:,None]; T2=T if len(T)==205 else np.zeros((205,3))
         assert np.abs(T2-T2[::-1]).max()<1e-6 and np.abs(q-q[::-1]).max()<1e-5; mv=np.flatnonzero((np.abs(np.diff(T2[:88],axis=0)).max(1)>1e-7)|(np.abs(np.diff(q[:88],axis=0)).max(1)>1e-7))
         if not len(mv): continue
-        orig[x]=(T.copy(),R); grp[{'':x,'t':0,'k':''.join(v for v in g_.groups() if v)}[mode]].append((x,int(mv[0])+1,int(mv[-1])+2))
-    for rnd in range(2 if mode=='' else 1):
+        orig[x]=(T.copy(),R); grp[x if mode=='' else 0 if mode=='t' else ''.join(v for v in g_.groups() if v)].append((x,int(mv[0])+1,int(mv[-1])+2))
+    for rnd in range(2 if mode=='' and pat!='auto' else 1):
         for key,gg in grp.items():
             g=[x for x,_,_ in gg]; a0,a1=min(a for _,a,_ in gg),max(b for _,_,b in gg); L0=a1-a0; best=None
             for x in g: state.setdefault(x,(a0,L0,a0,a1))
@@ -70,7 +72,7 @@ for x,(s,L,A0,A1) in state.items():
         tk['data']=(new.astype(float)*sg).round(10).ravel().tolist()
 out.mkdir(parents=True,exist_ok=True); (out/m.path.name).write_bytes(bytes(raw)); (out/mot.name).write_bytes(json.dumps(j,separators=(',',':'),ensure_ascii=False).encode())
 for f in m.path.parent.glob('*-roll.json'): (out/f.name).write_bytes(f.read_bytes())
-r=Model(n,here/'Models'); m0=Model(n,W/'Normal-Detail16'/'Stability'/'Models'); G=np.arange(1,88.001,.25); 
+r=Model(n,out.parent); m0=Model(n,src); G=np.arange(1,88.001,.25); 
 def gsweep(u):
     q=defaultdict(list)
     for o in range(0,len(G),120):
