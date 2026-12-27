@@ -1,0 +1,223 @@
+{
+ "model": "7274IS00",
+ "source": "563766bb05cdef34b004b0729d80678cdefdb03171c67b1d8be946556195e089",
+ "vrm": "d896746118a042dfa9320b8b041d9e92dd61394e095dd734597eb1ed97ced05e",
+ "bones": [
+  "^Door carriage L$=b",
+  "^Door carriage R$=b",
+  "^Door hinge L$=b",
+  "^Door hinge R$=b",
+  "^Door A L$=b",
+  "^Door A R$=b",
+  "^Gate R$=b",
+  "^Gate L$=b",
+  "^Lid L$=b",
+  "^Lid R$=b",
+  "^Lid L2$=b",
+  "^Lid R2$=b",
+  "^Link hand L1 rod$=b",
+  "^Link hand R1 rod$=b"
+ ],
+ "step": 0.25,
+ "pairs": [
+  1312,
+  1306
+ ],
+ "transient_pairs": [
+  406,
+  400
+ ],
+ "transient_times": [
+  13292,
+  8084
+ ],
+ "gone_pairs": 7,
+ "new_pairs": [
+  [
+   "Armour helmet A Cheek L",
+   "Lid lid L0",
+   6
+  ]
+ ],
+ "always_pairs": 228,
+ "lost_contact": [],
+ "ends_max_mm": 0.0,
+ "retimed": [
+  [
+   "^Door carriage L$",
+   "bump",
+   "Door carriage L",
+   [
+    1,
+    84
+   ],
+   [
+    0.0,
+    0.0,
+    24.0
+   ],
+   1182,
+   300
+  ],
+  [
+   "^Door carriage R$",
+   "bump",
+   "Door carriage R",
+   [
+    1,
+    84
+   ],
+   [
+    0.0,
+    0.0,
+    24.0
+   ],
+   1182,
+   299
+  ],
+  [
+   "^Door hinge L$",
+   "bump",
+   "Door hinge L",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   272,
+   77
+  ],
+  [
+   "^Door hinge R$",
+   "bump",
+   "Door hinge R",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   273,
+   78
+  ],
+  [
+   "^Door A L$",
+   "bump",
+   "Door A L",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   410,
+   206
+  ],
+  [
+   "^Door A R$",
+   "bump",
+   "Door A R",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   409,
+   211
+  ],
+  [
+   "^Gate R$",
+   "bump",
+   "Gate R",
+   [
+    1,
+    84
+   ],
+   [
+    -4.0,
+    -0.0,
+    -0.0
+   ],
+   44,
+   36
+  ],
+  [
+   "^Gate L$",
+   "bump",
+   "Gate L",
+   [
+    1,
+    84
+   ],
+   [
+    4.0,
+    0.0,
+    0.0
+   ],
+   40,
+   35
+  ],
+  [
+   "^Lid L$",
+   "bump",
+   "Lid L",
+   [
+    1,
+    84
+   ],
+   [
+    -16.0,
+    -0.0,
+    -0.0
+   ],
+   102,
+   94
+  ],
+  [
+   "^Lid R$",
+   "bump",
+   "Lid R",
+   [
+    1,
+    84
+   ],
+   [
+    16.0,
+    0.0,
+    0.0
+   ],
+   102,
+   91
+  ],
+  [
+   "^Link hand L1 rod$",
+   "bump",
+   "Link hand L1 rod",
+   [
+    1,
+    45
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   29,
+   28
+  ]
+ ]
+}

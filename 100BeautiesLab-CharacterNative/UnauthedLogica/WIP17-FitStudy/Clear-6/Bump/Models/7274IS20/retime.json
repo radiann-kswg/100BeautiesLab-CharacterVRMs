@@ -1,0 +1,279 @@
+{
+ "model": "7274IS20",
+ "source": "1414a18fe1ac76e0a73affa14af33730a7a75a828e34b13b4e76130c4c257558",
+ "vrm": "382c7a2ac660dd142295324b8d6b65057f6a3dcb7129c1be7ff2e3b23495842f",
+ "bones": [
+  "^Door carriage L$=b",
+  "^Door carriage R$=b",
+  "^Door hinge L$=b",
+  "^Door hinge R$=b",
+  "^Door A L$=b",
+  "^Door A R$=b",
+  "^Gate R$=b",
+  "^Gate L$=b",
+  "^Lid L$=b",
+  "^Lid R$=b",
+  "^Lid L2$=b",
+  "^Lid R2$=b",
+  "^Link hand L1 rod$=b",
+  "^Link hand R1 rod$=b"
+ ],
+ "step": 0.25,
+ "pairs": [
+  1161,
+  1154
+ ],
+ "transient_pairs": [
+  377,
+  370
+ ],
+ "transient_times": [
+  12870,
+  10340
+ ],
+ "gone_pairs": 16,
+ "new_pairs": [
+  [
+   "Armour L calf G079",
+   "Lid lid L1",
+   5
+  ],
+  [
+   "Armour R calf G057",
+   "Lid lid R1",
+   4
+  ],
+  [
+   "Lid lid L0",
+   "V2_L output ring",
+   6
+  ],
+  [
+   "Lid lid L1",
+   "Shoe door sleeve L 490",
+   9
+  ],
+  [
+   "Lid lid L1",
+   "V2_L output ring",
+   10
+  ],
+  [
+   "Lid lid R0",
+   "V2_R output ring",
+   6
+  ],
+  [
+   "Lid lid R1",
+   "V2_R output ring",
+   10
+  ],
+  [
+   "Rail door rod L 400",
+   "Shoe vent strap +1",
+   93
+  ],
+  [
+   "Rail door rod R 400",
+   "Shoe vent strap -1",
+   93
+  ]
+ ],
+ "always_pairs": 183,
+ "lost_contact": [],
+ "ends_max_mm": 0.0,
+ "retimed": [
+  [
+   "^Door carriage L$",
+   "bump",
+   "Door carriage L",
+   [
+    1,
+    84
+   ],
+   [
+    0.0,
+    0.0,
+    8.0
+   ],
+   208,
+   70
+  ],
+  [
+   "^Door carriage R$",
+   "bump",
+   "Door carriage R",
+   [
+    1,
+    84
+   ],
+   [
+    0.0,
+    0.0,
+    8.0
+   ],
+   208,
+   70
+  ],
+  [
+   "^Door hinge L$",
+   "bump",
+   "Door hinge L",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   232,
+   39
+  ],
+  [
+   "^Door hinge R$",
+   "bump",
+   "Door hinge R",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   232,
+   39
+  ],
+  [
+   "^Door A L$",
+   "bump",
+   "Door A L",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   339,
+   132
+  ],
+  [
+   "^Door A R$",
+   "bump",
+   "Door A R",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   339,
+   134
+  ],
+  [
+   "^Gate R$",
+   "bump",
+   "Gate R",
+   [
+    1,
+    84
+   ],
+   [
+    -4.0,
+    -0.0,
+    -0.0
+   ],
+   10,
+   5
+  ],
+  [
+   "^Lid L$",
+   "bump",
+   "Lid L",
+   [
+    1,
+    84
+   ],
+   [
+    -24.0,
+    -0.0,
+    -0.0
+   ],
+   123,
+   45
+  ],
+  [
+   "^Lid R$",
+   "bump",
+   "Lid R",
+   [
+    1,
+    84
+   ],
+   [
+    24.0,
+    0.0,
+    0.0
+   ],
+   123,
+   44
+  ],
+  [
+   "^Lid L2$",
+   "bump",
+   "Lid L2",
+   [
+    1,
+    70
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   28,
+   17
+  ],
+  [
+   "^Link hand L1 rod$",
+   "bump",
+   "Link hand L1 rod",
+   [
+    17,
+    83
+   ],
+   [
+    12.0,
+    0.0,
+    0.0
+   ],
+   145,
+   137
+  ],
+  [
+   "^Link hand R1 rod$",
+   "bump",
+   "Link hand R1 rod",
+   [
+    17,
+    83
+   ],
+   [
+    -12.0,
+    -0.0,
+    -0.0
+   ],
+   145,
+   137
+  ]
+ ]
+}
