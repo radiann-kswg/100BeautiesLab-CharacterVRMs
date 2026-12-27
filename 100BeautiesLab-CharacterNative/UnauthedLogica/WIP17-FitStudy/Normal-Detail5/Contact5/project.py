@@ -88,10 +88,10 @@ def measured(test,ctx,keep=True):
             assert np.array_equal(segment[hz//4-1:,3:],raw[t['start']:t['end'],1:5])
             if hz==360 and t['friction']==.5 and t['id'].split('_')[1]=='A':
                 stored[t['id']+('_f' if t['direction']==1 else '_b')]=segment
-        assert len(stored)==22 and cursor==len(actual)
+        assert len(stored)==len(hs) and cursor==len(actual)
         np.savez_compressed(out/'reference.npz',**stored)
     print(test,sec,len(trials),len(raw),round(float(-support[:,0].min()),3),report['device'],flush=True)
 if __name__=='__main__':
     ctx=moderngl.create_standalone_context(require=430)
-    for case in sys.argv[1:]:measured(case,ctx,case=='Final')
+    for case in sys.argv[1:]:measured(case,ctx,case in ('Final','Damp','Trim'))
     ctx.release()

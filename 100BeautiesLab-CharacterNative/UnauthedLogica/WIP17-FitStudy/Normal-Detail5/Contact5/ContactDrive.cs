@@ -100,6 +100,10 @@ public sealed class ContactDrive : MonoBehaviour
             return new Vector3(-q.x,0,-q.z)*(h.mass/mass);
         }
         if(balance)a.position=b.position+Vector3.ClampMagnitude(Offset(),.055f);
+        int requested=profile;
+        // Overlay only the final approach. Preserve the selected input until handover.
+        int damping=profile>=1000 ? profile/1000 : 0;
+        if(damping>0)profile%=1000;
         int trial=profile;
         bool tr=h.id.StartsWith("27_"), oct=h.id.StartsWith("30_");
         int adaptive=trial>=300?trial-300:0;
@@ -438,6 +442,13 @@ public sealed class ContactDrive : MonoBehaviour
                 }
                 setpoint=Vector3.ClampMagnitude(setpoint,.055f);
             }
+            if(damping>0 && t>2.85f){
+                float gain=damping==1?.24f:.38f;
+                float mix=Mathf.SmoothStep(0,1,(t-2.85f)/.39f);
+                var vRoll=new Vector3(.80f*slow.x-.20f*.17f*b.angularVelocity.z,0,
+                                      .80f*slow.z+.20f*.17f*b.angularVelocity.x);
+                setpoint=Vector3.Lerp(setpoint,Vector3.ClampMagnitude(Offset()-gain*vRoll,.055f),mix);
+            }
             if(tick==0)prev=system;
             if(tick==9*hz/4){
                 brakeX=system.x-beginX;brakeZ=system.z-beginZ;brakeV=finalV;
@@ -499,7 +510,7 @@ public sealed class ContactDrive : MonoBehaviour
         rows.WriteLine(Line(h.id,h.sha,mode,h.budget,hz,mu,mass,distribution,direction,beginX,beginZ,beginRoll,
             distance,z,theta-beginRoll,peakX,maxZ,peakRoll,maxTilt,peak,peakForce,finalV,b.angularVelocity.magnitude,
             feedback.contacts,feedback.slip/Math.Max(1,feedback.contacts),feedback.impulse.x,feedback.impulse.z,
-            momentum.x,momentum.z,cook,brakeX,brakeZ,brakeV,stopTravel,settle,at4,z4,s4,tailX,tailZ,afterTravel,tailSpeed,yawMax,vPeak,trial,reverse,terminalBack,Mathf.Abs(distance-direction*1.04f),brakingAt));
+            momentum.x,momentum.z,cook,brakeX,brakeZ,brakeV,stopTravel,settle,at4,z4,s4,tailX,tailZ,afterTravel,tailSpeed,yawMax,vPeak,requested,reverse,terminalBack,Mathf.Abs(distance-direction*1.04f),brakingAt));
         DestroyImmediate(a.gameObject);DestroyImmediate(b.gameObject);
         ground.enabled=true;ground.sharedMaterial=null; DestroyImmediate(mat);
     }
