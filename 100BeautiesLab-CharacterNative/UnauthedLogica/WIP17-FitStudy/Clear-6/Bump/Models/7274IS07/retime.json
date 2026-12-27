@@ -1,0 +1,169 @@
+{
+ "model": "7274IS07",
+ "source": "37323178d1168426d58828fd242f8c01a380b70c436453ef39bf53c11097be4a",
+ "vrm": "e8102ef0a7931ed7f089791c47343486a53dc0405abaed5d527034d8a3a2ef3a",
+ "bones": [
+  "^Door carriage L$=b",
+  "^Door carriage R$=b",
+  "^Door hinge L$=b",
+  "^Door hinge R$=b",
+  "^Door A L$=b",
+  "^Door A R$=b",
+  "^Gate R$=b",
+  "^Gate L$=b",
+  "^Lid L$=b",
+  "^Lid R$=b",
+  "^Lid L2$=b",
+  "^Lid R2$=b",
+  "^Link hand L1 rod$=b",
+  "^Link hand R1 rod$=b"
+ ],
+ "step": 0.25,
+ "pairs": [
+  993,
+  991
+ ],
+ "transient_pairs": [
+  275,
+  273
+ ],
+ "transient_times": [
+  8227,
+  7236
+ ],
+ "gone_pairs": 2,
+ "new_pairs": [],
+ "always_pairs": 192,
+ "lost_contact": [],
+ "ends_max_mm": 0.0,
+ "retimed": [
+  [
+   "^Door carriage L$",
+   "bump",
+   "Door carriage L",
+   [
+    1,
+    84
+   ],
+   [
+    0.0,
+    0.0,
+    24.0
+   ],
+   90,
+   51
+  ],
+  [
+   "^Door carriage R$",
+   "bump",
+   "Door carriage R",
+   [
+    1,
+    84
+   ],
+   [
+    0.0,
+    0.0,
+    24.0
+   ],
+   103,
+   62
+  ],
+  [
+   "^Door A L$",
+   "bump",
+   "Door A L",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -4.0,
+    -0.0
+   ],
+   29,
+   25
+  ],
+  [
+   "^Door A R$",
+   "bump",
+   "Door A R",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -4.0,
+    -0.0
+   ],
+   33,
+   29
+  ],
+  [
+   "^Lid L$",
+   "bump",
+   "Lid L",
+   [
+    1,
+    84
+   ],
+   [
+    0.0,
+    0.0,
+    8.0
+   ],
+   245,
+   50
+  ],
+  [
+   "^Lid R$",
+   "bump",
+   "Lid R",
+   [
+    1,
+    84
+   ],
+   [
+    0.0,
+    0.0,
+    8.0
+   ],
+   244,
+   50
+  ],
+  [
+   "^Link hand L1 rod$",
+   "bump",
+   "Link hand L1 rod",
+   [
+    16,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   143,
+   135
+  ],
+  [
+   "^Link hand R1 rod$",
+   "bump",
+   "Link hand R1 rod",
+   [
+    16,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   143,
+   135
+  ]
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "model": "7274IS14",
+ "source": "835d4367b7ebdd4c74ca3b378f85dead3e6a23a1432cf941a5661af20dde6ee7",
+ "vrm": "746fa7c01e0f4679c26cdec727099f8a0174dae7d06af25ba448f5d14d315aad",
+ "bones": [
+  "^Door carriage L$=b",
+  "^Door carriage R$=b",
+  "^Door hinge L$=b",
+  "^Door hinge R$=b",
+  "^Door A L$=b",
+  "^Door A R$=b",
+  "^Gate R$=b",
+  "^Gate L$=b",
+  "^Lid L$=b",
+  "^Lid R$=b",
+  "^Lid L2$=b",
+  "^Lid R2$=b",
+  "^Link hand L1 rod$=b",
+  "^Link hand R1 rod$=b"
+ ],
+ "step": 0.25,
+ "pairs": [
+  921,
+  915
+ ],
+ "transient_pairs": [
+  247,
+  241
+ ],
+ "transient_times": [
+  11729,
+  9584
+ ],
+ "gone_pairs": 8,
+ "new_pairs": [
+  [
+   "Rail door rod L 400",
+   "Shoe vent strap +1",
+   106
+  ],
+  [
+   "Rail door rod R 400",
+   "Shoe vent strap -1",
+   106
+  ]
+ ],
+ "always_pairs": 172,
+ "lost_contact": [],
+ "ends_max_mm": 0.0,
+ "retimed": [
+  [
+   "^Door carriage L$",
+   "bump",
+   "Door carriage L",
+   [
+    1,
+    84
+   ],
+   [
+    0.0,
+    0.0,
+    8.0
+   ],
+   252,
+   121
+  ],
+  [
+   "^Door carriage R$",
+   "bump",
+   "Door carriage R",
+   [
+    1,
+    84
+   ],
+   [
+    0.0,
+    0.0,
+    8.0
+   ],
+   252,
+   121
+  ],
+  [
+   "^Door hinge L$",
+   "bump",
+   "Door hinge L",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   230,
+   39
+  ],
+  [
+   "^Door hinge R$",
+   "bump",
+   "Door hinge R",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   230,
+   39
+  ],
+  [
+   "^Door A L$",
+   "bump",
+   "Door A L",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   333,
+   127
+  ],
+  [
+   "^Door A R$",
+   "bump",
+   "Door A R",
+   [
+    1,
+    84
+   ],
+   [
+    -0.0,
+    -0.0,
+    -4.0
+   ],
+   333,
+   130
+  ],
+  [
+   "^Lid L$",
+   "bump",
+   "Lid L",
+   [
+    1,
+    84
+   ],
+   [
+    -24.0,
+    -0.0,
+    -0.0
+   ],
+   13,
+   10
+  ],
+  [
+   "^Lid R$",
+   "bump",
+   "Lid R",
+   [
+    1,
+    84
+   ],
+   [
+    24.0,
+    0.0,
+    0.0
+   ],
+   14,
+   11
+  ],
+  [
+   "^Link hand L1 rod$",
+   "bump",
+   "Link hand L1 rod",
+   [
+    19,
+    84
+   ],
+   [
+    12.0,
+    0.0,
+    0.0
+   ],
+   141,
+   135
+  ],
+  [
+   "^Link hand R1 rod$",
+   "bump",
+   "Link hand R1 rod",
+   [
+    19,
+    84
+   ],
+   [
+    -12.0,
+    -0.0,
+    -0.0
+   ],
+   141,
+   135
+  ]
+ ]
+}

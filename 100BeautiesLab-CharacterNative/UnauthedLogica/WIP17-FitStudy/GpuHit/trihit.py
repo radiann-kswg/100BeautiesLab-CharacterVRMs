@@ -11,7 +11,7 @@ class Gpu:
         for f in ('TriHit.cs','TriHit.compute'):
             if not (ed/f).exists() or (ed/f).read_bytes()!=(here/f).read_bytes(): shutil.copyfile(here/f,ed/f)
         s.dir=Path(tempfile.mkdtemp(prefix='trihit')); s.log=s.dir/'unity.log'
-        s.p=subprocess.Popen([os.environ.get('TRIHIT_UNITY','C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Unity.exe'),'-batchmode','-force-d3d11','-job-worker-count','2','-projectPath',str(proj),'-executeMethod','TriHit.Serve','-logFile',str(s.log)],env={**os.environ,'TRIHIT_DIR':str(s.dir)})
+        s.p=subprocess.Popen([os.environ.get('TRIHIT_UNITY','C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Unity.exe'),'-batchmode',*(['-force-d3d11'] if os.name=='nt' else []),'-job-worker-count','2','-projectPath',str(proj),'-executeMethod','TriHit.Serve','-logFile',str(s.log)],env={**os.environ,'TRIHIT_DIR':str(s.dir)})
         atexit.register(s.close); t=time.time()
         while not (s.dir/'ready').exists():
             assert s.p.poll() is None,'Unity が起動に失敗した: '+str(s.log)
