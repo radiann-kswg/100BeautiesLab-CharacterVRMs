@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アリス × ルッカ　90°合体試作</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121a24;color:#edf5fc;font:15px/1.7 system-ui,sans-serif}
+main{margin:auto;padding:4vw 4vw 6vw;max-width:1380px}h1,h2,p{margin:0 0 14px}h1{font-size:clamp(26px,4vw,50px);letter-spacing:.03em}
+small,output{color:#ffbf65;font:600 14px/2 monospace;letter-spacing:.12em}p{color:#b7cadb}
+section{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(240px,1fr);gap:24px;margin-bottom:26px}
+video,img{display:block;width:100%;border-radius:6px}aside{display:flex;flex-direction:column;gap:6px}button,a{color:inherit;text-decoration:none;background:#1e2a39;border:1px solid #314253;padding:9px 12px;font:inherit;text-align:left;border-radius:5px;cursor:pointer}
+button:hover,a:hover{background:#32445a}button[aria-current=true]{border-color:#ffbf65;color:#ffcd87}
+b{display:inline-block;font:600 14px monospace;min-width:54px}nav,.controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;align-items:center}
+output{margin-right:auto}figure{margin:0}figcaption{color:#d8e5f1;padding:6px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid a{padding:0;display:block}
+h2{margin-top:32px;border-top:1px solid #3a4e63;padding-top:18px;font-size:20px}
+@media(max-width:820px){section{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}aside{display:grid;grid-template-columns:1fr 1fr}button{font-size:13px}b{display:block}}
+</style>
+<main>
+<small>7274IS181 × 182　 /　 WIP　·　90°</small>
+<h1>アリス × ルッカ</h1>
+<p>ルッカの腹側を両側から受け、背面で90°起こす。前脚は肩の上へ、後脚は履帯の外へ。膝を肘にして四本の刃を動かす。</p>
+<section><div><video controls playsinline preload="auto" poster="Views/xprofile_205.png" src="7274IS181-182-Dock90.mp4"></video>
+<div class="controls"><output>F001 / 301</output><button id="prev">−1 コマ</button><button id="next">＋1 コマ</button><button id="speed">速度 1×</button></div></div><aside></aside></section>
+<nav><a href="7274IS181-182-Docked-WIP.vrm">合体VRM</a><a href="7274IS181-182-Dock90.blend">編集用 Blender</a><a href="7274IS181-182-Dock90.mp4">MP4</a><a href="README.md">再生手順</a><a href="Unity/unity.json">Unityの測定値</a></nav>
+<h2>合体姿と接続部</h2><div id="views" class="grid"></div>
+<h2>Unity 6000.7.0f1　／　Play Mode</h2>
+<p>合体205、追加腕とガトリング96、分離205の計506姿勢。回転90°、復帰時の骨位置差0 mm。画像を選ぶと拡大できるよ。</p>
+<div class="grid" id="unity"></div>
+<p>1/4コマごとの表面検査では機体間と可動金具の交差を検出せず。ルッカ内部には股・肩・膝などの重なりが残る。強度、途中の全時刻、実荷重での転倒は未検証。</p>
+</main>
+<script>
+const video=document.querySelector('video'),out=document.querySelector('output')
+const stops=[[1,'分離姿勢'],[43,'左右の受けを差し出す'],[56,'腹側の軸を確保'],[89,'持ち上げて刃を開く'],[113,'背面で回転'],[134,'90°に到達'],[183,'背中に引き寄せる'],[201,'胸と腰下を固定'],[251,'追加腕とガトリング']]
+const frame=()=>Math.min(301,Math.floor(video.currentTime*24+.001)+1)
+function show(){let f=frame();out.value='F'+String(f).padStart(3,'0')+' / 301'
+ buttons.forEach((b,i)=>b.setAttribute('aria-current',String(stops[i][0]<=f&&f<(stops[i+1]?.[0]??302))))}
+function seek(f){video.pause();video.currentTime=(Math.max(1,Math.min(301,f))-.9)/24;show()}
+const buttons=stops.map(([n,label])=>{const b=document.createElement('button');b.innerHTML='<b>F'+String(n).padStart(3,'0')+'</b>'+label;b.onclick=()=>seek(n);document.querySelector('aside').append(b);return b})
+document.querySelector('#prev').onclick=()=>seek(frame()-1)
+document.querySelector('#next').onclick=()=>seek(frame()+1)
+document.querySelector('#speed').onclick=e=>{video.playbackRate=video.playbackRate===1?.25:1;e.target.textContent='速度 '+video.playbackRate+'×'}
+video.ontimeupdate=show;video.onseeked=show;show()
+function gallery(id,items){document.getElementById(id).innerHTML=items.map(([src,txt])=>'<figure><a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+txt+'"></a><figcaption>'+txt+'</figcaption></figure>').join('')}
+gallery('views',[['four_205','正面上方'],['profile_205','側面'],['back_205','背面'],['link_050','腹側のピン'],['link_113','回転途中の二節リンク'],['link_183','固定直前の位置合わせ']].map(([v,t])=>['Views/x'+v+'.png',t]))
+gallery('unity',[1,55,101,132,169,205,254].map(n=>['Unity/F'+n+'.png','F'+n]))
+</script></html>
