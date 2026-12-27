@@ -1,0 +1,255 @@
+{
+ "model": "LR3",
+ "source": "4cd5c006dfe81d71db2b8675b9ff97bc17f60ef4e4d27fa7ab847c75c8130180",
+ "vrm": "96d4fa4258124cca2209170a37eb753d3cb1b2102b1d54ccc8324b5677ca6e0d",
+ "bones": "UpperLeg$",
+ "step": 0.25,
+ "pairs": [
+  1660,
+  1562
+ ],
+ "transient_pairs": [
+  756,
+  658
+ ],
+ "transient_times": [
+  22352,
+  20802
+ ],
+ "gone_pairs": 123,
+ "new_pairs": [
+  [
+   "Flank1 side bearing",
+   "leftUpperArm flex boot.003",
+   37
+  ],
+  [
+   "Flank-1 skirt.001",
+   "rightLeaf1 return",
+   30
+  ],
+  [
+   "Flank-1 side bearing",
+   "rightUpperArm flex boot.003",
+   37
+  ],
+  [
+   "rightLeaf2 petal",
+   "leftLeaf2 petal",
+   43
+  ],
+  [
+   "rightLeaf2 edging",
+   "leftLeaf0 return",
+   5
+  ],
+  [
+   "rightLeaf2 hinge",
+   "rightTie21 clevis.001",
+   44
+  ],
+  [
+   "rightLeaf2 lug",
+   "rightTie21 clevis.001",
+   48
+  ],
+  [
+   "rightRearFoot ankle",
+   "rightRearLeaf1 hinge",
+   8
+  ],
+  [
+   "rightRearFoot heel",
+   "rightRearLeaf1 lug",
+   10
+  ],
+  [
+   "rightRearLeaf0 petal",
+   "leftRearLeaf0 petal",
+   28
+  ],
+  [
+   "rightRearLeaf0 hinge",
+   "rightRearTie01 clevis.001",
+   39
+  ],
+  [
+   "rightRearLeaf1 hinge",
+   "rightRearTie11 clevis.001",
+   37
+  ],
+  [
+   "rightRearLeaf1 lug",
+   "rightRearTie11 clevis.001",
+   42
+  ],
+  [
+   "rightRearLeaf2 petal",
+   "leftRearLeaf2 petal",
+   28
+  ],
+  [
+   "leftRearFoot ankle",
+   "leftRearLeaf1 hinge",
+   8
+  ],
+  [
+   "leftRearFoot heel",
+   "leftRearLeaf1 lug",
+   10
+  ],
+  [
+   "leftRearLeaf1 hinge",
+   "leftRearTie11 clevis.001",
+   45
+  ],
+  [
+   "leftRearLeaf1 lug",
+   "leftRearTie11 clevis.001",
+   42
+  ],
+  [
+   "leftRearLeaf2 hinge",
+   "leftRearTie21 clevis.001",
+   44
+  ],
+  [
+   "leftRearLeaf2 lug",
+   "leftRearTie21 clevis.001",
+   53
+  ],
+  [
+   "rightLeaf2 petal",
+   "leftLeaf0 hex seat",
+   8
+  ],
+  [
+   "Bib neck lip",
+   "Cowl hex seat.007",
+   1
+  ],
+  [
+   "Bib hex seat.003",
+   "Cowl neck lip.001",
+   1
+  ],
+  [
+   "Bib neck lip.001",
+   "Cowl hex seat.003",
+   1
+  ],
+  [
+   "Bib hex seat.007",
+   "Cowl neck lip",
+   1
+  ]
+ ],
+ "ends_max_mm": 2.842170943040401e-14,
+ "retimed": [
+  [
+   "Leaf\\d$",
+   0,
+   "rightLeaf2",
+   [
+    23,
+    51
+   ],
+   [
+    29,
+    50
+   ],
+   633,
+   470
+  ],
+  [
+   "Leaf\\d$",
+   0,
+   "rightRearLeaf0",
+   [
+    23,
+    51
+   ],
+   [
+    29,
+    50
+   ],
+   701,
+   415
+  ],
+  [
+   "Leaf\\d$",
+   0,
+   "rightRearLeaf1",
+   [
+    23,
+    51
+   ],
+   [
+    29,
+    50
+   ],
+   648,
+   588
+  ],
+  [
+   "Leaf\\d$",
+   0,
+   "leftRearLeaf1",
+   [
+    23,
+    51
+   ],
+   [
+    29,
+    50
+   ],
+   843,
+   763
+  ],
+  [
+   "Leaf\\d$",
+   0,
+   "leftRearLeaf2",
+   [
+    23,
+    51
+   ],
+   [
+    29,
+    50
+   ],
+   510,
+   360
+  ],
+  [
+   "^(Breast|SpineCase)$",
+   0,
+   "Breast+SpineCase",
+   [
+    42,
+    79
+   ],
+   [
+    58,
+    86
+   ],
+   22925,
+   19205
+  ],
+  [
+   "^Flank-?1$",
+   0,
+   "Flank1+Flank-1",
+   [
+    17,
+    42
+   ],
+   [
+    32,
+    57
+   ],
+   4901,
+   4588
+  ]
+ ]
+}
