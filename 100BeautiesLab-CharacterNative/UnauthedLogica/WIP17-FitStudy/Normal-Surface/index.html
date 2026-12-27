@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7274 | 通常姿とコアの接地</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f3ed;color:#182c38;font:16px/1.65 system-ui,"Yu Gothic",sans-serif}
+main{max-width:1230px;margin:auto;padding:30px 4% 56px}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:5px solid;padding-top:12px}
+small,button,.id,figcaption,footer,td,th{font:600 13px/1.6 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(24px,4vw,42px);line-height:1.25;margin:.25em 0}
+h2{font-size:21px;margin:30px 0 8px}
+p{margin:.5em 0}nav{justify-content:flex-start;gap:6px}
+button,a{color:#095760}button{padding:.55em 1em;background:transparent;border:1px solid #8fa5a5;border-radius:3px;cursor:pointer}
+button[aria-pressed=true]{background:#13333e;color:white;border-color:#13333e}
+button:hover{box-shadow:0 0 0 2px #a2ccc9}
+#units{margin:22px 0 14px}
+#units button{font-size:18px;min-width:70px}
+#stages{margin:1em 0}
+.views,.strip{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.strip{grid-template-columns:repeat(4,1fr);gap:6px}
+figure{margin:0;overflow:hidden;background:#d0dce6}
+figure a,img{display:block;width:100%}
+figcaption{padding:5px 12px;color:white;background:#163440;border-bottom:3px solid #39b4ba}
+figure+figure figcaption{background:#185960}
+#before{display:flex;align-items:center;gap:.5em}
+input{accent-color:#126a70}
+.note{font-size:14px;color:#375663}
+#unit{border-top:1px solid #8fa5a5;padding-top:16px}
+.id{color:#08636a;letter-spacing:.09em}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}
+td,th{padding:8px 12px;border-bottom:1px solid #bdcdcc}
+td:first-child,th:first-child{text-align:left}
+tr.active{background:#d3e7e5}
+th{font-weight:500}
+footer{border-top:1px solid #93abaa;margin-top:32px;padding-top:16px}
+@media(max-width:650px){main{padding:14px 3%}.views,.strip{gap:5px}.strip{grid-template-columns:1fr 1fr}figcaption{padding:5px 6px;font-size:11px}#units button{font-size:16px;min-width:50px}button{padding:.5em .75em}}
+</style>
+<main>
+<header><div><small>UNAUTHED LOGICA　/　7274　　2026.12.27</small><h1>装甲の仕上げとコアの接地</h1></div>
+<div class="id">NORMAL　/　試作 05 機<br>UNITY 6.7　·　24 FPS</div></header>
+<nav id="units" aria-label="機番"></nav>
+<section id="unit" aria-live="polite">
+<div class="row"><b id="name"></b><a id="vrm">試作VRMを開く</a></div>
+<p id="desc"></p></section>
+<nav id="stages" aria-label="撮影箇所"></nav>
+<div class="views" id="views"></div>
+<div class="row"><label id="before"><input id="compare" type="checkbox">同じ姿勢の旧版と比べる</label><a id="metric">測定値を見る</a></div>
+<p class="note" id="caption"></p>
+<section id="slide">
+<h2>30　左右の接地板が重なる順序</h2>
+<div class="strip" id="strip"></div>
+<p class="note">展開時は左から右へ。左右の板が中央に集まった後で腰の筒が縮む。コアに戻すときは逆順。画像を選ぶと原寸で開く。</p></section>
+<h2>底を通るときに、中心がどれだけ上下するか</h2>
+<p>同じ向きで元のVRMと比較した。下表は支持高さの最大と最小の差。単位は mm。右端は一周の中で、接点が最も離れた区間の長さを断面に投影した値。</p>
+<div class="scroll"><table><thead><tr><th>機番</th><th>方位</th><th>底 ±10°</th><th>底 ±32°</th><th>一周</th><th>最大接点間隔</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p class="note">左が Ground-5、右が今回の試作。方位は正面から＋Xへ測定。小さな揺動の再生では接点が片側へ寄りにくい向きも試した。重心・摩擦や自走は未検証。</p>
+<footer><span>試作限定　/　配置版は変更なし</span><a href="README.md">再生方法と注意点</a><a href="play.json">Unity 検査</a><a href="../Ground-5/index.html">Ground-5</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const lines=[
+ ['11',46,'三脚と三組の入力','肩の三つの区画に各3本。腿の通り道を空けるため、底の2枚は長さと取付位置を変えた。',63.5,'3.17 → 0.31','10.68 → 6.98','10.68 → 9.41','40.96 → 40.96',63.5],
+ ['273',48,'四脚と8輪','肩に同じ高さの8本を並べた。底では2枚を前後にずらし、四脚が開く前に収納する。',72.75,'4.23 → 0.08','12.67 → 4.76','13.65 → 7.26','59.69 → 59.69',67.5],
+ ['30',50,'中央の接地板と左右の膝','8本の長さを中央へ向けて揃えた。中央の筒から左右に5枚ずつ張り出し、膝へ渡る間の空きを埋める。',90,'0.90 → 0.01','8.77 → 4.32','11.93 → 10.28','73.24 → 61.99',81],
+ ['27',43,'三組の入力と浮上部','肩の三つの区画には短い返しを設けた。浮上部の軸と脚を避け、右の板は筒の中心からずらしている。',79.5,'3.30 → 1.02','9.54 → 5.67','9.54 → 7.45','37.04 → 37.04',88.25],
+ ['280',47,'三行三列の表示と浮上部','肩にも3×3の並びを配し、中央の一列を真鍮色にした。浮上部の軸の両脇に短い接地板を収める。',79.5,'3.30 → 0.65','9.54 → 5.30','9.54 → 7.45','37.04 → 37.04',94.25]
+];
+let unit=lines.find(a=>location.hash==='#'+a[0])||lines[2],stage=0;
+const names=['通常とコア','肩・兜・肘','収納中','底の受け','左右の揺動'];
+function choose(parent,title,active,action){
+ const b=document.createElement('button');b.textContent=title;
+ b.setAttribute('aria-pressed',String(active));b.onclick=action;$(parent).append(b);
+}
+function plate(tag,title,old=false){
+ const src=(old?'../Ground-5/':'')+'plates/7274IS'+unit[0]+'-F'+tag+'.png';
+ return '<figure><figcaption>'+title+'</figcaption><a href="'+src+'"><img width="960" style="height:auto" src="'+src+'" alt="'+title+'"></a></figure>';
+}
+function draw(){
+ const [n,frame,head,text]=unit,id='7274IS'+n;
+ $('units').replaceChildren();$('stages').replaceChildren();
+ lines.forEach(a=>choose('units',a[0],unit===a,()=>{location.hash=a[0];unit=a;draw()}));
+ names.forEach((a,i)=>choose('stages',a,stage===i,()=>{stage=i;draw()}));
+ $('name').textContent=id+'　'+head;$('desc').textContent=text;
+ $('vrm').href='Models/'+id+'/'+id+'-WIP.vrm';$('metric').href='metrics-'+n+'.json';
+ $('slide').hidden=n!=='30';
+ if(n==='30')$('strip').innerHTML=['001','004','006','010'].map(t=>plate(t+'-Slide','F'+t)).join('');
+ const frames=[['088','205'],['088-Side','205-Side'],['0'+frame,'012'],['205-Shoe','217'],['229-Rock','253-Rock']][stage];
+ const labels=[['通常　F88','コア　F205'],['通常の側面','コアの側面'],['脚部　F'+frame,'閉鎖間際の姿勢　F12'],['下面　F205','降下後　F217'],['正方向　F229','逆方向　F253']][stage];
+ const compare=$('compare').checked && stage===0;
+ $('before').style.visibility=stage===0?'visible':'hidden';
+ $('views').innerHTML=frames.map((t,i)=>plate(t,labels[i])).join('');
+ if(compare)$('views').innerHTML=frames.map((t,i)=>plate(t,'旧版　'+labels[i],true)+plate(t,'試作　'+labels[i])).join('');
+ $('caption').textContent=['旧版と同じ正面斜めから撮影。全身とコアは縮尺が異なる。','頭頂の刻印と肩の銘板を残し、発光部は増やしていない。','収納の順序で表示。番号は同じ姿勢を通る展開側の撮影コマ。','左は接地板の拡大。閉じた姿勢を保ち、12コマで床まで下げる。','方位 '+unit[9]+'° で左右 '+(n==='30'?15:10)+'° までを比較。接地点から計算した軌道で本体を動かす試験。'][stage];
+ $('stats').innerHTML=lines.map(a=>'<tr class="'+(unit===a?'active':'')+'">'+[a[0],a[4]+'°',...a.slice(5,9)].map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+}
+$('compare').onchange=draw;
+window.onhashchange=()=>{unit=lines.find(a=>location.hash==='#'+a[0])||unit;draw()};
+draw();
+</script>
+</html>
