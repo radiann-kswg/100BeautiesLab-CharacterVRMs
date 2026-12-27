@@ -1,0 +1,21 @@
+#pragma kernel Floor
+StructuredBuffer<float4> points;
+StructuredBuffer<float4> rows;
+RWStructuredBuffer<int> lowest;
+int count,bones;
+groupshared int low[128];
+[numthreads(128,1,1)]
+void Floor(uint3 id:SV_DispatchThreadID, uint lane:SV_GroupIndex) {
+    int y=2000000000;
+    if(id.x<count) {
+        float4 p=points[id.x];
+        y=(int)round(dot(float4(p.xyz,1),rows[id.y*bones+(uint)p.w])*1e8);
+    }
+    low[lane]=y;
+    GroupMemoryBarrierWithGroupSync();
+    [unroll] for(uint step=64;step>0;step>>=1) {
+        if(lane<step)low[lane]=min(low[lane],low[lane+step]);
+        GroupMemoryBarrierWithGroupSync();
+    }
+    if(lane==0)InterlockedMin(lowest[id.y],low[0]);
+}
