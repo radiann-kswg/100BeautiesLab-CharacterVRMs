@@ -22,7 +22,14 @@ def check_keys(a,b):
         delta=max(delta,float(abs(expected-stored).max()))
     assert delta<1e-6 and not local,(delta,len(local))
     q=np.r_[1,88:119,205]
-    return dict(motion=digest(file),roll=digest(roll),maxKeyDelta=delta,unchangedEnds=bool(np.array_equal(a.fk(q),b.fk(q))))
+    x,y=a.fk(q),b.fk(q)
+    hi=float(abs(x-y).max())
+    raw=True
+    for v,w in zip(a.doc['animations'][0]['samplers'],b.doc['animations'][0]['samplers'],strict=True):
+        u=a.get(v['output']);z=b.get(w['output'])
+        raw&=np.array_equal(u if len(u)==1 else u[q-1],z if len(z)==1 else z[q-1])
+    return dict(motion=digest(file),roll=digest(roll),maxKeyDelta=delta,unchangedEndKeys=bool(raw),
+        endMatrixMaxDelta=hi,unchangedEnds=bool(raw and hi<1e-8))
 
 def inspect(directory,n):
     assert n in ('LR3','ID1','LD1','LE2','LR1')
@@ -35,7 +42,10 @@ def inspect(directory,n):
     result.update(check_keys(a,b))
     if result['baselineOnly']:
         assert result['motion']==digest(next(a.path.parent.glob('*-motion.json')))
-    result['retime']=digest(candidate.parent/'retime.json') if (candidate.parent/'retime.json').exists() else None
+    meta=candidate.parent/'retime.json'
+    result['retime']=None
+    if meta.is_file() and read(meta)['vrm']==originalSHA:
+        result['retime']=digest(meta)
     if set(a.geom)!=set(b.geom):raise ValueError('Reconcile renamed or split parts before pair comparison')
     f=np.arange(4,821)/4
     fixed=protect(a)
@@ -71,6 +81,12 @@ def inspect(directory,n):
         longer=[[*k,old[k],new[k]]for k in sorted(old.keys()&new.keys())if new[k]>old[k]],
         before=sum(old.values()),after=sum(new.values()))
     assert digest(candidate)==originalSHA
+    if result['retime']:
+        assert digest(meta)==result['retime']
+        note=read(meta)
+        result['authorTransient']=note['transient_pairs']
+        assert note['source']==result['reference']
+        assert note['pairs'][1]-note['pairs'][0]==len(new)-len(old)
     print(n,originalSHA[:12],result['masks'],len(result['cleared']),len(result['added']),len(result['longer']),drift)
     if '--selftest' not in sys.argv:
         dest=folder/'Incoming';dest.mkdir(exist_ok=True)
