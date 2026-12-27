@@ -44,4 +44,3 @@ def prepare():
     save(RUN/'Support/hulls.json',dict(hulls=inputs))
 
 if __name__=='__main__':prepare()
-

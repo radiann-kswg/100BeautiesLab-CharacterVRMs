@@ -11,7 +11,11 @@ def verify():
     audit = read("support-check.json")["models"]
     bake = read("bake.json")
     assert len(unity["results"]) == 5 and unity["playMode"]
-    assert len(list((root/"Unity").glob("*.png"))) == unity["screens"] == 108
+    page=(root/"index.html").read_text(encoding="utf8")
+    gallery=json.loads(next(s for s in page.splitlines() if s.startswith("const list=")).split("=",1)[1].rstrip(";"))
+    shots={f"7274IS{unit}-F{view}.png" for unit,views in gallery.items() for view in views}
+    assert shots=={f.name for f in (root/"Unity").glob("*.png")}
+    assert len(shots) == unity["screens"] == 108
     for test in unity["results"]:
         tag = test["model"]
         n = tag.removeprefix("7274IS")

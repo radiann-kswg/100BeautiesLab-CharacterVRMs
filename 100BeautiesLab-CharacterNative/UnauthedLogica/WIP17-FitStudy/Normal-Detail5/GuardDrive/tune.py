@@ -57,4 +57,3 @@ if __name__=='__main__':
             }
             """+anchor)
     (OUT/'GuardDrive.cs').write_text(cs,encoding='utf8')
-
