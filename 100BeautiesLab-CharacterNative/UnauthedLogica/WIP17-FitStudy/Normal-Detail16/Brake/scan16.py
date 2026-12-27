@@ -38,15 +38,31 @@ def recalc(n):
     initial=intervals(proof,'original',32)
     assert not (after.keys()-initial.keys())
     byPair={p:{int(t*4) for t in ts}for p,ts in changed.items()}
-    for p in touched.keys()|initial.keys():
+    disputed=[]
+    for p in sorted(touched.keys()|initial.keys()):
         changes={x//8 for x in initial.get(p,set())^after.get(p,set()) if x%8==0}
-        assert changes==touched.get(p,set())^byPair.get(p,set()),(n,p)
+        for i in sorted(changes^touched.get(p,set())^byPair.get(p,set())):
+            # At grazing contact an FCL triangle query can be order dependent.
+            # Verify both mesh orders on both files, then keep the original full-scan order.
+            values=[]
+            for model in (m,r):
+                q=Check(model,[i/4])
+                x,y=sorted(p,key=q.idx.get)
+                values.append([bool(q.query([a],only=[b])) for a,b in ((x,y),(y,x))])
+            assert values[0][0]==(i in touched.get(p,set()))
+            assert (i in byPair.get(p,set())) in values[1]
+            assert any(a!=b for a,b in values)
+            disputed.append([*p,i/4,values])
+            if values[1][0]:byPair.setdefault(p,set()).add(i)
+            else:byPair.get(p,set()).discard(i)
+    changed={p:sorted(t/4 for t in ts) for p,ts in byPair.items() if ts}
+    assert all(p in touched and len(v)<=len(touched[p]) for p,v in changed.items())
     contacts=[a for a in baseline['contacts'] if not mask.intersection(a[:2])]
     contacts.extend([[x,y,ranges(sorted(v),4)] for (x,y),v in sorted(changed.items())])
     d=dict(baseline,sha=proof['sha'],contacts=contacts,hits=len(contacts))
     d.update(always=sum(sum(k for _,_,k in v)==817 for _,_,v in contacts),
              transient=sum(not any(a<=t<=b for a,b,c in v for t in [1,88,118,205])for _,_,v in contacts),
-             retested=sorted(mask),unchangedPoseSamples=len(f))
+             orderCheck=disputed,retested=sorted(mask),unchangedPoseSamples=len(f))
     dest=folder/'Survey';dest.mkdir(exist_ok=True)
     save(dest/(n+'.json'),d)
     return d
