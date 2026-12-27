@@ -24,3 +24,7 @@ Codex のコアモード検証（底の欠けによる転がりの上下動、�
 
 作り方：`bash run.sh 00 07 14 20 112 225`（dump → `timing.py` → 原本 → VRM と `motion.json` → 全コマの交差）→ `py -3.12 -B check.py <機番>` → `py -3.12 -B compare.py`。元の原本は `src.py` が `.cache/detail6/src` へ写す（225 は `../Deploy-35`）。`compare.py` は採用版に `../Deploy-35/pairs.py` をかけた `.cache/detail6/now<機番>.json` を使う。
 `before-after.png` は前後の絵、`unity.png` は Unity 6000.7.0f1 で再生した F1・13.5・26.5・39.5・51.5・63.5・75.5・88（上から 00・07・14・20・112・225）。Unity では 6 機とも、床 −0.06mm 以上・半径 174.3〜175.0mm・身長は DB 値・受け口の誤差 0。
+
+## 2026-12-27 追記
+
+コマの間のずれと床を直した。方法と9機の表は [Deploy-35/README.md](../Deploy-35/README.md) の同じ日付の節。

@@ -5,6 +5,7 @@
 import sys,numpy as np
 from pathlib import Path
 here=Path(__file__).resolve().parent; sys.path.insert(0,str(here.parent/'Normal-35')); import build as B
+sys.path.insert(0,str(here)); import fuse
 cache=here.parents[3]/'.cache/detail'; hom=B.hom
 DOOR={'93':(6,(12,19),(69,76)),'225':(8,(10,16),(61,68)),'280':(6,(12,19),(69,76))}   # 背中の扉を側板から離す量 mm と出入りのコマ
 def fix(m):
@@ -27,7 +28,7 @@ if __name__=='__main__':
     mode,*ns=sys.argv[sys.argv.index('--')+1:]
     for n in ns:
         m=B.Model(n,1.,here.parent/'Normal-35',here); old=m.D.copy()
-        if mode=='write': new=np.load(cache/f'{n}-out.npy'); assert max(np.abs(new[k]-old[k]).max() for k in (0,87,117,204))<1e-3; m.D=new; m.write(); continue
+        if mode=='write': new=np.load(cache/f'{n}-out.npy'); assert max(np.abs(new[k]-old[k]).max() for k in (0,87,117,204))<1e-3; fuse.apply(m,fuse.plan(m.bones,m.par,old)); m.D=new; m.write(); continue
         fix(m); assert np.abs(m.D[[0,87,117,204]]-old[[0,87,117,204]]).max()<1e-3
         T=[B.tris(o) for o in m.ob]; off=np.cumsum([0]+[len(m.V[o]) for o in m.ob])
-        np.savez(cache/f'{n}.npz',bones=m.bones,par=m.par,D=m.D,R=m.R,ob=list(m.ob),own=list(m.ob.values()),V=np.vstack(list(m.V.values())),off=off,F=np.vstack([f+o for f,o in zip(T,off)]),fc=[len(f) for f in T],floor=m.floor()); print('DUMP',n,flush=True)
+        np.savez(cache/f'{n}.npz',bones=m.bones,par=m.par,par2=fuse.plan(m.bones,m.par,m.D),D=m.D,R=m.R,ob=list(m.ob),own=list(m.ob.values()),V=np.vstack(list(m.V.values())),off=off,F=np.vstack([f+o for f,o in zip(T,off)]),fc=[len(f) for f in T],floor=m.floor()); print('DUMP',n,flush=True)
