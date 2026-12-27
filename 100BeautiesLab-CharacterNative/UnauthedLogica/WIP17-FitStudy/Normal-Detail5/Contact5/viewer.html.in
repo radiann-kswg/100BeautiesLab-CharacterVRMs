@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7274｜コアモードの接地と制動</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#172d39;font:15px/1.65 system-ui,"Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:32px 4vw 56px}header,nav,.filters,.line{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header,.line{justify-content:space-between}
+h1{letter-spacing:.02em;font-size:clamp(21px,3vw,34px);margin:5px 0}h2{font-size:18px;margin:0 0 8px}p{margin:.4em 0}small,footer,.sub{color:#456170;font-size:13px}b{font-weight:650}a{color:#006868}
+nav{margin:18px 0}button,select{font:inherit;cursor:pointer;border:1px solid #b6c8d0;padding:8px 14px;border-radius:7px;background:white;color:inherit;min-height:44px}button{min-width:76px;font-weight:650;transition:background-color .14s ease}button[aria-pressed=true]{background:#183e50;color:white;border-color:#183e50}
+:focus-visible{outline:3px solid #cf6208;outline-offset:3px}@media(hover:hover){button:hover{background:#d9e6e9}}
+section{background:white;border-radius:12px;padding:20px;margin:14px 0;border:1px solid #d6e0e4}
+.cards,.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cards span{display:block;font-size:clamp(16px,2vw,23px);font-weight:600}.cards strong{color:#007470}
+figure{margin:0}img{width:100%;height:auto;display:block;aspect-ratio:1;border-radius:8px;background:#e4ebef}figcaption{text-align:center;font-size:13px;padding-top:5px}
+svg{width:100%;display:block}svg text{font-size:14px;fill:#526675}input{accent-color:#007470;flex:1;min-width:130px;height:36px}.filters label{font-size:13px}select{margin-left:5px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #dfe7ec;padding:7px 4px;text-align:right}th:first-child,td:first-child{text-align:left}footer{margin:16px 0}
+@media(max-width:640px){main{padding:20px 12px}section{padding:13px}.cards{grid-template-columns:1fr 1fr}.shots{gap:5px}nav{gap:4px}button{min-width:0;flex:1;padding:6px 10px}.filters{gap:6px}select{padding:4px 8px}figcaption{font-size:11px}.chart{overflow:auto}svg{min-width:525px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style><main>
+<header><div><small>UNAUTHED LOGICA　/　7274　・　CONTACT 05</small><h1>コアモードの接地と制動</h1></div><small>Unity 6000.7.0f1　/　RTX 5060 Ti<br>物理試験と再生用VRMの比較</small></header>
+<nav aria-label="機番"></nav>
+<section><div class="line"><h2 id="title"></h2><a id="file">試作VRMを開く</a></div>
+<div class="shots" id="shots"></div>
+<p class="sub">Unity撮影。走行姿は入力A、360 Hz、摩擦0.50。外装の最下点に合わせ、表示用に高さを補正。</p>
+<p id="note"></p></section>
+<section><h2>試験結果　<small>前後合計48走・補正前</small></h2><div class="cards" id="cards"></div><p class="sub">左が従来、右が試作。横ずれは5秒までの最大値、床への入り込みは8秒全体の最大値。低速は4～5秒の水平速度が常に30 mm/s以下。</p></section>
+<section><h2>重心の軌跡　<small>上から見た図・単位 mm</small></h2>
+<div class="filters">
+<label>方向<select id="dir"><option value="1">前進</option><option value="-1">後退</option></select></label>
+<label>接触点<select id="hull"><option>A</option><option>B</option></select></label>
+<label>刻み<select id="hz"><option>240</option><option selected>360</option><option>384</option><option>480</option></select> Hz</label>
+<label>摩擦<select id="mu"><option>0.45</option><option value="0.5" selected>0.50</option><option>0.55</option></select></label></div>
+<div class="chart"><svg id="track" viewBox="0 0 860 375" role="img" aria-label="時間つまみで選んだ位置を円で示す。右が指令方向、上が横方向の正。"></svg></div>
+<div class="line"><b id="time"></b><input type="range" id="tick" min="0" max="192" value="120" aria-label="時刻"></div>
+<table><thead><tr><th>条件</th><th>進行</th><th>横位置</th><th>速度 mm/s</th><th>床距離</th></tr></thead><tbody id="read"></tbody></table>
+<p class="sub">灰の破線は従来、緑の実線は試作。右の縦線は目標の1,040 mm。表示は24分の1秒刻みで、床距離の負値は床下。上の集計は全物理ステップを使用。</p></section>
+<footer>動力と接触形状を仮定した試験。独立した内側の6 kgの重りを駆動。実物の自立、強度、収まりは未確認。<br><a href="README.md">条件と制約</a>　<a href="compare.json">集計</a>　<a href="Unity/play.json">再生記録</a>　<a href="Final/scan.csv">基本比較</a>　<a href="Damp/scan.csv">減衰試験</a>　<a href="Trim/scan.csv">30の接地点比較</a></footer></main>
+<script>
+const data=__RECORDS__;
+const $=s=>document.getElementById(s),notes={'11':'三脚の連結ピンやモノアイの先当たりに注意。','273':'後退時に大きく傾くと左の連結部が外側に出る。','280':'表示台を支える範囲を広げた。セルや灯に荷重が掛からない構造は引き続き検討。','27':'前進時の横ずれと、後退時の停止位置を分けて評価。','30':'前後の速度と残距離から制動を始める。後退時の扉ロッドも確認。'};
+let id='27';
+const nav=document.querySelector('nav');
+for(const n of ['27','30','11','273','280']){const b=document.createElement('button');b.textContent=n;b.onclick=()=>choose(n);nav.append(b)}
+const img=(file,t)=>'<figure><a href="Unity/'+file+'.png"><img src="Unity/'+file+'.png" alt="'+t+'"></a><figcaption>'+t+'</figcaption></figure>';
+function choose(n){id=n;for(const b of nav.children)b.setAttribute('aria-pressed',b.textContent===n);
+ const a=data.summary[n]['0'],tag='7274IS'+n;
+ $('title').textContent=tag+'　/　'+data.models[n].reference;
+ $('file').href='Models/'+tag+'/'+tag+'-WIP.vrm';
+ $('note').textContent=notes[n];$('shots').innerHTML=img(tag+'-F088','通常姿')+img(tag+'-F205','収納後')+img(tag+'-F337-Forward','前進中');
+ $('cards').innerHTML=[['reach','0.5 m 到達',' / 48'],['maxZ','最大横ずれ',' mm'],['floor','床への入り込み',' mm'],['low','低速を維持',' / 48'],['miss','5秒時点の平均目標誤差',' mm'],['max5','5〜8秒の最大再移動',' mm']].map(([k,t,u])=>{
+ const num=x=>x[k].toFixed(k==='floor'||k==='max5'?2:0);
+ return '<div><small>'+t+'</small><span>'+num(a.base)+' → <strong>'+num(a.new)+'</strong>'+u+'</span></div>'}).join('');draw()}
+function draw(){
+ const d=+$('dir').value,t=+$('tick').value,key=[id,$('hull').value,d,$('hz').value,$('mu').value].join('_')+'_';
+ const series=[0,data.summary[id]['0'].version].map(v=>data.curves[key+v]);
+ const X=a=>94+.475*a, Y=b=>176-.303*b;
+ let s='';for(let j=-500;j<=500;j+=250)s+='<path stroke="'+(j?'#e2e9ec':'#9fb4bc')+'" d="M46 '+Y(j)+'H837"/><text x="4" y="'+(Y(j)+5)+'">'+j+'</text>';
+ for(let j of [0,250,500,750,1040,1250,1500])s+='<path stroke="'+(j===1040?'#dd8529':'#e2e9ec')+'" d="M'+X(j)+' 18V334"/><text x="'+X(j)+'" y="357" text-anchor="middle">'+j+'</text>';
+ const color=['#65788a','#007470'];$('read').innerHTML='';
+ series.forEach((points,i)=>{const p=points[t];const coord=a=>X(a[0]*d).toFixed(2)+','+Y(a[1]).toFixed(2);
+ s+='<polyline points="'+points.map(coord).join(' ')+'" fill="none" stroke="'+color[i]+'" stroke-width="3" '+(i?'':'stroke-dasharray="6 5"')+'/><circle cx="'+X(p[0]*d)+'" cy="'+Y(p[1])+'" r="'+(i?5:8)+'" fill="'+color[i]+'" stroke="white" stroke-width="1.5"/>';
+ $('read').innerHTML+='<tr><td style="color:'+color[i]+'">'+(i?'試作':'従来')+'</td>'+[p[0]*d,p[1],p[2],p[3]].map(x=>'<td>'+x.toFixed(2)+'</td>').join('')+'</tr>'});
+ $('time').textContent=(t/24).toFixed(2)+' 秒';$('track').innerHTML=s}
+for(let control of document.querySelectorAll('input,select'))control.oninput=draw;
+choose(id);
+</script></html>
