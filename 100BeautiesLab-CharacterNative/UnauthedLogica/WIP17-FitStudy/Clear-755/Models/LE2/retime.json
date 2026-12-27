@@ -1,0 +1,262 @@
+{
+ "model": "LE2",
+ "source": "75d39be3e32f632184e89bfd8fb7f8c78a790ffac139b18055975a89390492d4",
+ "vrm": "67c34c8822917164408dcadd24d3220a0575d557a9818aef30bbda6bb2d35dcd",
+ "bones": [
+  "^Mast\\d$",
+  "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$=k",
+  "^(Breast|SpineCase)$=t",
+  "^Flank-?1$=t"
+ ],
+ "step": 0.25,
+ "pairs": [
+  981,
+  899
+ ],
+ "transient_pairs": [
+  443,
+  361
+ ],
+ "transient_times": [
+  11200,
+  8154
+ ],
+ "gone_pairs": 95,
+ "new_pairs": [
+  [
+   "Flank1 side shell",
+   "leftHand rivet",
+   7
+  ],
+  [
+   "Flank1 skirt",
+   "leftTie10 clevis.001",
+   3
+  ],
+  [
+   "Flank1 side bearing",
+   "leftHand wrist",
+   32
+  ],
+  [
+   "Flank1 hex seat",
+   "leftUpperArm stop",
+   12
+  ],
+  [
+   "Flank1 hex seat",
+   "leftLowerArm piston",
+   11
+  ],
+  [
+   "Flank-1 side shell",
+   "rightHand rivet",
+   7
+  ],
+  [
+   "Flank-1 side bearing",
+   "rightHand wrist",
+   32
+  ],
+  [
+   "Flank-1 hex seat",
+   "rightUpperArm stop",
+   12
+  ],
+  [
+   "Flank-1 hex seat",
+   "rightLowerArm piston",
+   11
+  ],
+  [
+   "Bib neck lip",
+   "Cowl hex seat.007",
+   1
+  ],
+  [
+   "Bib hex seat.003",
+   "Cowl neck lip.001",
+   1
+  ],
+  [
+   "Bib neck lip.001",
+   "Cowl hex seat.003",
+   1
+  ],
+  [
+   "Bib hex seat.007",
+   "Cowl neck lip",
+   1
+  ]
+ ],
+ "always_pairs": 141,
+ "lost_contact": [],
+ "ends_max_mm": 2.842170943040401e-14,
+ "retimed": [
+  [
+   "^Mast\\d$",
+   0,
+   "Mast1",
+   [
+    1,
+    43
+   ],
+   [
+    4,
+    36
+   ],
+   14,
+   11
+  ],
+  [
+   "^Mast\\d$",
+   0,
+   "Mast2",
+   [
+    1,
+    43
+   ],
+   [
+    1,
+    33
+   ],
+   24,
+   19
+  ],
+  [
+   "^Mast\\d$",
+   0,
+   "Mast3",
+   [
+    1,
+    43
+   ],
+   [
+    1,
+    33
+   ],
+   43,
+   34
+  ],
+  [
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
+   0,
+   "rightLeaf1+rightTie10+rightTie11",
+   [
+    23,
+    74
+   ],
+   [
+    29,
+    67
+   ],
+   245,
+   139
+  ],
+  [
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
+   0,
+   "rightLeaf4+rightTie40+rightTie41",
+   [
+    23,
+    74
+   ],
+   [
+    29,
+    67
+   ],
+   151,
+   111
+  ],
+  [
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
+   0,
+   "rightLeaf5+rightTie50+rightTie51",
+   [
+    23,
+    74
+   ],
+   [
+    29,
+    67
+   ],
+   139,
+   80
+  ],
+  [
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
+   0,
+   "leftLeaf1+leftTie10+leftTie11",
+   [
+    23,
+    74
+   ],
+   [
+    29,
+    67
+   ],
+   133,
+   83
+  ],
+  [
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
+   0,
+   "leftLeaf4+leftTie40+leftTie41",
+   [
+    23,
+    74
+   ],
+   [
+    29,
+    67
+   ],
+   294,
+   190
+  ],
+  [
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
+   0,
+   "leftLeaf5+leftTie50+leftTie51",
+   [
+    23,
+    74
+   ],
+   [
+    29,
+    67
+   ],
+   145,
+   94
+  ],
+  [
+   "^(Breast|SpineCase)$",
+   0,
+   "Breast+SpineCase",
+   [
+    42,
+    79
+   ],
+   [
+    54,
+    82
+   ],
+   1954,
+   1751
+  ],
+  [
+   "^Flank-?1$",
+   0,
+   "Flank1+Flank-1",
+   [
+    17,
+    42
+   ],
+   [
+    2,
+    21
+   ],
+   1602,
+   727
+  ]
+ ]
+}

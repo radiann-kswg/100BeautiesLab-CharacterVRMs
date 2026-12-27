@@ -1,8 +1,8 @@
 """FCL=<python-fcl のあるフォルダ> TRIHIT_UPROJ=<検査用 Unity プロジェクト> py -3.12 -B retime.py <機番> <骨の名前の正規表現>[=t] ...
-「=t」を付けると、合う骨をまとめて同じ時期にずらす(一体で動く骨用)。書いた順に重ねる。
+「=t」は合う骨を1組に、「=k」は正規表現の ( ) で取れた文字が同じ骨を1組にして、同じ時期にずらす(一体で動く骨や、リンクでつながる骨用)。書いた順に重ねる。
 755IU の通常試作(Normal-Detail16/Stability/Models)で、名前が合う骨の「動く時期」だけをずらして、収納途中の交差を減らす試作。
 骨が親から見て動く区間 [a0,a1] を [s,s+L] へ写す(通る道と両端の姿は同じ。速さと時期だけ変わる)。F1・F88〜118・F205 は変えず、復路は対称。
-1本ずつ順に、その骨の部品が当たる延べ件数(0.5 コマ刻み。新しい相手との当たりも数える)が最も減る s・L を選ぶ。2巡する。時期が変わるので新しい相手と当たる組は出る。その数は retime.json の new_pairs に残す。
+1本ずつ順に、その骨の部品が途中だけ当たる延べ件数(0.5 コマ刻み。F1 か F88 で触れている組は数えない。新しい相手との当たりは数える)が最も減る s・L を選ぶ。2巡する。時期が変わるので新しい相手と当たる組は出る。その数は retime.json の new_pairs に残す。
 書き換えるのは、その骨の CoreDeploy の位置と向きのキー、motion.json の同じトラックだけ。結果は Models/<機番>/retime.json。"""
 import sys,os,json,struct,hashlib,re,time
 from pathlib import Path
@@ -16,44 +16,51 @@ for k,(j,_,_) in m.geom.items(): by[J[j]].append(k)
 kids=defaultdict(list)
 for c_,p_ in m.parent.items(): kids[p_].append(c_)
 sub=lambda x:[x]+[y for c_ in kids[x] for y in sub(c_)]
-orig={}; log=[]
-def put(x,s,L):
-    T,R,a0,a1=orig[x]; u=np.clip(a0+(tt-s)*(a1-a0)/L,a0,a1); m.tracks[x,'translation']=np.array([np.interp(u,Fi,c) for c in T.T]).T; 
+orig={}; log=[]; state={}   # state[骨]=(s,L,A0,A1): 組の区間 [A0,A1] を [s,s+L] へ写す
+def put(x,s,L,A0,A1):
+    T,R=orig[x]; u=np.clip(A0+(tt-s)*(A1-A0)/L,A0,A1)
+    if len(T)==205: m.tracks[x,'translation']=np.array([np.interp(u,Fi,c) for c in T.T]).T
     if isinstance(R,Slerp): m.tracks[x,'rotation']=Slerp(Fi,R(u))
-F=np.arange(1,88.01,.5); G_=Gpu(); G_.load([(v,t) for _,v,t in m.geom.values()]); print(n,'GPU',G_.device,flush=True); state={}
-for spec in sys.argv[2:]:   # 「正規表現」か「正規表現=t」(合う骨をまとめて同じ時期にずらす)。順に重ねる
-    pat,TOG=(spec[:-2],True) if spec.endswith('=t') else (spec,False); now=[]
+F=np.arange(1,88.01,.5); G_=Gpu(); G_.load([(v,t) for _,v,t in m.geom.values()]); print(n,'GPU',G_.device,flush=True); nm_=len(m.geom)
+h=Check(m,F); t_,i_,u_,M_=tasks(h.lo,h.hi,h.T,h.j,range(nm_)); k_=G_.run(i_,u_,M_)>0; cnt=np.zeros((nm_,nm_),int); np.add.at(cnt,(i_[k_],u_[k_]),1); cnt=cnt+cnt.T
+e_=k_&((t_==0)|(t_==len(F)-1)); rest=np.zeros((nm_,nm_),bool); rest[i_[e_],u_[e_]]=rest[u_[e_],i_[e_]]=True   # F1 か F88 で触れている組。時期をずらしても変わらないので、数えない
+always=cnt==len(F)   # 初めから終わりまで触れている組(リンクや軸受け)。離れる候補は採らない
+for spec in sys.argv[2:]:   # 「正規表現」(1本ずつ)、「正規表現=t」(合う骨を1組に)、「正規表現=k」(正規表現の ( ) で取れた文字が同じ骨を1組に)。順に重ねる
+    pat,mode=(spec[:-2],spec[-1]) if spec[-2:] in('=t','=k') else (spec,''); grp=defaultdict(list)
     for x in J:
-        if not re.search(pat,m.nodes[x]['name']) or not by[x] or x in orig: continue
-        T=m.tracks.get((x,'translation')); R=m.tracks.get((x,'rotation')); assert T is not None and len(T)==205,m.nodes[x]['name']
-        q=R(Fi).as_quat() if isinstance(R,Slerp) else np.zeros((205,4)); q*=np.sign((q*q[0]).sum(1))[:,None]; assert np.abs(T-T[::-1]).max()<1e-6 and np.abs(q-q[::-1]).max()<1e-5
-        mv=np.flatnonzero((np.abs(np.diff(T[:88],axis=0)).max(1)>1e-7)|(np.abs(np.diff(q[:88],axis=0)).max(1)>1e-7)); orig[x]=(T.copy(),R,int(mv[0])+1,int(mv[-1])+2); state[x]=(orig[x][2],orig[x][3]-orig[x][2]); now.append(x)
-    units=[now] if TOG else [[x] for x in now]; assert not TOG or len({orig[x][2:] for x in now})==1
-    for rnd in range(1 if TOG else 2):
-        for g in units:
-            a0,a1=orig[g[0]][2:]; L0=a1-a0; best=None; cur=state[g[0]]
-            cand=[]; A=[]; B=[]; MM=[]
+        g_=re.search(pat,m.nodes[x]['name'])
+        if not g_ or not by[x] or x in orig: continue
+        T=m.tracks.get((x,'translation'),np.zeros((1,3))); R=m.tracks.get((x,'rotation')); q=R(Fi).as_quat() if isinstance(R,Slerp) else np.zeros((205,4)); q*=np.sign((q*q[0]).sum(1))[:,None]; T2=T if len(T)==205 else np.zeros((205,3))
+        assert np.abs(T2-T2[::-1]).max()<1e-6 and np.abs(q-q[::-1]).max()<1e-5; mv=np.flatnonzero((np.abs(np.diff(T2[:88],axis=0)).max(1)>1e-7)|(np.abs(np.diff(q[:88],axis=0)).max(1)>1e-7))
+        if not len(mv): continue
+        orig[x]=(T.copy(),R); grp[{'':x,'t':0,'k':''.join(v for v in g_.groups() if v)}[mode]].append((x,int(mv[0])+1,int(mv[-1])+2))
+    for rnd in range(2 if mode=='' else 1):
+        for key,gg in grp.items():
+            g=[x for x,_,_ in gg]; a0,a1=min(a for _,a,_ in gg),max(b for _,_,b in gg); L0=a1-a0; best=None
+            for x in g: state.setdefault(x,(a0,L0,a0,a1))
+            cur=state[g[0]][:2]; cand=[]; A=[]; B=[]; MM=[]; ks=[k for x in g for y in sub(x) for k in by[y]]   # 下に付いた骨の部品も一緒に動くので、床と当たりはまとめて見る
             for L in sorted({L0,round(L0*.75)}):
                 for s in sorted({a0,*range(max(2,a0-16),min(86-L,a0+16)+1,2)}):
                     lo,hi=min(a0,max(2,a0-16))-1,max(a1,a0+16+L0)+1
-                    for x in g: put(x,s,L)
-                    fr=F[(F>=lo)&(F<=hi)]; h=Check(m,fr); ks=[k for x in g for y in sub(x) for k in by[y]]   # 下に付いた骨の部品も一緒に動くので、床と当たりはまとめて見る
+                    for x in g: put(x,s,L,a0,a1)
+                    fr=F[(F>=lo)&(F<=hi)]; h=Check(m,fr)
                     if (s,L)!=cur and min(((h.T[:,m.geom[k][0],1,:3]@m.geom[k][1].T).min(1)+h.T[:,m.geom[k][0],1,3]).min() for k in ks)<-1e-4: continue   # 床を割る時期は採らない
                     t_,i_,u_,M_=tasks(h.lo,h.hi,h.T,h.j,[h.idx[k] for k in ks]); cand.append((s,L,len(t_))); A.append(i_); B.append(u_); MM.append(M_)
-            hit=G_.run(np.concatenate(A),np.concatenate(B),np.concatenate(MM)); o=0   # 候補をまとめて 1 回で GPU へ
-            for s,L,k in cand:
-                c=int(hit[o:o+k].sum()); o+=k
-                if (s,L)==cur: c0=c
+            A,B=np.concatenate(A),np.concatenate(B); hit=G_.run(A,B,np.concatenate(MM)); o=0; res_=[]   # 候補をまとめて 1 回で GPU へ
+            for s,L,k in cand: sl=slice(o,o+k); o+=k; res_.append((s,L,int((hit[sl]*~rest[A[sl],B[sl]]).sum()),int((hit[sl]*always[A[sl],B[sl]]).sum())))
+            c0,k0=next(q[2:] for q in res_ if q[:2]==cur)
+            for s,L,c,k in res_:
+                if k<k0: continue   # 触れ続けていた組が離れる
                 if best is None or c<best[0] or (c==best[0] and abs(s-a0)<abs(best[1]-a0)): best=(c,s,L)
             if best[0]<c0:
-                for x in g: state[x]=best[1:]
+                for x in g: state[x]=(*best[1:],a0,a1)
                 log.append([pat,rnd,'+'.join(m.nodes[x]['name'] for x in g),[a0,a1],[best[1],best[1]+best[2]],c0,best[0]]); print(n,*log[-1],round(time.time()-t0),flush=True)
             for x in g: put(x,*state[x])
 # 書き出し(バイナリの該当箇所を上書き)
 raw=bytearray(m.path.read_bytes()); n0=struct.unpack_from('<I',raw,12)[0]; an=m.doc['animations'][0]; mot=next(m.path.parent.glob('*-motion.json')); j=json.loads(mot.read_text(encoding='utf8')); used=[s['output'] for a in m.doc['animations'] for s in a['samplers']]
-for x,(s,L) in state.items():
-    if (s,L)==(orig[x][2],orig[x][3]-orig[x][2]): continue
-    for path,w_,new in [('translation',3,m.tracks[x,'translation'])]+([('rotation',4,m.tracks[x,'rotation'](Fi).as_quat())] if isinstance(orig[x][1],Slerp) else []):
+for x,(s,L,A0,A1) in state.items():
+    if (s,L)==(A0,A1-A0): continue
+    for path,w_,new in ([('translation',3,m.tracks[x,'translation'])] if len(orig[x][0])==205 else [])+([('rotation',4,m.tracks[x,'rotation'](Fi).as_quat())] if isinstance(orig[x][1],Slerp) else []):
         sm,=[an['samplers'][c['sampler']] for c in an['channels'] if c['target']=={'node':x,'path':path}]; assert used.count(sm['output'])==1
         ac=m.doc['accessors'][sm['output']]; v=m.doc['bufferViews'][ac['bufferView']]; o=28+n0+v.get('byteOffset',0)+ac.get('byteOffset',0); assert 'max' not in ac and ac['count']==205
         old=np.frombuffer(bytes(raw[o:o+820*w_]),'<f4').reshape(205,w_)
@@ -72,6 +79,6 @@ def gsweep(u):
     return q
 old,new=gsweep(m0),gsweep(r); G_.close(); P,Q=m0.fk(Fi),r.fk(Fi); mid=lambda q:{k:v for k,v in q.items() if min(v)>1 and max(v)<88}; a,b=mid(old),mid(new)
 res=dict(model=n,source=hashlib.sha256(m0.path.read_bytes()).hexdigest(),vrm=hashlib.sha256((out/m.path.name).read_bytes()).hexdigest(),bones=sys.argv[2:],step=.25,pairs=[len(old),len(new)],transient_pairs=[len(a),len(b)],transient_times=[sum(map(len,a.values())),sum(map(len,b.values()))],
-    gone_pairs=sum(k not in new for k in old),new_pairs=[[*k,len(v)] for k,v in new.items() if k not in old],ends_max_mm=float(max(np.abs((Q-P)[[0,204]]).max(),np.abs((Q-P)[87:118]).max())),retimed=log)
+    gone_pairs=sum(k not in new for k in old),new_pairs=[[*k,len(v)] for k,v in new.items() if k not in old],always_pairs=sum(len(v)==len(G) for v in old.values()),lost_contact=[[*k,len(G)-len(new.get(k,()))] for k,v in old.items() if len(v)==len(G) and len(new.get(k,()))<len(G)],ends_max_mm=float(max(np.abs((Q-P)[[0,204]]).max(),np.abs((Q-P)[87:118]).max())),retimed=log)
 res['retimed']=log
-(out/'retime.json').write_text(json.dumps(res,ensure_ascii=False,indent=1),encoding='utf8'); print(n,{k:v for k,v in res.items() if k not in('retimed','source','new_pairs')},'new_pairs',len(res['new_pairs']),sum(q[2] for q in res['new_pairs']),round(time.time()-t0),flush=True)
+(out/'retime.json').write_text(json.dumps(res,ensure_ascii=False,indent=1),encoding='utf8'); print(n,{k:v for k,v in res.items() if k not in('retimed','source','new_pairs','lost_contact','bones')},'lost_contact',len(res['lost_contact']),'new_pairs',len(res['new_pairs']),sum(q[2] for q in res['new_pairs']),round(time.time()-t0),flush=True)

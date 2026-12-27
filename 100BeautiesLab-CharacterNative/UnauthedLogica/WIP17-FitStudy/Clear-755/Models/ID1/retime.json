@@ -1,0 +1,180 @@
+{
+ "model": "ID1",
+ "source": "0245a0fdba9a9a4006c663fee5160ce6a4bc165fefe96681d3e9c187723fcc76",
+ "vrm": "e9f2d6f07f9f600bfaef39dc4e3fd8919ed5989daae9f0bce58526c6e99af382",
+ "bones": [
+  "^Mast\\d$",
+  "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$=k"
+ ],
+ "step": 0.25,
+ "pairs": [
+  451,
+  453
+ ],
+ "transient_pairs": [
+  53,
+  55
+ ],
+ "transient_times": [
+  1657,
+  1447
+ ],
+ "gone_pairs": 1,
+ "new_pairs": [
+  [
+   "rightFoot ice claw.002",
+   "rightLeaf2 return",
+   6
+  ],
+  [
+   "rightFoot ice claw.002",
+   "rightLeaf2 petal",
+   4
+  ],
+  [
+   "leftFoot ice claw",
+   "leftLeaf0 petal",
+   6
+  ]
+ ],
+ "always_pairs": 136,
+ "lost_contact": [],
+ "ends_max_mm": 2.842170943040401e-14,
+ "retimed": [
+  [
+   "^Mast\\d$",
+   0,
+   "Mast0",
+   [
+    12,
+    51
+   ],
+   [
+    22,
+    51
+   ],
+   65,
+   46
+  ],
+  [
+   "^Mast\\d$",
+   0,
+   "Mast1",
+   [
+    12,
+    51
+   ],
+   [
+    16,
+    45
+   ],
+   48,
+   34
+  ],
+  [
+   "^Mast\\d$",
+   0,
+   "Mast2",
+   [
+    12,
+    51
+   ],
+   [
+    12,
+    41
+   ],
+   55,
+   41
+  ],
+  [
+   "^Mast\\d$",
+   0,
+   "Mast3",
+   [
+    12,
+    51
+   ],
+   [
+    12,
+    41
+   ],
+   77,
+   56
+  ],
+  [
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
+   0,
+   "rightLeaf2+rightTie20+rightTie21",
+   [
+    16,
+    83
+   ],
+   [
+    26,
+    76
+   ],
+   22,
+   16
+  ],
+  [
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
+   0,
+   "rightRearLeaf0+rightRearTie00+rightRearTie01",
+   [
+    16,
+    83
+   ],
+   [
+    26,
+    76
+   ],
+   20,
+   0
+  ],
+  [
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
+   0,
+   "leftLeaf0+leftTie00+leftTie01",
+   [
+    16,
+    84
+   ],
+   [
+    26,
+    77
+   ],
+   22,
+   13
+  ],
+  [
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
+   0,
+   "leftRearLeaf0+leftRearTie00+leftRearTie01",
+   [
+    16,
+    83
+   ],
+   [
+    26,
+    76
+   ],
+   20,
+   19
+  ],
+  [
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
+   0,
+   "leftRearLeaf2+leftRearTie20+leftRearTie21",
+   [
+    20,
+    83
+   ],
+   [
+    30,
+    77
+   ],
+   19,
+   14
+  ]
+ ]
+}

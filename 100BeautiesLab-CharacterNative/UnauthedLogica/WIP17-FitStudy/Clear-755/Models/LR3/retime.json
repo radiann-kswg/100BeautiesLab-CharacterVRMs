@@ -1,42 +1,76 @@
 {
  "model": "LR3",
  "source": "4cd5c006dfe81d71db2b8675b9ff97bc17f60ef4e4d27fa7ab847c75c8130180",
- "vrm": "96d4fa4258124cca2209170a37eb753d3cb1b2102b1d54ccc8324b5677ca6e0d",
+ "vrm": "6572828b671b2820a96ecddb10c413a399a562424ee4479ea51398f75fbff0c6",
  "bones": [
-  "Leaf\\d$",
+  "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$=k",
   "^(Breast|SpineCase)$=t",
-  "^Flank-?1$=t",
-  "UpperLeg$=t"
+  "^Flank-?1$=t"
  ],
  "step": 0.25,
  "pairs": [
   1662,
-  1564
+  1590
  ],
  "transient_pairs": [
   754,
-  656
+  682
  ],
  "transient_times": [
   22306,
-  20720
+  19534
  ],
- "gone_pairs": 123,
+ "gone_pairs": 106,
  "new_pairs": [
   [
-   "Flank1 side bearing",
-   "leftUpperArm flex boot.003",
-   37
-  ],
-  [
-   "Flank-1 skirt.001",
-   "rightLeaf1 return",
+   "Flank1 skirt",
+   "leftLowerLeg carrier",
    30
   ],
   [
-   "Flank-1 side bearing",
-   "rightUpperArm flex boot.003",
-   37
+   "Flank1 skirt.001",
+   "leftRearTie10 link",
+   14
+  ],
+  [
+   "Flank1 skirt.001",
+   "leftRearTie10 clevis",
+   19
+  ],
+  [
+   "Flank1 hex seat",
+   "leftUpperArm stop",
+   8
+  ],
+  [
+   "Flank-1 skirt",
+   "rightRearTie10 clevis",
+   16
+  ],
+  [
+   "Flank-1 skirt.001",
+   "rightTie10 link",
+   20
+  ],
+  [
+   "Flank-1 skirt.001",
+   "rightTie10 ferrule",
+   1
+  ],
+  [
+   "Flank-1 skirt.001",
+   "rightLowerLeg carrier",
+   30
+  ],
+  [
+   "Flank-1 skirt.001",
+   "rightTie10 clevis",
+   14
+  ],
+  [
+   "Flank-1 hex seat",
+   "rightUpperArm stop",
+   8
   ],
   [
    "rightLeaf2 petal",
@@ -49,14 +83,9 @@
    5
   ],
   [
-   "rightLeaf2 hinge",
-   "rightTie21 clevis.001",
-   44
-  ],
-  [
-   "rightLeaf2 lug",
-   "rightTie21 clevis.001",
-   48
+   "rightRearFoot sole",
+   "rightRearTie11 link",
+   19
   ],
   [
    "rightRearLeaf0 petal",
@@ -64,44 +93,59 @@
    28
   ],
   [
-   "rightRearLeaf0 hinge",
-   "rightRearTie01 clevis.001",
-   39
-  ],
-  [
-   "rightRearLeaf1 hinge",
-   "rightRearTie11 clevis.001",
-   37
-  ],
-  [
-   "rightRearLeaf1 lug",
-   "rightRearTie11 clevis.001",
-   42
-  ],
-  [
    "rightRearLeaf2 petal",
    "leftRearLeaf2 petal",
    28
   ],
   [
-   "leftRearLeaf1 hinge",
-   "leftRearTie11 clevis.001",
-   45
+   "leftRearFoot sole",
+   "leftRearTie11 link",
+   16
   ],
   [
-   "leftRearLeaf1 lug",
-   "leftRearTie11 clevis.001",
-   42
+   "Flank1 skirt",
+   "leftRearLeaf0 petal",
+   3
   ],
   [
-   "leftRearLeaf2 hinge",
-   "leftRearTie21 clevis.001",
-   44
+   "Flank1 skirt",
+   "leftRearLeaf0 edging",
+   3
   ],
   [
-   "leftRearLeaf2 lug",
-   "leftRearTie21 clevis.001",
-   53
+   "Flank1 skirt",
+   "leftRearLeaf0 return",
+   3
+  ],
+  [
+   "Flank1 skirt",
+   "leftSlide3 shoulder",
+   11
+  ],
+  [
+   "Flank1 skirt.001",
+   "leftLeaf2 edging",
+   1
+  ],
+  [
+   "Flank-1 skirt",
+   "rightLeaf0 edging",
+   1
+  ],
+  [
+   "Flank-1 skirt.001",
+   "rightRearLeaf2 petal",
+   3
+  ],
+  [
+   "Flank-1 skirt.001",
+   "rightRearLeaf2 edging",
+   3
+  ],
+  [
+   "Flank-1 skirt.001",
+   "rightSlide3 shoulder",
+   11
   ],
   [
    "rightLeaf2 petal",
@@ -149,82 +193,84 @@
    1
   ]
  ],
+ "always_pairs": 142,
+ "lost_contact": [],
  "ends_max_mm": 2.842170943040401e-14,
  "retimed": [
   [
-   "Leaf\\d$",
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
    0,
-   "rightLeaf2",
+   "rightLeaf2+rightTie20+rightTie21",
    [
     23,
-    51
+    76
    ],
    [
     29,
-    50
+    69
    ],
-   633,
-   470
+   353,
+   178
   ],
   [
-   "Leaf\\d$",
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
    0,
-   "rightRearLeaf0",
+   "rightRearLeaf0+rightRearTie00+rightRearTie01",
    [
     23,
-    51
+    76
    ],
    [
     29,
-    50
+    69
    ],
-   701,
-   415
+   393,
+   107
   ],
   [
-   "Leaf\\d$",
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
    0,
-   "rightRearLeaf1",
+   "rightRearLeaf1+rightRearTie10+rightRearTie11",
    [
     23,
-    51
+    76
    ],
    [
     29,
-    50
+    69
    ],
-   683,
-   623
+   113,
+   91
   ],
   [
-   "Leaf\\d$",
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
    0,
-   "leftRearLeaf1",
+   "leftRearLeaf1+leftRearTie10+leftRearTie11",
    [
     23,
-    51
+    76
    ],
    [
     29,
-    50
+    69
    ],
-   843,
-   763
+   110,
+   82
   ],
   [
-   "Leaf\\d$",
+   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$",
    0,
-   "leftRearLeaf2",
+   "leftRearLeaf2+leftRearTie20+leftRearTie21",
    [
     23,
-    51
+    76
    ],
    [
     29,
-    50
+    69
    ],
-   545,
-   407
+   295,
+   154
   ],
   [
    "^(Breast|SpineCase)$",
@@ -238,8 +284,8 @@
     58,
     86
    ],
-   22925,
-   19205
+   3747,
+   3102
   ],
   [
    "^Flank-?1$",
@@ -250,11 +296,11 @@
     42
    ],
    [
-    32,
-    57
+    10,
+    29
    ],
-   4901,
-   4588
+   2726,
+   2645
   ]
  ]
 }

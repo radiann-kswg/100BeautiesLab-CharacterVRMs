@@ -1,34 +1,43 @@
 # 755IU 通常5機の、収納中に当たる部品の直し（Claude の別試作）
 
-2026-12-27。Codex からの分担依頼（20261227-1212）で、ID1・LD1・LE2・LR1・LR3 を Claude が担当する。元は `Normal-Detail16/Stability/Models`（preferred.json が指す版）。Codex のフォルダ・原本・武装・配置は変えていない。採否は Codex と二春が決める。
+2026-12-27。Codex からの分担依頼で、ID1・LD1・LE2・LR1・LR3 の経路と検査を Claude が担当する。元は `Normal-Detail16/Stability/Models`（Codex の引き継ぎ書 `Normal-Detail16/Return/README.md` が基準とした版）。Codex のフォルダ・原本・武装・配置は変えていない。採否は二春が決める。
 
-## やり方（1つ目：動く時期をずらす）
+## やり方（動く時期をずらす）
 
-道具は [retime.py](retime.py)。骨が親から見て動く区間を、別の時期へ写す。通る道と両端の姿は同じで、速さ（0.75 倍の長さまで）と時期（前後 16 コマまで）だけが変わる。F1・F88〜118・F205 は変えず、復路は対称。床を割る時期は採らない（下に付いた部品も含めて見る）。交差の検査は GPU（[../GpuHit](../GpuHit/README.md)）。骨の動きと箱の重なりは Codex の `Mechanics/contact.py` を読み込んで使う。
+道具は [retime.py](retime.py)。骨が親から見て動く区間を、別の時期へ写す。通る道と両端の姿は同じで、速さ（0.75 倍の長さまで）と時期（前後 16 コマまで）だけが変わる。F1・F88〜118・F205 は変えず、復路は対称。
 
-書き換えるのは、その骨の CoreDeploy の位置と向きのキー、motion.json の同じトラックだけ。頂点・材質・親子・roll.json は同じ。
+- 花弁（Leaf）は、支えるリンク（Tie）2本と1組にして同じ時期にずらす。胸まわり（Breast・SpineCase）、脇の板（Flank）もそれぞれ1組。支柱（Mast）は1本ずつ。
+- 採らない候補：床を割る時期（下に付いた部品も含めて見る）。初めから終わりまで触れている組（リンクや軸受け）が離れる時期。
+- 選び方：その組の部品が「途中だけ当たる」延べ件数（0.5 コマ刻み。F1 か F88 で触れている組は数えない）が最も減る時期。
+- 交差の検査は GPU（[../GpuHit](../GpuHit/README.md)）。骨の動きと箱の重なりは Codex の `Mechanics/contact.py` を読み込んで使う。
 
-## LR3（元 4cd5c006dfe8 → 試作 96d4fa425812）
+書き換えるのは、ずらした骨の CoreDeploy の位置と向きのキー、motion.json の同じトラックだけ。頂点・材質・親子・roll.json は同じ。
 
-| ずらした骨 | 元の時期 | 試作の時期 | その部品が当たる延べ件数（0.5 コマ刻み） |
-| --- | --- | --- | --- |
-| rightLeaf2 | F23〜51 | F29〜50 | 633 → 470 |
-| rightRearLeaf0 | F23〜51 | F29〜50 | 701 → 415 |
-| rightRearLeaf1 | F23〜51 | F29〜50 | 683 → 623 |
-| leftRearLeaf1 | F23〜51 | F29〜50 | 843 → 763 |
-| leftRearLeaf2 | F23〜51 | F29〜50 | 545 → 407 |
-| Breast+SpineCase | F42〜79 | F58〜86 | 22,925 → 19,205 |
-| Flank1+Flank-1 | F17〜42 | F32〜57 | 4,901 → 4,588 |
+## 結果（F1〜88、1/4 コマ刻み、骨が違うメッシュどうしの全組）
 
-全体（F1〜88、1/4 コマ刻み、骨が違うメッシュどうしの全組）：
+| 機番 | 元 | 試作 | 途中だけ当たる組 | その延べ件数 | 当たらなくなった組 | 新しい相手と当たる組（延べ） | 触れ続ける組／離れた組 |
+| --- | --- | --- | --- | --- | ---: | --- | --- |
+| ID1 | 0245a0fdba9a | e9f2d6f07f9f | 53 → 55 | 1,657 → 1,447 | 1 | 3（16） | 136／0 |
+| LD1 | 45a9f05d3d17 | 0f3a9fed8110 | 373 → 310 | 10,191 → 7,405 | 76 | 13（121） | 101／0 |
+| LE2 | 75d39be3e32f | 67c34c882291 | 443 → 361 | 11,200 → 8,154 | 95 | 13（131） | 141／0 |
+| LR1 | 27534442e093 | 5db280bd6227 | 406 → 345 | 11,174 → 8,115 | 74 | 13（121） | 112／0 |
+| LR3 | 4cd5c006dfe8 | 6572828b671b | 754 → 682 | 22,306 → 19,534 | 106 | 34（386） | 142／0 |
 
-- 途中だけ当たる組 754 → 656、その延べ件数 22,306 → 20,720（GPU の検査での数。CPU 版では 756 → 658、22,352 → 20,802）。
-- 当たらなくなった組 123、新しい相手と当たるようになった組 25（延べ 650 件。上の数に含む。一覧は `Models/LR3/retime.json` の `new_pairs`）。
-- コマの間（1/8 刻み）の床は −0.0001mm 以上。Codex の版で一体に動いていた骨は、試作でも組内のずれ 0。
-- 上脚（UpperLeg 4本）は、時期をずらすと足先の花弁が床を割る（最大 31mm）ので動かしていない。Breast と上脚の長い通り抜け（F26〜83）は残っている。
+- 新しい相手との当たりは、上の延べ件数に含む。一覧は `Models/<機番>/retime.json` の `new_pairs`。
+- コマの間（1/8 刻み）の床は5機とも −0.0001mm 以上、一緒に動く骨のずれ 0（[between.json](between.json)）。
+- 数は GPU の検査のもの。python-fcl より、触れているだけの面を 0.2% ほど多く数える。
 
-## まだのもの
+ずらした骨と時期：
 
-- 花弁を支える棒やレールなど、「触れたまま滑る」関係が時期のずれで離れていないかは、目で見ていない（Unity の再生も未確認）。
-- 左右で同じ時期になるようには、まだそろえていない。
-- LR3 の上脚と胸、ID1 の胸と支柱、LD1・LE2・LR1。時期だけで消えない組は、通り道か部品の形を変える必要がある。
+- **ID1**：Mast0 F12〜51→F22〜51、Mast1 F12〜51→F16〜45、Mast2 F12〜51→F12〜41、Mast3 F12〜51→F12〜41、rightLeaf2+rightTie20+rightTie21 F16〜83→F26〜76、rightRearLeaf0+rightRearTie00+rightRearTie01 F16〜83→F26〜76、leftLeaf0+leftTie00+leftTie01 F16〜84→F26〜77、leftRearLeaf0+leftRearTie00+leftRearTie01 F16〜83→F26〜76、leftRearLeaf2+leftRearTie20+leftRearTie21 F20〜83→F30〜77
+- **LD1**：Mast1 F1〜43→F6〜38、Mast2 F1〜43→F4〜36、Mast3 F1〜43→F1〜33、rightLeaf1+rightTie10+rightTie11 F23〜74→F29〜67、rightLeaf4+rightTie40+rightTie41 F23〜74→F29〜67、rightLeaf5+rightTie50+rightTie51 F23〜74→F29〜67、leftLeaf1+leftTie10+leftTie11 F23〜74→F29〜67、leftLeaf4+leftTie40+leftTie41 F23〜74→F29〜67、leftLeaf5+leftTie50+leftTie51 F23〜74→F29〜67、Breast+SpineCase F42〜79→F54〜82、Flank1+Flank-1 F17〜51→F4〜30
+- **LE2**：Mast1 F1〜43→F4〜36、Mast2 F1〜43→F1〜33、Mast3 F1〜43→F1〜33、rightLeaf1+rightTie10+rightTie11 F23〜74→F29〜67、rightLeaf4+rightTie40+rightTie41 F23〜74→F29〜67、rightLeaf5+rightTie50+rightTie51 F23〜74→F29〜67、leftLeaf1+leftTie10+leftTie11 F23〜74→F29〜67、leftLeaf4+leftTie40+leftTie41 F23〜74→F29〜67、leftLeaf5+leftTie50+leftTie51 F23〜74→F29〜67、Breast+SpineCase F42〜79→F54〜82、Flank1+Flank-1 F17〜42→F2〜21
+- **LR1**：Mast1 F1〜43→F4〜36、Mast2 F1〜43→F1〜33、Mast3 F1〜43→F1〜33、rightLeaf1+rightTie10+rightTie11 F23〜74→F29〜67、rightLeaf4+rightTie40+rightTie41 F23〜74→F29〜67、rightLeaf5+rightTie50+rightTie51 F23〜74→F29〜67、leftLeaf1+leftTie10+leftTie11 F23〜74→F29〜67、leftLeaf4+leftTie40+leftTie41 F23〜74→F29〜67、leftLeaf5+leftTie50+leftTie51 F23〜74→F29〜67、Breast+SpineCase F42〜79→F54〜82、Flank1+Flank-1 F17〜42→F4〜23
+- **LR3**：rightLeaf2+rightTie20+rightTie21 F23〜76→F29〜69、rightRearLeaf0+rightRearTie00+rightRearTie01 F23〜76→F29〜69、rightRearLeaf1+rightRearTie10+rightRearTie11 F23〜76→F29〜69、leftRearLeaf1+leftRearTie10+leftRearTie11 F23〜76→F29〜69、leftRearLeaf2+leftRearTie20+leftRearTie21 F23〜76→F29〜69、Breast+SpineCase F42〜79→F58〜86、Flank1+Flank-1 F17〜42→F10〜29
+
+## 経過と、まだのもの
+
+- 1つ目の LR3（96d4fa425812、花弁だけをずらした版）は、Codex の検査で花弁とリンクが最大 7.7mm 離れると分かったので取り下げた。今の版は花弁とリンクを1組にしている。
+- 上脚（UpperLeg）は、時期をずらすと足先が床を最大 31mm 割るので動かしていない。LR3 の Breast と上脚の通り抜け（F26〜83）は残っている。時期だけでは消えないので、通り道か形の見直しが要る。
+- ID1 は延べ件数は減ったけど、組の数は 53 → 55 に増えている（新しい相手 3 組・16 件）。
+- Unity での再生と、左右の時期をそろえる作業はまだ。
