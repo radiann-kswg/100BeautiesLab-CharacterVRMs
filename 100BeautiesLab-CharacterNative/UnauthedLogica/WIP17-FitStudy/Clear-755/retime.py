@@ -35,8 +35,8 @@ for spec in sys.argv[2:]:   # 「正規表現」(1本ずつ)、「正規表現=t
         if x in orig: grp[0].append((x,*state[x][2:])); continue
         T=m.tracks.get((x,'translation'),np.zeros((1,3))); R=m.tracks.get((x,'rotation')); q=R(Fi).as_quat() if isinstance(R,Slerp) else np.zeros((205,4)); q*=np.sign((q*q[0]).sum(1))[:,None]; T2=T if len(T)==205 else np.zeros((205,3))
         assert np.abs(T2-T2[::-1]).max()<1e-6 and np.abs(q-q[::-1]).max()<1e-5; mv=np.flatnonzero((np.abs(np.diff(T2[:88],axis=0)).max(1)>1e-7)|(np.abs(np.diff(q[:88],axis=0)).max(1)>1e-7))
-        if not len(mv): continue
-        orig[x]=(T.copy(),R); grp[x if mode=='' else 0 if mode in 'tb' else ''.join(v for v in g_.groups() if v)].append((x,int(mv[0])+1,int(mv[-1])+2))
+        if not len(mv) or (mode=='b' and len(T)!=205): continue
+        orig[x]=(T.copy(),R); grp[x if mode=='' or pat=='auto' else 0 if mode in 'tb' else ''.join(v for v in g_.groups() if v)].append((x,int(mv[0])+1,int(mv[-1])+2))
     for rnd in range(2 if mode=='' and pat!='auto' else 1):
         for key,gg in grp.items():
             g=[x for x,_,_ in gg]; a0,a1=min(a for _,a,_ in gg),max(b for _,_,b in gg); L0=a1-a0; best=None
