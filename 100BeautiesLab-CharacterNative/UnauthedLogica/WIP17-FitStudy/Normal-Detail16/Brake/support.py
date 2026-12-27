@@ -32,9 +32,9 @@ def project(ctx,program,V,P):
     out=np.frombuffer(res.read(),dtype=np.float32).reshape(-1,2)
     for b in (cloud,dirs,res):b.release()
     return out[:,0],out[:,1].astype(int)
-def run():
+def run(tag="Final"):
     if os.name=='nt':ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1),0x4000)
-    dest=folder/'Final'
+    dest=folder/tag
     with (dest/'traces.csv').open(encoding='utf-8-sig') as f:
         trace=[r for r in csv.DictReader(f) if int(r['count'])>0 and abs(float(r['normalImpulse']))>1e-9]
     ctx=moderngl.create_standalone_context(require=430)
@@ -69,5 +69,5 @@ def run():
             data['groups'].append(rec)
             print(n,rec['variant'],law,len(z),round(float(z.max()),4),keys[indices.index(j)],flush=True)
     ctx.release()
-    save(folder/'support.json',data)
-if __name__=='__main__':run()
+    save((folder if tag=='Final' else dest)/'support.json',data)
+if __name__=='__main__':run(sys.argv[1] if len(sys.argv)>1 else 'Final')
