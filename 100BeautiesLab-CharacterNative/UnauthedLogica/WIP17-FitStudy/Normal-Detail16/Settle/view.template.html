@@ -1,0 +1,53 @@
+<!doctype html><html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>通常16機｜収納と走行</title>
+<style>
+body{max-width:1080px;margin:auto;padding:25px 4%;background:#f6f7f2;color:#183444;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:#006b68}h1,h2{line-height:1.35}h1{font-size:clamp(23px,4vw,38px);margin:8px 0}h2{font-size:21px;margin:28px 0 8px}
+small{color:#4f646b;letter-spacing:.07em}select,button{font:inherit;border:1px solid #9db1b3;background:white;border-radius:5px;padding:5px 10px;color:inherit}label{display:inline-block;margin:4px 12px 4px 0}
+section{margin:12px 0;padding:14px 18px;border-radius:9px;background:#fff;border:1px solid #dbe6e2}svg{width:100%;display:block}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{padding:5px 10px;text-align:right;border-bottom:1px solid #e4ecea}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#47606a}.roll{overflow:auto}.imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.imgs img{width:100%;height:auto;border-radius:5px}p{margin:.5em 0}#notice{color:#924810}input{vertical-align:middle;width:60%}
+</style>
+<small>7274 ／ 755IU　　通常機　　比較用 WIP</small>
+<h1>収納時の干渉と制動後の動き</h1>
+<p>11機の収納経路を修正。755IUの5機は前版を再検査。<a href="README.md">検査条件</a> ／ <a href="verified.json">版一覧</a></p>
+<h2>06・189　全体重心の軌跡</h2>
+<section>
+<div><label>対象 <select id="subject"><option value="189/-1">189 後退</option><option value="189/1">189 前進</option><option value="189/0">189 初期保持</option><option value="06/1">06 前進</option><option value="06/-1">06 後退</option></select></label>
+<label>接触形状 <select id="hull"><option>Current</option><option>Alt</option></select></label>
+<label>刻み <select id="rate"><option>240</option><option>300</option><option>360</option><option>420</option><option>480</option><option>180</option><option>540</option></select> Hz</label></div>
+<p>Current は今回のVRMから抽出、Alt は同じ姿の別の120点。平床、内部重り6 kg。横軸は前後 X、縦軸は横ずれ Z。単位は mm。目標は前後 ±1,040 mm、初期保持は原点。2軸の縮尺は異なるよ。</p>
+<svg id="plot" viewBox="0 0 900 300" role="img" aria-label="8秒間の前後と左右の移動"></svg>
+<label style="display:block">経過時間 <input type="range" min="0" max="160" value="160" id="tick"> <b id="seconds"></b> 秒</label>
+<div class="roll"><table><thead><tr><th>8秒間</th><th>最終 X</th><th>最大 |Z|</th><th>累積逆行</th><th>5秒地点からの変位</th><th>最後1秒の道のり</th><th>目標との距離</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p id="notice"></p><small>折れ線と時刻表示は20 Hzの記録。最大横ずれ、累積逆行と道のりは全物理刻み。5秒地点からの変位は5〜8秒の20 Hz最大値。初期保持は静止開始の独立試験。</small></section>
+<h2>16機　通常姿と収納途中の確認</h2>
+<section><label>機体 <select id="unit"></select></label><span id="model"></span><div class="imgs" id="images"></div>
+<p>F88が通常姿、F163が収納中、F205が閉じたコア。画像から原寸を開けるよ。</p></section>
+<div class="roll"><table><thead><tr><th>機番</th><th>退避区間</th><th>途中のみ 旧</th><th>新</th><th>消失</th><th>短縮</th><th>F88 外周差</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>交差は別の骨に属する三角面を1/4コマごとに判定。消失と短縮は全期間の組別集計。軸受など接触が必要な箇所も含むよ。</p>
+<script>
+const data=DATAJSON;
+const el=k=>document.getElementById(k), fmt=x=>x.toFixed(1), colors=['#ab5312','#006862'];
+function paint(){
+ const [id,sg]=el('subject').value.split('/'),dir=Number(sg),step=Number(el('tick').value),runs=data.runs.filter(r=>r.id==id&&r.sign===dir&&r.group===el('hull').value&&r.hz==+el('rate').value).sort((a,b)=>a.law.localeCompare(b.law));
+ const points=runs.map(r=>[[0,0],...data.path[r.idx]]),all=points.flat();
+ let lo=Math.min(0,1040*dir,...all.map(p=>p[0]))-15,hi=Math.max(0,1040*dir,...all.map(p=>p[0]))+15,span=Math.max(12,...all.map(p=>Math.abs(p[1])))*1.1;
+ const X=v=>76+785*(v-lo)/(hi-lo),Y=v=>138-115*v/span;
+ let svg='',table='';
+ for(let s of [-1,-.5,0,.5,1]){
+ let y=s*span,x=lo+(s+1)/2*(hi-lo);
+ svg+='<path d="M76 '+Y(y)+'H861 M'+X(x)+' 23V253" stroke="#dae4e0" fill="none"/><g text-anchor="end" fill="#456169" font-size="15"><text x="68" y="'+(Y(y)+5)+'">'+fmt(y)+'</text><text x="'+(X(x)+16)+'" y="278">'+Math.round(x)+'</text></g>';
+ }
+ svg+='<path stroke="#435e67" stroke-dasharray="5 5" d="M'+X(dir*1040)+' 18V256 M76 138H861"/>';
+ runs.forEach((r,i)=>{
+ let path=points[i].slice(0,step+1),p=path.at(-1);
+ svg+='<polyline stroke="'+colors[i]+'" fill="none" stroke-width="3" points="'+path.map(v=>X(v[0])+','+Y(v[1])).join(' ')+'"/><circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="5" fill="'+colors[i]+'"/>';
+ table+='<tr><th style="color:'+colors[i]+'">'+(i?'補正':'基準')+'</th>'+[r.x,r.maxZ,r.reverse,r.drift5,r.tailTravel,r.targetError].map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>';
+ });
+ el('metrics').innerHTML=table;el('plot').innerHTML=svg;el('seconds').textContent=(step/20).toFixed(2);
+ el('notice').textContent=['最大横ずれ','目標誤差','最後の道のり'].filter((_,i)=>{let k=['maxZ','targetError','tailTravel'][i];return runs[1][k]>runs[0][k]+.01}).map(x=>x+'が増加').join(' ／ ');
+}
+function view(){const r=data.units.find(v=>v.id===el('unit').value);el('images').innerHTML=['F088','F163','F205'].map(f=>{let s='Playback/'+r.id+'-'+f+'.png';return '<a href="'+s+'"><img src="'+s+'" alt="'+r.id+' '+f+'">'+f+'</a>'}).join('');el('model').innerHTML='<a href="'+r.folder+'/'+r.vrm+'">VRM</a>　<a href="Survey/'+r.id+'.json">交差一覧</a>　'+r.sha.slice(0,12)}
+data.units.forEach(r=>{el('unit').add(new Option(r.id,r.id));el('rows').insertAdjacentHTML('beforeend','<tr>'+[r.id,r.paths,r.transientBefore,r.transientAfter,r.before-r.after,r.shorter,r.contour+' px'].map(v=>'<td>'+v+'</td>').join('')+'</tr>')});
+for(let k of ['subject','hull','rate','tick'])el(k).oninput=paint;
+el('unit').onchange=view;el('unit').value='189';paint();view();
+</script></html>

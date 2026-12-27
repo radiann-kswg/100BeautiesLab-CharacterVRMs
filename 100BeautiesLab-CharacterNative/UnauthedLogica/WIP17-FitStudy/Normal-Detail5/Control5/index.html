@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7274｜収納と制動の比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#152638;font:15px/1.65 system-ui,"Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}a{color:#066469}header{background:#10253a;color:white;padding:24px 0}main,.wrap{width:min(1120px,94%);margin:auto}h1,h2,p,figure{margin:0}h1{font-size:clamp(22px,4vw,33px);letter-spacing:.04em}h2{font-size:20px}small,.label,figcaption{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.06em}.label{color:#81ded7}button,select{border:1px solid #a4b8c9;border-radius:5px;background:white;color:inherit;font:inherit;padding:5px 13px;cursor:pointer}button:hover,select:hover{border-color:#007972}button[aria-pressed=true]{background:#0b6363;color:white;border-color:#0b6363}button:focus-visible,select:focus-visible{outline:3px solid #e89227}.row,nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row{justify-content:space-between}nav{padding:19px 0}nav button{font:bold 17px ui-monospace,monospace;flex:1;min-height:44px}section{background:white;padding:clamp(14px,2vw,24px);margin-bottom:16px;border-radius:10px;border:1px solid #dbe4eb}#story{margin:6px 0 14px}.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}figure{position:relative;background:#cfdde6;overflow:hidden;border-radius:6px}figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover;transform:scale(1.07)}figcaption{position:absolute;bottom:7px;left:7px;background:#10253add;border-radius:3px;color:white;padding:3px 8px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}article{background:#eef4f7;padding:12px;border-top:2px solid #167774;font-size:13px}article b{display:block;font-size:clamp(17px,2.4vw,25px)}article span{color:#607384}#plot{width:100%;display:block;max-height:395px}#plot text{font:14px ui-monospace,monospace;fill:#445466}input{accent-color:#067c78;flex:1;width:60%}p.note,footer,.dim{color:#53677a;font-size:13px}footer{padding:0 0 35px}#legend{font-weight:650;color:#006d69}#legend span{color:#a7521c}.scroll{overflow-x:auto}table{width:100%;text-align:right;border-collapse:collapse;margin:14px 0;white-space:nowrap}td,th{padding:8px;border-bottom:1px solid #e1e9f0}th{background:#eef4f7;font-size:13px}td:first-child,th:first-child{text-align:left}tr[aria-current=true]{color:#006a67;font-weight:700;background:#effaf9}.controls{display:flex;flex-wrap:wrap;gap:8px}.split{margin-top:12px}#point{min-width:180px;text-align:right;font:14px ui-monospace,monospace}#all{max-width:100%}
+@media(max-width:690px){.metrics{grid-template-columns:1fr 1fr}.photos{gap:3px}figcaption{font-size:10px;padding:1px 3px;left:2px;bottom:2px}#point{min-width:auto}.row{gap:9px}nav{gap:4px}nav button{padding:3px}.row label{font-size:12px}}
+</style>
+<header><div class="wrap"><div class="label">UNAUTHED LOGICA　/　7274　　CONTROL 05　　試作</div><h1>収納経路と重心移動の比較</h1></div></header>
+<main>
+<nav aria-label="機体を選ぶ"></nav>
+<section><div class="row"><h2 id="title"></h2><a id="vrm">試作VRM</a></div>
+<p id="story"></p><div class="photos" id="photos"></div><div class="row split"><label>中央の画像　<select id="all"></select></label><small id="hash"></small></div>
+<p class="note split" id="checks"></p></section>
+<section><div class="row"><h2>水平面での走行軌跡</h2><div class="controls"><select id="dir" aria-label="進行方向"><option value="1">前進</option><option value="-1">後退</option></select><select id="hull" aria-label="接触面"><option value="A">接触面 A</option><option value="B">接触面 B</option></select></div></div>
+<div id="metrics" class="metrics"></div>
+<div class="row"><p id="legend"></p><small>480 Hz　/　摩擦 0.50　/　単位 mm</small></div>
+<svg id="plot" viewBox="0 0 960 390" role="img" aria-label="進行距離と左右への偏り"></svg>
+<div class="row"><button id="play">再生</button><input id="time" type="range" min="0" max="120" value="120" aria-label="時刻"><output id="point"></output></div>
+<p id="desc" class="note split"></p></section>
+<section><div class="row"><h2>全5機の比較</h2><label>摩擦係数　<select id="mu"><option>0.45</option><option selected>0.50</option><option>0.55</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>機番</th><th>0.5 m到達</th><th>終盤30 mm/s以下</th><th>最大横ずれ</th><th>最後の1秒の道のり</th><th>停止位置の誤差</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<p class="note">各行は前版 → 改訂。各機12走で、横ずれは最大値、道のりと誤差は平均値。目標は進行方向に1,040 mm。停止位置の誤差は5秒時点の進行軸だけを測った。終盤の判定は最後の1秒の水平速度が常に30 mm/s以下だった走行数。</p></section>
+<footer>実機の質量配分は未確定。画像はVRMの変形再生、軌跡は独立したPhysX試験での全体重心。仮想の重り6 kg。<br><a href="README.md">再現方法と残件</a>　 <a href="Unity/play.json">Unity記録</a>　 <a href="Physics/Retest/trials.csv">走行データ</a></footer></main>
+<script src="comparison.js"></script>
+<script>
+const el=id=>document.getElementById(id),ids=['11','273','30','27','280'],unit=samples.units;
+const memo={'11':'前側ゲートと背扉を別の時刻に退避。三脚の外形を保ち、案内部品との交差を5組解消。','273':'扉の蝶番を早く戻し、手を斜めに退避。左右のレールは元の動作を維持。','30':'脛を先に引き、腰が通る前に戻す。前腕の内板と扉の支点にも退路を確保。','27':'左右のゲートと内蓋を順に移動。浮上姿勢を保ち、交差を左右1組ずつ解消。','280':'表示面の動きはそのまま。内蓋を横と後ろへ逃がし、左右の案内部品を避ける。'};
+let n='30',timer=null,tracks;
+function stop(){clearInterval(timer);timer=null;el('play').textContent='再生'}
+function frame(){let j=Number(el('time').value),a=tracks[1].points[j];el('point').textContent=(j/24).toFixed(2)+' s　X '+a[0].toFixed(0)+'　Z '+a[1].toFixed(0);for(let i=0;i<2;i++){const v=tracks[i].points[j];el('dot'+i).setAttribute('cx',sx(v[0]));el('dot'+i).setAttribute('cy',sy(v[1]))}}
+function photo(f,t){return '<figure><a href="Unity/'+f+'"><img alt="'+n+' '+t+'" src="Unity/'+f+'"></a><figcaption>'+t+'</figcaption></figure>'}
+function gallery(){let base='7274IS'+n+'-';el('photos').innerHTML=photo(base+'F088.png','通常 F88')+photo(el('all').value,el('all').value.slice(base.length,-4))+photo(base+'F205.png','収納 F205')}
+function select(id){n=id;let o=unit[n],base='7274IS'+n;
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===n)));
+el('title').textContent=base+'　通常姿';el('vrm').href='Models/'+base+'/'+base+'-WIP.vrm';el('story').textContent=memo[n];el('hash').textContent='SHA-256　'+o.sha;
+el('all').innerHTML=o.shots.map(f=>'<option value="'+f+'" '+(/-F0(43|46|47|48|50)\.png/.test(f)?'selected':'')+'>'+f.slice(base.length+1,-4)+'</option>').join('');
+let q=o.collision;el('checks').textContent='変更部の交差　'+q.before+' → '+q.after+' 組　／　延べ '+q.first.toLocaleString()+' → '+q.last.toLocaleString()+' 回　／　往復6,529時点　／　通常姿の投影差は最大 '+o.raster['88'].largest+' 画素。';
+gallery();chart();table()}
+let sx,sy;
+function chart(){stop();let o=unit[n],s=o.stats,d=Number(el('dir').value),t=o.trajectory[el('hull').value+'_'+d];tracks=[t[0],t[o.profiles[d>0?0:1]]];
+el('legend').innerHTML='<span>● 前版</span>　● 改訂　'+(tracks[1].profile===0?'同じ制御を維持':'制御 '+tracks[1].profile);
+el('metrics').innerHTML=[['最短前進','forward'],['最短後退','back'],['最大横ずれ','lateralMax'],['終盤の平均移動','tail']].map(([label,k])=>'<article>'+label+'<b>'+s.chosen[k].toFixed(1)+' mm</b><span>前版 '+s.old[k].toFixed(1)+' mm</span></article>').join('');
+let all=tracks.flatMap(x=>x.points),xmin=Math.floor(Math.min(-50,d*1040,...all.map(x=>x[0]))/200)*200,xmax=Math.ceil(Math.max(50,d*1040,...all.map(x=>x[0]))/200)*200;
+let z=Math.max(100,Math.ceil(Math.max(...all.map(x=>Math.abs(x[1])))/100)*100);
+sx=x=>70+844*(x-xmin)/(xmax-xmin);sy=y=>185-150*y/z;
+let g='';for(let i=xmin;i<=xmax;i+=200)g+='<path d="M'+sx(i)+' 30V340" stroke="#dae3eb"/><text x="'+sx(i)+'" y="365" text-anchor="middle">'+i+'</text>';
+for(let i of [-z,-z/2,0,z/2,z])g+='<path d="M70 '+sy(i)+'H914" stroke="'+(i?'#dae3eb':'#8ba1b2')+'"/><text x="58" y="'+(sy(i)+5)+'" text-anchor="end">'+i+'</text>';
+g+='<text x="70" y="17">横 Z</text><text x="900" y="386" text-anchor="end">進行 X</text><path d="M'+sx(d*1040)+' 30V340" stroke="#525f75" stroke-dasharray="4 4"/><text x="'+sx(d*1040)+'" y="17" text-anchor="middle">目標</text>';
+tracks.forEach((tr,i)=>{let c=i?'#04736f':'#bf7138';g+='<polyline points="'+tr.points.map(([x,y])=>sx(x)+','+sy(y)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="3" '+(i?'':'stroke-dasharray="7 4"')+'/><circle id="dot'+i+'" r="'+(i?5:8)+'" fill="'+c+'" stroke="white"/>'});
+el('plot').innerHTML=g;frame();el('desc').textContent='数値は両方向・2接触面・3刻みの12走。図は選んだ1走を24 fpsで記録。横軸と縦軸の縮尺は異なる。改訂時の実形状の床下最大はこの軌跡で '+Math.max(0,-tracks[1].floorMm).toFixed(2)+' mm。';}
+function table(){let bank=samples.friction[String(Number(el('mu').value))];el('matrix').innerHTML=ids.concat('all').map(id=>{let z=bank[id];return '<tr aria-current="'+(id===n)+'"><td>'+(id==='all'?'全機':id)+'</td>'+['distance','steady','lateralMax','tail','miss'].map((k,i)=>'<td>'+[z.old,z.chosen].map(s=>s[k].toFixed(i<2?0:1)).join(' → ')+(i<2?' / '+z.old.runs:' mm')+'</td>').join('')+'</tr>'}).join('')}
+ids.forEach(id=>{const a=document.createElement('button');a.textContent=id;a.onclick=()=>select(id);document.querySelector('nav').appendChild(a)});
+el('all').onchange=gallery;el('dir').onchange=el('hull').onchange=chart;el('mu').onchange=table;
+el('time').oninput=()=>{stop();frame()};el('play').onclick=()=>{if(timer){stop();return}let i=Number(el('time').value);if(i===120)i=0;el('play').textContent='停止';timer=setInterval(()=>{el('time').value=++i;frame();if(i===120)stop()},1000/24)};
+select(n);
+</script></html>
