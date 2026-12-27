@@ -99,4 +99,3 @@ def run(n,step):
     print(n,q['baseline'],q['candidate'],q['newPairs'][:5],q['longer'][:3],round(q['minChangedY'],4),flush=True)
 if __name__=='__main__':
     for n in sys.argv[2:]:run(n,int(sys.argv[1]))
-

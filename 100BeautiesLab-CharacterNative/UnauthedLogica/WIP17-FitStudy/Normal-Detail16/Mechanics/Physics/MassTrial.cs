@@ -30,7 +30,7 @@ public sealed class MassTrial : MonoBehaviour
         slip+=Mathf.Sqrt(v.x*v.x+v.z*v.z);
         contacts++;
     }
-    
+
     static string Number(float v)=>v.ToString("G9",CultureInfo.InvariantCulture);
     static string Line(params object[] items) => string.Join(",",Array.ConvertAll(items,x=>x is float f ? Number(f) : x.ToString()));
     static string Arg(string key) {
@@ -221,4 +221,3 @@ public sealed class MassTrial : MonoBehaviour
     }
 }
 #endif
-

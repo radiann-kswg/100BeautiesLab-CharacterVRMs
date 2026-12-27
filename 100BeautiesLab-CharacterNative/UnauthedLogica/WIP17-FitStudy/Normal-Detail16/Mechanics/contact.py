@@ -62,4 +62,3 @@ def ramp(a,b,f):
     return u**3*(10+u*(-15+6*u))
 def counts(h):
     return (len(h),sum(map(len,h.values())))
-

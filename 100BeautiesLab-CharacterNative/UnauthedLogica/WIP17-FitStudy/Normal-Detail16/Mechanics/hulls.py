@@ -49,5 +49,3 @@ if __name__=='__main__':
         data.extend(reduce(m,r))
         print(m.n,len(data[-1]['xyz'])//3,round(data[-1]['err'],3),flush=True)
     save(Path(__file__).with_name('Physics')/'hulls.json',dict(hulls=data))
-
-

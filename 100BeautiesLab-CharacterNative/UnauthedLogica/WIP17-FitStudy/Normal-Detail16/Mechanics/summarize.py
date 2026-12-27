@@ -63,5 +63,3 @@ def report():
     print('6 kg control forward and reverse > 0.5 m at 240 and 480 Hz after trim')
     print([n for n in IDS if min(r['direction']*r['x'] for r in trim if r['id']==n and r['ballast']==6 and r['direction'])>.5])
 if __name__=='__main__':report()
-
-
