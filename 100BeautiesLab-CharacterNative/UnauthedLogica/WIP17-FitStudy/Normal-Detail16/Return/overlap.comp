@@ -1,0 +1,71 @@
+#version 430
+// One warp per time, mesh pair and offset. Mesh vertices are in millimetres.
+layout(local_size_x=32) in;
+struct Tri {vec4 a;vec4 b;vec4 c;};
+struct Bounds {vec4 lo;vec4 hi;};
+struct Probe {vec4 lo;vec4 hi;vec4 row0;vec4 row1;vec4 row2;vec4 x;vec4 y;vec4 z;};
+layout(std430,binding=0) readonly buffer T {Tri tri[];};
+layout(std430,binding=1) readonly buffer B {Bounds box[];};
+layout(std430,binding=2) readonly buffer M {uvec4 info[];};
+layout(std430,binding=3) readonly buffer P {Probe jobs[];};
+layout(std430,binding=4) readonly buffer D {vec4 delta[];};
+layout(std430,binding=5) writeonly buffer O {uint hits[];};
+uniform uint steps,firstJob,firstCandidate,total;
+shared uint found;
+bool edge(vec3 a,vec3 b,vec3 p,vec3 e,vec3 f){
+    vec3 d=b-a,r=a-p,h=cross(d,f),q=cross(r,e);
+    float det=dot(e,h);
+    if(abs(det)<1e-7)return false;
+    vec3 tuv=vec3(dot(f,q),dot(r,h),dot(d,q))/det;
+    return all(greaterThanEqual(tuv,vec3(-1e-6))) && tuv.x<=1.000001 && tuv.y+tuv.z<=1.000001;
+}
+bool crossing(vec3 a,vec3 b,vec3 c,Tri z){
+    vec3 p=z.a.xyz,q=z.b.xyz,r=z.c.xyz;
+    vec3 e=q-p,f=r-p;
+    vec3 n=cross(e,f);
+    vec3 d=vec3(dot(n,a-p),dot(n,b-p),dot(n,c-p));
+    if(all(greaterThan(d,vec3(1e-6)))||all(lessThan(d,vec3(-1e-6))))return false;
+    if(edge(a,b,p,e,f)||edge(b,c,p,e,f)||edge(c,a,p,e,f))return true;
+    e=b-a;f=c-a;
+    return edge(p,q,a,e,f)||edge(q,r,a,e,f)||edge(r,p,a,e,f);
+}
+void main(){
+    uint j=firstJob+gl_WorkGroupID.x,c=firstCandidate+gl_WorkGroupID.y;
+    uint lane=gl_LocalInvocationID.x;
+    Probe q=jobs[j];
+    vec3 off=delta[c*steps+uint(q.row0.w)].xyz;
+    uint outId=c*total+j;
+    if(any(greaterThanEqual(q.lo.xyz+off,vec3(0)))||any(lessThanEqual(q.hi.xyz+off,vec3(0)))){
+        if(lane==0u)hits[outId]=0u;return;
+    }
+    if(lane==0u)found=0u;
+    barrier();
+    uvec4 m=info[uint(q.lo.w)],s=info[uint(q.hi.w)];
+    mat3 rot=transpose(mat3(q.row0.xyz,q.row1.xyz,q.row2.xyz));
+    vec4 dir=vec4(off,1);
+    vec3 shift=vec3(dot(q.x,dir),dot(q.y,dir),dot(q.z,dir));
+    for(uint base=0u;base<m.y;base+=32u){
+        if(base+lane<m.y){
+            Tri v=tri[m.x+base+lane];
+            vec3 a=rot*v.a.xyz+shift,b=rot*v.b.xyz+shift,d=rot*v.c.xyz+shift;
+            vec3 low=min(a,min(b,d))-vec3(.00025),high=max(a,max(b,d))+vec3(.00025);
+            uint node=1u;
+            while(node!=0u){
+                Bounds k=box[s.z+node];
+                if(all(greaterThanEqual(high,k.lo.xyz))&&all(lessThanEqual(low,k.hi.xyz))){
+                    if(node<s.w){node*=2u;continue;}
+                    uint start=(node-s.w)*4u;
+                    for(uint i=start;i<min(start+4u,s.y);i++){
+                        if(crossing(a,b,d,tri[s.x+i])){atomicOr(found,1u);node=0u;break;}
+                    }
+                    if(node==0u)break;
+                }
+                while((node&1u)==1u)node>>=1u;
+                if(node>0u)node++;
+            }
+        }
+        barrier();
+        if(found!=0u)break;
+    }
+    if(lane==0u)hits[outId]=found;
+}
