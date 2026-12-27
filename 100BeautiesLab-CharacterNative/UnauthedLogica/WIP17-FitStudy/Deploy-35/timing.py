@@ -6,7 +6,7 @@ import sys,json,numpy as np
 from pathlib import Path
 from scipy.interpolate import PchipInterpolator as Pchip, interp1d
 from scipy.optimize import minimize, linprog
-here=Path(__file__).resolve().parent; cache=here.parents[3]/'.cache/detail'; T=np.arange(88.); K=np.linspace(0,87,24)
+here=Path(__file__).resolve().parent; cache=here.parents[3]/'.cache/detail'; T=np.arange(88.); K=np.linspace(0,87,24); HOP=0.   # HOP: 支えが移る瞬間の、コマの間の浮きを嫌う重み
 def need_floor(f): # 床からの高さの目標。F1 の高さから下り、いったん下りたら浮かせない(280 だけ 16mm の浮上)
     g=np.minimum(f,16 if f[87]>10 else 99); return np.minimum.accumulate(g) if f[87]<1 else g
 def warp(p):
@@ -17,16 +17,28 @@ def height(need,A,lift):
     for i in range(n-2): D2[i,i:i+3]=1,-2,1
     e=np.c_[np.eye(n),-np.ones(n)]
     r=linprog(np.r_[np.ones(n)*.02,1],A_ub=np.vstack([D2,-D2,e]),b_ub=np.r_[np.full(2*(n-2),A),need],bounds=[(a,a if i in(0,n-1) else None) for i,a in enumerate(need)]+[(0,lift)]); return r.x[:n] if r.status==0 else None
+def groups(D,tol=.02):
+    """元の動きで互いに動かない骨の組。組の代表(根に近い骨)の番号を返す"""
+    n=D.shape[1]; g=np.arange(n)
+    for i in range(n):
+        if g[i]!=i: continue
+        r=np.linalg.inv(D[:,i])[:,None]@D; d=np.abs(r-r[:1]); same=(d[:,:,:3,:3].max((0,2,3))<1e-5)&(d[:,:,:3,3].max((0,2))<tol); g[same&(g==np.arange(n))]=i
+    return g
 def pose(z,h):
-    """決めた時刻で全骨の親から見た姿勢を滑らかに補う"""
-    from scipy.spatial.transform import Rotation as Q
-    D,R,par=z['D'][:88],z['R'],z['par']; W=D@R; out=np.empty((len(h),*W.shape[1:])); hip=list(z['bones']).index('hips'); done=set()
-    while len(done)<len(par):
-        for i,p in enumerate(par):
-            if i in done or (p>=0 and p not in done): continue
-            L=W[:,i] if p<0 else np.linalg.inv(W[:,p])@W[:,i]; a=Q.from_matrix(L[:,:3,:3]).as_quat(); a*=np.cumprod(np.r_[1,np.where((a[1:]*a[:-1]).sum(1)<0,-1,1)])[:,None]
-            M=np.tile(np.eye(4),(len(h),1,1)); M[:,:3,:3]=Q.from_quat(Pchip(T,a)(h)).as_matrix(); M[:,:3,3]=Pchip(T,L[:,:3,3])(h); out[:,i]=M if p<0 else out[:,p]@M; done.add(i)
-    return out@np.linalg.inv(R)
+    """決めた時刻での全骨の姿勢。一緒に動く骨は一体のまま、ほかは親から見て、ねじの動き(関節なら円弧)で補う"""
+    from scipy.spatial.transform import RigidTransform as X
+    D,R,par=z['D'][:88],z['R'],z['par']; g=groups(D); a=np.minimum(h.astype(int),86); u=h-a; memo={}
+    def dep(i): return 0 if par[i]<0 else 1+dep(par[i])
+    best={c:min(np.flatnonzero(g==c),key=dep) for c in set(g)}
+    def fix(M): U,_,Vt=np.linalg.svd(M[:,:3,:3]); M=M.copy(); M[:,:3,:3]=U@Vt; return M
+    def get(i):
+        if i not in memo:
+            b=best[g[i]]; p=par[i]
+            if b!=i: memo[i]=get(b)@fix(np.linalg.inv(D[:1,b])@D[:1,i])
+            else:
+                L=fix(D[:,i] if p<0 else np.linalg.inv(D[:,p])@D[:,i]); d=X.from_matrix(np.linalg.inv(L[a])@L[a+1]).as_exp_coords(); M=L[a]@X.from_exp_coords(d*u[:,None]).as_matrix(); memo[i]=M if p<0 else get(p)@M
+        return memo[i]
+    return np.stack([get(i) for i in range(len(par))],1)
 def solve(n):
     z=np.load(cache/f'{n}.npz'); D,V,off,own=z['D'][:88],z['V'],z['off'],z['own']; hip=list(z['bones']).index('hips'); need=D[:,hip,1,3]-z['floor'][:88]+need_floor(z['floor'][:88]); need=need-need[0]
     P=[]
@@ -35,7 +47,7 @@ def solve(n):
     P=np.concatenate(P,1); P[:,:,1]-=D[:,hip,1,3][:,None]; Pi=Pchip(T,P); Ni=interp1d(T,need)
     acc=lambda q: np.linalg.norm(q[2:]-2*q[1:-1]+q[:-2],axis=-1)
     def J(p):
-        h=warp(p); a=acc(Pi(h)).max(1); y=Ni(h); b=np.abs(y[2:]-2*y[1:-1]+y[:-2]); return np.mean(a**6)**(1/6)+.5*np.mean(b**6)**(1/6)+.02*np.square(np.diff(p)).sum()*10+.05*np.square(p-p.mean()).sum()
+        h=warp(p); a=acc(Pi(h)).max(1); y=Ni(h); b=np.abs(y[2:]-2*y[1:-1]+y[:-2]); return np.mean(a**6)**(1/6)+.5*np.mean(b**6)**(1/6)+.02*np.square(np.diff(p)).sum()*10+.05*np.square(p-p.mean()).sum()+HOP*np.mean(np.clip((y[1:]+y[:-1])/2-Ni((h[1:]+h[:-1])/2),0,None)**6)**(1/6)
     v=np.linalg.norm(np.diff(P,axis=0),axis=2).max(1); p=-np.log(np.interp(K,T[1:]-.5,np.convolve(np.pad(v,3,'edge'),np.ones(7)/7,'valid'))+12); p-=p.mean()
     r=minimize(J,p,method='L-BFGS-B',options=dict(maxiter=60)); h=warp(r.x)
     # 体の高さは、補った後の姿勢の実際の下端から決める。コマの間で足が入れ替わる分も見て、隣どうしの高い方に合わせる
