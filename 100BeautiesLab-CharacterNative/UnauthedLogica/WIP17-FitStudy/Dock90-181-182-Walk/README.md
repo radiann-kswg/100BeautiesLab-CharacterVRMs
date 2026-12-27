@@ -9,7 +9,7 @@
 |---|---|
 | [7274IS181-182-Docked-WIP.vrm](7274IS181-182-Docked-WIP.vrm) | 合体 VRM。クリップ Dock（205）・GunCycle（96）・BladeCycle（96）。132,664 三角形、68 骨、323 メッシュ |
 | -dock.json・-cycle.json・-blades.json | Unity 座標の外部 JSON。Codex 版の [Dock90Player.cs](../Dock90-181-182/Unity/Dock90Player.cs) で同じように使える形式 |
-| [7274IS181-182-Dock90.mp4](7274IS181-182-Dock90.mp4)・[steps.png](steps.png) | 301 コマの動画（合体 205 ＋ 連動 96）と 12 コマの流れ。Cycles / OptiX |
+| [7274IS181-182-Dock90.mp4](7274IS181-182-Dock90.mp4)・[steps.png](steps.png)・[docked.png](docked.png) | 301 コマの動画（合体 205 ＋ 連動 96）、12 コマの流れ、合体後の 4 方向。Cycles / OptiX |
 | [pairs.json](pairs.json) | 全コマの三角形交差 |
 
 ## 計測結果
