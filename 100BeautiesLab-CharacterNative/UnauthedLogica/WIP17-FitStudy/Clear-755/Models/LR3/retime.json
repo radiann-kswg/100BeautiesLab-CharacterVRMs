@@ -1,36 +1,39 @@
 {
  "model": "LR3",
  "source": "4cd5c006dfe81d71db2b8675b9ff97bc17f60ef4e4d27fa7ab847c75c8130180",
- "vrm": "6572828b671b2820a96ecddb10c413a399a562424ee4479ea51398f75fbff0c6",
+ "vrm": "79f488a047310561e681404fdb1e81c1401859f874713d3f7c580c1cca0ed20b",
  "bones": [
   "^((?:left|right)(?:Rear)?)(?:Leaf(\\d)|Tie(\\d)\\d)$=k",
   "^(Breast|SpineCase)$=t",
-  "^Flank-?1$=t"
+  "^Flank-?1$=t",
+  "^(Breast|SpineCase)$=b",
+  "^Flank1$=b",
+  "^Flank-1$=b"
  ],
  "step": 0.25,
  "pairs": [
   1662,
-  1590
+  1587
  ],
  "transient_pairs": [
   754,
-  682
+  679
  ],
  "transient_times": [
   22306,
-  19534
+  19141
  ],
- "gone_pairs": 106,
+ "gone_pairs": 109,
  "new_pairs": [
   [
    "Flank1 skirt",
    "leftLowerLeg carrier",
-   30
+   29
   ],
   [
    "Flank1 skirt.001",
    "leftRearTie10 link",
-   14
+   16
   ],
   [
    "Flank1 skirt.001",
@@ -40,7 +43,7 @@
   [
    "Flank1 hex seat",
    "leftUpperArm stop",
-   8
+   5
   ],
   [
    "Flank-1 skirt",
@@ -50,17 +53,12 @@
   [
    "Flank-1 skirt.001",
    "rightTie10 link",
-   20
-  ],
-  [
-   "Flank-1 skirt.001",
-   "rightTie10 ferrule",
-   1
+   19
   ],
   [
    "Flank-1 skirt.001",
    "rightLowerLeg carrier",
-   30
+   29
   ],
   [
    "Flank-1 skirt.001",
@@ -70,7 +68,7 @@
   [
    "Flank-1 hex seat",
    "rightUpperArm stop",
-   8
+   5
   ],
   [
    "rightLeaf2 petal",
@@ -171,6 +169,11 @@
    "leftRearFoot heel",
    "leftRearLeaf1 lug",
    10
+  ],
+  [
+   "Breast bank 1 -1 input 0",
+   "leftUpperLeg bearing",
+   35
   ],
   [
    "Bib neck lip",
@@ -301,6 +304,54 @@
    ],
    2726,
    2645
+  ],
+  [
+   "^(Breast|SpineCase)$",
+   "bump",
+   "Breast+SpineCase",
+   [
+    58,
+    86
+   ],
+   [
+    -0.0,
+    -0.0,
+    -16.0
+   ],
+   1099,
+   982
+  ],
+  [
+   "^Flank1$",
+   "bump",
+   "Flank1",
+   [
+    10,
+    29
+   ],
+   [
+    0.0,
+    0.0,
+    8.0
+   ],
+   429,
+   391
+  ],
+  [
+   "^Flank-1$",
+   "bump",
+   "Flank-1",
+   [
+    10,
+    29
+   ],
+   [
+    0.0,
+    0.0,
+    8.0
+   ],
+   438,
+   397
   ]
  ]
 }

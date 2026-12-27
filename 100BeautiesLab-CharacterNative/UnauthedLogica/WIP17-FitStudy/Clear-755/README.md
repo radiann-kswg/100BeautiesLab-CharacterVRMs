@@ -21,7 +21,7 @@
 | LD1 | 45a9f05d3d17 | 0f3a9fed8110 | 373 → 310 | 10,191 → 7,405 | 76 | 13（121） | 101／0 |
 | LE2 | 75d39be3e32f | 67c34c882291 | 443 → 361 | 11,200 → 8,154 | 95 | 13（131） | 141／0 |
 | LR1 | 27534442e093 | 5db280bd6227 | 406 → 345 | 11,174 → 8,115 | 74 | 13（121） | 112／0 |
-| LR3 | 4cd5c006dfe8 | 6572828b671b | 754 → 682 | 22,306 → 19,534 | 106 | 34（386） | 142／0 |
+| LR3 | 4cd5c006dfe8 | 79f488a04731 | 754 → 679 | 22,306 → 19,141 | 109 | 34（413） | 142／0 |
 
 - 新しい相手との当たりは、上の延べ件数に含む。一覧は `Models/<機番>/retime.json` の `new_pairs`。
 - コマの間（1/8 刻み）の床は5機とも −0.0001mm 以上、一緒に動く骨のずれ 0（[between.json](between.json)）。
@@ -34,6 +34,10 @@
 - **LE2**：Mast1 F1〜43→F4〜36、Mast2 F1〜43→F1〜33、Mast3 F1〜43→F1〜33、rightLeaf1+rightTie10+rightTie11 F23〜74→F29〜67、rightLeaf4+rightTie40+rightTie41 F23〜74→F29〜67、rightLeaf5+rightTie50+rightTie51 F23〜74→F29〜67、leftLeaf1+leftTie10+leftTie11 F23〜74→F29〜67、leftLeaf4+leftTie40+leftTie41 F23〜74→F29〜67、leftLeaf5+leftTie50+leftTie51 F23〜74→F29〜67、Breast+SpineCase F42〜79→F54〜82、Flank1+Flank-1 F17〜42→F2〜21
 - **LR1**：Mast1 F1〜43→F4〜36、Mast2 F1〜43→F1〜33、Mast3 F1〜43→F1〜33、rightLeaf1+rightTie10+rightTie11 F23〜74→F29〜67、rightLeaf4+rightTie40+rightTie41 F23〜74→F29〜67、rightLeaf5+rightTie50+rightTie51 F23〜74→F29〜67、leftLeaf1+leftTie10+leftTie11 F23〜74→F29〜67、leftLeaf4+leftTie40+leftTie41 F23〜74→F29〜67、leftLeaf5+leftTie50+leftTie51 F23〜74→F29〜67、Breast+SpineCase F42〜79→F54〜82、Flank1+Flank-1 F17〜42→F4〜23
 - **LR3**：rightLeaf2+rightTie20+rightTie21 F23〜76→F29〜69、rightRearLeaf0+rightRearTie00+rightRearTie01 F23〜76→F29〜69、rightRearLeaf1+rightRearTie10+rightRearTie11 F23〜76→F29〜69、leftRearLeaf1+leftRearTie10+leftRearTie11 F23〜76→F29〜69、leftRearLeaf2+leftRearTie20+leftRearTie21 F23〜76→F29〜69、Breast+SpineCase F42〜79→F58〜86、Flank1+Flank-1 F17〜42→F10〜29
+
+## 通り道を横へふくらませる（LR3 だけ）
+
+`retime.py` の「正規表現=b」。時期はそのまま、動いている間だけ親から見て x・y・z の ± に 4〜24mm ふくらませる（sin² の山。両端は 0）。条件と選び方は時期ずらしと同じ。LR3 は Breast＋SpineCase が −z へ 16mm（F58〜86）、Flank1 と Flank-1 が +z へ 8mm（F10〜29）。時期ずらしだけの版（6572828b671b、682 組・19,534 件）から少し減った。Unity 6000.7.0f1 の再生は床 0.00・半径 174.79・高さ 650。
 
 ## 経過と、まだのもの
 
