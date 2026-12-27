@@ -12,8 +12,8 @@ def ramp(a,b): u=np.clip((half-a)/(b-a),0,1); return u*u*(3-2*u)
 def hom(v,M): return v@M[...,:3,:3].swapaxes(-1,-2)+M[...,None,:3,3]
 
 class Model:
-    def __init__(s,n,k):
-        s.n=n; f=here.parent/f'Normal-7B/Models/7274IS{n}/7274IS{n}-jointed.blend'; s.src=hashlib.sha256(f.read_bytes()).hexdigest()
+    def __init__(s,n,k,base=here.parent/'Normal-7B',out=here):
+        s.n=n; s.dst=out; f=base/f'Models/7274IS{n}/7274IS{n}-jointed.blend'; s.src=hashlib.sha256(f.read_bytes()).hexdigest()
         bpy.ops.wm.open_mainfile(filepath=str(f),use_scripts=False,load_ui=False); sc=bpy.context.scene
         s.rig,=[o for o in sc.objects if o.type=='ARMATURE']; s.bones=[b.name for b in s.rig.data.bones]; s.ix={b:i for i,b in enumerate(s.bones)}
         s.par=[s.ix[b.parent.name] if b.parent else -1 for b in s.rig.data.bones]
@@ -72,7 +72,7 @@ class Model:
         for t in (1,20,33,45,60,88,150):
             sc.frame_set(t); worst=max(worst,max(np.abs(np.array(s.rig.pose.bones[b].matrix)-Pb[t-1,i]).max() for i,b in enumerate(s.bones)))
         assert worst<6e-5,worst
-        sc.frame_set(88); out=here/f'Models/7274IS{s.n}'; out.mkdir(parents=True,exist_ok=True)
+        sc.frame_set(88); out=s.dst/f'Models/7274IS{s.n}'; out.mkdir(parents=True,exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(out/f'7274IS{s.n}-jointed.blend'),compress=True); print('SAVED',s.n,'元',s.src[:12],'骨の誤差 m',worst,flush=True)
 
 def curve(m,o,ymid,rin,q,t,z0,drop=0,squash=None):

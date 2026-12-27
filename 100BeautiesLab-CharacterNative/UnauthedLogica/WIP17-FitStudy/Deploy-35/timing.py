@@ -1,0 +1,58 @@
+"""py -3.12 -B timing.py <機番>...  変形の時刻配分と体の上下を決める → timing.json
+部品どうしの位置関係は変えず、元の時刻 h をコマ t に割り当て直す(全部品で共通・逆戻りなし)。
+速い所と、支える部品が切り替わる所に時間を回し、F76〜88 の待ち時間を使う。体の高さは床を割らず、加速が小さく、浮きが少ない線にする。
+入力 .cache/detail/<機番>.npz (dump.py)。単位 mm・コマ。"""
+import sys,json,numpy as np
+from pathlib import Path
+from scipy.interpolate import PchipInterpolator as Pchip, interp1d
+from scipy.optimize import minimize, linprog
+here=Path(__file__).resolve().parent; cache=here.parents[3]/'.cache/detail'; T=np.arange(88.); K=np.linspace(0,87,24)
+def need_floor(f): # 床からの高さの目標。F1 の高さから下り、いったん下りたら浮かせない(280 だけ 16mm の浮上)
+    g=np.minimum(f,16 if f[87]>10 else 99); return np.minimum.accumulate(g) if f[87]<1 else g
+def warp(p):
+    s=np.exp(np.interp(np.linspace(0,87,871),K,p)); t=np.r_[0,np.cumsum((1/s[1:]+1/s[:-1])/2)]; return np.interp(T,t/t[-1]*87,np.linspace(0,87,871))
+def height(need,A,lift):
+    """y>=need, |2階差分|<=A, 両端は need。浮きの最大と合計を小さくする"""
+    n=len(need); D2=np.zeros((n-2,n+1)); 
+    for i in range(n-2): D2[i,i:i+3]=1,-2,1
+    e=np.c_[np.eye(n),-np.ones(n)]
+    r=linprog(np.r_[np.ones(n)*.02,1],A_ub=np.vstack([D2,-D2,e]),b_ub=np.r_[np.full(2*(n-2),A),need],bounds=[(a,a if i in(0,n-1) else None) for i,a in enumerate(need)]+[(0,lift)]); return r.x[:n] if r.status==0 else None
+def pose(z,h):
+    """決めた時刻で全骨の親から見た姿勢を滑らかに補う"""
+    from scipy.spatial.transform import Rotation as Q
+    D,R,par=z['D'][:88],z['R'],z['par']; W=D@R; out=np.empty((len(h),*W.shape[1:])); hip=list(z['bones']).index('hips'); done=set()
+    while len(done)<len(par):
+        for i,p in enumerate(par):
+            if i in done or (p>=0 and p not in done): continue
+            L=W[:,i] if p<0 else np.linalg.inv(W[:,p])@W[:,i]; a=Q.from_matrix(L[:,:3,:3]).as_quat(); a*=np.cumprod(np.r_[1,np.where((a[1:]*a[:-1]).sum(1)<0,-1,1)])[:,None]
+            M=np.tile(np.eye(4),(len(h),1,1)); M[:,:3,:3]=Q.from_quat(Pchip(T,a)(h)).as_matrix(); M[:,:3,3]=Pchip(T,L[:,:3,3])(h); out[:,i]=M if p<0 else out[:,p]@M; done.add(i)
+    return out@np.linalg.inv(R)
+def solve(n):
+    z=np.load(cache/f'{n}.npz'); D,V,off,own=z['D'][:88],z['V'],z['off'],z['own']; hip=list(z['bones']).index('hips'); need=D[:,hip,1,3]-z['floor'][:88]+need_floor(z['floor'][:88]); need=need-need[0]
+    P=[]
+    for i in np.unique(own):   # 骨ごとに、互いに遠い 6 点で動きを代表させる
+        v=np.vstack([V[a:b] for a,b,o in zip(off,off[1:],own) if o==i]); P.append(np.einsum('tij,kj->tki',D[:,i,:3,:3],v[np.r_[v.argmin(0),v.argmax(0)]])+D[:,i,None,:3,3])
+    P=np.concatenate(P,1); P[:,:,1]-=D[:,hip,1,3][:,None]; Pi=Pchip(T,P); Ni=interp1d(T,need)
+    acc=lambda q: np.linalg.norm(q[2:]-2*q[1:-1]+q[:-2],axis=-1)
+    def J(p):
+        h=warp(p); a=acc(Pi(h)).max(1); y=Ni(h); b=np.abs(y[2:]-2*y[1:-1]+y[:-2]); return np.mean(a**6)**(1/6)+.5*np.mean(b**6)**(1/6)+.02*np.square(np.diff(p)).sum()*10+.05*np.square(p-p.mean()).sum()
+    v=np.linalg.norm(np.diff(P,axis=0),axis=2).max(1); p=-np.log(np.interp(K,T[1:]-.5,np.convolve(np.pad(v,3,'edge'),np.ones(7)/7,'valid'))+12); p-=p.mean()
+    r=minimize(J,p,method='L-BFGS-B',options=dict(maxiter=60)); h=warp(r.x)
+    # 体の高さは、補った後の姿勢の実際の下端から決める。コマの間で足が入れ替わる分も見て、隣どうしの高い方に合わせる
+    X=pose(z,h); hy=X[:,hip,1,3].copy(); low=lambda M: np.min([(V[a:b]@M[:,j,1,:3].T).min(0)+M[:,j,1,3]-M[:,hip,1,3] for a,b,j in zip(off,off[1:],own)],0)
+    mid=pose(z,(h[1:]+h[:-1])/2); g=interp1d(T,need_floor(z['floor'][:88])); y=g(h)-low(X); ym=g((h[1:]+h[:-1])/2)-low(mid); d=np.clip(ym-(y[1:]+y[:-1])/2,0,None); y[1:-1]+=np.maximum(d[:-1],d[1:]); y0=y[0]; y=y-y0
+    best=None
+    for lift in (4,8,12,16,24,40):
+        for A in (6,8,10,12,14,17):
+            q=height(y,A,lift)
+            if q is not None: best=(lift,A,q); break
+        if best: break
+    lift,A,q=best; W=X.copy(); W[:,:,1,3]+=(y0+q-hy)[:,None]; W[0],W[87]=D[0],D[87]; i=np.minimum(np.arange(205),204-np.arange(205)).clip(0,87); np.save(cache/f'{n}-out.npy',W[i])
+    X=Pi(h); X[:,:,1]+=q[:,None]; X0=P.copy(); X0[:,:,1]+=(D[:,hip,1,3]-D[0,hip,1,3])[:,None]
+    sp=lambda x: np.linalg.norm(np.diff(x,axis=0),axis=2).max()
+    out=dict(source_frame=h.round(4).tolist(),body_y=q.round(4).tolist(),accel_max=[round(float(acc(X0).max()),1),round(float(acc(X).max()),1)],speed_max=[round(float(sp(X0)),1),round(float(sp(X)),1)],body_accel=[round(float(np.abs(np.diff(X0[:,0,1]-P[:,0,1],2)).max()),1),round(float(np.abs(np.diff(q,2)).max()),1)],lift_max=round(float((q-y).max()),2),lift_frames=int((q-y>1).sum()))
+    print(n,{k:v for k,v in out.items() if k not in('source_frame','body_y')},'\n h',h.round(1).tolist(),'\n 加速',acc(X).max(1).round(0).astype(int).tolist(),flush=True); return out
+if __name__=='__main__':
+    f=here/'timing.json'; o=json.loads(f.read_text('utf8')) if f.exists() else {}
+    for n in sys.argv[1:]: o[n]=solve(n)
+    f.write_text(json.dumps(o,ensure_ascii=False,indent=1),encoding='utf8')
