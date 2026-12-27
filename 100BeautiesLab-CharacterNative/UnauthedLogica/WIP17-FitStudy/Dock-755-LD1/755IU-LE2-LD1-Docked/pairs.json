@@ -1,0 +1,791 @@
+{
+ "file": "755IU-LE2-LD1-Docked-WIP.vrm",
+ "sha256": "2713831da95660794c906d64368df0d446817723665bbe827df1f9076c2f45e0",
+ "bones_with_mesh": 136,
+ "clips": {
+  "Dock": {
+   "frames": 393,
+   "tested_pairs": 8737,
+   "hit_pairs": 77,
+   "max_pairs_in_a_frame": 74,
+   "pairs": {
+    "Fit_Rail00 | Fit_Rail01": {
+     "frames": 74,
+     "first": 199,
+     "last": 393,
+     "peak_triangles": 8,
+     "service": false,
+     "parts": [
+      "Fit Rail00 | Fit Rail01"
+     ]
+    },
+    "Fit_Rail01 | Fit_Rail02": {
+     "frames": 393,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 15,
+     "service": false,
+     "parts": [
+      "Fit Rail01 | Fit Rail02"
+     ]
+    },
+    "Fit_Rail02 | Fit_Rail03": {
+     "frames": 160,
+     "first": 1,
+     "last": 160,
+     "peak_triangles": 8,
+     "service": false,
+     "parts": [
+      "Fit Rail02 | Fit Rail03"
+     ]
+    },
+    "Fit_Rail02 | Fit_Bearing0": {
+     "frames": 248,
+     "first": 146,
+     "last": 393,
+     "peak_triangles": 17,
+     "service": false,
+     "parts": [
+      "Fit Rail02 | Fit Bearing0"
+     ]
+    },
+    "Fit_Rail03 | Fit_Bearing0": {
+     "frames": 245,
+     "first": 149,
+     "last": 393,
+     "peak_triangles": 29,
+     "service": false,
+     "parts": [
+      "Fit Rail03 | Fit Bearing0"
+     ]
+    },
+    "Fit_Rail03 | Fit_Jack01": {
+     "frames": 305,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 54,
+     "service": false,
+     "parts": [
+      "Fit Rail03 | Fit Jack01"
+     ]
+    },
+    "Fit_Rail03 | Fit_Jack02": {
+     "frames": 302,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 54,
+     "service": false,
+     "parts": [
+      "Fit Rail03 | Fit Jack02"
+     ]
+    },
+    "Fit_Bearing0 | Fit_Fork0": {
+     "frames": 244,
+     "first": 150,
+     "last": 393,
+     "peak_triangles": 42,
+     "service": false,
+     "parts": [
+      "Fit Bearing0 | Fit Fork0"
+     ]
+    },
+    "Fit_Bearing0 | Fit_Jack00": {
+     "frames": 7,
+     "first": 150,
+     "last": 156,
+     "peak_triangles": 33,
+     "service": false,
+     "parts": [
+      "Fit Bearing0 | Fit Jack00"
+     ]
+    },
+    "Fit_Bearing0 | Fit_Jack01": {
+     "frames": 7,
+     "first": 150,
+     "last": 156,
+     "peak_triangles": 31,
+     "service": false,
+     "parts": [
+      "Fit Bearing0 | Fit Jack01"
+     ]
+    },
+    "Fit_Bearing0 | Fit_Jack02": {
+     "frames": 7,
+     "first": 150,
+     "last": 156,
+     "peak_triangles": 29,
+     "service": false,
+     "parts": [
+      "Fit Bearing0 | Fit Jack02"
+     ]
+    },
+    "Fit_Fork0 | Fit_Jack00": {
+     "frames": 301,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 46,
+     "service": false,
+     "parts": [
+      "Fit Fork0 | Fit Jack00"
+     ]
+    },
+    "Fit_Fork0 | Fit_Jack01": {
+     "frames": 303,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 48,
+     "service": false,
+     "parts": [
+      "Fit Fork0 | Fit Jack01"
+     ]
+    },
+    "Fit_Jack00 | Fit_Jack01": {
+     "frames": 393,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 30,
+     "service": false,
+     "parts": [
+      "Fit Jack00 | Fit Jack01"
+     ]
+    },
+    "Fit_Jack00 | Fit_Jack02": {
+     "frames": 309,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 29,
+     "service": false,
+     "parts": [
+      "Fit Jack00 | Fit Jack02"
+     ]
+    },
+    "Fit_Jack01 | Fit_Jack02": {
+     "frames": 393,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 30,
+     "service": false,
+     "parts": [
+      "Fit Jack01 | Fit Jack02"
+     ]
+    },
+    "Fit_Rail10 | Fit_Rail11": {
+     "frames": 393,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 16,
+     "service": false,
+     "parts": [
+      "Fit Rail10 | Fit Rail11"
+     ]
+    },
+    "Fit_Rail11 | Fit_Rail12": {
+     "frames": 198,
+     "first": 193,
+     "last": 393,
+     "peak_triangles": 1,
+     "service": false,
+     "parts": [
+      "Fit Rail11 | Fit Rail12"
+     ]
+    },
+    "Fit_Rail12 | Fit_Rail13": {
+     "frames": 288,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 8,
+     "service": false,
+     "parts": [
+      "Fit Rail12 | Fit Rail13"
+     ]
+    },
+    "Fit_Rail12 | Fit_Bearing1": {
+     "frames": 248,
+     "first": 146,
+     "last": 393,
+     "peak_triangles": 17,
+     "service": false,
+     "parts": [
+      "Fit Rail12 | Fit Bearing1"
+     ]
+    },
+    "Fit_Rail12 | Fit_Jack10": {
+     "frames": 288,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 12,
+     "service": false,
+     "parts": [
+      "Fit Rail12 | Fit Jack10"
+     ]
+    },
+    "Fit_Rail12 | Fit_Jack11": {
+     "frames": 199,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 12,
+     "service": false,
+     "parts": [
+      "Fit Rail12 | Fit Jack11"
+     ]
+    },
+    "Fit_Rail12 | Fit_Jack12": {
+     "frames": 197,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 12,
+     "service": false,
+     "parts": [
+      "Fit Rail12 | Fit Jack12"
+     ]
+    },
+    "Fit_Rail13 | Fit_Bearing1": {
+     "frames": 245,
+     "first": 149,
+     "last": 393,
+     "peak_triangles": 29,
+     "service": false,
+     "parts": [
+      "Fit Rail13 | Fit Bearing1"
+     ]
+    },
+    "Fit_Rail13 | Fit_Jack11": {
+     "frames": 305,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 54,
+     "service": false,
+     "parts": [
+      "Fit Rail13 | Fit Jack11"
+     ]
+    },
+    "Fit_Rail13 | Fit_Jack12": {
+     "frames": 302,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 54,
+     "service": false,
+     "parts": [
+      "Fit Rail13 | Fit Jack12"
+     ]
+    },
+    "Fit_Bearing1 | Fit_Fork1": {
+     "frames": 244,
+     "first": 150,
+     "last": 393,
+     "peak_triangles": 42,
+     "service": false,
+     "parts": [
+      "Fit Bearing1 | Fit Fork1"
+     ]
+    },
+    "Fit_Bearing1 | Fit_Jack10": {
+     "frames": 7,
+     "first": 150,
+     "last": 156,
+     "peak_triangles": 31,
+     "service": false,
+     "parts": [
+      "Fit Bearing1 | Fit Jack10"
+     ]
+    },
+    "Fit_Bearing1 | Fit_Jack11": {
+     "frames": 7,
+     "first": 150,
+     "last": 156,
+     "peak_triangles": 31,
+     "service": false,
+     "parts": [
+      "Fit Bearing1 | Fit Jack11"
+     ]
+    },
+    "Fit_Bearing1 | Fit_Jack12": {
+     "frames": 7,
+     "first": 150,
+     "last": 156,
+     "peak_triangles": 29,
+     "service": false,
+     "parts": [
+      "Fit Bearing1 | Fit Jack12"
+     ]
+    },
+    "Fit_Fork1 | Fit_Jack10": {
+     "frames": 301,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 46,
+     "service": false,
+     "parts": [
+      "Fit Fork1 | Fit Jack10"
+     ]
+    },
+    "Fit_Fork1 | Fit_Jack11": {
+     "frames": 303,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 48,
+     "service": false,
+     "parts": [
+      "Fit Fork1 | Fit Jack11"
+     ]
+    },
+    "Fit_Jack10 | Fit_Jack11": {
+     "frames": 393,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 29,
+     "service": false,
+     "parts": [
+      "Fit Jack10 | Fit Jack11"
+     ]
+    },
+    "Fit_Jack10 | Fit_Jack12": {
+     "frames": 309,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 29,
+     "service": false,
+     "parts": [
+      "Fit Jack10 | Fit Jack12"
+     ]
+    },
+    "Fit_Jack11 | Fit_Jack12": {
+     "frames": 393,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 29,
+     "service": false,
+     "parts": [
+      "Fit Jack11 | Fit Jack12"
+     ]
+    },
+    "rightLowerArm | rightHand": {
+     "frames": 317,
+     "first": 1,
+     "last": 317,
+     "peak_triangles": 320,
+     "service": false,
+     "parts": [
+      "rightLowerArm Graphite | rightHand Ivory",
+      "rightLowerArm Graphite | rightHand Graphite",
+      "rightLowerArm Logic | rightHand Ivory",
+      "rightLowerArm Logic | rightHand Graphite"
+     ]
+    },
+    "Fit_Fore0 | Fit_Lift00": {
+     "frames": 315,
+     "first": 1,
+     "last": 315,
+     "peak_triangles": 74,
+     "service": false,
+     "parts": [
+      "Fit Fore0 | Fit Lift00"
+     ]
+    },
+    "Fit_Fore0 | Fit_Lift01": {
+     "frames": 314,
+     "first": 1,
+     "last": 314,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "Fit Fore0 | Fit Lift01"
+     ]
+    },
+    "Fit_Fore0 | Fit_Lift02": {
+     "frames": 314,
+     "first": 1,
+     "last": 314,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "Fit Fore0 | Fit Lift02"
+     ]
+    },
+    "Fit_Fore0 | Fit_Lift03": {
+     "frames": 314,
+     "first": 1,
+     "last": 314,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "Fit Fore0 | Fit Lift03"
+     ]
+    },
+    "Fit_Fore0 | Fit_Lift04": {
+     "frames": 313,
+     "first": 1,
+     "last": 313,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "Fit Fore0 | Fit Lift04"
+     ]
+    },
+    "Fit_Fore0 | Fit_Collar0": {
+     "frames": 315,
+     "first": 1,
+     "last": 315,
+     "peak_triangles": 70,
+     "service": false,
+     "parts": [
+      "Fit Fore0 | Fit Collar0"
+     ]
+    },
+    "Fit_Fore1 | Fit_Cross0": {
+     "frames": 393,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 51,
+     "service": false,
+     "parts": [
+      "Fit Fore1 | Fit Cross0"
+     ]
+    },
+    "Fit_Fore1 | Fit_Lift00": {
+     "frames": 317,
+     "first": 1,
+     "last": 317,
+     "peak_triangles": 72,
+     "service": false,
+     "parts": [
+      "Fit Fore1 | Fit Lift00"
+     ]
+    },
+    "Fit_Fore1 | Fit_Lift01": {
+     "frames": 317,
+     "first": 1,
+     "last": 317,
+     "peak_triangles": 74,
+     "service": false,
+     "parts": [
+      "Fit Fore1 | Fit Lift01"
+     ]
+    },
+    "Fit_Fore1 | Fit_Lift02": {
+     "frames": 316,
+     "first": 1,
+     "last": 316,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "Fit Fore1 | Fit Lift02"
+     ]
+    },
+    "Fit_Fore1 | Fit_Lift03": {
+     "frames": 316,
+     "first": 1,
+     "last": 316,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "Fit Fore1 | Fit Lift03"
+     ]
+    },
+    "Fit_Fore1 | Fit_Lift04": {
+     "frames": 315,
+     "first": 1,
+     "last": 315,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "Fit Fore1 | Fit Lift04"
+     ]
+    },
+    "Fit_Fore1 | Fit_Collar0": {
+     "frames": 318,
+     "first": 1,
+     "last": 318,
+     "peak_triangles": 56,
+     "service": false,
+     "parts": [
+      "Fit Fore1 | Fit Collar0"
+     ]
+    },
+    "Fit_Fore2 | Fit_Cross0": {
+     "frames": 321,
+     "first": 1,
+     "last": 321,
+     "peak_triangles": 46,
+     "service": false,
+     "parts": [
+      "Fit Fore2 | Fit Cross0"
+     ]
+    },
+    "Fit_Fore2 | Fit_Lift00": {
+     "frames": 323,
+     "first": 1,
+     "last": 323,
+     "peak_triangles": 66,
+     "service": false,
+     "parts": [
+      "Fit Fore2 | Fit Lift00"
+     ]
+    },
+    "Fit_Fore2 | Fit_Lift01": {
+     "frames": 322,
+     "first": 1,
+     "last": 322,
+     "peak_triangles": 68,
+     "service": false,
+     "parts": [
+      "Fit Fore2 | Fit Lift01"
+     ]
+    },
+    "Fit_Fore2 | Fit_Lift02": {
+     "frames": 321,
+     "first": 1,
+     "last": 321,
+     "peak_triangles": 74,
+     "service": false,
+     "parts": [
+      "Fit Fore2 | Fit Lift02"
+     ]
+    },
+    "Fit_Fore2 | Fit_Lift03": {
+     "frames": 320,
+     "first": 1,
+     "last": 320,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "Fit Fore2 | Fit Lift03"
+     ]
+    },
+    "Fit_Fore2 | Fit_Lift04": {
+     "frames": 320,
+     "first": 1,
+     "last": 320,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "Fit Fore2 | Fit Lift04"
+     ]
+    },
+    "Fit_Fore2 | Fit_Collar0": {
+     "frames": 323,
+     "first": 1,
+     "last": 323,
+     "peak_triangles": 56,
+     "service": false,
+     "parts": [
+      "Fit Fore2 | Fit Collar0"
+     ]
+    },
+    "Fit_Fore3 | Fit_Cross0": {
+     "frames": 316,
+     "first": 1,
+     "last": 316,
+     "peak_triangles": 20,
+     "service": false,
+     "parts": [
+      "Fit Fore3 | Fit Cross0"
+     ]
+    },
+    "Fit_Fore3 | Fit_Lift00": {
+     "frames": 393,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 56,
+     "service": false,
+     "parts": [
+      "Fit Fore3 | Fit Lift00"
+     ]
+    },
+    "Fit_Fore3 | Fit_Lift01": {
+     "frames": 367,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 60,
+     "service": false,
+     "parts": [
+      "Fit Fore3 | Fit Lift01"
+     ]
+    },
+    "Fit_Fore3 | Fit_Lift02": {
+     "frames": 364,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 64,
+     "service": false,
+     "parts": [
+      "Fit Fore3 | Fit Lift02"
+     ]
+    },
+    "Fit_Fore3 | Fit_Lift03": {
+     "frames": 363,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 74,
+     "service": false,
+     "parts": [
+      "Fit Fore3 | Fit Lift03"
+     ]
+    },
+    "Fit_Fore3 | Fit_Lift04": {
+     "frames": 362,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 40,
+     "service": false,
+     "parts": [
+      "Fit Fore3 | Fit Lift04"
+     ]
+    },
+    "Fit_Fore3 | Fit_Collar0": {
+     "frames": 393,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 56,
+     "service": false,
+     "parts": [
+      "Fit Fore3 | Fit Collar0"
+     ]
+    },
+    "Fit_Fore4 | Fit_Lift01": {
+     "frames": 365,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 56,
+     "service": false,
+     "parts": [
+      "Fit Fore4 | Fit Lift01"
+     ]
+    },
+    "Fit_Fore4 | Fit_Lift02": {
+     "frames": 363,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 56,
+     "service": false,
+     "parts": [
+      "Fit Fore4 | Fit Lift02"
+     ]
+    },
+    "Fit_Fore4 | Fit_Lift03": {
+     "frames": 362,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 60,
+     "service": false,
+     "parts": [
+      "Fit Fore4 | Fit Lift03"
+     ]
+    },
+    "Fit_Fore4 | Fit_Lift04": {
+     "frames": 361,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 70,
+     "service": false,
+     "parts": [
+      "Fit Fore4 | Fit Lift04"
+     ]
+    },
+    "Fit_Cross0 | Fit_Collar0": {
+     "frames": 311,
+     "first": 1,
+     "last": 311,
+     "peak_triangles": 28,
+     "service": false,
+     "parts": [
+      "Fit Cross0 | Fit Collar0"
+     ]
+    },
+    "LD1_GunGripL | LD1_GunGripR": {
+     "frames": 36,
+     "first": 358,
+     "last": 393,
+     "peak_triangles": 80,
+     "service": false,
+     "parts": [
+      "LD1 GunGripL Black ceramic | LD1 GunGripR Ivory",
+      "LD1 GunGripL Ivory | LD1 GunGripR Black ceramic",
+      "LD1 GunGripL Graphite | LD1 GunGripR Ivory",
+      "LD1 GunGripL Ivory | LD1 GunGripR Graphite"
+     ]
+    },
+    "Fit_Lift00 | Fit_Wrist0": {
+     "frames": 367,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 56,
+     "service": false,
+     "parts": [
+      "Fit Lift00 | Fit Wrist0"
+     ]
+    },
+    "Fit_Lift01 | Fit_Wrist0": {
+     "frames": 368,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 52,
+     "service": false,
+     "parts": [
+      "Fit Lift01 | Fit Wrist0"
+     ]
+    },
+    "Fit_Lift01 | Fit_Collar0": {
+     "frames": 364,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 20,
+     "service": false,
+     "parts": [
+      "Fit Lift01 | Fit Collar0"
+     ]
+    },
+    "Fit_Lift02 | Fit_Wrist0": {
+     "frames": 371,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 48,
+     "service": false,
+     "parts": [
+      "Fit Lift02 | Fit Wrist0"
+     ]
+    },
+    "Fit_Lift02 | Fit_Collar0": {
+     "frames": 363,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 20,
+     "service": false,
+     "parts": [
+      "Fit Lift02 | Fit Collar0"
+     ]
+    },
+    "Fit_Lift03 | Fit_Wrist0": {
+     "frames": 378,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 34,
+     "service": false,
+     "parts": [
+      "Fit Lift03 | Fit Wrist0"
+     ]
+    },
+    "Fit_Lift03 | Fit_Collar0": {
+     "frames": 361,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 20,
+     "service": false,
+     "parts": [
+      "Fit Lift03 | Fit Collar0"
+     ]
+    },
+    "Fit_Lift04 | Fit_Collar0": {
+     "frames": 361,
+     "first": 1,
+     "last": 393,
+     "peak_triangles": 20,
+     "service": false,
+     "parts": [
+      "Fit Lift04 | Fit Collar0"
+     ]
+    }
+   }
+  }
+ }
+}
