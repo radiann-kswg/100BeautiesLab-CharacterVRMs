@@ -1,0 +1,22 @@
+#pragma kernel Floor
+// Positions in joint space (m), index in w. Reduce one row of the evaluated
+// skinning transform on the GPU. Output in units of 0.00001 mm.
+StructuredBuffer<float4> locations;
+StructuredBuffer<float4> worldY;
+RWStructuredBuffer<int> lows;
+int frameSlot;
+int total;
+groupshared int groupLow;
+[numthreads(128,1,1)]
+void Floor(uint3 id : SV_DispatchThreadID, uint lane : SV_GroupIndex)
+{
+    if(lane==0) groupLow=2000000000;
+    GroupMemoryBarrierWithGroupSync();
+    if(id.x<total){
+        float4 p=locations[id.x];
+        float y=dot(worldY[(uint)p.w],float4(p.xyz,1.0));
+        InterlockedMin(groupLow,(int)round(y*100000000.0));
+    }
+    GroupMemoryBarrierWithGroupSync();
+    if(lane==0) InterlockedMin(lows[frameSlot],groupLow);
+}
