@@ -1,0 +1,59 @@
+<!doctype html><html lang="ja"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7274｜通常5機の接地と自走</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1260px;background:#eef3f5;color:#1c3041;font:15px/1.65 system-ui,"Yu Gothic UI",sans-serif;padding:22px}header,nav,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:2px solid #254051;padding-bottom:16px}header small{font-weight:bold;letter-spacing:.15em;color:#087771}h1,h2,h3,p{margin:4px 0}h1{font-size:clamp(23px,4vw,35px);letter-spacing:.02em}h2{font-size:20px}h3{font-size:16px}a{color:#016365;text-underline-offset:4px}nav{justify-content:flex-start;padding:18px 0}button,select{font:inherit;background:white;border-radius:6px;border:1px solid #abc1c9;color:inherit;padding:6px 13px;cursor:pointer}button.on{background:#163d4e;color:white;border-color:#163d4e}article{background:white;border-radius:14px;padding:21px;margin-bottom:14px}figure{margin:0}img{width:100%;display:block;border-radius:8px;aspect-ratio:1}figcaption{font-size:13px;color:#4b6371;margin-top:4px}.gallery,.cols,.figures{display:grid;gap:12px}.gallery{grid-template-columns:repeat(4,1fr);margin:15px 0}.cols{grid-template-columns:1fr 1.7fr}.figures{grid-template-columns:repeat(4,1fr);margin:16px 0}.figures div{background:#eff5f6;border-radius:8px;padding:10px;font-size:12px}.figures b{display:block;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}p,small{color:#465e69}strong{color:#03766e}code{font-size:12px}canvas{display:block;width:100%;background:#f4f7f9;border-radius:9px}input{width:100%;accent-color:#01776f}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:9px;border-bottom:1px solid #e3e9ec;white-space:nowrap}th{color:#476070;font-size:13px}td:first-child,th:first-child{text-align:left}label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.note{color:#8c4a16}details{margin-top:14px}summary{cursor:pointer}.scroll{overflow:auto}.sub{font-size:13px}section{border-left:4px solid #0d7e74;padding-left:15px;margin:14px 0}
+@media(max-width:750px){body{padding:9px}.gallery,.figures{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}article{padding:14px}nav{gap:5px}button{padding:6px 10px}}
+</style><header><div><small>UNAUTHED LOGICA　 /　7274　 ·　WIP</small><h1>通常5機の接地と自走</h1></div><div>Unity 6000.7.0f1　/　RTX 5060 Ti<br><small>通常形態 ⇄ コアモード　24 fps</small></div></header><nav id="pick"></nav>
+<article><div class="line"><h2 id="unit"></h2><a id="file">試作VRMを開く</a></div><p id="shape"></p><div id="gallery" class="gallery"></div><div id="contact"></div><details><summary>交差が消えた部品の組み合わせ</summary><div id="parts" class="sub"></div></details></article>
+<article><h2>重心移動による走行</h2><p>内部の6 kgの重りを動かした5秒間。進行方向は右が正。衝突面と制御の組み合わせを切り替えて比較できるよ。</p>
+<div class="line" style="margin-top:14px"><label>接触面<select id="hull"></select></label><label>指令<select id="dir"><option value="1">前進</option><option value="-1">後退</option></select></label><label>始動と制動<select id="mode"></select></label></div>
+<div id="metrics" class="figures"></div>
+<div class="cols"><div><h3>重心の軌跡を上から見る</h3><p id="detail"></p><section id="instant"></section><p class="sub">曲線は480 Hz試験の24 fps記録。上の4値は240・360・480 Hzのうち厳しい値。横流れは始点からの横方向の最大距離。最後の1秒は水平移動の累計。</p></div><div><canvas id="plot" width="1200" height="540"></canvas><input aria-label="計測時刻" id="clock" type="range" min="0" max="120" value="120"><div class="line"><button id="go">再生</button><small>0秒　　2.25秒で減速指令（制御別）　　5秒</small></div></div></div>
+<p class="note" id="ground"></p><p class="sub">実機の可動質量や内部の空き、摩擦は未確定。コアの凸包は実形状に依存し、接地点を選び直すと結果も変わるよ。</p></article>
+<article><h2>5機の比較</h2><p>表は基準の120頂点だけで、各方向の5秒後の変位が3刻みとも0.5 mを超える条件から、最大横流れと最終1秒の移動の和が小さいものを選んだよ。</p><div class="scroll"><table><thead><tr><th>機番</th><th>変更箇所の交差組</th><th>全身の途中交差組</th><th>最短前進</th><th>最短後退</th><th>横流れ最大</th><th>最後の1秒</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="sub">変更箇所は全往復1/32コマ刻み。全身は展開1/4コマ刻みで、閉時・通常時のいずれにも見つからない交差だけを集計。判定には機構上の接触も含むよ。</p><div class="line"><a href="README.md">検証方法と残る課題</a><a href="Physics/trials.csv">基準試験 CSV</a><a href="Physics/Extra/trials.csv">方向の追試 CSV</a><a href="Unity/play.json">Unity再生結果</a></div></article>
+<script src="data.js"></script><script>
+const el=id=>document.getElementById(id),units=['11','273','30','27','280'],sides=['前進','後退'],round=Math.round;
+let id='11',current,timer;
+const info={'11':['三脚の脛の装甲と蓋、左右の背扉を退避',46],'273':['左右の二段目の蓋をずらし、手の退避を先に完了',48],'30':['蓋と前腕の内板を動かし、手の左右のリンクを通す',50],'27':['浮上部の受けと蓋、背扉、前腕を退避',43],'280':['浮上部の靴、台車、支持腕を同じ量だけ動かす',47]};
+const choose=(k,v)=>el(k).innerHTML=v.map(([id,name])=>'<option value="'+id+'">'+name+'</option>').join('');
+const clean=m=>m.startsWith('run')?'run '+Number(Number(m.substring(3)).toFixed(2)):m;
+function loadUnit(n){
+ id=n;const a=DATA.units[n],name='7274IS'+n;
+ el('pick').innerHTML=units.map(u=>'<button class="'+(u===n?'on':'')+'" onclick="loadUnit(\''+u+'\')">'+u+'</button>').join('');
+ el('unit').textContent=name+'　/　'+round(a.height)+' mm';el('shape').textContent=info[n][0]+'。';el('file').href='Models/'+name+'/'+name+'-WIP.vrm';
+ el('gallery').innerHTML=[['088','通常姿'],['063','変形途中'],['0'+info[n][1],'支持部の移動'],['205','コアモード']].map(([f,t])=>{const p='Unity/'+name+'-F'+f+'.png';return '<figure><a href="'+p+'"><img alt="'+t+'" src="'+p+'"></a><figcaption>F'+f+'　'+t+'</figcaption></figure>'}).join('');
+ el('contact').innerHTML='<strong>交差を解消したのは'+a.Dense.eliminated.length+'組</strong>　変更部の延べ検出 '+a.Dense.beforeSamples.toLocaleString()+' → '+a.Dense.afterSamples.toLocaleString()+'。補間時の相対ずれは最大 '+a.drift+' mm。';
+ el('parts').innerHTML=a.Dense.eliminated.map(x=>'<code>'+x[2]+'　×　'+x[3]+'</code>').join('<br>');
+ choose('hull',Object.keys(DATA.track).filter(k=>k.split(/[_@]/)[0]===id).map(k=>[k,DATA.hull[k].yaw+'°　'+(k.includes('alt')?'横の接点を優先':k.includes('refit')||k.includes('@')?'方位に合わせて再選択':'基準')]));
+ selectMode()
+}
+function profiles(){return DATA.track[el('hull').value].filter(r=>r.sign==+el('dir').value)}
+function selectMode(){
+ let prev=el('mode').value, list=profiles().sort((a,b)=>(a.minMm>500?0:1)-(b.minMm>500?0:1)||a.sideMm+a.lastMm-b.sideMm-b.lastMm);
+ choose('mode',list.map(a=>[a.mode,clean(a.mode)]));if(list.some(r=>r.mode===prev)&&el('hull').value!==id)el('mode').value=prev;show()
+}
+function show(){
+ stop();current=profiles().find(x=>x.mode===el('mode').value);const r=current,o=DATA.hull[el('hull').value];
+ el('metrics').innerHTML=[['最短変位',r.minMm],['横流れ最大',r.sideMm],['最後の1秒',r.lastMm],['重りの最大変位',r.strokeMm]].map(([k,v])=>'<div>'+k+'<b>'+v.toFixed(1)+' mm</b></div>').join('');
+ el('detail').textContent='全体 '+o.kg+' kg　/　初期傾斜 '+o.tilt+'°。5秒後の変位は指令方向に '+round(r.minMm)+' 〜 '+round(r.maxMm)+' mm。';
+ el('ground').textContent='同じ姿勢をVRMの実頂点で測ると床下への入り込みは最大 '+Math.max(0,-r.floorMm).toFixed(2)+' mm。簡略化した衝突面での走行結果として見てね。';
+ el('clock').value=120;paint()
+}
+function paint(){
+ let p=current.path,k=+el('clock').value,g=el('plot').getContext('2d'),x,y;
+ const scale=Math.max(1,...p.map(([a,b])=>Math.max(Math.abs(a)/1260,Math.abs(b)/510)));
+ x=i=>600+i*.43/scale;y=i=>270-i*.43/scale;
+ g.clearRect(0,0,1200,540);g.lineWidth=1.5;g.font='21px system-ui';
+ function line(a,b,c,d,color){g.strokeStyle=color;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()}
+ for(let i=-8;i<=8;i++){let z=i*250;line(x(z),0,x(z),540,i?'#d6e0e4':'#90aab5');line(0,y(z),1200,y(z),i?'#d6e0e4':'#90aab5');if(i%2===0){g.fillStyle='#506977';g.fillText(z+'',x(z)-16,520)}}
+ for(let i=1;i<p.length;i++){g.lineWidth=i<=k?6:2;line(x(p[i-1][0]),y(p[i-1][1]),x(p[i][0]),y(p[i][1]),i>k?'#91aaae':i<=54?'#007675':'#c7771b')}
+ const [a,b]=p[k];g.fillStyle='#152f41';g.beginPath();g.arc(x(a),y(b),11,0,2*Math.PI);g.fill();g.fillText('X / mm',1095,38);g.fillText('Z / mm',20,38);
+ el('instant').textContent=(k/24).toFixed(2)+' 秒　X '+round(a)+' mm　Z '+round(b)+' mm'
+}
+function stop(){clearInterval(timer);timer=0;el('go').textContent='再生'}
+el('go').onclick=()=>{if(timer){stop();return}if(+el('clock').value===120)el('clock').value=0;el('go').textContent='一時停止';timer=setInterval(()=>{el('clock').stepUp();paint();if(+el('clock').value===120)stop()},1000/24)};
+el('clock').oninput=paint;el('hull').onchange=el('dir').onchange=selectMode;el('mode').onchange=show;
+el('table').innerHTML=units.map(n=>{const a=DATA.units[n],r=a.best;return '<tr><td>'+n+'</td><td>'+a.Dense.before+' → '+a.Dense.after+'</td><td>'+a.whole.initial+' → '+a.whole.remaining+'</td>'+[r[0].minMm,r[1].minMm,Math.max(...r.map(x=>x.sideMm)),Math.max(...r.map(x=>x.lastMm))].map(x=>'<td>'+round(x)+' mm</td>').join('')+'</tr>'}).join('');
+loadUnit('11')
+</script></html>
