@@ -62,6 +62,7 @@ $starter = "$work/starters/Corefolder-$n/Corefolder-$n-Starter.vrm"
 2. **見た目。** Unityの検証用プロジェクトで同じSHA-256のVRMを読み込む。規範6体と同じ正投影・縮尺・照明で正面／側面／背面、公式絵に近い斜め、裸の素体、着衣、尾だけの背面を撮る。白線は髪を外してUVと透過を、胸の凹みに見える箇所は装飾を外して胴の輪郭・法線と白腹の塗りを調べる。外形の一致率だけではこの2件を判定できないよ。[素体の修正前後](production-review/studio-bare.png) ／ [同縮尺の三面比較](production-review/studio-orthographic.png)
 3. **動き。** Play Modeでまばたき、母音、首振り、視線、胴の往復と停止を試す。静止画で隠れた瞳・頬髪の交差は運動中の頂点で確認する。検証用Unityの起動方法と `character-review.json` の例は[撮影条件](production-review/README.md#撮影条件)にあるよ。新規番号では[髪と目の計測対象](production-review/CharacterReview.SpringClearance.cs)に番号を追加し、10姿勢分の結果が実際に出たか確認する。既存の形式検査にも `Outfit`、揺れる髪、尾の命名の前提があるので、アクセサリや揺れ髪のない子はその公式仕様に合わせて判定する。
 4. **引き渡し。** 編集元・VRM・主色PNGを対象の `Modeling/` にそろえ、比較画像と検査結果にVRMのSHA-256を添える。制作と検証は `codex-training`、監修後のUnity導入は「Unity周り」の `develop` で行う。Unityに置いたVRMと検証済みVRMのSHA-256が一致すれば、見た目と動きを確認した版を特定できるよ。[リポジトリの運用](../../../../AGENTS.md)
+5. **原寸へ縮める。** 編集元の `.blend` と上の検査は素体の頭頂 102.9cm（`canonical-core-envelope.json`）のまま進める。`Assets/` と CreationsDB へ渡すVRMだけ、最後に `python "$t/scale_vrm.py" 0.5344995140913509 <検査済み.vrm> <渡す.vrm>` で耳と髪を除いた身長55cmへ等倍で縮める（2026-12-27 User指定）。縮める前の規範6体は `Scale-Backup-20261227/` にある。
 
 次の人に渡す制作メモには「対象番号と設定画の版／部位別の規範／ラフから採用した形／尾の本数・分岐／検証したVRMのハッシュと画像／監修待ちの箇所」を残してね。途中再開なら、たとえばペンダントの浮きは装飾の工程、首振り時だけの頬髪の交差はウェイトと揺れの工程から戻れるよ。
 
