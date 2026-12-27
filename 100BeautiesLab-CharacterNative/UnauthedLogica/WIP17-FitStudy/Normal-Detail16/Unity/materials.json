@@ -1,0 +1,3010 @@
+{
+ "89": {
+  "sha256": "d3426b8a5683cb0e885e4d0312c61bbc3eb745a4566f69ad6527455533ce688c",
+  "filename": "7274IS89-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 13,
+    "name": "Panel inserts 89",
+    "primitiveCount": 8,
+    "base": {
+     "index": 0,
+     "sha256": "e25c42ee4d7fc0b7cd613bdb940a2f46a57da1aa30174595b0a650f8ad907592",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "e7405d7426461c7bef2d646b88ccfc5654abdab19309dc197d29054e4628ec29",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 14,
+    "name": "Motion inlays 89",
+    "primitiveCount": 58,
+    "base": {
+     "index": 2,
+     "sha256": "e0d1e3f33dd6f80cae57b4caefeb74219e1f43db4a4a333be24e5568d250a4dc",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "2e0ce161806b83108836558bd19b18229b7a6a8fe36bf140248c1eed3ccc17b4",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      89,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      138,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts 89",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 8,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      163
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays 89",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 58,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      138,
+      0,
+      0,
+      166
+     ]
+    }
+   }
+  ]
+ },
+ "124": {
+  "sha256": "b1947dbb09c1f14645354484fdb984c8290886da26db7170ef12f3861dece668",
+  "filename": "7274IS124-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 15,
+    "name": "Panel inserts 124",
+    "primitiveCount": 7,
+    "base": {
+     "index": 0,
+     "sha256": "8517e1c0d1600bac1c5060d36ff71bf9e05217875e50ac4b4b2f3b3cbda21d37",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      46,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "254113859935af6a7e4616e4abb6e49e8b4d852bf54542ed26a8b882c8b093fd",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 16,
+    "name": "Motion inlays 124",
+    "primitiveCount": 62,
+    "base": {
+     "index": 2,
+     "sha256": "e0d1e3f33dd6f80cae57b4caefeb74219e1f43db4a4a333be24e5568d250a4dc",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "2e0ce161806b83108836558bd19b18229b7a6a8fe36bf140248c1eed3ccc17b4",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      89,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      138,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts 124",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 7,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      7,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      163
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays 124",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 62,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      138,
+      0,
+      0,
+      166
+     ]
+    }
+   }
+  ]
+ },
+ "189": {
+  "sha256": "500e8c317155eefa5918bb0a945a8b189a3879039cbff2f49ba072fde9c28a15",
+  "filename": "7274IS189-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 13,
+    "name": "Panel inserts 189",
+    "primitiveCount": 9,
+    "base": {
+     "index": 0,
+     "sha256": "9b5c88f7be851292c0792f82a953a7f9602c611ca7fd9e068956f056c86f4ff9",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "68cc3ee3dd764a79e4c26ec28771789f28ba8481b121c8651de1322901b48343",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 14,
+    "name": "Motion inlays 189",
+    "primitiveCount": 60,
+    "base": {
+     "index": 2,
+     "sha256": "e0d1e3f33dd6f80cae57b4caefeb74219e1f43db4a4a333be24e5568d250a4dc",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "2e0ce161806b83108836558bd19b18229b7a6a8fe36bf140248c1eed3ccc17b4",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      89,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      138,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts 189",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 9,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      165
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays 189",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 60,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      138,
+      0,
+      0,
+      166
+     ]
+    }
+   }
+  ]
+ },
+ "05": {
+  "sha256": "c2c741818ec113db1524877bd1297d2740ba1eaeb06d175ded7ff2f1aa8ab97a",
+  "filename": "7274IS05-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 13,
+    "name": "Panel inserts 05",
+    "primitiveCount": 8,
+    "base": {
+     "index": 0,
+     "sha256": "c8c2d324651f62b78a9fde91c54de7b7622b6be48103171f44d057b1609e83e5",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "302d00ba9ee6023b6d25648e6b1f3e6a1243926b8010902fdc914f2eea230230",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 14,
+    "name": "Motion inlays 05",
+    "primitiveCount": 6,
+    "base": {
+     "index": 2,
+     "sha256": "f1073a19b8482e63b3a9b0a484f5832cf8873ed752956a39accf74d08ed1f909",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "89f0cb8c77037b8695833a545f9ff797556cfccc45063d1fc65cf1b73ab32895",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      89,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      138,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Motion inlays 05",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 6,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      138,
+      0,
+      0,
+      165
+     ]
+    }
+   },
+   {
+    "material": "Panel inserts 05",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 8,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      163
+     ]
+    }
+   }
+  ]
+ },
+ "06": {
+  "sha256": "0717eb57fef87dff62f8f44907403e68c7a530de38d03828e7ea64ed22e83ab2",
+  "filename": "7274IS06-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 13,
+    "name": "Panel inserts 06",
+    "primitiveCount": 8,
+    "base": {
+     "index": 0,
+     "sha256": "9a5f355655d15cfa7c1613f4c6454275a81c3478dc97d1fd4a3a4c23cce5c9ba",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "8c9e39b990660e6d1c432a25739af06a65d16ed56242355af73289d9e3f9509c",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 14,
+    "name": "Motion inlays 06",
+    "primitiveCount": 6,
+    "base": {
+     "index": 2,
+     "sha256": "f1073a19b8482e63b3a9b0a484f5832cf8873ed752956a39accf74d08ed1f909",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "89f0cb8c77037b8695833a545f9ff797556cfccc45063d1fc65cf1b73ab32895",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      89,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      138,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Motion inlays 06",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 6,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      138,
+      0,
+      0,
+      165
+     ]
+    }
+   },
+   {
+    "material": "Panel inserts 06",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 8,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      163
+     ]
+    }
+   }
+  ]
+ },
+ "82": {
+  "sha256": "321cd12a100d47b960b91bd61ab8de2ec7598bf8f92d1b93cb71c3d290de0e05",
+  "filename": "7274IS82-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 13,
+    "name": "Panel inserts 82",
+    "primitiveCount": 8,
+    "base": {
+     "index": 0,
+     "sha256": "42d89e25109134c02d9c9cfcb22fba2002f7348d0bb036864eae3b32038cd31c",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "31f6bfa2f119ed98912649aaa77b9f8da79577011e90c6d9dd184796b4c75fdf",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 14,
+    "name": "Motion inlays 82",
+    "primitiveCount": 6,
+    "base": {
+     "index": 2,
+     "sha256": "f1073a19b8482e63b3a9b0a484f5832cf8873ed752956a39accf74d08ed1f909",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "89f0cb8c77037b8695833a545f9ff797556cfccc45063d1fc65cf1b73ab32895",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      89,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      138,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts 82",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 8,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      164
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays 82",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 6,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      138,
+      0,
+      0,
+      165
+     ]
+    }
+   }
+  ]
+ },
+ "93": {
+  "sha256": "0ebbbb0b0fdf3e4913b1963df0d6918716999b84b00a5a5c70519e8f970fa43f",
+  "filename": "7274IS93-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 13,
+    "name": "Panel inserts 93",
+    "primitiveCount": 8,
+    "base": {
+     "index": 0,
+     "sha256": "53755ce8c8ec0f25a96df4493ab499ccbfcd34fee936e49fee2b2b9bc2ff26ae",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "0ed69def45f4affef6cf6f6cdf5cfd7a8807231edb10fb13a864ed930664f30c",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 14,
+    "name": "Motion inlays 93",
+    "primitiveCount": 8,
+    "base": {
+     "index": 2,
+     "sha256": "f1073a19b8482e63b3a9b0a484f5832cf8873ed752956a39accf74d08ed1f909",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "89f0cb8c77037b8695833a545f9ff797556cfccc45063d1fc65cf1b73ab32895",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      89,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      138,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts 93",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 8,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      163
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays 93",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 8,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      138,
+      0,
+      0,
+      165
+     ]
+    }
+   }
+  ]
+ },
+ "181": {
+  "sha256": "97f2ea94b99bdb4da432d828d30133729ecbfa669ce3b6b1a5d2a401508382f8",
+  "filename": "7274IS181-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 14,
+    "name": "Panel inserts 181",
+    "primitiveCount": 8,
+    "base": {
+     "index": 0,
+     "sha256": "9fe02786a671dce59a7492a47f337ed73e35fd3dbd2cb3bce632e644faeb4ade",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "1da3f90d06a8bd50a78a4a89b2a650317a17ddf2165936e2d55be8c001c6b3e1",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 15,
+    "name": "Motion inlays 181",
+    "primitiveCount": 6,
+    "base": {
+     "index": 2,
+     "sha256": "65f9fca489159f74475a46aab7808248e6f3e9c0a834e1a7babb4feab79365a1",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "0f9c577cd73d3be7a7bc8592ae181e9602d6c5ae8f5ad6175dd1b000b110c202",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      89,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      138,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Motion inlays 181",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 6,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      138,
+      0,
+      0,
+      165
+     ]
+    }
+   },
+   {
+    "material": "Panel inserts 181",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 8,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      163
+     ]
+    }
+   }
+  ]
+ },
+ "381": {
+  "sha256": "5857d16cfd13a99e65c25b3fb23757a4fb3024033b6f980bce2a40edcaacd1c2",
+  "filename": "7274IS381-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 14,
+    "name": "Panel inserts 381",
+    "primitiveCount": 8,
+    "base": {
+     "index": 0,
+     "sha256": "c23c27f8b56cd986e892ab98222710b33d1e14b8ffc19492b0f09382730ae010",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "04b5ce018f3f1b824d5ee59d59d35698185103ea27c8b0016f7505a01c955826",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 15,
+    "name": "Motion inlays 381",
+    "primitiveCount": 6,
+    "base": {
+     "index": 2,
+     "sha256": "65f9fca489159f74475a46aab7808248e6f3e9c0a834e1a7babb4feab79365a1",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "0f9c577cd73d3be7a7bc8592ae181e9602d6c5ae8f5ad6175dd1b000b110c202",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      89,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      138,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts 381",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 8,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      163
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays 381",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 6,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      138,
+      0,
+      0,
+      165
+     ]
+    }
+   }
+  ]
+ },
+ "182": {
+  "sha256": "99694650d7bde3da8b889012bdacd814ce9162c6fadd3d04ca5d3753195000ba",
+  "filename": "7274IS182-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 12,
+    "name": "Panel inserts 182",
+    "primitiveCount": 7,
+    "base": {
+     "index": 0,
+     "sha256": "0948935fd5ed2215a26920923e988b8557d39b2be1eead5eb5d744b6a1f9987a",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "f10a872494d399e4451e4630571b8ff71efc6f86575eae15385e26c221f496ac",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 13,
+    "name": "Motion inlays 182",
+    "primitiveCount": 8,
+    "base": {
+     "index": 2,
+     "sha256": "f1073a19b8482e63b3a9b0a484f5832cf8873ed752956a39accf74d08ed1f909",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "89f0cb8c77037b8695833a545f9ff797556cfccc45063d1fc65cf1b73ab32895",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      89,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      138,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts 182",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 7,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      163
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays 182",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 8,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      138,
+      0,
+      0,
+      165
+     ]
+    }
+   }
+  ]
+ },
+ "382": {
+  "sha256": "78d462fbaf77e5e3ba3189c2762e31f27d7ddf2cd71212160d9087bf1eb7f320",
+  "filename": "7274IS382-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 12,
+    "name": "Panel inserts 382",
+    "primitiveCount": 7,
+    "base": {
+     "index": 0,
+     "sha256": "0e55fc0b98a71b7fac9340e986ef297c25cf13f758f25ba20353f25ebebbc064",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "3b092e7122028b2f66f09347120f7f57af27650a3dd359e82b0aa0a2a7110723",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 13,
+    "name": "Motion inlays 382",
+    "primitiveCount": 8,
+    "base": {
+     "index": 2,
+     "sha256": "f1073a19b8482e63b3a9b0a484f5832cf8873ed752956a39accf74d08ed1f909",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      233,
+      228,
+      214,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "89f0cb8c77037b8695833a545f9ff797556cfccc45063d1fc65cf1b73ab32895",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      89,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      138,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts 382",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 7,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      163
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays 382",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 8,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      208,
+      198,
+      171,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      138,
+      0,
+      0,
+      165
+     ]
+    }
+   }
+  ]
+ },
+ "ID1": {
+  "sha256": "c28008a7305ff309a2dde4f327594ab63648bbafdfdceb7868c975d6d47a2877",
+  "filename": "755IU-ID1-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 6,
+    "name": "Panel inserts ID1",
+    "primitiveCount": 6,
+    "base": {
+     "index": 0,
+     "sha256": "1e5295d06b59190018f3442dba5891487f4c8dc292de2fc03daed72b736b05cc",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      200,
+      192,
+      199,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "73f506c6450499876a12d03932a0213a359a7e2a87d3dacd1b45a39cffa641ac",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 7,
+    "name": "Motion inlays ID1",
+    "primitiveCount": 18,
+    "base": {
+     "index": 2,
+     "sha256": "baf04cf1772d1af1a514a4b5832d3111cfb88051facf1a7cddedc40bfe15fb60",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      201,
+      223,
+      234,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "03459432a51252762d286b9f946463f64dc0d0fd428907c11b6f820ef0371c70",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      69,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      191,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts ID1",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 6,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      82,
+      95,
+      109,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      163
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays ID1",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 18,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      149,
+      188,
+      210,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      191,
+      0,
+      0,
+      186
+     ]
+    }
+   }
+  ]
+ },
+ "LD1": {
+  "sha256": "4ef1ae0ac89fbf1422c40f439ab96a54403a75bb6ab930ecae94dcf30495aa5f",
+  "filename": "755IU-LD1-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 6,
+    "name": "Panel inserts LD1",
+    "primitiveCount": 4,
+    "base": {
+     "index": 0,
+     "sha256": "fda9c63dcad1224305cc8b2b5ecea36dc2f2173153957e8015f3446ae2ed51e8",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      200,
+      192,
+      199,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "444b6efa09f95a118d1f367c4b1a9d41d070846ef53b50ca6dd3eb6e0f0698bc",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 7,
+    "name": "Motion inlays LD1",
+    "primitiveCount": 16,
+    "base": {
+     "index": 2,
+     "sha256": "baf04cf1772d1af1a514a4b5832d3111cfb88051facf1a7cddedc40bfe15fb60",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      201,
+      223,
+      234,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "03459432a51252762d286b9f946463f64dc0d0fd428907c11b6f820ef0371c70",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      69,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      191,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts LD1",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 4,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      82,
+      95,
+      109,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      163
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays LD1",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 16,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      149,
+      188,
+      210,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      191,
+      0,
+      0,
+      186
+     ]
+    }
+   }
+  ]
+ },
+ "LE2": {
+  "sha256": "5b4b4c3ae0b79e7a0ae60229e1208bc667bca62153ac1f055747d0b04a30571f",
+  "filename": "755IU-LE2-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 6,
+    "name": "Panel inserts LE2",
+    "primitiveCount": 4,
+    "base": {
+     "index": 0,
+     "sha256": "b692eec5426c6cc2e881a3359abc21496f0d65a33d7a04822a82109cd3ac0b85",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      200,
+      192,
+      199,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "04b5ce018f3f1b824d5ee59d59d35698185103ea27c8b0016f7505a01c955826",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 7,
+    "name": "Motion inlays LE2",
+    "primitiveCount": 16,
+    "base": {
+     "index": 2,
+     "sha256": "baf04cf1772d1af1a514a4b5832d3111cfb88051facf1a7cddedc40bfe15fb60",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      201,
+      223,
+      234,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "03459432a51252762d286b9f946463f64dc0d0fd428907c11b6f820ef0371c70",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      69,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      191,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts LE2",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 4,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      108,
+      97,
+      109,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      163
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays LE2",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 16,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      149,
+      188,
+      210,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      191,
+      0,
+      0,
+      186
+     ]
+    }
+   }
+  ]
+ },
+ "LR1": {
+  "sha256": "8377844617fadaf2b4647742a1437f720afff80e1b0001b34ba696b7e45e2859",
+  "filename": "755IU-LR1-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 6,
+    "name": "Panel inserts LR1",
+    "primitiveCount": 4,
+    "base": {
+     "index": 0,
+     "sha256": "c88807974843429362c853139096032906d28a538e612fa3ccad8663107f3463",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      200,
+      192,
+      199,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "6b03eb0f628877dd7953de7804c8ee1df286c44b298496fb2f7abefd08f77ea4",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 7,
+    "name": "Motion inlays LR1",
+    "primitiveCount": 16,
+    "base": {
+     "index": 2,
+     "sha256": "baf04cf1772d1af1a514a4b5832d3111cfb88051facf1a7cddedc40bfe15fb60",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      201,
+      223,
+      234,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "03459432a51252762d286b9f946463f64dc0d0fd428907c11b6f820ef0371c70",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      69,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      191,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts LR1",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 4,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      109,
+      121,
+      132,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      165
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays LR1",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 16,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      149,
+      188,
+      210,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      191,
+      0,
+      0,
+      186
+     ]
+    }
+   }
+  ]
+ },
+ "LR3": {
+  "sha256": "1a3aafdaa1ebee2823f426160cffd6017d7603b61247da5bfb0bb444b0ac61ab",
+  "filename": "755IU-LR3-Detail16-WIP.vrm",
+  "pairs": [
+   {
+    "id": 6,
+    "name": "Panel inserts LR3",
+    "primitiveCount": 4,
+    "base": {
+     "index": 0,
+     "sha256": "615cd1504d59d653ecc01f2c5976ba23cef499799acc4f841e3448daaaf41a46",
+     "name": "Normal finish Base",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      52,
+      58,
+      68,
+      255
+     ],
+     "maxRGBA": [
+      200,
+      192,
+      199,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 1,
+     "sha256": "31f6bfa2f119ed98912649aaa77b9f8da79577011e90c6d9dd184796b4c75fdf",
+     "name": "Normal finish ORM",
+     "type": "image/png",
+     "width": 2048,
+     "height": 2048,
+     "minRGBA": [
+      255,
+      87,
+      8,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      150,
+      143,
+      255
+     ]
+    }
+   },
+   {
+    "id": 7,
+    "name": "Motion inlays LR3",
+    "primitiveCount": 18,
+    "base": {
+     "index": 2,
+     "sha256": "baf04cf1772d1af1a514a4b5832d3111cfb88051facf1a7cddedc40bfe15fb60",
+     "name": "Moving plates Base",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      43,
+      49,
+      58,
+      255
+     ],
+     "maxRGBA": [
+      201,
+      223,
+      234,
+      255
+     ]
+    },
+    "metalRough": {
+     "index": 3,
+     "sha256": "03459432a51252762d286b9f946463f64dc0d0fd428907c11b6f820ef0371c70",
+     "name": "Moving plates ORM",
+     "type": "image/png",
+     "width": 1024,
+     "height": 1024,
+     "minRGBA": [
+      255,
+      69,
+      5,
+      255
+     ],
+     "maxRGBA": [
+      255,
+      199,
+      191,
+      255
+     ]
+    }
+   }
+  ],
+  "numberImages": 4,
+  "distinctImageContent": 4,
+  "runtime": [
+   {
+    "material": "Panel inserts LR3",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 4,
+    "albedo": {
+     "name": "Normal finish Base",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      9,
+      11,
+      15,
+      255
+     ],
+     "maxRGBA": [
+      97,
+      108,
+      120,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Normal finish ORM.standard",
+     "width": 2048,
+     "height": 2048,
+     "mips": 12,
+     "minRGBA": [
+      8,
+      0,
+      0,
+      105
+     ],
+     "maxRGBA": [
+      143,
+      0,
+      0,
+      164
+     ]
+    }
+   },
+   {
+    "material": "Motion inlays LR3",
+    "shader": "Universal Render Pipeline/Lit",
+    "keywords": [
+     "_METALLICSPECGLOSSMAP"
+    ],
+    "surfaces": 18,
+    "albedo": {
+     "name": "Moving plates Base",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      6,
+      8,
+      11,
+      255
+     ],
+     "maxRGBA": [
+      149,
+      188,
+      210,
+      255
+     ]
+    },
+    "metalSmooth": {
+     "name": "Moving plates ORM.standard",
+     "width": 1024,
+     "height": 1024,
+     "mips": 11,
+     "minRGBA": [
+      5,
+      0,
+      0,
+      56
+     ],
+     "maxRGBA": [
+      191,
+      0,
+      0,
+      186
+     ]
+    }
+   }
+  ]
+ }
+}
