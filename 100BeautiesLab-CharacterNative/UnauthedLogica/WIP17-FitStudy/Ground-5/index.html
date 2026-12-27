@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7274 ｜ 接地と収納の試作</title>
+<style>
+:root{font-family:Inter,"Yu Gothic UI",Meiryo,sans-serif;color:#14273a;background:#eff3f6;--teal:#006d70}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1350px;padding:clamp(14px,3.5vw,52px)}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-top:4px solid var(--teal);padding:20px 0 6px}
+small,.num,footer{font-size:12px;letter-spacing:.06em;font-weight:650;font-variant-numeric:tabular-nums}
+small,label{color:var(--teal)}
+h1{font-size:clamp(24px,3vw,40px);margin:6px 0 12px;letter-spacing:.02em}
+nav{margin:10px 0 22px;gap:6px}
+button{font:inherit;cursor:pointer;background:white;color:#19384d;border:1px solid #b7c9d1;border-radius:6px}
+button[aria-pressed=true]{background:#153448;color:white;border-color:#153448}
+button:hover,button:focus-visible{outline:2px solid #018380;outline-offset:1px}
+nav button{flex:1;padding:13px 0;font-size:clamp(16px,2vw,23px);font-weight:bold;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);gap:22px}
+figure{margin:0;position:relative}
+figure img{display:block;width:100%;aspect-ratio:1;border-radius:10px;background:#d2dfe9}
+figcaption{position:absolute;top:16px;left:16px;font-size:14px;font-weight:bold;background:#fffE;padding:7px 12px;border-radius:4px}
+article{background:white;padding:clamp(15px,2.3vw,34px);border-radius:10px;align-self:start}
+h2{margin:8px 0;font-size:22px}
+p{font-size:15px;line-height:1.72;margin:10px 0}
+#phases{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:10px 0 0}
+#phases button{font-size:11px;padding:3px 3px 6px}
+#phases img{width:100%;display:block;border-radius:4px;margin:0 0 5px}
+dl{margin:22px 0;display:grid;grid-template-columns:auto auto;gap:10px;font-size:14px}
+dd,dt{margin:0;padding-top:9px;border-top:1px solid #d7e1e9}
+dd{text-align:right;font-weight:bold;font-variant-numeric:tabular-nums}
+aside{padding:14px;border-left:3px solid #af7020;background:#fff6e9;font-size:14px;line-height:1.65}
+a{color:#00676c}
+#files{margin-top:16px;font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
+footer{margin-top:20px;border-top:1px solid #bbced7;padding-top:14px;font-size:12px;color:#435767;line-height:1.6}
+@media(max-width:760px){main{grid-template-columns:1fr} #phases button{font-size:10px}}
+</style>
+<header><div><small>アンオースドロジカ　／　7274 AUTOMATONS</small><h1>通常姿からコアの接地まで</h1></div><small>GROUND-5　試作　・　UNITY 6.7　／　24 FPS</small></header>
+<nav aria-label="機番"></nav>
+<main>
+<section>
+<figure><a id="full" href="#"><img id="pose" alt=""></a><figcaption id="frame"></figcaption></figure>
+<div id="phases" aria-label="収納の段階"></div>
+</section>
+<article aria-live="polite">
+<small id="model"></small>
+<h2 id="title"></h2>
+<p id="desc"></p>
+<dl>
+<dt id="type"></dt><dd id="gap"></dd>
+<dt>対象部の交差組数</dt><dd id="hit"></dd>
+<dt>通常姿の輪郭差</dt><dd>61方向で 0 px</dd>
+<dt>閉鎖後の降下</dt><dd id="lift"></dd>
+</dl>
+<aside id="issue"></aside>
+<p>左から収納順。途中の画像は対応する展開側の同一姿勢を使っているよ。最後の2枚は同じ画角で、コアを閉じたまま床に下ろすところだよ。</p>
+<div id="files"></div>
+</article>
+</main>
+<footer><span>F17〜76を1/64コマ刻みで比較。交差は該当部品と別の骨の表面のみ。自立や走行は未検証。</span><span><a href="README.md">検査条件</a>　<a href="play.json">Unity記録</a></span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const models=[
+['11',46,'三脚の支えを順に渡す','前の腿を先に浮かせず、胴を最大2.19°傾けて後ろの両脚と支えを分けた。左右の頬は開き幅を抑え、兜や脛との交差を減らした。','5.657 → 0.161','41 → 35','11.346','接地とみなす幅を0.1 mmまで狭めると、支持範囲から基準中心が外れる瞬間がある。'],
+['273',48,'四つの腿から8輪へ','4本の脚を同じ時計で開き、腿から車輪へ支えを渡す瞬間に胴を下げた。左右の頬は蓋を避けながら開く。','9.564 → 0.126','66 → 62','15.988','車輪の横滑りと回転の同期は未検証。受け渡し区間だけに限ると最大の浮きは0.103 mm。'],
+['30',50,'先端を守って支柱を送る','支柱の中段を0.5 mm、末端を1 mm先行させ、フォークとガイドを既存のピンまわりに3°回した。対象区間で出力先端は最下面から1.528 mm以上上にある。','6.327 → 0.307','23 → 23','12.194','支柱周辺の新規交差は検出されなかった。既存の交差と、左右の車輪へ移る途中の支持の偏りは残る。'],
+['27',43,'浮上部を避けて頬を畳む','浮上部の環と灯をかわすよう、左右の頬が開く量を二段階で変えた。通常姿では床から16 mmを保つ。','21.679 → 16.191','54 → 49','10.848','変形中の最小浮上高は比較区間で15.852 mm。兜と頬が重なる区間は残る。'],
+['280',47,'頬を開き、浮上高を揃える','ClaudeのDeploy-35を基準に頬を先に逃がし、浮上部を通す。胴の高さが切り替わる所に1コマ追加した。通常姿では床から16 mmを保つ。','18.862 → 16.632','46 → 26','10.848','比較区間の最小浮上高は15.889 mm。花弁と脚、胸の表示板と手の干渉解決は確認していない。']
+];
+let index=0,stage=2;
+const el=(root,title,choose)=>{let b=document.createElement('button');b.textContent=title;b.onclick=choose;root.append(b);return b};
+models.forEach(([n],i)=>el(document.querySelector('nav'),n,()=>show(i)));
+function show(i){
+ index=i;const [n,t,title,desc,gap,hit,lift,issue]=models[i];
+ const name='7274IS'+n;
+ document.querySelectorAll('nav button').forEach((e,k)=>e.setAttribute('aria-pressed',i===k));
+ for(const [id,v] of Object.entries({model:name,title,desc,gap:gap+' mm',hit,lift:lift+' mm',issue,type:i<3?'最大の浮き':'最大浮上高'}))$(id).textContent=v;
+ $('files').replaceChildren();
+ for(const [label,path] of [['試作VRM','Models/'+name+'/'+name+'-WIP.vrm'],['変形JSON','Models/'+name+'/'+name+'-motion.json'],['昇降JSON','Models/'+name+'/'+name+'-rest.json'],['交差記録','intersections-'+n+'.json']]){
+ let a=document.createElement('a');a.textContent=label;a.href=path;$('files').append(a)}
+ const phases=[88,63,t,37,12,205,217],labels=['通常','収納中','受渡し','折畳み','閉鎖中','コア','接地'];
+ $('phases').replaceChildren();
+ phases.forEach((v,k)=>{
+ let b=el($('phases'),labels[k],()=>step(k)),img=new Image();
+ img.src='plates/'+name+'-F'+String(v).padStart(3,'0')+'.png';img.alt='';b.prepend(img);
+ function step(j){
+ stage=j;
+ Array.from($('phases').children).forEach((x,q)=>x.setAttribute('aria-pressed',q===j));
+ $('pose').src=img.src;$('full').href=img.src;
+ $('frame').textContent=labels[k]+'　'+(v===217?'CoreRest +12':'F'+(v<88?206-v:v));$('pose').alt=name+' '+$('frame').textContent;
+ }
+ });
+ $('phases').children[stage].click()
+}
+show(0);
+</script></html>
