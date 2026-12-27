@@ -2,19 +2,24 @@
  "model": "LR3",
  "source": "4cd5c006dfe81d71db2b8675b9ff97bc17f60ef4e4d27fa7ab847c75c8130180",
  "vrm": "96d4fa4258124cca2209170a37eb753d3cb1b2102b1d54ccc8324b5677ca6e0d",
- "bones": "UpperLeg$",
+ "bones": [
+  "Leaf\\d$",
+  "^(Breast|SpineCase)$=t",
+  "^Flank-?1$=t",
+  "UpperLeg$=t"
+ ],
  "step": 0.25,
  "pairs": [
-  1660,
-  1562
+  1662,
+  1564
  ],
  "transient_pairs": [
-  756,
-  658
+  754,
+  656
  ],
  "transient_times": [
-  22352,
-  20802
+  22306,
+  20720
  ],
  "gone_pairs": 123,
  "new_pairs": [
@@ -54,16 +59,6 @@
    48
   ],
   [
-   "rightRearFoot ankle",
-   "rightRearLeaf1 hinge",
-   8
-  ],
-  [
-   "rightRearFoot heel",
-   "rightRearLeaf1 lug",
-   10
-  ],
-  [
    "rightRearLeaf0 petal",
    "leftRearLeaf0 petal",
    28
@@ -89,16 +84,6 @@
    28
   ],
   [
-   "leftRearFoot ankle",
-   "leftRearLeaf1 hinge",
-   8
-  ],
-  [
-   "leftRearFoot heel",
-   "leftRearLeaf1 lug",
-   10
-  ],
-  [
    "leftRearLeaf1 hinge",
    "leftRearTie11 clevis.001",
    45
@@ -122,6 +107,26 @@
    "rightLeaf2 petal",
    "leftLeaf0 hex seat",
    8
+  ],
+  [
+   "rightRearFoot ankle",
+   "rightRearLeaf1 hinge",
+   8
+  ],
+  [
+   "rightRearFoot heel",
+   "rightRearLeaf1 lug",
+   10
+  ],
+  [
+   "leftRearFoot ankle",
+   "leftRearLeaf1 hinge",
+   8
+  ],
+  [
+   "leftRearFoot heel",
+   "leftRearLeaf1 lug",
+   10
   ],
   [
    "Bib neck lip",
@@ -188,8 +193,8 @@
     29,
     50
    ],
-   648,
-   588
+   683,
+   623
   ],
   [
    "Leaf\\d$",
@@ -218,8 +223,8 @@
     29,
     50
    ],
-   510,
-   360
+   545,
+   407
   ],
   [
    "^(Breast|SpineCase)$",

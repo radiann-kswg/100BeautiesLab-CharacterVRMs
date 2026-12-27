@@ -1,0 +1,85 @@
+// 三角面どうしの交差(メッシュの組ごとに、1つでも交われば 1)。スレッド = (A の三角面, 仕事)。B の三角面は中で回す。
+#pragma kernel Hit
+struct Task { int a; int b; float4 r0; float4 r1; float4 r2; };   // p_B = (r0.xyz·p, r1.xyz·p, r2.xyz·p) + (r0.w, r1.w, r2.w)
+StructuredBuffer<float3> V;     // 三角面ごとに 3 頂点。全メッシュを続けて入れる
+StructuredBuffer<int> M;        // メッシュごとに (先頭の三角面, 枚数)
+StructuredBuffer<Task> T;
+RWStructuredBuffer<uint> H;
+int taskBase; int taskCount;
+
+bool edgeEdge(float2 v0, float2 u0, float2 u1, float ax, float ay) {
+    float bx = u0.x - u1.x, by = u0.y - u1.y, cx = v0.x - u0.x, cy = v0.y - u0.y;
+    float f = ay * bx - ax * by, d = by * cx - bx * cy;
+    if ((f > 0 && d >= 0 && d <= f) || (f < 0 && d <= 0 && d >= f)) {
+        float e = ax * cy - ay * cx;
+        if (f > 0) { if (e >= 0 && e <= f) return true; } else { if (e <= 0 && e >= f) return true; }
+    }
+    return false;
+}
+bool edgeTri(float2 v0, float2 v1, float2 u0, float2 u1, float2 u2) {
+    float ax = v1.x - v0.x, ay = v1.y - v0.y;
+    return edgeEdge(v0, u0, u1, ax, ay) || edgeEdge(v0, u1, u2, ax, ay) || edgeEdge(v0, u2, u0, ax, ay);
+}
+bool pointIn(float2 p, float2 u0, float2 u1, float2 u2) {
+    float a = u1.y - u0.y, b = -(u1.x - u0.x), c = -a * u0.x - b * u0.y, d0 = a * p.x + b * p.y + c;
+    a = u2.y - u1.y; b = -(u2.x - u1.x); c = -a * u1.x - b * u1.y; float d1 = a * p.x + b * p.y + c;
+    a = u0.y - u2.y; b = -(u0.x - u2.x); c = -a * u2.x - b * u2.y; float d2 = a * p.x + b * p.y + c;
+    return d0 * d1 > 0 && d0 * d2 > 0;
+}
+bool coplanar(float3 n, float3 v0, float3 v1, float3 v2, float3 u0, float3 u1, float3 u2) {
+    float3 a = abs(n); float2 p0, p1, p2, q0, q1, q2;
+    if (a.x >= a.y && a.x >= a.z) { p0 = v0.yz; p1 = v1.yz; p2 = v2.yz; q0 = u0.yz; q1 = u1.yz; q2 = u2.yz; }
+    else if (a.y >= a.z) { p0 = v0.xz; p1 = v1.xz; p2 = v2.xz; q0 = u0.xz; q1 = u1.xz; q2 = u2.xz; }
+    else { p0 = v0.xy; p1 = v1.xy; p2 = v2.xy; q0 = u0.xy; q1 = u1.xy; q2 = u2.xy; }
+    return edgeTri(p0, p1, q0, q1, q2) || edgeTri(p1, p2, q0, q1, q2) || edgeTri(p2, p0, q0, q1, q2) || pointIn(p0, q0, q1, q2) || pointIn(q0, p0, p1, p2);
+}
+// 区間の端。(a + (b-a)*da/(da-db), a + (c-a)*da/(da-dc)) を割り算なしで比べるための係数
+bool interval(float vv0, float vv1, float vv2, float d0, float d1, float d2, float d0d1, float d0d2, out float a, out float b, out float c, out float x0, out float x1) {
+    a = b = c = x0 = x1 = 0;
+    if (d0d1 > 0) { a = vv2; b = (vv0 - vv2) * d2; c = (vv1 - vv2) * d2; x0 = d2 - d0; x1 = d2 - d1; }
+    else if (d0d2 > 0) { a = vv1; b = (vv0 - vv1) * d1; c = (vv2 - vv1) * d1; x0 = d1 - d0; x1 = d1 - d2; }
+    else if (d1 * d2 > 0 || d0 != 0) { a = vv0; b = (vv1 - vv0) * d0; c = (vv2 - vv0) * d0; x0 = d0 - d1; x1 = d0 - d2; }
+    else if (d1 != 0) { a = vv1; b = (vv0 - vv1) * d1; c = (vv2 - vv1) * d1; x0 = d1 - d0; x1 = d1 - d2; }
+    else if (d2 != 0) { a = vv2; b = (vv0 - vv2) * d2; c = (vv1 - vv2) * d2; x0 = d2 - d0; x1 = d2 - d1; }
+    else return true;   // 同一平面
+    return false;
+}
+bool triTri(float3 v0, float3 v1, float3 v2, float3 u0, float3 u1, float3 u2) {   // Möller 1997 (割り算なし)
+    const float EPS = 1e-6;
+    float3 n1 = cross(v1 - v0, v2 - v0); float d1 = -dot(n1, v0);
+    float du0 = dot(n1, u0) + d1, du1 = dot(n1, u1) + d1, du2 = dot(n1, u2) + d1; float s1 = EPS * (abs(d1) + dot(abs(n1), 1));
+    if (abs(du0) < s1) du0 = 0; if (abs(du1) < s1) du1 = 0; if (abs(du2) < s1) du2 = 0;
+    float du0du1 = du0 * du1, du0du2 = du0 * du2;
+    if (du0du1 > 0 && du0du2 > 0) return false;
+    float3 n2 = cross(u1 - u0, u2 - u0); float d2 = -dot(n2, u0);
+    float dv0 = dot(n2, v0) + d2, dv1 = dot(n2, v1) + d2, dv2 = dot(n2, v2) + d2; float s2 = EPS * (abs(d2) + dot(abs(n2), 1));
+    if (abs(dv0) < s2) dv0 = 0; if (abs(dv1) < s2) dv1 = 0; if (abs(dv2) < s2) dv2 = 0;
+    float dv0dv1 = dv0 * dv1, dv0dv2 = dv0 * dv2;
+    if (dv0dv1 > 0 && dv0dv2 > 0) return false;
+    float3 D = abs(cross(n1, n2)); float vp0, vp1, vp2, up0, up1, up2;
+    if (D.x >= D.y && D.x >= D.z) { vp0 = v0.x; vp1 = v1.x; vp2 = v2.x; up0 = u0.x; up1 = u1.x; up2 = u2.x; }
+    else if (D.y >= D.z) { vp0 = v0.y; vp1 = v1.y; vp2 = v2.y; up0 = u0.y; up1 = u1.y; up2 = u2.y; }
+    else { vp0 = v0.z; vp1 = v1.z; vp2 = v2.z; up0 = u0.z; up1 = u1.z; up2 = u2.z; }
+    float a, b, c, x0, x1, d, e, f, y0, y1;
+    if (interval(vp0, vp1, vp2, dv0, dv1, dv2, dv0dv1, dv0dv2, a, b, c, x0, x1)) return coplanar(n1, v0, v1, v2, u0, u1, u2);
+    if (interval(up0, up1, up2, du0, du1, du2, du0du1, du0du2, d, e, f, y0, y1)) return coplanar(n1, v0, v1, v2, u0, u1, u2);
+    float xx = x0 * x1, yy = y0 * y1, xxyy = xx * yy, tmp = a * xxyy;
+    float i0 = tmp + b * x1 * yy, i1 = tmp + c * x0 * yy; tmp = d * xxyy;
+    float j0 = tmp + e * xx * y1, j1 = tmp + f * xx * y0;
+    return !(max(i0, i1) < min(j0, j1) || max(j0, j1) < min(i0, i1));
+}
+[numthreads(64, 1, 1)]
+void Hit(uint3 id : SV_DispatchThreadID) {
+    if ((int)id.y >= taskCount) return;
+    int k = taskBase + id.y; Task t = T[k]; int na = M[t.a * 2 + 1];
+    if ((int)id.x >= na || H[k] != 0) return;
+    int ia = (M[t.a * 2] + id.x) * 3; float3 p, q[3];
+    for (int i = 0; i < 3; i++) { p = V[ia + i]; q[i] = float3(dot(t.r0.xyz, p) + t.r0.w, dot(t.r1.xyz, p) + t.r1.w, dot(t.r2.xyz, p) + t.r2.w); }
+    float3 lo = min(q[0], min(q[1], q[2])), hi = max(q[0], max(q[1], q[2]));
+    int ib = M[t.b * 2] * 3, nb = M[t.b * 2 + 1];
+    for (int j = 0; j < nb; j++) {
+        float3 u0 = V[ib + j * 3], u1 = V[ib + j * 3 + 1], u2 = V[ib + j * 3 + 2];
+        if (any(min(u0, min(u1, u2)) > hi) || any(max(u0, max(u1, u2)) < lo)) continue;
+        if (triTri(q[0], q[1], q[2], u0, u1, u2)) { H[k] = 1; return; }
+    }
+}
