@@ -52,7 +52,7 @@ class Model:
         for b in s.rig.data.edit_bones:
             L=b.length*s.k; M=Matrix(Ai@R[s.ix[b.name]]@A); b.matrix=M; b.length=L
         bpy.ops.object.mode_set(mode='OBJECT')
-        Rb=np.array([np.array(b.matrix_local) for b in s.rig.data.bones]); err=np.abs(Rb-Ai@R@A).max(); assert err<1e-4,err   # 骨の向きは単精度。動きは実際の Rb から計算し直す
+        Rb=np.array([np.array(s.rig.data.bones[b].matrix_local) for b in s.bones]); err=np.abs(Rb-Ai@R@A).max(); assert err<1e-4,err   # 骨の向きは単精度。動きは実際の Rb から計算し直す
         Pb=Ai@P@A; prev={}; keys={}
         for t in range(205):
             for i,b in enumerate(s.bones):

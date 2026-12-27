@@ -1,39 +1,13 @@
 {
- "vrm": "3b49dc6f54ad6a96e74d154cd6f9d1a86fee074aace3f1c30517947c8ae7abbc",
- "base": "d88814449c62e241c48262744b8f524f537f0cb66ad79aa410b42218027ebf71",
- "added": [
-  "Armour belly rail 1a",
-  "Armour belly rest 1"
- ],
- "same_shape_mm": 0.001,
+ "vrm": "90bd19bf506609de8bc163f34d16f8badf79021995a5ad10e7725e659ab0d42d",
+ "base": "3b49dc6f54ad6a96e74d154cd6f9d1a86fee074aace3f1c30517947c8ae7abbc",
+ "added": [],
+ "same_shape_mm": 0.002,
  "sole_moved_mm": 0.0,
  "resampled": [
-  "225 Control bed",
-  "225 Display housing",
-  "225 FIFO channel",
-  "225 FIFO channel.001",
-  "225 FIFO channel.003",
-  "225 Pilot socket",
-  "225 Read port",
-  "225 Write port",
-  "225 Write port.001",
-  "225 Write port.004",
-  "Armour L facet cap G035",
-  "FIFO feed A",
-  "FIFO feed B",
-  "FIFO receiver",
-  "LTI_V2_L facet cap",
-  "V2_octagon helmet B",
-  "V2_rail bottom",
-  "V2_rail top A",
-  "V2_rail top B",
-  "V2_L conductor",
-  "V2_L hip",
+  "V2_L foot spider",
   "V2_output drive cap",
-  "V2_R foot spider",
-  "V2_R hip",
-  "V2_R input0",
-  "V2_summing lines"
+  "V2_R foot spider"
  ],
  "core_radius": 174.57,
  "core_floor": [
@@ -41,7 +15,7 @@
   12.19
  ],
  "stand": 620.0,
- "stand_floor": 0.0,
+ "stand_floor": -0.0,
  "round_trip_mm": 0.0,
  "roll_side": [
   [
@@ -55,8 +29,8 @@
  ],
  "roll_forward": [
   [
-   30.98,
-   27.52
+   12.95,
+   9.77
   ],
   [
    12.95,
@@ -64,60 +38,6 @@
   ]
  ],
  "before": {
-  "floor_min": -0.11,
-  "lift_after_landing": 3.77,
-  "lowest": [
-   [
-    "Armour output strut Strut link",
-    1.0
-   ],
-   [
-    "V2_output fork",
-    13.5
-   ],
-   [
-    "V2_output bubble",
-    16.5
-   ],
-   [
-    "V2_L line0",
-    40.0
-   ],
-   [
-    "V2_L input0 tyre",
-    40.5
-   ],
-   [
-    "V2_L input1 tyre",
-    43.0
-   ],
-   [
-    "V2_L input0 tyre",
-    43.5
-   ],
-   [
-    "V2_L input1 tyre",
-    47.0
-   ],
-   [
-    "V2_L input0 tyre",
-    47.5
-   ],
-   [
-    "V2_L input1 tyre",
-    54.5
-   ],
-   [
-    "V2_L input3 tyre",
-    58.0
-   ],
-   [
-    "V2_L input2 tyre",
-    66.0
-   ]
-  ]
- },
- "after": {
   "floor_min": -0.05,
   "lift_after_landing": 1.5,
   "lowest": [
@@ -219,8 +139,122 @@
    ]
   ]
  },
+ "after": {
+  "floor_min": -0.0,
+  "lift_after_landing": 2.5,
+  "lowest": [
+   [
+    "Armour output strut Strut link",
+    1.0
+   ],
+   [
+    "V2_output fork",
+    16.0
+   ],
+   [
+    "V2_output bubble",
+    20.0
+   ],
+   [
+    "V2_L line0",
+    48.0
+   ],
+   [
+    "V2_L input1 tyre",
+    48.5
+   ],
+   [
+    "V2_R input0 tyre",
+    51.0
+   ],
+   [
+    "V2_L input1 tyre",
+    51.5
+   ],
+   [
+    "V2_R input1 tyre",
+    53.0
+   ],
+   [
+    "V2_L input0 tyre",
+    54.5
+   ],
+   [
+    "V2_R input1 tyre",
+    56.0
+   ],
+   [
+    "V2_L input0 tyre",
+    56.5
+   ],
+   [
+    "V2_R input1 tyre",
+    58.5
+   ],
+   [
+    "V2_L input2 tyre",
+    62.0
+   ],
+   [
+    "V2_R input3 tyre",
+    63.0
+   ],
+   [
+    "V2_L input2 tyre",
+    63.5
+   ],
+   [
+    "V2_R input3 tyre",
+    64.5
+   ],
+   [
+    "V2_L input2 tyre",
+    66.5
+   ],
+   [
+    "V2_R input3 tyre",
+    68.0
+   ],
+   [
+    "V2_L input2 tyre",
+    71.5
+   ],
+   [
+    "V2_R input3 tyre",
+    74.0
+   ],
+   [
+    "V2_L input2 tyre",
+    74.5
+   ],
+   [
+    "V2_R input3 tyre",
+    76.0
+   ],
+   [
+    "V2_L input2 tyre",
+    76.5
+   ],
+   [
+    "V2_R input3 tyre",
+    79.0
+   ],
+   [
+    "V2_L input2 tyre",
+    79.5
+   ],
+   [
+    "V2_R input3 tyre",
+    81.0
+   ],
+   [
+    "V2_L input2 tyre",
+    82.5
+   ]
+  ]
+ },
  "triangles": [
-  264791,
+  265427,
   265427
  ]
 }

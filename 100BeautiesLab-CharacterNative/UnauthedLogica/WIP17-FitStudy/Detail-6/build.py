@@ -9,6 +9,7 @@ from pathlib import Path
 from mathutils.geometry import convex_hull_2d
 here=Path(__file__).resolve().parent; sys.dont_write_bytecode=True; sys.path.insert(0,str(here))
 import src,importlib.util
+sys.path.insert(0,str(here.parent/'Deploy-35')); import fuse
 _s=importlib.util.spec_from_file_location('n35',here.parent/'Normal-35/build.py'); B=importlib.util.module_from_spec(_s); _s.loader.exec_module(B)   # 同じ名前の build.py なので場所で読む
 C=np.array([0,174.7,0]); R=174.3
 # 底の受け (x の半幅, z の始め, z の終わり)。二脚は股の間の細い板と、前の幅広い板に分ける
@@ -92,6 +93,6 @@ if __name__=='__main__':
     for n in ns:
         m=shape(n)
         if mode=='write':
-            new=np.load(src.cache/f'{n}-out.npy'); old=m.D; assert max(np.abs(new[k]-old[k])[:,:3,:3].max() for k in (0,87,117,204))<1e-4; m.D=new; m.write(); continue
+            new=np.load(src.cache/f'{n}-out.npy'); old=m.D; assert max(np.abs(new[k]-old[k])[:,:3,:3].max() for k in (0,87,117,204))<1e-4; fuse.apply(m,fuse.plan(m.bones,m.par,old)); m.D=new; m.write(); continue
         T=[B.tris(o) for o in m.ob]; off=np.cumsum([0]+[len(m.V[o]) for o in m.ob])
-        np.savez(src.cache/f'{n}.npz',bones=m.bones,par=m.par,D=m.D,R=m.R,ob=list(m.ob),own=list(m.ob.values()),V=np.vstack(list(m.V.values())),off=off,F=np.vstack([f+o for f,o in zip(T,off)]),fc=[len(f) for f in T],floor=m.floor(),mat=[bpy.data.objects[o].data.materials[0].name for o in m.ob]); print('DUMP',n,len(m.ob),sum(map(len,T)),flush=True)
+        np.savez(src.cache/f'{n}.npz',bones=m.bones,par=m.par,par2=fuse.plan(m.bones,m.par,m.D),D=m.D,R=m.R,ob=list(m.ob),own=list(m.ob.values()),V=np.vstack(list(m.V.values())),off=off,F=np.vstack([f+o for f,o in zip(T,off)]),fc=[len(f) for f in T],floor=m.floor(),mat=[bpy.data.objects[o].data.materials[0].name for o in m.ob]); print('DUMP',n,len(m.ob),sum(map(len,T)),flush=True)

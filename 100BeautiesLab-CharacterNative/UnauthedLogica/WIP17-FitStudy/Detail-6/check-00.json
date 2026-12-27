@@ -1,38 +1,13 @@
 {
- "vrm": "4b4a82d1a5063d524ea775c68fff23c6f30d7762907bfa88eeef22e0768986b8",
- "base": "420a2ad704a1feea72747ab4a3107ecb2947abb2a613c4916c481f690a425e02",
- "added": [
-  "Armour LF sole tread G062",
-  "Armour LH sole tread G104",
-  "Armour RF sole tread G076",
-  "Armour RH sole tread G090",
-  "Armour belly rail 1a",
-  "Armour belly rail 1b",
-  "Armour belly rail 2a",
-  "Armour belly rail 3a",
-  "Armour belly rest 1",
-  "Armour belly rest 2",
-  "Armour belly rest 3"
- ],
+ "vrm": "d7b6adf50652baea6c6d8ed9d641f8372e8ee92ca749f2be3e6e1fd6cfa00a74",
+ "base": "4b4a82d1a5063d524ea775c68fff23c6f30d7762907bfa88eeef22e0768986b8",
+ "added": [],
  "same_shape_mm": 0.0,
- "sole_moved_mm": 1.8,
- "resampled": [
-  "V2_L connector",
-  "V2_L petal0",
-  "V2_L upper arm",
-  "V2_LF thigh",
-  "V2_LH thigh",
-  "V2_motif gate 4",
-  "V2_motif in 1",
-  "V2_R connector",
-  "V2_R elbow",
-  "V2_R petal0",
-  "V2_R petal3",
-  "V2_R upper arm"
- ],
+ "sole_moved_mm": 0.0,
+ "resampled": [],
  "core_radius": 174.3,
  "core_floor": [
-  19.27,
+  0.61,
   0.61
  ],
  "stand": 740.0,
@@ -40,8 +15,8 @@
  "round_trip_mm": 0.0,
  "roll_side": [
   [
-   18.69,
-   10.57
+   9.48,
+   6.99
   ],
   [
    9.48,
@@ -50,8 +25,8 @@
  ],
  "roll_forward": [
   [
-   17.83,
-   17.69
+   17.54,
+   5.35
   ],
   [
    17.54,
@@ -59,72 +34,6 @@
   ]
  ],
  "before": {
-  "floor_min": -0.32,
-  "lift_after_landing": 3.08,
-  "lowest": [
-   [
-    "Armour pelvis G049",
-    1.0
-   ],
-   [
-    "V2_LH thigh",
-    42.0
-   ],
-   [
-    "Armour LH sole G103",
-    43.0
-   ],
-   [
-    "Armour LF sole G062",
-    54.0
-   ],
-   [
-    "Armour RF sole G076",
-    56.0
-   ],
-   [
-    "Armour LF sole G062",
-    57.5
-   ],
-   [
-    "Armour LF sole G061",
-    61.0
-   ],
-   [
-    "Armour LF sole G062",
-    61.5
-   ],
-   [
-    "Armour RF sole G076",
-    62.0
-   ],
-   [
-    "Armour LF sole G062",
-    63.0
-   ],
-   [
-    "Armour RF sole G076",
-    63.5
-   ],
-   [
-    "Armour LF sole G062",
-    69.0
-   ],
-   [
-    "Armour RF sole G076",
-    72.5
-   ],
-   [
-    "Armour LF sole G062",
-    74.5
-   ],
-   [
-    "Armour RF sole G076",
-    77.0
-   ]
-  ]
- },
- "after": {
   "floor_min": -0.02,
   "lift_after_landing": 3.84,
   "lowest": [
@@ -174,8 +83,58 @@
    ]
   ]
  },
+ "after": {
+  "floor_min": 0.0,
+  "lift_after_landing": 3.84,
+  "lowest": [
+   [
+    "Armour belly rail 1a",
+    1.0
+   ],
+   [
+    "Armour belly rail 1b",
+    44.5
+   ],
+   [
+    "Armour LH sole G103",
+    48.0
+   ],
+   [
+    "Armour LF sole G061",
+    53.0
+   ],
+   [
+    "Armour LH sole G103",
+    54.0
+   ],
+   [
+    "Armour LF sole G061",
+    61.0
+   ],
+   [
+    "Armour LH sole G103",
+    61.5
+   ],
+   [
+    "Armour LF sole G061",
+    62.0
+   ],
+   [
+    "Armour LH sole G103",
+    62.5
+   ],
+   [
+    "Armour LF sole G061",
+    63.0
+   ],
+   [
+    "Armour RF sole tread G076",
+    64.0
+   ]
+  ]
+ },
  "triangles": [
-  278829,
+  284169,
   284169
  ]
 }
