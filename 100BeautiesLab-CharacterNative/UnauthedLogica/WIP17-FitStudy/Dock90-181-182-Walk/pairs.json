@@ -1,0 +1,332 @@
+{
+ "file": "7274IS181-182-Docked-WIP.vrm",
+ "sha256": "0a2b0ad1e17fee17d04af274b9aafa0d15d6b7219b2e07865a237847fb161917",
+ "bones_with_mesh": 64,
+ "clips": {
+  "Dock": {
+   "frames": 205,
+   "tested_pairs": 1414,
+   "hit_pairs": 13,
+   "max_pairs_in_a_frame": 13,
+   "pairs": {
+    "L182_hips | L182_rightUpperLeg": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 556,
+     "service": false,
+     "parts": [
+      "L182_hips Steel | L182_rightUpperLeg Frame",
+      "L182_rightRail Frame | L182_rightUpperLeg Plate",
+      "L182_hips Steel | L182_rightUpperLeg Plate",
+      "L182_hips Steel | L182_rightUpperLeg Steel"
+     ]
+    },
+    "L182_hips | L182_leftUpperLeg": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 550,
+     "service": false,
+     "parts": [
+      "L182_hips Steel | L182_leftUpperLeg Frame",
+      "L182_leftRail Frame | L182_leftUpperLeg Plate",
+      "L182_hips Steel | L182_leftUpperLeg Plate",
+      "L182_hips Steel | L182_leftUpperLeg Steel"
+     ]
+    },
+    "L182_hips | L182_leftUpperArm": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 454,
+     "service": true,
+     "parts": [
+      "L182_hips Steel | L182_leftUpperArm Frame",
+      "L182_hips Steel | L182_leftUpperArm Plate",
+      "L182_hips Steel | L182_leftUpperArm Steel",
+      "L182_hips Steel | L182_Service leftUpperArm 133"
+     ]
+    },
+    "L182_hips | L182_rightUpperArm": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 458,
+     "service": true,
+     "parts": [
+      "L182_hips Steel | L182_rightUpperArm Frame",
+      "L182_hips Steel | L182_rightUpperArm Plate",
+      "L182_hips Steel | L182_rightUpperArm Steel",
+      "L182_hips Steel | L182_Service rightUpperArm 145"
+     ]
+    },
+    "L182_rightUpperLeg | L182_chest": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 133,
+     "service": false,
+     "parts": [
+      "L182_rightUpperLeg Frame | L182_chest Armor",
+      "L182_rightUpperLeg Frame | L182_chest Steel"
+     ]
+    },
+    "L182_leftUpperLeg | L182_chest": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 137,
+     "service": false,
+     "parts": [
+      "L182_leftUpperLeg Frame | L182_chest Armor",
+      "L182_leftUpperLeg Frame | L182_chest Steel"
+     ]
+    },
+    "L182_chest | L182_leftUpperArm": {
+     "frames": 8,
+     "first": 11,
+     "last": 42,
+     "peak_triangles": 14,
+     "service": true,
+     "parts": [
+      "L182_chest Frame | L182_Service leftUpperArm 134"
+     ]
+    },
+    "L182_rightLowerLeg | L182_rightFoot": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 714,
+     "service": false,
+     "parts": [
+      "L182_rightLowerLeg Frame | L182_rightFoot Steel",
+      "L182_rightLowerLeg Steel | L182_rightFoot Steel",
+      "L182_rightLowerLeg Frame | L182_rightFoot Armor",
+      "L182_rightLowerLeg Steel | L182_rightFoot Armor"
+     ]
+    },
+    "L182_leftLowerLeg | L182_leftFoot": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 699,
+     "service": true,
+     "parts": [
+      "L182_leftLowerLeg Frame | L182_leftFoot Steel",
+      "L182_leftLowerLeg Steel | L182_leftFoot Steel",
+      "L182_leftLowerLeg Frame | L182_leftFoot Armor",
+      "L182_leftLowerLeg Steel | L182_leftFoot Armor"
+     ]
+    },
+    "L182_leftShoulder | L182_leftUpperArm": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 168,
+     "service": false,
+     "parts": [
+      "L182_leftShoulder Plate | L182_leftUpperArm Frame",
+      "L182_leftShoulder Plate | L182_leftUpperArm Armor"
+     ]
+    },
+    "L182_rightShoulder | L182_rightUpperArm": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 165,
+     "service": false,
+     "parts": [
+      "L182_rightShoulder Plate | L182_rightUpperArm Frame",
+      "L182_rightShoulder Plate | L182_rightUpperArm Armor"
+     ]
+    },
+    "L182_leftLowerArm | L182_leftHand": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 725,
+     "service": false,
+     "parts": [
+      "L182_leftLowerArm Frame | L182_leftHand Steel",
+      "L182_leftLowerArm Steel | L182_leftHand Steel",
+      "L182_leftLowerArm Frame | L182_leftHand Armor",
+      "L182_leftLowerArm Steel | L182_leftHand Armor"
+     ]
+    },
+    "L182_rightLowerArm | L182_rightHand": {
+     "frames": 205,
+     "first": 1,
+     "last": 205,
+     "peak_triangles": 710,
+     "service": true,
+     "parts": [
+      "L182_rightLowerArm Frame | L182_rightHand Steel",
+      "L182_rightLowerArm Steel | L182_rightHand Steel",
+      "L182_rightLowerArm Frame | L182_rightHand Armor",
+      "L182_rightLowerArm Steel | L182_rightHand Armor"
+     ]
+    }
+   }
+  },
+  "GunCycle": {
+   "frames": 96,
+   "tested_pairs": 787,
+   "hit_pairs": 0,
+   "max_pairs_in_a_frame": 0,
+   "pairs": {}
+  },
+  "BladeCycle": {
+   "frames": 96,
+   "tested_pairs": 686,
+   "hit_pairs": 12,
+   "max_pairs_in_a_frame": 12,
+   "pairs": {
+    "L182_hips | L182_rightUpperLeg": {
+     "frames": 96,
+     "first": 1,
+     "last": 96,
+     "peak_triangles": 504,
+     "service": false,
+     "parts": [
+      "L182_hips Steel | L182_rightUpperLeg Frame",
+      "L182_rightRail Frame | L182_rightUpperLeg Plate",
+      "L182_hips Steel | L182_rightUpperLeg Plate",
+      "L182_hips Steel | L182_rightUpperLeg Steel"
+     ]
+    },
+    "L182_hips | L182_leftUpperLeg": {
+     "frames": 96,
+     "first": 1,
+     "last": 96,
+     "peak_triangles": 496,
+     "service": false,
+     "parts": [
+      "L182_hips Steel | L182_leftUpperLeg Frame",
+      "L182_leftRail Frame | L182_leftUpperLeg Plate",
+      "L182_hips Steel | L182_leftUpperLeg Plate",
+      "L182_hips Steel | L182_leftUpperLeg Steel"
+     ]
+    },
+    "L182_hips | L182_leftUpperArm": {
+     "frames": 96,
+     "first": 1,
+     "last": 96,
+     "peak_triangles": 48,
+     "service": false,
+     "parts": [
+      "L182_hips Steel | L182_leftUpperArm Frame"
+     ]
+    },
+    "L182_hips | L182_rightUpperArm": {
+     "frames": 96,
+     "first": 1,
+     "last": 96,
+     "peak_triangles": 47,
+     "service": false,
+     "parts": [
+      "L182_hips Steel | L182_rightUpperArm Frame"
+     ]
+    },
+    "L182_rightUpperLeg | L182_chest": {
+     "frames": 96,
+     "first": 1,
+     "last": 96,
+     "peak_triangles": 126,
+     "service": false,
+     "parts": [
+      "L182_rightUpperLeg Frame | L182_chest Armor",
+      "L182_rightUpperLeg Frame | L182_chest Steel"
+     ]
+    },
+    "L182_leftUpperLeg | L182_chest": {
+     "frames": 96,
+     "first": 1,
+     "last": 96,
+     "peak_triangles": 133,
+     "service": false,
+     "parts": [
+      "L182_leftUpperLeg Frame | L182_chest Armor",
+      "L182_leftUpperLeg Frame | L182_chest Steel"
+     ]
+    },
+    "L182_rightLowerLeg | L182_rightFoot": {
+     "frames": 96,
+     "first": 1,
+     "last": 96,
+     "peak_triangles": 715,
+     "service": false,
+     "parts": [
+      "L182_rightLowerLeg Frame | L182_rightFoot Steel",
+      "L182_rightLowerLeg Steel | L182_rightFoot Steel",
+      "L182_rightLowerLeg Frame | L182_rightFoot Armor",
+      "L182_rightLowerLeg Steel | L182_rightFoot Armor"
+     ]
+    },
+    "L182_leftLowerLeg | L182_leftFoot": {
+     "frames": 96,
+     "first": 1,
+     "last": 96,
+     "peak_triangles": 696,
+     "service": false,
+     "parts": [
+      "L182_leftLowerLeg Frame | L182_leftFoot Steel",
+      "L182_leftLowerLeg Steel | L182_leftFoot Steel",
+      "L182_leftLowerLeg Frame | L182_leftFoot Armor",
+      "L182_leftLowerLeg Steel | L182_leftFoot Armor"
+     ]
+    },
+    "L182_leftShoulder | L182_leftUpperArm": {
+     "frames": 96,
+     "first": 1,
+     "last": 96,
+     "peak_triangles": 184,
+     "service": false,
+     "parts": [
+      "L182_leftShoulder Plate | L182_leftUpperArm Frame",
+      "L182_leftShoulder Plate | L182_leftUpperArm Armor",
+      "L182_leftShoulder Frame | L182_leftUpperArm Frame"
+     ]
+    },
+    "L182_rightShoulder | L182_rightUpperArm": {
+     "frames": 96,
+     "first": 1,
+     "last": 96,
+     "peak_triangles": 182,
+     "service": false,
+     "parts": [
+      "L182_rightShoulder Plate | L182_rightUpperArm Frame",
+      "L182_rightShoulder Plate | L182_rightUpperArm Armor",
+      "L182_rightShoulder Frame | L182_rightUpperArm Frame"
+     ]
+    },
+    "L182_leftLowerArm | L182_leftHand": {
+     "frames": 96,
+     "first": 1,
+     "last": 96,
+     "peak_triangles": 722,
+     "service": true,
+     "parts": [
+      "L182_leftLowerArm Frame | L182_leftHand Steel",
+      "L182_leftLowerArm Steel | L182_leftHand Steel",
+      "L182_leftLowerArm Steel | L182_leftHand Armor",
+      "L182_leftLowerArm Frame | L182_leftHand Armor"
+     ]
+    },
+    "L182_rightLowerArm | L182_rightHand": {
+     "frames": 96,
+     "first": 1,
+     "last": 96,
+     "peak_triangles": 714,
+     "service": true,
+     "parts": [
+      "L182_rightLowerArm Frame | L182_rightHand Steel",
+      "L182_rightLowerArm Steel | L182_rightHand Steel",
+      "L182_rightLowerArm Steel | L182_rightHand Armor",
+      "L182_rightLowerArm Frame | L182_rightHand Armor"
+     ]
+    }
+   }
+  }
+ }
+}

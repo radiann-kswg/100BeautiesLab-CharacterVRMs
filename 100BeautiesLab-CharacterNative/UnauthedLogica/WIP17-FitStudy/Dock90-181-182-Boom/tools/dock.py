@@ -151,6 +151,7 @@ BONES=[ # 足した骨：名前, 親, 合体した姿での原点
  ('DockKeep_left',P+'chest',(32,490,-285)),('DockKeep_right',P+'chest',(-32,490,-285))]
 # ---------- 動き ----------
 WALK=(9,57)
+STEP,WIDE=6,22.   # 1 歩のコマ数、歩く間に後ろ足を外へ広げる幅
 RELEASE=72   # ここまで着地。以後は腕が持ち上げる
 OPEN={1:(88,124),-1:(84,118)}   # 四脚を開く時刻
 def back(f):
@@ -173,8 +174,8 @@ def limb(s,t):
     return [side+x for x in n],h*m,k*m,p*m
 def tip(s,t,f):
     """刃先の世界位置。対角の 2 本ずつ踏み替え、着いている間は動かさない"""
-    _,_,_,p0=limb(s,t);first=0 if s*t<0 else 1;w=6
-    p0=p0+[s*22*(t<0),0,0]
+    _,_,_,p0=limb(s,t);first=0 if s*t<0 else 1;w=STEP
+    p0=p0+[s*WIDE*(t<0),0,0]
     sw=[(WALK[0]+w*i,WALK[0]+w*(i+1)) for i in range(first,8,2)]
     z=back(1);y=0
     for i,(a,b) in enumerate(sw):
