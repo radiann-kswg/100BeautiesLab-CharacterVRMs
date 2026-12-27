@@ -122,8 +122,8 @@ Point-Eの色付き点群生成・学習重みの保存と再利用を検証済�
 
 ## 技術情報
 
-- **Unity**: 6000.3.23f1（Unity 6）
-- **VRM**: [UniVRM](https://github.com/vrm-c/UniVRM) v0.131.1（UniGLTF / VRM 0.x / VRM 1.0）
+- **Unity**　[6000.7.0f1（Unity 6.7）](ProjectSettings/ProjectVersion.txt)
+- **VRM**　[UniVRM](https://github.com/vrm-c/UniVRM) [v0.131.5](Packages/manifest.json)（UniGLTF / VRM 0.x / VRM 1.0）
 
 Blender 5.3 と VRM Add-on 4.10.5 で、番号を指定してコアフォルダの編集用素体を作り、規範6体と同条件の三面図を撮影できるよ。公式資料の読み込み、部位別の MToon 継承、ウェイトと表情の検査、#6・#49 の試験結果は制作手順にまとめたよ。[規範6体を使ったVRM派生制作の手順](100BeautiesLab-CharacterNative/NumberTales/Corefolder/Corefolder-Training/VRM-REUSE-WORKFLOW.md)
 

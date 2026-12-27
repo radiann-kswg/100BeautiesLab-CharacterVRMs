@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7274 ｜ 収納・走行試験</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 system-ui,sans-serif;margin:auto;padding:4vw;max-width:1380px;background:#f1f5f7;color:#1f3140}
+h1{font-size:clamp(24px,3.3vw,44px);margin:4px 0}small{letter-spacing:.12em;color:#416274;font-weight:600}
+button,a{font:inherit;color:inherit}button{padding:6px 15px;border:1px solid #99afbb;border-radius:4px;background:white;cursor:pointer}button[aria-pressed=true]{background:#123e47;color:white}nav,#strip{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}#strip button{font-size:13px;padding:5px 9px}a{color:#026473;margin-right:18px}figure{margin:0;display:flex;align-items:center;justify-content:center;background:#dce7ec}img{display:block;max-width:100%;max-height:58vh}section{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:12px}p{max-width:80ch}footer{padding-top:18px;border-top:1px solid #9bafb6;font-size:.9em}
+</style>
+<small>7274 IS　／　UNITY 6.7　＋　RTX 5060 Ti　／　WIP</small>
+<h1>接地部の収納と制動の比較</h1>
+<nav id="tabs" aria-label="機体"></nav><p id="note"></p>
+<figure><a id="full" style="margin:0"><img id="shot"></a></figure>
+<section><button id="back">← 前の画像</button><strong aria-live="polite" id="caption"></strong><button id="next">次の画像 →</button></section>
+<div id="strip"></div>
+<footer><a id="model">試作VRM</a><a id="ride">走行データ</a><a href="README.md">試験条件と残課題</a><a href="Unity/play.json">Unity記録</a>
+<p>試作 GuardDrive。全108枚は試作VRMのUnity再生から撮影。走行画像は代表条件の記録を再生し、床に合わせて上下位置を補正したもの。左右キーで撮影順に移動できるよ。</p></footer>
+<script>
+const list={"11":["001-Pads","003-Pads","006-Pads","012","037","046","063","088-Bearing","088-Side","088","205-Shoe","205-Side","205","217","229-Rock","253-Rock","289-Forward","337-Forward","415-Forward","500-Reverse","548-Reverse","626-Reverse"],"27":["012","037","043","063","088-Bearing","088-Side","088","205-Shoe","205-Side","205","217","229-Rock","253-Rock","289-Forward","337-Forward","415-Forward","500-Reverse","548-Reverse","626-Reverse"],"30":["001-Slide","004-Slide","006-Slide","010-Slide","012","037","050","063","088-Bearing","088-Side","088","205-Shoe","205-Side","205","217","229-Rock","253-Rock","289-Forward","337-Forward","415-Forward","500-Reverse","548-Reverse","626-Reverse"],"273":["001-Pads","003-Pads","006-Pads","012","037","048","063","088-Bearing","088-Side","088","205-Shoe","205-Side","205","217","229-Rock","253-Rock","289-Forward","337-Forward","415-Forward","500-Reverse","548-Reverse","626-Reverse"],"280":["001-Pads","003-Pads","006-Pads","012","037","047","063","088-Bearing","088-Side","088","205-Shoe","205-Side","205","217","229-Rock","253-Rock","289-Forward","337-Forward","415-Forward","500-Reverse","548-Reverse","626-Reverse"]}
+const notes={
+11:"目の上下の縁が1 mm前に出るよ。F1・3・6でバイザーに収まる様子を見比べてね。",
+273:"左右の背扉に3片ずつ。蝶番棒を覆う縁が扉の溝に沿って6°回り、その後5 mm引き込まれるよ。",
+280:"案内棒が左右に開いてひさしを避けるよ。表示台との接続部は調整中。表示灯は元の位置を維持したよ。",
+27:"前進は従来の制御を維持。後退は0.52秒から横ずれを補正し、8秒後の平均位置誤差を162 mmから136 mmに縮めたよ。",
+30:"前進は速度と残距離から減速の強さを決めるよ。後退は横補正を早めて止まり位置を改善したけれど、最大横ずれは9 mm増えたよ。"}
+const $=id=>document.getElementById(id)
+let n,i
+function button(label,action){const b=document.createElement("button");b.textContent=label;b.onclick=action;return b}
+function pick(k){
+ n=k;const tag="7274IS"+n, dir="Models/"+tag+"/"+tag
+ $("model").href=dir+"-WIP.vrm";$("ride").href=dir+"-ride.json"
+ $("note").textContent=notes[n]
+ for(const b of $("tabs").children)b.setAttribute("aria-pressed",b.textContent===n)
+ $("strip").replaceChildren(...list[n].map((f,j)=>button("F"+f,()=>show(j))))
+ show(list[n].findIndex(s=>s===((n==="27"||n==="30")?"337-Forward":"001-Pads")))
+}
+function show(j){
+ const files=list[n];i=(files.length+j)%files.length
+ const key=files[i],path="Unity/7274IS"+n+"-F"+key+".png"
+ $("shot").src=$("full").href=path
+ $("shot").alt=$("caption").textContent="7274IS"+n+"　 F"+key+"　 "+(i+1)+" / "+files.length
+ Array.from($("strip").children).forEach((b,x)=>b.setAttribute("aria-pressed",x===i))
+}
+for(const k of ["11","273","280","27","30"])$("tabs").append(button(k,()=>pick(k)))
+$("back").onclick=()=>show(i-1);$("next").onclick=()=>show(i+1)
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(i+1);if(e.key==="ArrowLeft")show(i-1)})
+pick("11")
+</script></html>
