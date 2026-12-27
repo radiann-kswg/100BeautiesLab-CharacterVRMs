@@ -1,4 +1,4 @@
-"""py -3.12 -B codex21.py  Codex の通常21機の試作(Normal-Detail16/Mechanics・Normal-Detail5)を、Claude 側の読み方で別検査する → codex21.json
+"""py -3.12 -B codex21.py  Codex の通常21機の試作(Normal-Detail16/Stability・Normal-Detail5/Mechanics)を、Claude 側の読み方で別検査する → codex21.json
 VRM の内蔵 CoreDeploy を読み、F1・F205 のコア(半径・閉じ)、F88・F118 の立ち姿が採用版と同じ形か(全頂点の最近点)、身長、
 コマの間(1/8 刻み)の床と一緒に動く部品のずれを測る。合否は付けない。転動・降下の別動作と Unity の表示は見ていない。"""
 import sys,json,numpy as np
@@ -7,9 +7,9 @@ from scipy.spatial import cKDTree
 here=Path(__file__).resolve().parent; sys.path[:0]=[str(here),str(here.parent/'Deploy-35')]
 from core import Vrm,vrm,C
 from between import measure,world
-S=here.parent; U={n:(S/f'Normal-Detail16/Mechanics/Models/{n}/7274IS{n}-Detail16-WIP.vrm',vrm/f'7274Automatons/Normal/7274IS{n}/7274IS{n}-WIP.vrm') for n in '05 06 82 89 93 124 181 182 189 381 382'.split()}
-U|={n:(S/f'Normal-Detail16/Mechanics/Models/{n}/755IU-{n}-Detail16-WIP.vrm',vrm/f'755IUAutomatons/Normal/755IU-{n}/755IU-{n}-WIP.vrm') for n in 'ID1 LD1 LE2 LR1 LR3'.split()}
-U|={n:(S/f'Normal-Detail5/Models/7274IS{n}/7274IS{n}-WIP.vrm',vrm/f'7274Automatons/Normal/7274IS{n}/7274IS{n}-WIP.vrm') for n in '11 27 30 273 280'.split()}
+S=here.parent; U={n:(S/f'Normal-Detail16/Stability/Models/{n}/7274IS{n}-Detail16-WIP.vrm',vrm/f'7274Automatons/Normal/7274IS{n}/7274IS{n}-WIP.vrm') for n in '05 06 82 89 93 124 181 182 189 381 382'.split()}
+U|={n:(S/f'Normal-Detail16/Stability/Models/{n}/755IU-{n}-Detail16-WIP.vrm',vrm/f'755IUAutomatons/Normal/755IU-{n}/755IU-{n}-WIP.vrm') for n in 'ID1 LD1 LE2 LR1 LR3'.split()}
+U|={n:(S/f'Normal-Detail5/Mechanics/Models/7274IS{n}/7274IS{n}-WIP.vrm',vrm/f'7274Automatons/Normal/7274IS{n}/7274IS{n}-WIP.vrm') for n in '11 27 30 273 280'.split()}
 def pose(m,f):
     """整数コマ f の全頂点 mm"""
     def val(i,p,d):
