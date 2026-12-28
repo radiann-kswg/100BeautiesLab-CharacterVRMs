@@ -1,0 +1,92 @@
+{
+  "prior": "47234910574f3cfc87d093132df51509925afa203974eb12a68474df9d9719e8",
+  "sha": "a04d9c7bc472ea1c81ee7ab090388a937815684066f05f29b70df3412e031787",
+  "clips": {
+    "CoreDeploy": {
+      "channels": 197,
+      "keys": 40385
+    },
+    "CoreRest": {
+      "channels": 197,
+      "keys": 209
+    },
+    "CoreBalance": {
+      "channels": 197,
+      "keys": 2501
+    },
+    "CoreForward": {
+      "channels": 197,
+      "keys": 25397
+    },
+    "CoreReverse": {
+      "channels": 197,
+      "keys": 25397
+    }
+  },
+  "rigid": 408,
+  "changed": [
+    "Armour core frame A G005",
+    "Armour core frame B G006",
+    "Rail door post L",
+    "Rail door post R"
+  ],
+  "sidecars": {
+    "7274IS11-balance.json": "d7c1b24232d360a7f110a918042e3fbac4095d853ae3d22165457b174329bad0",
+    "7274IS11-motion.json": "fc6136d7321783c582be59cc4fb1ae3a7199172e9738a744c58c12e007426959",
+    "7274IS11-rest.json": "9d8e1bfc5333fc1678b70e33b644fba0088eb56cbe50b2a4d37de143905e633a",
+    "7274IS11-ride.json": "77f42a98fb76f8566f033a0fdc6b6172981ac840d09652135643776b405caf51",
+    "7274IS11-surface.json": "def865b6fcc07e7c51407c14e569eb55645920e6a6c4719cea2fc0b74eb4dd38"
+  },
+  "floorMinMm": [
+    -2.5207879374294925e-06,
+    -2.5207879374294925e-06
+  ],
+  "belowMinus001mm": [
+    0,
+    0
+  ],
+  "maxFloorDeltaMm": 0.0,
+  "heightRange88": [
+    [
+      3.9272649841361724e-05,
+      729.9999892711639
+    ],
+    [
+      3.9272649841361724e-05,
+      729.9999892711639
+    ]
+  ],
+  "gpu": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+  "1": {
+    "maxSupportDeltaMm": 0.0,
+    "changedAbove001mm": 0,
+    "maxHullVertexDistanceMm": 7.450580596923828e-06,
+    "radius": [
+      174.46528682402018,
+      174.46528682402018
+    ]
+  },
+  "riskMarginMm": [
+    0.8190765380859375,
+    0.8190765380859375
+  ],
+  "88": {
+    "maxSupportDeltaMm": 0.0,
+    "changedAbove001mm": 0,
+    "maxHullVertexDistanceMm": 0.0
+  },
+  "118": {
+    "maxSupportDeltaMm": 0.0,
+    "changedAbove001mm": 0,
+    "maxHullVertexDistanceMm": 0.0
+  },
+  "205": {
+    "maxSupportDeltaMm": 0.0,
+    "changedAbove001mm": 0,
+    "maxHullVertexDistanceMm": 7.450580596923828e-06,
+    "radius": [
+      174.46528682402018,
+      174.46528682402018
+    ]
+  }
+}
