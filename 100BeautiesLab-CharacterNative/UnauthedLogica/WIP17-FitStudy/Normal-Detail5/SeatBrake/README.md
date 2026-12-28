@@ -35,3 +35,7 @@ A6061-T6相当の仮定で応力の目安122.5 MPa以内。従来の右扉側の
 - [Unity 6000.7.0f1 Play Mode](Unity/play.json) で30と対照4機のSHAを照合。全機とも変形205、揺動49、走行398の検査を通過。30の復帰ずれ0 mm。走行再生は既存の前後クリップ。独立した後退制御の実験はPhysicsを参照。
 - 再作成は別作業コピーのリポジトリ直下から。Python 3.12でServiceFit・GuideBrakeと同じ依存を用意し、build30.py にServiceLiteの30のVRMパスを渡す。audit.py、gaps.py、sweeps.py、probe.py、angles.py、check.pyを順次実行。strength.pyはServiceStrongの解析環境で実行。Blenderのバックグラウンドでblend.pyに -- build 30 と -- reopen 30 を順に指定し、Pythonでreopen.py 30を実行。
 - 隔離Unityの .cache/contact5/Project 内のAssetsにUnity/SeatBrakePlay.cs、Assets/SeatBrakeTrialにこの30、11・27・280はServiceFit、273はServiceDriveのVRMを置く。.cache/contact5/SeatBrakeResultに対応するJSONを置き、-batchmode -force-d3d11 -job-worker-count 2 -executeMethod SeatBrakePlay.Begin で起動する。撮影140枚から30の全身と局所を収録。
+
+## CPU負荷の抑制
+
+check.py の標準はOpenGL 4.3。Windowsではこの検査だけを通常未満の優先度、最大2論理CPU、数値演算は1スレッドに制限する。[RTX 5060 Tiの再検算](support-gpu.json) はF1・88・118・205の各12万方向で基準との支持高差が0。別に保存した倍精度の check.json と同じ結果になった。初回に基準を作る場合だけ check.py --cpu で保存する。UnityのPlay Mode、強度解析、GPUの読み戻しを同時に開始せず、順番に実行する。
