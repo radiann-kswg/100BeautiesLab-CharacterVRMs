@@ -1,0 +1,237 @@
+{
+  "choice": 676350305,
+  "trainingPass": false,
+  "eligible": [],
+  "failures": {
+    "636350305": {
+      "R3Main": [
+        "maxSide",
+        "mean",
+        "drift"
+      ],
+      "R3Extra": [
+        "maxSide",
+        "maxFinalSpeed",
+        "overshoot",
+        "slow"
+      ],
+      "R3Known": [
+        "maxSide",
+        "mean",
+        "maxFinalSpeed"
+      ]
+    },
+    "656350305": {
+      "R3Main": [
+        "maxSide",
+        "mean"
+      ],
+      "R3Extra": [
+        "overshoot",
+        "drift"
+      ],
+      "R3Known": [
+        "mean",
+        "drift"
+      ]
+    },
+    "676350305": {
+      "R3Main": [
+        "maxSide",
+        "mean"
+      ],
+      "R3Extra": [
+        "overshoot",
+        "drift"
+      ],
+      "R3Known": [
+        "drift"
+      ]
+    },
+    "696350305": {
+      "R3Main": [
+        "maxSide",
+        "mean"
+      ],
+      "R3Extra": [
+        "overshoot"
+      ],
+      "R3Known": [
+        "maxFinalSpeed",
+        "drift",
+        "slow"
+      ]
+    },
+    "716350305": {
+      "R3Main": [
+        "maxSide",
+        "mean"
+      ],
+      "R3Extra": [
+        "overshoot"
+      ],
+      "R3Known": [
+        "mean",
+        "maxFinalSpeed",
+        "drift",
+        "slow"
+      ]
+    },
+    "736350305": {
+      "R3Main": [
+        "maxSide",
+        "mean"
+      ],
+      "R3Extra": [
+        "overshoot"
+      ],
+      "R3Known": [
+        "maxFinalSpeed",
+        "drift",
+        "slow"
+      ]
+    }
+  },
+  "pooled": {
+    "336350305": {
+      "n": 246,
+      "reach": 236,
+      "short": 331.12168312072754,
+      "maxSide": 648.307741,
+      "over235": 24,
+      "overshoot": 85.21576881408691,
+      "mean": 123.66811729772576,
+      "worst": 740.1356209230049,
+      "slow": 245,
+      "maxFinalSpeed": 48.01972210407257,
+      "drift": 7.611537352204323,
+      "triggered": 0
+    },
+    "556350305": {
+      "n": 246,
+      "reach": 242,
+      "short": 339.50555324554443,
+      "maxSide": 549.721301,
+      "over235": 11,
+      "overshoot": 85.18513202667236,
+      "mean": 95.28032897428498,
+      "worst": 741.7618638458499,
+      "slow": 246,
+      "maxFinalSpeed": 22.83264882862568,
+      "drift": 7.611537352204323,
+      "triggered": 74
+    },
+    "636350305": {
+      "n": 246,
+      "reach": 246,
+      "short": 833.8931202888489,
+      "maxSide": 644.826114,
+      "over235": 6,
+      "overshoot": 85.18513202667236,
+      "mean": 76.67273950795067,
+      "worst": 651.6958441196178,
+      "slow": 245,
+      "maxFinalSpeed": 41.51085764169693,
+      "drift": 7.611537352204323,
+      "triggered": 117
+    },
+    "656350305": {
+      "n": 246,
+      "reach": 246,
+      "short": 891.1792039871216,
+      "maxSide": 460.461825,
+      "over235": 3,
+      "overshoot": 85.18513202667236,
+      "mean": 71.46450728699219,
+      "worst": 455.0431698239195,
+      "slow": 246,
+      "maxFinalSpeed": 16.034865751862526,
+      "drift": 13.22740875184536,
+      "triggered": 138
+    },
+    "676350305": {
+      "n": 246,
+      "reach": 246,
+      "short": 918.1164503097534,
+      "maxSide": 533.504248,
+      "over235": 5,
+      "overshoot": 85.18513202667236,
+      "mean": 71.31435832284387,
+      "worst": 535.6672331494495,
+      "slow": 246,
+      "maxFinalSpeed": 16.034865751862526,
+      "drift": 13.22740875184536,
+      "triggered": 170
+    },
+    "696350305": {
+      "n": 246,
+      "reach": 246,
+      "short": 564.3107295036316,
+      "maxSide": 328.3647,
+      "over235": 3,
+      "overshoot": 85.18513202667236,
+      "mean": 72.10131938000143,
+      "worst": 505.2908396829713,
+      "slow": 245,
+      "maxFinalSpeed": 41.58487170934677,
+      "drift": 13.368331827223301,
+      "triggered": 167
+    },
+    "716350305": {
+      "n": 246,
+      "reach": 246,
+      "short": 913.195013999939,
+      "maxSide": 543.370605,
+      "over235": 3,
+      "overshoot": 85.18513202667236,
+      "mean": 72.79565377009324,
+      "worst": 539.4115299363225,
+      "slow": 245,
+      "maxFinalSpeed": 46.52126133441925,
+      "drift": 13.002229854464531,
+      "triggered": 138
+    },
+    "736350305": {
+      "n": 246,
+      "reach": 246,
+      "short": 668.9152121543884,
+      "maxSide": 589.759827,
+      "over235": 3,
+      "overshoot": 85.18513202667236,
+      "mean": 74.08508917274979,
+      "worst": 603.656657981922,
+      "slow": 245,
+      "maxFinalSpeed": 44.267721474170685,
+      "drift": 18.808476626873016,
+      "triggered": 167
+    }
+  },
+  "build": {
+    "base": "7E17D6488D66F9CC8375C4368CF22663CD57BEE0D7AE55B2DC4B0C41CBBEA7EA",
+    "controller": "9408573568897FDB78402419D4C285621E683FA9A5744FC86CCEBF065D1573B7",
+    "hybrid": "2C400EC4E2ABA74C34EF98DDB405BFB930999AD8B1135F07A3E79263AB7361EE",
+    "harness": "26C98E13267505E375554E87ED1DD6D828B93E7D8203F476AC58B12840B419DC",
+    "plan": "9FE38F5149B0A5F9EDD9E5D8A5D2CB051AA82F98A7BF6E5A1A90A085606831CA",
+    "physics": "785919EC02924B9125BD572087D9E3CEB1844B1CCEB3FF6144C1C1F56CD79047"
+  },
+  "inputs": {
+    "R3Main": {
+      "hulls.json": "b2d5c329325c81dfda2f5b2717f0f6be24ff467cb33bd8d5b1cc73e864a5657c",
+      "trials.csv": "09c307c8856c21214545072ac0574399a1e45f4c6ff2dde7e2b535454cbc1600",
+      "origins.bin": "17d56cbeeae0d9d690ac6aee48a9b3b594d144b55afca3b47d0614cb78c4ff76",
+      "poses.bin": "5e34c29d0bafca2a5bcc13a6ab808a04a2eb29505fb97dccce3ebdcc8ea80fda"
+    },
+    "R3Extra": {
+      "hulls.json": "b2d5c329325c81dfda2f5b2717f0f6be24ff467cb33bd8d5b1cc73e864a5657c",
+      "trials.csv": "f9926863069eac8f42554b45baa3806bfa8fe1becb08d3848a5aece566a904d1",
+      "origins.bin": "30d316bcfdfe6ce99344d4ab54ae8eb6e0698acfafc4381615e6bfaee5de3d07",
+      "poses.bin": "9fb0e033e06029b6ac6cdaf20a024caa503b4bfc36e7d770ca049728bdff187d"
+    },
+    "R3Known": {
+      "hulls.json": "b2d5c329325c81dfda2f5b2717f0f6be24ff467cb33bd8d5b1cc73e864a5657c",
+      "trials.csv": "6d8727cae488dae6be2eef01923ad9560ad4af4925ecb4f0fa5429f6843c5698",
+      "origins.bin": "39e95c78f4229a32b8ac5e0ac5d73bac5b57b581a473ae1e5584a1c35f98cfef",
+      "poses.bin": "51d264a2772de3339ad5cef3488cfb655b2794503cfda54f1adca139d81188c7"
+    }
+  }
+}

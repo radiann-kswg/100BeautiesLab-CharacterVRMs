@@ -1,0 +1,68 @@
+{
+  "choice": 676350305,
+  "trainingPass": false,
+  "holdout3RelativePass": false,
+  "holdout3RelativeFailures": [
+    "maxSide",
+    "mean",
+    "maxFinalSpeed",
+    "overshoot",
+    "drift"
+  ],
+  "holdout3AbsolutePass": false,
+  "holdout3AbsoluteTargets": {
+    "reach": false,
+    "maxSide": false,
+    "mean": false
+  },
+  "accepted": false,
+  "selectionSha": "32cbf3c78a8eabb571796cf426537927504e97bcf9f039c9a2a974045f530f98",
+  "holdout3Sha": {
+    "hulls.json": "b2d5c329325c81dfda2f5b2717f0f6be24ff467cb33bd8d5b1cc73e864a5657c",
+    "trials.csv": "3c73a70b5de2776e9eb9719e875d1ad9df0055e8531883b2e7d82a628ffd61e3",
+    "origins.bin": "9499d8bcdcbd5ce79ae382e928b0bfb8d791d39b15b57555361807e0580a3bc6",
+    "poses.bin": "b19979eabf2b1baf457c67040bdd3235ecf0efb6cb0138151b28a129e2273d00"
+  },
+  "current": {
+    "n": 72,
+    "reach": 66,
+    "short": 327.78245210647583,
+    "maxSide": 325.495064,
+    "over235": 10,
+    "overshoot": 84.95255470275879,
+    "mean": 158.68577914713248,
+    "worst": 750.7547613383015,
+    "slow": 71,
+    "maxFinalSpeed": 37.99113258719444,
+    "drift": 8.718589320778847,
+    "triggered": 0
+  },
+  "hybrid": {
+    "n": 72,
+    "reach": 56,
+    "short": 322.60164618492126,
+    "maxSide": 290.698647,
+    "over235": 13,
+    "overshoot": 69.59291458129883,
+    "mean": 208.49116950735245,
+    "worst": 760.925884164525,
+    "slow": 71,
+    "maxFinalSpeed": 37.99113258719444,
+    "drift": 2.62614618986845,
+    "triggered": 45
+  },
+  "candidate": {
+    "n": 72,
+    "reach": 68,
+    "short": 362.2804880142212,
+    "maxSide": 588.5900859999999,
+    "over235": 14,
+    "overshoot": 103.59831809997559,
+    "mean": 171.7656834999818,
+    "worst": 680.0422687265032,
+    "slow": 71,
+    "maxFinalSpeed": 40.14641419053078,
+    "drift": 11.314156465232372,
+    "triggered": 57
+  }
+}

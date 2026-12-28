@@ -1,0 +1,582 @@
+{
+  "series": "R3Extra",
+  "status": "measured",
+  "runs": 576,
+  "samples": 1712704,
+  "units": "mm, mm/s, s, Hz",
+  "totals": {
+    "336350305": {
+      "n": 72,
+      "reach": 66,
+      "short": 337.2718095779419,
+      "maxSide": 282.457709,
+      "over235": 8,
+      "overshoot": 53.125224113464355,
+      "mean": 156.41954503328313,
+      "worst": 738.5280547584188,
+      "slow": 72,
+      "maxFinalSpeed": 19.3548072129488,
+      "drift": 7.177816238254309,
+      "triggered": 0
+    },
+    "556350305": {
+      "n": 72,
+      "reach": 72,
+      "short": 598.6141562461853,
+      "maxSide": 549.721301,
+      "over235": 7,
+      "overshoot": 81.91414833068848,
+      "mean": 105.92389435258384,
+      "worst": 670.0917061006649,
+      "slow": 72,
+      "maxFinalSpeed": 20.820125937461853,
+      "drift": 7.177816238254309,
+      "triggered": 31
+    },
+    "636350305": {
+      "n": 72,
+      "reach": 72,
+      "short": 833.8931202888489,
+      "maxSide": 644.826114,
+      "over235": 1,
+      "overshoot": 81.91414833068848,
+      "mean": 63.842077518678124,
+      "worst": 651.6958441196178,
+      "slow": 71,
+      "maxFinalSpeed": 41.51085764169693,
+      "drift": 2.964476589113474,
+      "triggered": 41
+    },
+    "656350305": {
+      "n": 72,
+      "reach": 72,
+      "short": 977.4833917617798,
+      "maxSide": 193.983033,
+      "over235": 0,
+      "overshoot": 81.91414833068848,
+      "mean": 56.33397564251769,
+      "worst": 152.12788996981942,
+      "slow": 72,
+      "maxFinalSpeed": 3.8807771634310484,
+      "drift": 13.127005659043789,
+      "triggered": 46
+    },
+    "676350305": {
+      "n": 72,
+      "reach": 72,
+      "short": 972.8323221206665,
+      "maxSide": 193.770036,
+      "over235": 0,
+      "overshoot": 81.91414833068848,
+      "mean": 56.790573777743774,
+      "worst": 148.3887608457218,
+      "slow": 72,
+      "maxFinalSpeed": 3.8807771634310484,
+      "drift": 13.127005659043789,
+      "triggered": 56
+    },
+    "696350305": {
+      "n": 72,
+      "reach": 72,
+      "short": 962.3955488204956,
+      "maxSide": 193.46867500000002,
+      "over235": 0,
+      "overshoot": 81.91414833068848,
+      "mean": 57.52639603929515,
+      "worst": 152.12788996981942,
+      "slow": 72,
+      "maxFinalSpeed": 3.8807771634310484,
+      "drift": 3.2871095463633537,
+      "triggered": 49
+    },
+    "716350305": {
+      "n": 72,
+      "reach": 72,
+      "short": 977.4833917617798,
+      "maxSide": 193.983033,
+      "over235": 0,
+      "overshoot": 81.91414833068848,
+      "mean": 56.17765928338281,
+      "worst": 152.12788996981942,
+      "slow": 72,
+      "maxFinalSpeed": 3.8807771634310484,
+      "drift": 2.856635954231024,
+      "triggered": 46
+    },
+    "736350305": {
+      "n": 72,
+      "reach": 72,
+      "short": 962.3955488204956,
+      "maxSide": 193.46867500000002,
+      "over235": 0,
+      "overshoot": 81.91414833068848,
+      "mean": 57.56723832664695,
+      "worst": 152.12788996981942,
+      "slow": 72,
+      "maxFinalSpeed": 3.8807771634310484,
+      "drift": 2.856635954231024,
+      "triggered": 49
+    }
+  },
+  "byHull": {
+    "336350305": {
+      "30_A_3": {
+        "n": 36,
+        "reach": 32,
+        "short": 337.2718095779419,
+        "maxSide": 248.98166999999998,
+        "over235": 4,
+        "overshoot": 44.85102653503418,
+        "mean": 203.32619478977892,
+        "worst": 738.5280547584188,
+        "slow": 36,
+        "maxFinalSpeed": 19.3548072129488,
+        "drift": 7.177816238254309,
+        "triggered": 0
+      },
+      "30_B_3": {
+        "n": 36,
+        "reach": 34,
+        "short": 365.1176393032074,
+        "maxSide": 282.457709,
+        "over235": 4,
+        "overshoot": 53.125224113464355,
+        "mean": 109.51289527678733,
+        "worst": 678.1450467068164,
+        "slow": 36,
+        "maxFinalSpeed": 5.440146196633577,
+        "drift": 0.2152865199605003,
+        "triggered": 0
+      }
+    },
+    "556350305": {
+      "30_A_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 598.6141562461853,
+        "maxSide": 549.721301,
+        "over235": 7,
+        "overshoot": 81.91414833068848,
+        "mean": 150.35251852273763,
+        "worst": 670.0917061006649,
+        "slow": 36,
+        "maxFinalSpeed": 19.3548072129488,
+        "drift": 7.177816238254309,
+        "triggered": 7
+      },
+      "30_B_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 994.488537311554,
+        "maxSide": 193.36615500000002,
+        "over235": 0,
+        "overshoot": 53.87612342834473,
+        "mean": 61.495270182430055,
+        "worst": 133.3982557492702,
+        "slow": 36,
+        "maxFinalSpeed": 20.820125937461853,
+        "drift": 3.8238929118961096,
+        "triggered": 24
+      }
+    },
+    "636350305": {
+      "30_A_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 833.8931202888489,
+        "maxSide": 644.826114,
+        "over235": 1,
+        "overshoot": 81.91414833068848,
+        "mean": 67.87887319373745,
+        "worst": 651.6958441196178,
+        "slow": 36,
+        "maxFinalSpeed": 21.197587251663208,
+        "drift": 0.8772535366006196,
+        "triggered": 17
+      },
+      "30_B_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 981.1078310012817,
+        "maxSide": 193.983033,
+        "over235": 0,
+        "overshoot": 53.49167346954346,
+        "mean": 59.80528184361881,
+        "worst": 133.3982557492702,
+        "slow": 35,
+        "maxFinalSpeed": 41.51085764169693,
+        "drift": 2.964476589113474,
+        "triggered": 24
+      }
+    },
+    "656350305": {
+      "30_A_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 977.4833917617798,
+        "maxSide": 189.937726,
+        "over235": 0,
+        "overshoot": 81.91414833068848,
+        "mean": 52.72537983488649,
+        "worst": 152.12788996981942,
+        "slow": 36,
+        "maxFinalSpeed": 0.31936023151502013,
+        "drift": 0.2803591196425259,
+        "triggered": 18
+      },
+      "30_B_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 981.1078310012817,
+        "maxSide": 193.983033,
+        "over235": 0,
+        "overshoot": 53.49167346954346,
+        "mean": 59.94257145014889,
+        "worst": 133.3982557492702,
+        "slow": 36,
+        "maxFinalSpeed": 3.8807771634310484,
+        "drift": 13.127005659043789,
+        "triggered": 28
+      }
+    },
+    "676350305": {
+      "30_A_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 978.5140156745911,
+        "maxSide": 191.86383500000002,
+        "over235": 0,
+        "overshoot": 81.91414833068848,
+        "mean": 52.12892867547855,
+        "worst": 148.3887608457218,
+        "slow": 36,
+        "maxFinalSpeed": 0.42700747144408524,
+        "drift": 0.8705350337550044,
+        "triggered": 26
+      },
+      "30_B_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 972.8323221206665,
+        "maxSide": 193.770036,
+        "over235": 0,
+        "overshoot": 53.49167346954346,
+        "mean": 61.452218880009,
+        "worst": 133.3982557492702,
+        "slow": 36,
+        "maxFinalSpeed": 3.8807771634310484,
+        "drift": 13.127005659043789,
+        "triggered": 30
+      }
+    },
+    "696350305": {
+      "30_A_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 977.4825572967529,
+        "maxSide": 190.14889,
+        "over235": 0,
+        "overshoot": 81.91414833068848,
+        "mean": 57.348829292795905,
+        "worst": 152.12788996981942,
+        "slow": 36,
+        "maxFinalSpeed": 0.31936023151502013,
+        "drift": 0.533571932464838,
+        "triggered": 19
+      },
+      "30_B_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 962.3955488204956,
+        "maxSide": 193.46867500000002,
+        "over235": 0,
+        "overshoot": 53.49167346954346,
+        "mean": 57.703962785794396,
+        "worst": 133.3982557492702,
+        "slow": 36,
+        "maxFinalSpeed": 3.8807771634310484,
+        "drift": 3.2871095463633537,
+        "triggered": 30
+      }
+    },
+    "716350305": {
+      "30_A_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 977.4833917617798,
+        "maxSide": 189.937964,
+        "over235": 0,
+        "overshoot": 81.91414833068848,
+        "mean": 52.60095488559805,
+        "worst": 152.12788996981942,
+        "slow": 36,
+        "maxFinalSpeed": 0.31936023151502013,
+        "drift": 0.21678951452486217,
+        "triggered": 18
+      },
+      "30_B_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 981.1078310012817,
+        "maxSide": 193.983033,
+        "over235": 0,
+        "overshoot": 53.49167346954346,
+        "mean": 59.754363681167575,
+        "worst": 133.3982557492702,
+        "slow": 36,
+        "maxFinalSpeed": 3.8807771634310484,
+        "drift": 2.856635954231024,
+        "triggered": 28
+      }
+    },
+    "736350305": {
+      "30_A_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 977.4825572967529,
+        "maxSide": 190.149993,
+        "over235": 0,
+        "overshoot": 81.91414833068848,
+        "mean": 57.431655162879856,
+        "worst": 152.12788996981942,
+        "slow": 36,
+        "maxFinalSpeed": 0.31936023151502013,
+        "drift": 0.27504199533723295,
+        "triggered": 19
+      },
+      "30_B_3": {
+        "n": 36,
+        "reach": 36,
+        "short": 962.3955488204956,
+        "maxSide": 193.46867500000002,
+        "over235": 0,
+        "overshoot": 53.49167346954346,
+        "mean": 57.702821490414046,
+        "worst": 133.3982557492702,
+        "slow": 36,
+        "maxFinalSpeed": 3.8807771634310484,
+        "drift": 2.856635954231024,
+        "triggered": 30
+      }
+    }
+  },
+  "sha256": {
+    "hulls.json": "b2d5c329325c81dfda2f5b2717f0f6be24ff467cb33bd8d5b1cc73e864a5657c",
+    "trials.csv": "f9926863069eac8f42554b45baa3806bfa8fe1becb08d3848a5aece566a904d1",
+    "origins.bin": "30d316bcfdfe6ce99344d4ab54ae8eb6e0698acfafc4381615e6bfaee5de3d07",
+    "poses.bin": "9fb0e033e06029b6ac6cdaf20a024caa503b4bfc36e7d770ca049728bdff187d"
+  },
+  "build": {
+    "base": "7E17D6488D66F9CC8375C4368CF22663CD57BEE0D7AE55B2DC4B0C41CBBEA7EA",
+    "controller": "9408573568897FDB78402419D4C285621E683FA9A5744FC86CCEBF065D1573B7",
+    "hybrid": "2C400EC4E2ABA74C34EF98DDB405BFB930999AD8B1135F07A3E79263AB7361EE",
+    "harness": "26C98E13267505E375554E87ED1DD6D828B93E7D8203F476AC58B12840B419DC",
+    "plan": "9FE38F5149B0A5F9EDD9E5D8A5D2CB051AA82F98A7BF6E5A1A90A085606831CA",
+    "physics": "785919EC02924B9125BD572087D9E3CEB1844B1CCEB3FF6144C1C1F56CD79047"
+  },
+  "controls": {
+    "336350305": {
+      "events": {},
+      "maxCommandMm": 55.0000072,
+      "maxForceN": 302.730804,
+      "measuredStrokeMm": 55.590648200000004
+    },
+    "556350305": {
+      "events": {
+        "restartSec": 11
+      },
+      "maxCommandMm": 55.0000072,
+      "maxForceN": 461.22348,
+      "measuredStrokeMm": 55.530838700000004
+    },
+    "636350305": {
+      "events": {
+        "edgeSec": 23,
+        "lastEdge": 23,
+        "restartSec": 4
+      },
+      "maxCommandMm": 55.0000072,
+      "maxForceN": 461.22348,
+      "measuredStrokeMm": 55.473905099999996
+    },
+    "656350305": {
+      "events": {
+        "edgeSec": 22,
+        "lastEdge": 22,
+        "quietSec": 13,
+        "restartSec": 4
+      },
+      "maxCommandMm": 55.0000072,
+      "maxForceN": 461.22348,
+      "measuredStrokeMm": 55.46863
+    },
+    "676350305": {
+      "events": {
+        "edgeSec": 36,
+        "lastEdge": 36,
+        "quietSec": 14,
+        "restartSec": 4
+      },
+      "maxCommandMm": 55.0000072,
+      "maxForceN": 461.22348,
+      "measuredStrokeMm": 55.46863
+    },
+    "696350305": {
+      "events": {
+        "edgeSec": 22,
+        "lastEdge": 22,
+        "returnSec": 7,
+        "quietSec": 12,
+        "restartSec": 4
+      },
+      "maxCommandMm": 55.0000072,
+      "maxForceN": 461.22348,
+      "measuredStrokeMm": 55.46863
+    },
+    "716350305": {
+      "events": {
+        "edgeSec": 22,
+        "lastEdge": 22,
+        "quietSec": 13,
+        "restartSec": 4
+      },
+      "maxCommandMm": 55.0000072,
+      "maxForceN": 461.22348,
+      "measuredStrokeMm": 55.46863
+    },
+    "736350305": {
+      "events": {
+        "edgeSec": 22,
+        "lastEdge": 22,
+        "returnSec": 7,
+        "quietSec": 12,
+        "restartSec": 4
+      },
+      "maxCommandMm": 55.0000072,
+      "maxForceN": 461.22348,
+      "measuredStrokeMm": 55.46863
+    }
+  },
+  "comparisons": {
+    "556350305": {
+      "relativePass": false,
+      "relativeFailures": [
+        "maxSide",
+        "maxFinalSpeed",
+        "overshoot"
+      ],
+      "absolutePass": false,
+      "absoluteTargets": {
+        "reach": true,
+        "maxSide": false,
+        "mean": false
+      },
+      "trainingFailures": [
+        "maxSide",
+        "mean",
+        "maxFinalSpeed",
+        "overshoot"
+      ]
+    },
+    "636350305": {
+      "relativePass": false,
+      "relativeFailures": [
+        "slow",
+        "maxSide",
+        "maxFinalSpeed",
+        "overshoot"
+      ],
+      "absolutePass": false,
+      "absoluteTargets": {
+        "reach": true,
+        "maxSide": false,
+        "mean": true
+      },
+      "trainingFailures": [
+        "maxSide",
+        "maxFinalSpeed",
+        "overshoot",
+        "slow"
+      ]
+    },
+    "656350305": {
+      "relativePass": false,
+      "relativeFailures": [
+        "overshoot",
+        "drift"
+      ],
+      "absolutePass": true,
+      "absoluteTargets": {
+        "reach": true,
+        "maxSide": true,
+        "mean": true
+      },
+      "trainingFailures": [
+        "overshoot",
+        "drift"
+      ]
+    },
+    "676350305": {
+      "relativePass": false,
+      "relativeFailures": [
+        "overshoot",
+        "drift"
+      ],
+      "absolutePass": true,
+      "absoluteTargets": {
+        "reach": true,
+        "maxSide": true,
+        "mean": true
+      },
+      "trainingFailures": [
+        "overshoot",
+        "drift"
+      ]
+    },
+    "696350305": {
+      "relativePass": false,
+      "relativeFailures": [
+        "overshoot"
+      ],
+      "absolutePass": true,
+      "absoluteTargets": {
+        "reach": true,
+        "maxSide": true,
+        "mean": true
+      },
+      "trainingFailures": [
+        "overshoot"
+      ]
+    },
+    "716350305": {
+      "relativePass": false,
+      "relativeFailures": [
+        "overshoot"
+      ],
+      "absolutePass": true,
+      "absoluteTargets": {
+        "reach": true,
+        "maxSide": true,
+        "mean": true
+      },
+      "trainingFailures": [
+        "overshoot"
+      ]
+    },
+    "736350305": {
+      "relativePass": false,
+      "relativeFailures": [
+        "overshoot"
+      ],
+      "absolutePass": true,
+      "absoluteTargets": {
+        "reach": true,
+        "maxSide": true,
+        "mean": true
+      },
+      "trainingFailures": [
+        "overshoot"
+      ]
+    }
+  }
+}

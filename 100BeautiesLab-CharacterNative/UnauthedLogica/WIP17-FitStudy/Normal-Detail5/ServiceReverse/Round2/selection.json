@@ -1,0 +1,273 @@
+{
+  "choice": 556350305,
+  "trainingPass": false,
+  "eligible": [],
+  "failures": {
+    "416350305": {
+      "TuneMain": [
+        "drift"
+      ],
+      "TuneExtra": [
+        "maxSide",
+        "mean",
+        "maxFinalSpeed",
+        "drift",
+        "reach"
+      ]
+    },
+    "436350305": {
+      "TuneMain": [
+        "maxFinalSpeed",
+        "drift",
+        "slow",
+        "short"
+      ],
+      "TuneExtra": [
+        "maxSide",
+        "mean",
+        "maxFinalSpeed",
+        "slow"
+      ]
+    },
+    "456350305": {
+      "TuneMain": [
+        "maxSide",
+        "mean",
+        "maxFinalSpeed",
+        "worst",
+        "slow",
+        "short"
+      ],
+      "TuneExtra": [
+        "maxSide",
+        "mean",
+        "maxFinalSpeed",
+        "overshoot"
+      ]
+    },
+    "476350305": {
+      "TuneMain": [
+        "mean",
+        "worst",
+        "reach",
+        "short"
+      ],
+      "TuneExtra": [
+        "maxSide",
+        "mean",
+        "maxFinalSpeed",
+        "reach"
+      ]
+    },
+    "496350305": {
+      "TuneMain": [
+        "worst",
+        "drift",
+        "reach",
+        "short"
+      ],
+      "TuneExtra": [
+        "maxSide",
+        "mean",
+        "maxFinalSpeed",
+        "reach",
+        "slow",
+        "short"
+      ]
+    },
+    "516350305": {
+      "TuneMain": [
+        "maxSide",
+        "short"
+      ],
+      "TuneExtra": [
+        "maxSide",
+        "mean",
+        "maxFinalSpeed",
+        "slow"
+      ]
+    },
+    "536350305": {
+      "TuneMain": [
+        "drift",
+        "short"
+      ],
+      "TuneExtra": [
+        "maxSide",
+        "mean",
+        "maxFinalSpeed"
+      ]
+    },
+    "556350305": {
+      "TuneMain": [],
+      "TuneExtra": [
+        "maxSide",
+        "mean",
+        "maxFinalSpeed"
+      ]
+    }
+  },
+  "pooled": {
+    "116350305": {
+      "n": 174,
+      "reach": 140,
+      "short": 337.2718095779419,
+      "maxSide": 248.98166999999998,
+      "over235": 4,
+      "overshoot": 82.74718284606934,
+      "mean": 198.8289292738796,
+      "worst": 738.5280547584188,
+      "slow": 171,
+      "maxFinalSpeed": 49.43263530731201,
+      "drift": 7.177816238254309,
+      "triggered": 0
+    },
+    "336350305": {
+      "n": 174,
+      "reach": 168,
+      "short": 337.2718095779419,
+      "maxSide": 478.524983,
+      "over235": 12,
+      "overshoot": 84.90999698638916,
+      "mean": 107.312459824066,
+      "worst": 738.5280547584188,
+      "slow": 174,
+      "maxFinalSpeed": 22.83264882862568,
+      "drift": 7.177816238254309,
+      "triggered": 0
+    },
+    "416350305": {
+      "n": 174,
+      "reach": 173,
+      "short": 384.4982087612152,
+      "maxSide": 554.347575,
+      "over235": 12,
+      "overshoot": 83.59333038330078,
+      "mean": 100.08062861372801,
+      "worst": 670.1663548177942,
+      "slow": 174,
+      "maxFinalSpeed": 29.37483787536621,
+      "drift": 20.42562887072563,
+      "triggered": 51
+    },
+    "436350305": {
+      "n": 174,
+      "reach": 174,
+      "short": 567.8159594535828,
+      "maxSide": 428.66742600000003,
+      "over235": 9,
+      "overshoot": 82.74718284606934,
+      "mean": 90.42024557689852,
+      "worst": 626.6876216626277,
+      "slow": 171,
+      "maxFinalSpeed": 57.33232572674751,
+      "drift": 7.177816238254309,
+      "triggered": 47
+    },
+    "456350305": {
+      "n": 174,
+      "reach": 174,
+      "short": 672.333836555481,
+      "maxSide": 593.00679,
+      "over235": 16,
+      "overshoot": 87.94232368469238,
+      "mean": 97.85645136178384,
+      "worst": 656.7718393824707,
+      "slow": 171,
+      "maxFinalSpeed": 48.19345101714134,
+      "drift": 7.177816238254309,
+      "triggered": 44
+    },
+    "476350305": {
+      "n": 174,
+      "reach": 167,
+      "short": 358.58801007270813,
+      "maxSide": 544.1574449999999,
+      "over235": 8,
+      "overshoot": 83.59333038330078,
+      "mean": 106.14426124265104,
+      "worst": 685.3615386926589,
+      "slow": 174,
+      "maxFinalSpeed": 22.83264882862568,
+      "drift": 7.177816238254309,
+      "triggered": 43
+    },
+    "496350305": {
+      "n": 174,
+      "reach": 169,
+      "short": 317.39336252212524,
+      "maxSide": 416.62389,
+      "over235": 4,
+      "overshoot": 82.74718284606934,
+      "mean": 103.17111524357227,
+      "worst": 725.6574820893665,
+      "slow": 172,
+      "maxFinalSpeed": 45.878663659095764,
+      "drift": 7.177816238254309,
+      "triggered": 41
+    },
+    "516350305": {
+      "n": 174,
+      "reach": 174,
+      "short": 672.333836555481,
+      "maxSide": 544.1574449999999,
+      "over235": 16,
+      "overshoot": 83.59333038330078,
+      "mean": 93.91380457143809,
+      "worst": 656.7718393824707,
+      "slow": 173,
+      "maxFinalSpeed": 38.64983469247818,
+      "drift": 7.177816238254309,
+      "triggered": 43
+    },
+    "536350305": {
+      "n": 174,
+      "reach": 174,
+      "short": 541.9579744338989,
+      "maxSide": 416.583031,
+      "over235": 3,
+      "overshoot": 82.74718284606934,
+      "mean": 90.02516275492393,
+      "worst": 634.3956749214448,
+      "slow": 174,
+      "maxFinalSpeed": 22.83264882862568,
+      "drift": 10.126015171408653,
+      "triggered": 45
+    },
+    "556350305": {
+      "n": 174,
+      "reach": 174,
+      "short": 598.6141562461853,
+      "maxSide": 435.864866,
+      "over235": 2,
+      "overshoot": 83.59333038330078,
+      "mean": 69.44567127109026,
+      "worst": 586.2390850771319,
+      "slow": 174,
+      "maxFinalSpeed": 22.83264882862568,
+      "drift": 7.177816238254309,
+      "triggered": 43
+    }
+  },
+  "build": {
+    "base": "7E17D6488D66F9CC8375C4368CF22663CD57BEE0D7AE55B2DC4B0C41CBBEA7EA",
+    "controller": "2C400EC4E2ABA74C34EF98DDB405BFB930999AD8B1135F07A3E79263AB7361EE",
+    "harness": "02358DE93FA3DC479B0872F5F050157503E1F5308513EE21B7AC1CB77B8B45BF",
+    "physics": "785919EC02924B9125BD572087D9E3CEB1844B1CCEB3FF6144C1C1F56CD79047",
+    "plan": "851C8D080B97A4673F8DB1CA10B1D4966137D7ACA395E0081E0A9B61979AFED1"
+  },
+  "inputs": {
+    "TuneMain": {
+      "hulls.json": "b2d5c329325c81dfda2f5b2717f0f6be24ff467cb33bd8d5b1cc73e864a5657c",
+      "trials.csv": "c92e927417b9eaad6824901e05bacf7d2e4dfc59922b8962bea1f6f89230844a",
+      "origins.bin": "9afa6caed0a1164b6b62d804a5c8026caa85a367285ec162c46573382f67d78b",
+      "poses.bin": "90e8d390325259a126bc339d2b1c7e22ef28d74b10fd90c7bb4dc4f78e7aebc7"
+    },
+    "TuneExtra": {
+      "hulls.json": "b2d5c329325c81dfda2f5b2717f0f6be24ff467cb33bd8d5b1cc73e864a5657c",
+      "trials.csv": "3b486d368084752a0b680576d2d5741ef4f2374cec24b461b3222cd6051891c6",
+      "origins.bin": "041037274ba6b73a3c9d4a9918a3a9abc0985c5d863d704f7e6500c0186b828d",
+      "poses.bin": "9cf71cf7913a7ca1c56cd347f722a83b6a1c620b7f296c7bf2c78d11e6100993"
+    }
+  }
+}
