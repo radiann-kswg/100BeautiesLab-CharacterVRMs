@@ -17,3 +17,11 @@
 
 1. Python 3.12で relief.py build check full、次に gaps.py を実行。
 2. Blender 5.3.1 で blend.py をバックグラウンド実行。引数は順に -- build 30 と -- reopen 30。最後にPythonで reopen.py 30 を実行。
+
+## Unityでの検査
+
+[写真と後扉の比較](index.html) ・ [再生記録](Unity/play.json) ・ [別途実施した後退制御の比較](Physics/README.md)
+
+隔離した Unity 6000.7.0f1 と RTX 5060 Ti で30をこの版、11・27・280をServiceFit、273をServiceDriveにして検査した。5機とも再生版のSHA-256を照合。各205＋49＋398時点で実行し、復帰差0 mm。30の既存軌道は前進1,019.85 mm、後退1,015.60 mm。制御案の再生ではない。116画面のうち30の12枚を収録。
+
+再生用の隔離コピーは .cache/contact5/Project。既存ServicePlayと同じ依存を使用し、Unity/FitBrakePlay.cs を同プロジェクト直下の Assets、上記5機のVRMを Assets/FitBrakeTrial、付属JSONを .cache/contact5/FitBrakeResult に置く。-batchmode -force-d3d11 -job-worker-count 2 -executeMethod FitBrakePlay.Begin で実行する。

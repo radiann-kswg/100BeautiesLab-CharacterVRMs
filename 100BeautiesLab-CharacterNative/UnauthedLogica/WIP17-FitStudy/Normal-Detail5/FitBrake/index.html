@@ -1,0 +1,20 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7274IS30 ｜ 後扉と軸受けの検証</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4ee;color:#202e38;margin:0 auto;max-width:1150px;padding:4vw;font:16px/1.7 system-ui,sans-serif}h1,h2{line-height:1.35;letter-spacing:.035em}header{border-top:4px solid #204354;padding-top:1rem}small{font-weight:bold;letter-spacing:.13em;color:#126150}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,206px),1fr));gap:12px}figure{margin:0}img{width:100%;height:auto;display:block}figcaption{padding:.5em 0;font-size:.9rem}button{background:#f5f4ee;border:1px solid #126150;color:#126150;padding:.65em 1.1em;cursor:pointer}button[aria-pressed=true]{color:white;background:#126150}strong{color:#126150}a{color:#145567}footer{margin-top:2em;padding-top:1em;border-top:1px solid #899}p{max-width:58em}</style>
+<header><small>7274IS30　/　FITBRAKE　　0e083bc23129</small><h1>後扉の縁に、棒と保護板の通り道を作る</h1></header>
+<p>通常姿の扉を左右2か所ずつ加工した試作。棒の長さと蝶番の軸を保ち、扉に当たっていた4組を解消した。左右の窓と上レールは計4組が残る。</p>
+<section id="body"></section>
+<h2>蝶番の近くを追う</h2>
+<p><button aria-pressed="true" onclick="side(false)">片側</button><button aria-pressed="false" onclick="side(true)">反対側</button></p>
+<section id="detail"></section>
+<p>画像は実際のUnity再生から撮影。角度によって棒の裏は見えない。1/32コマごとの面間距離はF22で保護板が最も近く、<strong>約0.251 mm</strong>。F59では棒が約0.416 mmまで近づく。強度と荷重時の変形は未確認。</p>
+<h2>後退制御は別試験</h2>
+<p>追加条件では0.20秒の先読みで500 mm以上の後退が67走から72走すべてに増えた。基本条件では最大横ずれと行き過ぎが増えたため、VRMには元の前後走行を収録している。</p>
+<footer><a href="Models/7274IS30/7274IS30-WIP.vrm">試作VRM</a>　<a href="Blender/7274IS30-FitBrake.blend">Blender</a>　<a href="gaps.json">面間距離</a>　<a href="Unity/play.json">Unity再生結果</a>　<a href="Physics/README.md">走行比較</a></footer>
+<script>
+function render(id,rows,suffix=''){let el=document.getElementById(id);el.replaceChildren();for(let [n,title] of rows){let f=document.createElement('figure'),c=document.createElement('figcaption'),a=document.createElement('a'),img=new Image();img.alt=c.textContent='F'+n+'　'+title;img.src=a.href='Unity/7274IS30-F'+String(n).padStart(3,'0')+suffix+'.png';a.append(img);f.append(a,c);el.append(f)}}
+render('body',[[205,'収納'],[37,'展開途中'],[50,'接地の切り替え'],[88,'通常姿']]);
+function side(alt){document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===Number(alt)));render('detail',[[1,'軸の脇に残した縁'],[22,'保護板が通過'],[59,'棒と扉が接近'],[88,'展開完了']],alt?'-GateAlt':'-Gate')}
+side(false)
+</script></html>
