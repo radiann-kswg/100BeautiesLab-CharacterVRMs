@@ -1,0 +1,496 @@
+{
+  "unit": "7274IS30",
+  "verdict": "合格（蓋4枚の固定通路）",
+  "order": [
+    "ServiceLite",
+    "SeatStrong"
+  ],
+  "prior_sha256": "654c60a6e827028d6f61582ee54f121044f6ce64bd38e7c1426e860d438aad74",
+  "sha256": "744fe74e12445a3213c4e5b4445163254cc3d3d821870eda82be48712668ac41",
+  "changes": [
+    "Lid lid L0",
+    "Lid lid L1",
+    "Lid lid R0",
+    "Lid lid R1"
+  ],
+  "conditions": {
+    "1": {
+      "engagement_mm": {
+        "L 400": [
+          {
+            "length": 65.39219431579113,
+            "bore": [
+              14.0,
+              14.0
+            ],
+            "actual": [
+              13.999998569488525,
+              13.999998569488525
+            ]
+          },
+          {
+            "length": 65.39219431579113,
+            "bore": [
+              14.0,
+              14.0
+            ],
+            "actual": [
+              13.999998569488525,
+              13.999998569488525
+            ]
+          }
+        ],
+        "L 490": [
+          {
+            "length": 65.39219431579113,
+            "bore": [
+              14.0,
+              14.0
+            ],
+            "actual": [
+              13.999998569488525,
+              13.999998569488525
+            ]
+          },
+          {
+            "length": 65.39219431579113,
+            "bore": [
+              14.0,
+              14.0
+            ],
+            "actual": [
+              13.999998569488525,
+              13.999998569488525
+            ]
+          }
+        ],
+        "R 400": [
+          {
+            "length": 65.39219990372658,
+            "bore": [
+              14.0,
+              14.0
+            ],
+            "actual": [
+              13.999998569488525,
+              13.999998569488525
+            ]
+          },
+          {
+            "length": 65.39219990372658,
+            "bore": [
+              14.0,
+              14.0
+            ],
+            "actual": [
+              13.999998569488525,
+              13.999998569488525
+            ]
+          }
+        ],
+        "R 490": [
+          {
+            "length": 65.39219990372658,
+            "bore": [
+              14.0,
+              14.0
+            ],
+            "actual": [
+              13.999998569488525,
+              13.999998569488525
+            ]
+          },
+          {
+            "length": 65.39219990372658,
+            "bore": [
+              14.0,
+              14.0
+            ],
+            "actual": [
+              13.999998569488525,
+              13.999998569488525
+            ]
+          }
+        ]
+      },
+      "samples": 1097,
+      "verdict": "合格"
+    },
+    "2": {
+      "lids_max_MPa": [
+        1.5682358866172688,
+        1.5672517309788108
+      ],
+      "notch_max_MPa": [
+        0.5648869775487844,
+        0.46321004442618746
+      ],
+      "rod_max_MPa": [
+        37.73225402172586,
+        37.73225402172586
+      ],
+      "highest_increase_pct": 0.0,
+      "parts": {
+        "Rail door rod L 490": {
+          "peak_MPa": [
+            37.72940801514418,
+            37.72940801514418
+          ],
+          "change_pct": 0.0,
+          "convergence_pct": [
+            3.426016664374054,
+            3.426016664374054
+          ],
+          "cells": [
+            640,
+            4096,
+            13824
+          ]
+        },
+        "Lid lid L0": {
+          "peak_MPa": [
+            1.5681138459551722,
+            1.5671297667543052
+          ],
+          "change_pct": -0.0627555966937865,
+          "convergence_pct": [
+            6.362576344754278,
+            6.4121388405258495
+          ],
+          "cells": [
+            1100,
+            3420,
+            8320,
+            16500
+          ],
+          "corner_MPa": [
+            0.5648430203493994,
+            0.46317400247696217
+          ]
+        },
+        "Lid lid L1": {
+          "peak_MPa": [
+            1.5681141057536956,
+            1.5671300265395327
+          ],
+          "change_pct": -0.06275558714459173,
+          "convergence_pct": [
+            6.362576944827314,
+            6.412139431828612
+          ],
+          "cells": [
+            1100,
+            3420,
+            8320,
+            16500
+          ],
+          "corner_MPa": [
+            0.5648431114285907,
+            0.46317407399613847
+          ]
+        },
+        "Rail door rod R 490": {
+          "peak_MPa": [
+            37.73225402172586,
+            37.73225402172586
+          ],
+          "change_pct": 0.0,
+          "convergence_pct": [
+            3.4260004580898284,
+            3.4260004580898284
+          ],
+          "cells": [
+            640,
+            4096,
+            13824
+          ]
+        },
+        "Lid lid R0": {
+          "peak_MPa": [
+            1.5682356267985629,
+            1.5672514711734105
+          ],
+          "change_pct": -0.06275559669317587,
+          "convergence_pct": [
+            6.362576344754145,
+            6.41213884052616
+          ],
+          "cells": [
+            1100,
+            3420,
+            8320,
+            16500
+          ],
+          "corner_MPa": [
+            0.5648868864625561,
+            0.4632099729014378
+          ]
+        },
+        "Lid lid R1": {
+          "peak_MPa": [
+            1.5682358866172688,
+            1.5672517309788108
+          ],
+          "change_pct": -0.06275558714453622,
+          "convergence_pct": [
+            6.362576944827358,
+            6.412139431828945
+          ],
+          "cells": [
+            1100,
+            3420,
+            8320,
+            16500
+          ],
+          "corner_MPa": [
+            0.5648869775487844,
+            0.46321004442618746
+          ]
+        }
+      },
+      "verdict": "合格"
+    },
+    "3": {
+      "max_difference_pct": [
+        6.362576944827358,
+        6.412139431828945
+      ],
+      "verdict": "合格"
+    },
+    "4": {
+      "min_wall_mm": [
+        2.600014,
+        2.600014
+      ],
+      "closed_lids": 4,
+      "verdict": "合格"
+    },
+    "5": {
+      "local_samples": 1097,
+      "whole_samples": 817,
+      "min_gap_mm": 0.5511597787337316,
+      "local": {
+        "before": 14,
+        "after": 10,
+        "new_pairs": 0,
+        "increased": 0,
+        "extra_samples": 0
+      },
+      "raw": {
+        "before": 14,
+        "after": 10,
+        "new_pairs": 0,
+        "increased": 0,
+        "extra_samples": 0
+      },
+      "whole": {
+        "before": 1202,
+        "after": 1190,
+        "new_pairs": 0,
+        "increased": 0,
+        "extra_samples": 0
+      },
+      "verdict": "合格",
+      "fine_samples_four_pairs": {
+        "prior": "654c60a6e827028d6f61582ee54f121044f6ce64bd38e7c1426e860d438aad74",
+        "sha": "744fe74e12445a3213c4e5b4445163254cc3d3d821870eda82be48712668ac41",
+        "samples": 6529,
+        "pairs": {
+          "Lid lid L0": [
+            {
+              "hits": 164,
+              "gap_mm": 0.0,
+              "frame": 8.34375
+            },
+            {
+              "hits": 0,
+              "gap_mm": 0.5511597787337316,
+              "frame": 3.3125
+            }
+          ],
+          "Lid lid L1": [
+            {
+              "hits": 102,
+              "gap_mm": 0.0,
+              "frame": 9.84375
+            },
+            {
+              "hits": 0,
+              "gap_mm": 1.3237763196229935,
+              "frame": 11.0
+            }
+          ],
+          "Lid lid R0": [
+            {
+              "hits": 164,
+              "gap_mm": 0.0,
+              "frame": 8.34375
+            },
+            {
+              "hits": 0,
+              "gap_mm": 0.6737606599926949,
+              "frame": 6.0
+            }
+          ],
+          "Lid lid R1": [
+            {
+              "hits": 102,
+              "gap_mm": 0.0,
+              "frame": 9.84375
+            },
+            {
+              "hits": 0,
+              "gap_mm": 1.323789358139038,
+              "frame": 10.5
+            }
+          ]
+        }
+      }
+    },
+    "6": {
+      "radius_mm": [
+        174.3736940171472,
+        174.3736940171472
+      ],
+      "views": {
+        "1": {
+          "max_outer_px": 0,
+          "max_mask_px": 0
+        },
+        "88": {
+          "max_outer_px": 0,
+          "max_mask_px": 48
+        }
+      },
+      "floor_delta_mm": 0.0,
+      "max_support_delta_mm": 0.0,
+      "clips": {
+        "CoreDeploy": {
+          "channels": 206,
+          "keys": 42230
+        },
+        "CoreRest": {
+          "channels": 206,
+          "keys": 218
+        },
+        "CoreBalance": {
+          "channels": 207,
+          "keys": 2511
+        },
+        "CoreForward": {
+          "channels": 207,
+          "keys": 25407
+        },
+        "CoreReverse": {
+          "channels": 207,
+          "keys": 25407
+        }
+      },
+      "new_bones": 0,
+      "new_channels": 0,
+      "existing_keys_equal": true,
+      "materials_equal": true,
+      "meta_equal": true,
+      "verdict": "合格",
+      "exterior_gpu": {
+        "sha": "744fe74e12445a3213c4e5b4445163254cc3d3d821870eda82be48712668ac41",
+        "device": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+        "equal": true,
+        "poses": [
+          1,
+          88
+        ],
+        "views_per_pose": 61,
+        "method": "OpenGL 4.3 SSBO four-neighbour exterior and mask symmetric differences"
+      }
+    }
+  },
+  "device": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+  "uniaxial_test": {
+    "nodes": 60,
+    "cells": 24,
+    "volume_mm3": 23.999999999999996,
+    "cases": [
+      {
+        "case": "tension",
+        "residual": 3.2367874878077673e-15,
+        "balance_N": 1.6621731842502177e-15,
+        "raw": 1.0000000000000018,
+        "raw_mm": [
+          1.2128348474592119,
+          1.7903738644055909,
+          0.20990925722953868
+        ],
+        "peak": 1.0000000000000018,
+        "peak_mm": [
+          1.2128348474592119,
+          1.7903738644055909,
+          0.20990925722953868
+        ]
+      }
+    ],
+    "peak_MPa": 1.0000000000000018
+  },
+  "excluded_F88_max_outer_px": {
+    "screen-views": {
+      "window": 78,
+      "top": 832
+    },
+    "baffle-views": {
+      "window": 80,
+      "top": 988
+    }
+  },
+  "blender": {
+    "sha256": "1ca1741544184c0b2d558658a3bb1129f96d350af758852f918cca1c7ee200dd",
+    "poses": 21,
+    "max_bounds_delta_mm": 0.0023169942301208835,
+    "bones": 159,
+    "objects": 370
+  },
+  "limitations": "窓と上レールを含む局所10組は残存。蓋の固定と載荷は補足の仮定。実機強度・連続動作・Unityは未確認。",
+  "files_sha256": {
+    "30-fit.json": "74841da9dd6bc2581c4258006b15035da9088a3e57ff215c1571f60d2dc08603",
+    "30-verify.json": "af0ba18352e2dc9addc890c4795ac48c9486b2601ae9687ce6d2649eded5b250",
+    "30-views.json": "3cc0053c7edfb0abddaa757faf55afc20597bd43dbb5968363d999e75684ce2f",
+    "After/30.json": "381ee71a4e2dde55817c05790ab6f2ad7e392fe7762f918c484e994463268071",
+    "angles.json": "2749b7ce460e40c793d069b0496d903dad5d29005290f72ade544d27d7b670a6",
+    "audit_seat.py": "e4a15b14c6914804f11d88b319f4836955be69c3685ae2572240065d92303c78",
+    "baffle-views.json": "25754cf35dfcee9582429c689190631a2b56839fcd8a6638504391f80b875f5a",
+    "baffles.json": "e2a95c20c9263c84abc124d3e84178ec5b51cd2a23ed434c6c391fa4485dd761",
+    "baffles.py": "830d5071cf2bab6069e5bf52cbd3a43477c5177f0934f87ee339cf86009c8ef1",
+    "Blender/7274IS30-bounds.json": "be716647ad0461fceb01f37a38b5bd7734ce2071650c94818df796beb8b3186c",
+    "Blender/7274IS30-SeatStrong.blend": "1ca1741544184c0b2d558658a3bb1129f96d350af758852f918cca1c7ee200dd",
+    "Blender/7274IS30.json": "c643962060dcd46b7febb0aadebc9e054797b0d6de5f1565a7f322645c68a83e",
+    "blender30.py": "9e1db754f6af603d35315c7a7e4820aa26016287f32c44e488addf045aef1ce9",
+    "bounds_gpu.py": "901c48fcd9d9e49207e6078663e0c3dc64933d55b4a36396b6f5d02d731a60ee",
+    "contacts.json": "6070f9894e9f04c341dbbe117247789b13ec460771f2a08272afaa89274b11d0",
+    "detail.py": "5f707bb0dfbd08615f11f0ae6025a0cb96d7ff8600ccae62e4ac3616786ea6a9",
+    "fine.json": "c04119da4fb525e57e4c400be66f03843f7fa4bb18a4c76c7b1b79c2643bd9ea",
+    "form.py": "9e215ba8983487a1d9e0e66080f3bcfa3324c09caaab4b6b44bbd0183557d2cb",
+    "geometry.json": "112f03d4b01da19acee5a8f20fa326307b19b69a844fd41c4ffd38b8c3e3ae11",
+    "gpu.json": "928e84fc9474e29612eca6434225b13ac77dcf06e17c2fe2d35025bc62be9eb9",
+    "gpu_check.py": "78ebc909a80b8e2f5c4e84ab3680e1ef8c6a9351a8907059aee376b6da480c4a",
+    "hex8.py": "eb7457ff95ba00953da4bafbbddacc78e113cef4fdb6478575d08b264ccf6762",
+    "lids-preflight.json": "bad376ae7573930e40e91dffeb8fcfaf54ad28163210b269f26342931009dffa",
+    "METHOD.md": "6cc22eac74ac05b486cae26b641cc3a3782dec337d68f761c3fef77145760854",
+    "Models/7274IS30/7274IS30-balance.json": "86870da23976f084fb0ef7d146db51d2fe4e17769f3c111d186c623acf113d5e",
+    "Models/7274IS30/7274IS30-motion.json": "8a317bb564b8e30915169114602c69f6ef7fce6f69e600a80ae920cb32a4db0c",
+    "Models/7274IS30/7274IS30-rest.json": "b5efc1dae3aadef349a0907475988ad1727cd7e4d811b293b8e03152f13f209d",
+    "Models/7274IS30/7274IS30-ride.json": "d14bb3765e75b3be7bbd0ccff56a5e85464ae4f3590fe05f4508c1e34e2cde64",
+    "Models/7274IS30/7274IS30-surface.json": "1e8212c9be6b0664479457f577519a71a0ad999aaee516b0d92902bb5f72b9c9",
+    "Models/7274IS30/7274IS30-WIP.vrm": "744fe74e12445a3213c4e5b4445163254cc3d3d821870eda82be48712668ac41",
+    "outer-gpu.json": "6e32b3de3337a759d727a034c5acfbdb5f36d621196a14005811195083cc545e",
+    "outline_gpu.py": "474f6308f9d66c93d409d232f42a3544c27ff768480fb6b7c061508c920d1c75",
+    "README.md": "730ef3334636b9db556b04497d4a1a553b65df50aa26ba1dc3f787bbfa2eb67a",
+    "Receivers/30-raw.json": "5d1f1901e42d2c0b547bc8ba1fb54d120c520e7f588afaeb4ac02b382f571f13",
+    "release.py": "32df5fc604da67d9389cf6880ef3928f126b1da1e1e6dc51a0e4ea19853fbcb5",
+    "screen-views.json": "f97ab42e97dcccc0ba474f1d431a5e6ff30c154750606ed0808cc1e06b8ce565",
+    "screen.py": "a549c685fef8ba7702ca5d091a1980d36a36f7052da99100b60d8f53d382b83a",
+    "seat.py": "8621f8fb66e6b236593952ed3d6732b9a3345f58434a8b0c9d66e5f2606fe9a9",
+    "sections.png": "c8ebd87f6d6104625b9748dc5c62b49836b1c9709d1472e6003b293b44442556",
+    "stress.json": "ceb4764dc97bcfe5fb47aeb6bd1391eda20f8b4cb1435256808097a14181fd5a",
+    "stress.py": "5ac5e237427a0c406ca458fc453550b1ba459f9e4d1ab77b66fd81f1a78f1b4f",
+    "views.py": "ad3b0bbeb2d74497de25bcea3fc130684b09ec1540c5814532c2cfa9cc0b9d9a"
+  }
+}
