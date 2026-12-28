@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7274 ｜ 7400sCCP8 機構比較</title>
+<style>
+@font-face{font-family:stamp;src:url(../fonts/PenchantManufacture-zero-numeral.otf)}
+*{box-sizing:border-box}body{margin:0;background:#f2f1eb;color:#162738;font:15px/1.65 "Yu Gothic UI",Meiryo,sans-serif}
+main{max-width:1250px;margin:auto;padding:24px 4vw}header,nav,.title,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:2px solid;padding-bottom:14px}h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,34px);letter-spacing:.03em}
+.eyebrow,small{font:600 12px/1.6 Consolas,monospace;letter-spacing:.07em;color:#42606b}
+a{color:#075d65;text-underline-offset:3px}nav{margin:16px 0;gap:6px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#fffef9;border:1px solid #a8b4b7;border-radius:5px;padding:6px 11px;max-width:100%}
+button[aria-pressed=true]{background:#173d48;color:white}button:hover{border-color:#007780}button:focus-visible,select:focus-visible{outline:3px solid #ae6811;outline-offset:2px}
+.tools{justify-content:space-between;font-size:13px;color:#415466}.tools label{cursor:pointer}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:12px 0}
+article{border:1px solid #c8cecb;background:#fffef9;min-width:0;border-radius:8px;overflow:hidden}
+select{width:100%;font-weight:bold;border:none;border-radius:0;padding:12px 14px;background:#e4e9e6}
+.title{padding:12px 18px;min-height:91px;flex-wrap:nowrap}.num{font:52px/1 stamp,monospace;color:#0b6067}
+h2{font-size:18px;line-height:1.4}.drawing{background-color:#192939;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:20px 20px;position:relative}
+svg{display:block;width:100%;height:205px}.drawing small{position:absolute;left:14px;top:8px;color:#9cb5bd;font-size:11px}
+.mono svg [stroke]:not([stroke=none]){stroke:#f4f3ea!important}
+.mono svg [fill]:not([fill=none]):not([fill="#192939"]){fill:#f4f3ea!important}
+#atlas{margin-top:18px;border-top:1px solid #bcc8ca;padding:12px 0}
+#atlas summary{font-size:16px;font-weight:bold}
+#atlas div{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:6px;margin-top:10px}
+#atlas button{display:block;padding:6px;background:#192939;color:white;line-height:1.4;border:2px solid transparent}
+#atlas button:is(:hover,:focus-visible){border-color:#22d1dd}
+#atlas svg{height:auto;width:100%}#atlas label{display:inline-block;margin:12px 12px 0 0}
+#atlas b{font:600 18px Consolas,monospace}#atlas p{font-size:12px;margin:5px 0}
+dl{margin:0;padding:5px 18px}dl div{display:grid;grid-template-columns:65px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid #dfe5de}
+dt{font-weight:bold;color:#0b6067}dd{margin:0}dl div:last-child{border:none}
+details{padding:8px 18px 14px;font-size:13px;overflow-wrap:anywhere}summary{cursor:pointer;color:#075d65}
+footer{font-size:13px;color:#415466;padding-bottom:24px}
+@media(max-width:720px){section{grid-template-columns:1fr}main{padding:14px}button{padding:6px 8px;font-size:14px}svg{height:184px}.title{min-height:0}}
+@media print{main{padding:0}nav,.tools,header a{display:none}section{grid-template-columns:1fr 1fr}body{font-size:11px;print-color-adjust:exact}svg{height:135px}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){button{transition:transform 120ms cubic-bezier(.23,1,.32,1)}button:active{transform:scale(.97)}}
+</style>
+<main>
+<header><div><div class="eyebrow">UNAUTHED LOGICA　 /　 7400sCCP8　 +　 7274　 /　 WIP 01</div>
+<h1>ロジックから、機体の形へ</h1></div><div><a href="README.md">設計方針</a>　<a href="concepts.md">全41案</a>　<a href="sources.md">出典</a></div></header>
+<nav aria-label="比較例"></nav>
+<div class="tools"><span>番号を選んで比較　<a href="#atlas" id="jump">全図を見る</a>　／　上は機能の形、下は支持点の模式図。縮尺・姿勢は仮。</span><label><input type="checkbox" id="mono"> 白一色で比べる</label></div>
+<section><article><select aria-label="1機目"></select><div class="body"></div></article><article><select aria-label="2機目"></select><div class="body"></div></article></section>
+<details id="atlas"><summary>41番号の形を一覧する</summary>
+<label><input type="radio" name="target" checked> 1機目を選ぶ</label>
+<label><input type="radio" name="target"> 2機目を選ぶ</label>
+<div></div></details>
+<footer>監修前の構造案　·　生成りは外板、真鍮は入力、紫は合流・切替、青は出力の手掛かり。下の輪は車輪、角形は脚の接地点。<br>
+同じ記号でも実寸や軸数は異なる。上段は特徴の抜粋で、端子配列や動作保証を示す図ではない。141は755IU-ID1とは別の比較案。</footer>
+</main>
+<script id="records" type="application/json">
+{
+"00":["ゲートと波形整形", "2入力NAND ×4", "四隅が独立した低い箱", "制御信号とローダ許可を合成。両入力がHの組だけ出力がL。", "四脚の付け根から各2本を胸の四枚に通す。首を増やさず、正面中央は一段低くして奥脚を抜く。", "胸と背の別軸で前後脚を折り、頬ピンを内側へ。脚殻が下半球の四隅を受ける。", "採用Cの四隅の連装砲。二本を一座で受け、根元の反転環だけを半回転させる。", "一隅だけ入力を揃える。ほかの三座が動かず、低い前縁越しに四隅を追えるか。", "既存 ノアンド", "74 / 145 cm ・ 18 / 245 kg", 14, "ctrl U5 SN74AS00N · ctrl U6 SN74ALS00AN · loader LGLUE"],
+"05":["ゲートと波形整形", "反転 ×6・OC", "細い二脚と背の隙間", "フラグと位相の表示、分周・モードの反転。出力は吸い込むか解放する。", "平足の二脚リンク。細い桿を左右三本ずつ並べ、反転環の先は片側を切る。脛の白面を残す。", "肩扉を縦軸で開き、脚を腰の横軸で振り上げる。桿は背の溝に沿わせて脚殻を閉じる。", "背の左右に三枚ずつの電熱刃。共通桁に段違いの軸座を置き、刃の間に背景を通す。", "一枚の根元から視線を追う。解放を能動的なH駆動に見せず、14の折れ刃と区別する。", "既存 インベルト", "78 / 150 cm ・ 17 / 255 kg", 14, "clk U8 SN74ALS05AN · ctrl U12 SN74ALS05AN"],
+"10":["ゲートと波形整形", "3入力NAND ×3", "逆三角の肩と内巻きの膝", "ローダの許可条件を00と合成。三条件が揃うと反転出力が下がる。", "前二・後一の関節三脚。各脚の三筋を膝裏へ巻き戻す。正面中央に深い切欠きと低い単眼を残す。", "後脚を背の縦溝へ先に引き、前二脚を左右の斜軸で内旋。膝の円弧三枚で下側を包む。", "肩二か所と背の三つの逆鉤。各三枚の薄い刃を一つの反転軸に束ね、後方に開く。", "三本目が入ると鉤が伏せる。11と並べ、前脚間の空隙と巻き戻る先端が横から残るか。", "新案", "未設定", 14, "loader LGLUE"],
+"11":["ゲートと波形整形", "3入力AND ×3", "一脚を正面に出す三角塔", "ZとAの更新条件、メモリ復帰の許可。三入力が揃う組だけ通す。", "前中央と左右の接地三脚。足先ローラーと旋回座を分け、各三筋が平端で抜ける高い胴にする。", "前脚を胸裏、左右を背脇へ折る。脛の曲板を二枚ずつ下へ回し、車輪は内側へ向ける。", "三方の三連回転砲を独立した座で受ける。固定筒に120°ごとの印、可動束には一本だけ置く。", "10と同じ三入力で先端を前へ通す。旋回と接地輪の回転を取り違えないか。脛はServiceLite基準。", "既存 トラインアンド", "73 / 143 cm ・ 18 / 245 kg", 14, "ctrl U7 SN74ALS11AN · pmem U14 CD74HCT11E"],
+"14":["ゲートと波形整形", "シュミット反転 ×6", "二重の目と段のある踵", "キー走査の発振と機能キーの接点整形。上りと下りで切替点が異なる。", "二重の環を単眼に重ねる。左右三段の太い脛、爪先と踵に車輪。胸線は二段の肩で折る。", "踵輪を横軸で返し、頬を面一にして脚を胴内へ上げる。車軸の受けは下半球の内面。", "傾いた背板の下から左右の二段折れ刃。開き切る位置と戻り始める位置に別の当て面を置く。", "同じ入力高さを往復し、往路と復路で違う姿勢を保てるか。外周へストッパーを足さない。", "既存 シュミッツ", "74 / 145 cm ・ 18 / 244 kg", 14, "loader KSOSC"],
+"30":["ゲートと波形整形", "8入力NAND ×1", "八角の頭から一点に絞る腰", "命令線Y2_n〜Y9_nを集めC_LDを作る。いずれか一本がLなら更新側。", "左右各四筋が中央節に落ちる。タイヤの間を狭くした二脚と後方の支え。幅は上体で稼ぐ。", "中央の支柱を段ごとに鞘へ戻し、左右の脛を横軸で持ち上げる。下端はSeatStrongの受けを維持。", "円盤の八方から中央の一門へ。周辺の送りと中央の送りを別の固定環で読む。穴は埋めない。", "八本のうち一本だけ下げて中央を見る。Relay30の上レールと埋め板の重なりを持ち込まない。", "既存 オクタナ", "76 / 150 cm ・ 19 / 270 kg", 14, "ctrl U8 SN74ALS30AN"],
+"32":["ゲートと波形整形", "2入力OR ×4", "外へ膨らむ四枚の肩", "同一パッケージでACK・CCK・ZCK・PCKを作る。別個体は書込やPC条件、メモリ保護を担当。", "外開きの四輪脚。二枚の弓板が合流する凸の肩を各輪に掛ける。中央には十字の抜けを残す。", "弓板を縦軸で前後に寝かせ、車輪を内向きに畳む。四枚の外肩が赤道、タイヤ覆いが下部。", "四隅から外へ反る盾。二つの押し子のどちらからも同じ縁が起きる。前後は共通の横桁で支える。", "片押し・両押しで同じ終端。00の凹んだ四座と見分ける。共通の拍を順次点灯で崩さない。", "新案", "未設定", 14, "ctrl U9 SN74AS32N · ctrl U10 SN74ALS32N · pmem U12 SN74HCT32N"],
+"132":["ゲートと波形整形", "シュミット入力NAND ×4", "二段の膝を持つ低い四脚", "STEPとAUTOの選択・リセット整形、メモリの駆動切替と書込禁止。", "低い四脚リンクの各膝に二本のガイドと段違いの爪。四角い肩下に明瞭な二段の影を置く。", "爪を脛の溝に引き、前後の膝を横軸で逆向きに折る。段の高い側を赤道の裏へ逃がす。", "左右の折板盾を前後に分割。各板の二入力を受ける段付きカムと反転軸を露出する。", "一方をHにして他方を往復。小さな揺れで爪が連打されず、14の六本との違いが読めるか。", "新案", "未設定", 14, "clk U3 SN74HC132N · pmem U11 CD74HCT132E"],
+"74":["拍と番地", "正エッジD-FF ×2", "独立した二つの縦枠", "C・Z、A有効、位相、復電後の解除を記憶。二回路は別々に使える。", "二輪脚の上へ二本の角柱を独立に立て、各柱に表裏一対の窓。中央の細い目は固定する。", "二柱を肩の水平軸で前後へ倒し、窓を内側へ。左右の輪覆いを上げて下側を閉じる。", "二枚の縦盾を腰の別軸で受ける。各盾に表裏の切替板と、通常の送りを迂回する上下の爪。", "片側だけ立上りで更新して入力を戻す。相補窓は反対を保ち、隣の盾は動かないか。", "新案", "未設定", 14, "clk U5 SN74ALS74AN · ctrl U4 SN74ALS74AN · ctrl U13 SN74ALS74AN · pmem U13 SN74HCT74N"],
+"93":["拍と番地", "非同期計数・÷2と÷8", "頭の一段と胸の三段", "キー番号を走査し、検出時にカウントを止める。", "ローラー三脚の各支柱を胸の三段に対応させる。独立の一段だけを側頭へ離し、段幅を増やす。", "表示器を先に前へ逃がし、三脚を胸裏と左右へ回収。表示器を直動で戻し頭側を上面に収める。", "側頭の長い一門と胸の小さな三門。固定輪の印を頭側180°、胸側45°で分ける。", "走査停止で四つの値を凍結する。393の左右等長の二列に見えず、側頭と肩が擦れないか。", "既存 カウンタフ", "61 / 146 cm ・ 17 / 253 kg", 14, "loader KSCNT"],
+"109":["拍と番地", "正エッジJK-FF ×2・K反転入力", "向かい合う大小の顎", "RUNの変更を命令境界で受ける。clkでは片回路を使う。", "前後一対を左右に持つ四脚。前はまっすぐなJ、後ろは折り返すK_n。左右の顎の間に深い谷。", "後脚の屈曲部を背中へ寄せ、前脚を胸下へ折る。顎は左右の縦軸で閉じて赤道の両側へ。", "左右に一組ずつの挟み刃。上顎の直線と下顎の反転環を共通台で受け、支持脚から切り離す。", "T2で停止を要求してもRUNは維持。T3終端で片側だけ切替。112の下降段と逆に上り段が読めるか。", "新案", "未設定", 16, "clk U4 SN74F109N"],
+"124":["拍と番地", "電圧制御発振器 ×2", "独立した二つの丸い計器", "原発振は第1系統。制御電圧と容量で速さを変える。", "太い二脚に爪先・踵輪。眼の下の二連ダイヤルを前へ張り出し、下に容量を示す平行板を置く。", "首の受けは動かさず計器を二本の案内で引く。踵を返し、盤面の縁を球面の内側へ。", "低く前に寝た左右の刃を盤のすぐ下で支える。軸端の印だけで左右の周期差を見せる。", "CPUの展示では片盤だけが動く。二系統の比較動作は別。14の目と混ざらず、首下に余白があるか。", "既存 オシレティスト", "78 / 146 cm ・ 19 / 294 kg", 16, "clk U1 SN74S124N"],
+"161":["拍と番地", "同期4ビットカウンタ", "横一線の四つの踵", "二段で8ビットPC。下位のRCOを上位の許可へ渡し、同じ拍で進む。", "左右二輪ずつの短い台車。四つの踵の上に同じ高さの角窓を並べ、一本の横軸で一斉に送る。", "横軸を左右二分して側面へ振り、輪列は前後から折り込む。端の桁上げ爪を赤道の裏へ。", "低い四枚の盾を一本の横梁で吊る。上端に四枚同時に値を差し込める別の受け。", "0F→10で二台の表示が同時に切り替わるか。順に回る393と区別し、分岐時は指定位置へ直行。", "新案", "未設定", 16, "pc U1 SN74HC161N · pc U2 SN74F161AN"],
+"193":["拍と番地", "上下計数4ビット", "両端がせり上がる舟形", "二段でローダ番地を設定・加算・減算する。", "前後対称の四輪。左右の側枠に逆向きの二つの送り爪、中央に四段の短いラックを置く。", "両端の爪を中立へ引いて前後の舟首を横軸で起こす。輪覆いを下半球、舟首を前後面に使う。", "前後に伸びる二本の楔形の衝角。送り側の根元と反対側の受けを一対にする。", "10→0F→10で桁借りと桁上げが反対端に出るか。並列設定は送り爪を通さず一括で合わせる。", "新案", "未設定", 16, "loader LADDR"],
+"221":["拍と番地", "単安定回路 ×2", "時間差のある二本の筒", "キーの継続を確かめて一回だけ取り込む。再受付はローダ側の条件と区別。", "平足の二脚に長短二本の角筒を背負う。片側は長い溝、もう片側は短い切欠き。各筒に戻り止め。", "棒を鞘へ引き、長筒から背の斜め溝へ倒す。短筒を横に並べ、脚を振り上げて両側から覆う。", "待ちを見せる長い防盾と、一拍だけ出る短い打棒。各根元に一つのストローク端を置く。", "押し続けても打棒は一往復。パルス中の再入力で走り直さず、早く離すと取り込みが出ないか。", "新案", "未設定", 16, "loader KSDEB"],
+"393":["拍と番地", "4ビットリップル計数 ×2", "同じ長さの二本の階段", "初段の÷16を後段へ。÷2・16・64・256を取り出す。", "二本の四段列を左右の厚い車輪脚に沿わせる。片肩から反対の腰へ一度だけ橋を渡す。", "橋を片側の縦軸で背へ廻し、二列を前後にずらして畳む。膝外板を下半球の左右へ返す。", "背の左右に四枚ずつ段付きの放熱刃。各列に共通の軸受、選んだ段だけに太い出力口。", "低速で前段末から後段初へ渡す。列内の伝播は説明用に拡大し、161と動きの差が読めるか。", "新案", "未設定", 14, "clk U2 SN74LS393N"],
+"138":["選択と展開", "3→8デコーダ", "一方向へ張り出す扇", "入出力別の二個でポート8を選ぶ。許可時、アドレス000のY0_nを使う。", "後ろ二脚と前中央の操舵輪。背の三筋を八枚の扇状リブに展開し、前縁の一枚を沈める。", "扇を左右四枚の板束にして縦軸で脇へ返す。前輪を胸に上げ、後脚の外板を下へ合わせる。", "肩越しの一枚扇盾。八本のうち一つだけ奥へ引ける受けを上辺に並べ、扇の喉を空ける。", "8と9を並べる。8では一番端が沈み、9では選択先が未接続。八つのポートが実装済みに見えないか。", "新案", "未設定", 16, "io U1 SN74F138N · io U2 SN74ALS138AN"],
+"139":["選択と展開", "2→4デコーダ ×2", "左右別向きの四角い冠", "片側で位相を展開し、もう片側でT3_nとRUNからENを作る。", "二輪脚の上に、正面と側面を向く四面の短い箱を一つずつ置く。それぞれに独立した入力の根を持たせる。", "左右の箱を別の縦軸で四分の一回転し、前後に噛み分ける。頬を内へ向けて車輪覆いを合わせる。", "二基の角形砲塔。片方は四辺を順に、片方は一辺だけを動かす。二基の間に頭を沈める。", "T1相当の端子は未接続。反対側のENが四相を複写せず、156の共通軸とも区別できるか。", "新案", "未設定", 16, "clk U7 SN74LS139AN"],
+"141":["選択と展開", "BCD→十進・一つを選択", "切れ目のある十枚の環", "表示カードのSN74141N。0〜9を一本ずつ選び、10〜15は全非選択。", "白い半環を左右五枚ずつに割る。二本の太い車輪脚の間に四筋の入力、眼の下に十枚の弧。", "半環を左右の縦軸で背へ返し、脚を横軸で畳む。弧の外側が赤道、各板の先端は内側。", "左右の車輪架の上に大きな切れ目のある環盾。下の開口を単眼の視線に合わせ、一枚だけ奥へ引く。", "9→無選択→0。暗い時も欠けた輪が残るか。755IU-ID1の縦管、甲板、履帯、固有名を移さない。", "別案", "未設定", 16, "nixie_141 U1 SN74141N"],
+"151":["選択と展開", "8→1選択・相補出力", "幅広い背から二股の鼻先へ", "桁上げ入力と分岐条件を別々に選ぶ。正相と反転の出力を使い分ける。", "後二輪を広げ前輪を中央に寄せる。背中の八本の溝を一点へ絞り、下顎を長短の二股に割る。", "二股を顎下に引き、背の左右四溝を縦軸で巻く。前輪は顎の退避後に上げ、後輪覆いで閉じる。", "広い背盾に一本の可動案内。前へ抜ける対の槍を逆相で出し、片側だけ環を通す。", "同じ選択で二本の突出が交替するか。138の扇と前後を反転し、八つが入力だと読ませる。", "新案", "未設定", 16, "ctrl U2 SN74F151BN · ctrl U3 SN74ALS151N"],
+"153":["選択と展開", "4→1選択 ×2", "二本の細い漏斗", "キー走査の列を読む。二組は選択線を共有し、許可は個別。", "左右の車輪脚に四本ずつの斜めの庇。別々の細い出口を残し、肩の横一本の棒で同じ列へ寄せる。", "横棒を胸の案内に下ろして庇を左右へ倒す。二つの喉を上へ向け、脚殻を下から被せる。", "二挺の細長い砲身を同じ選択軸に載せ、基部には各四本の導入溝。停止爪は左右別にする。", "同位置を選んだまま一方を禁止。もう片側の値だけが届き、151の相補対に見えないか。", "新案", "未設定", 16, "loader KSCOL"],
+"154":["選択と展開", "4→16デコーダ", "四方に張る十六枚の裾", "命令上位のOPを16本のLアクティブ線へ展開。", "四脚の股を大きく外へ開く。一周する外周を四枚ずつの四区画に切り、腰上は細い首だけ残す。", "裾を四枚一組の剛板で内旋し、前後脚を交互に畳む。裾の丸みを赤道、脛を下側へ。", "四辺を取り巻く段付きの装甲帯。選ばれた一か所だけに切欠きが生じ、内側の短い刃が覗く。", "OPを3→4と替えて区画境界を跨ぐ。二枚同時に選ばれず、89の格子に見えないか。", "新案", "未設定", 24, "ctrl U1 CD74HCT154E"],
+"156":["選択と展開", "2→4デコーダ ×2・OC", "横に開く二つの櫛", "キーの走査行を選ぶ。共通の選択線、開放端を持つ二組。", "平足の二脚。左右の四歯を同じ高さの横軸から吊り、中央の二筋で選択位置を揃える。", "櫛を内向きに回し前後二層で背負う。歯は下腿の内溝へ逃がし、脛の丸い面で下端を受ける。", "左右に四本ずつの鉤爪。選択歯だけ下へ引き、離した歯の先には対向する押し板を置かない。", "一行を引いたまま別のキーも押す。ほかの歯は開放を表し、列を読む153と向きが逆か。", "新案", "未設定", 16, "loader KSROW"],
+"157":["選択と展開", "2→1選択 ×4", "四つの分岐を跨ぐ一本橋", "即値とRAM、PCとローダ、位相の進行と保持を選ぶ。禁止時はL固定。", "四脚のそれぞれにY字の溝を一本。切替桁は肩から肩まで連続し、二つの斜面の一方へ傾く。", "桁を背の横軸で裏返し、Y字の外腕を前後から重ねる。四脚の甲が下側、桁の裏が背面。", "四つの二連導入口を貫く幅広い刃。禁止時は下の硬い座に突き当たる。中央の橋は常に繋がる。", "同じ入力で257と比較。A/Bで傾き、禁止で下端に着く。CPUで使わない禁止動作は単体展示に限る。", "新案", "未設定", 16, "bsel U1 SN74AS157N · bsel U2 SN74F157AN · clk U6 SN74F157AN · pmem U1 SN74HCT157N · pmem U2 CD74ACT157E"],
+"257":["選択と展開", "2→1選択 ×4・三態", "中央が抜ける二本橋", "FとPをRへ送り、IN時には両パッケージとも解放して244に譲る。", "四輪脚の外側にY字の桁を二本ずつ載せ、中央を縦に割る。出口を引くと目の下まで背景が通る。", "出口を左右の鞘に戻し、分割桁を縦軸で側面へ回す。前後輪の覆いを下へ突き合わせる。", "選択刃を左右の枠で支える。四路一括で接触子を引き、橋の抜けを大きく開ける。", "F=0の接続とINの解放を黒一色で比較。244が通る前に接触子が完全に退くか。", "新案", "未設定", 16, "rsel U1 SN74ALS257AN · rsel U2 SN74F257N"],
+"89":["演算と記憶", "16語×4ビットRAM・反転OC", "開いた格子と幅のある平足", "RAM下位。反転出力を外部で引き上げ、240で戻す。", "胸の4×4窓で16番地、平足四脚で一語の幅を示す。各脚の先は途切れた環。窓の前に板を足さない。", "窓台を胸の奥へ送ってから肩扉を閉める。前後の脚を別の横軸で折り、甲で下半球を作る。", "採用Bの幅広い構え。奥へ退く16口を厚い白枠で受ける。中央の四角い暗部を広く残す。", "189と同じ番地を選び、一つの番地と四つのビットを区別。武装の一口ずつの送りを電気的な直列読出しにしない。", "既存 ラム64", "60 / 154 cm ・ 19 / 289 kg", 16, "ram U1 SN7489N"],
+"181":["演算と記憶", "4ビットALU", "大輪の間の細い腰と板腕", "下位と上位に各一個。A・Bと制御からFを作り、下位の先見信号を182へ。", "板腕二本と球殻を兼ねる大型二輪を維持。左右の四筋は胸で出会い、腰の後ろに受け口を残す。", "板腕を座へ、骨盤の横軸で脚を180°返す。胸と背の板を縦軸で閉じ、輪の外面を球の左右に使う。", "両前腕の追従ガトリングと下腿履帯を残す。肩の向き、回転束、転輪を別軸で見せる。", "下位Fと先見の経路を並べる。合体時も腰下と背の受けを塞がず、両腕と両履帯が見えるか。", "既存 アリス", "58 / 150 cm ・ 18 / 288 kg", 24, "alu8 U1 SN74S181NC · alu8 U2 SN74S181NC"],
+"182":["演算と記憶", "桁上げ先見", "腕を持たない低い四脚", "下位181のX・Yと入力桁上げから上位への桁上げを作る。", "四肢にG・Pの対、胴の側面に入出力をまとめる。三つの先見窓を短い背箱の下に置き、上腕は足さない。", "靴を筒へ引き、四脚を蕾状に閉じる。胴が間へ降り、頭頂が上面。足首の既存88°補正を保つ。", "刃形四脚と背の二箱を残す。合体では胴を起こし、脚を追加腕へ。鞘は膝の引込みに従う。", "四脚を順に点灯させず、使う桁上げだけを横へ返す。181の腰下と背で受けた後に荷重を移せるか。", "既存 ルッカ", "52 / 138 cm ・ 17 / 262 kg", 16, "alu8 U3 SN74S182N"],
+"189":["演算と記憶", "16語×4ビットRAM・反転三態", "格子を横切る四段の戸", "RAM上位。非選択と書込では解放。読出しは89と同じ反転で240へ。", "89と同寸の4×4白枠。四脚に各二輪、脚前面に引ける遮断板。厚い側板に縦の案内を彫る。", "脚表示と遮断板を先に引き、前後脚を回収。戸は枠裏、輪覆いは球の下側に回す。", "採用Aの構えと四段のよろい戸。開いた段だけ四口が見える。案内の端を板厚の中で止める。", "値0のときは戸の奥に接点を残す。解放時は接点ごと退く。89と同じ16語であることも残るか。", "既存 トラムス", "60 / 154 cm ・ 19 / 289 kg", 16, "ram U2 SN74LS189AN"],
+"284":["演算と記憶", "4×4乗算・積の上位", "肩まで上がる斜めの四段", "A・B各下位4ビットの積からP4〜7を並列出力。285と同じ入力を受ける。", "後脚を長くした四脚。中央で二束の四筋を交差させ、上向きの四段を肩越しに張り出す。", "段板を背の横軸で下向きに返し、後膝を側面へ折る。高い肩が球の上脇、前脚が下前面。", "背から前上方へ向く四枚の厚い刃。交差部を台座で挟み、先端はOCの切れた環で受ける。", "F×3で上に2、下にD（十六進）。285の完了を待つ演出を避け、肩の隙間から目が見えるか。", "新案", "未設定", 16, "mul U1 SN74284N"],
+"285":["演算と記憶", "4×4乗算・積の下位", "床へ開く斜めの四段", "同じ二つの4ビットからP0〜3を出す。上位とは別チップ。", "低い四脚を前へ張り、284と同じ交差板から裾へ四段を下ろす。側面では肩より爪先が先に出る。", "裾を腰の横軸で上へ返し、前脚を引いて段の裏へ挿す。裾は下前面、後脚は下後面を受ける。", "胸下から前へ張る四枚の楔盾。切れた環を縁に沈め、盾と床の間に細い抜けを残す。", "F×Fで下に1、上にE。284と同じ目線で並べ、上下の段が一枚の斜線に繋がるか。", "新案", "未設定", 16, "mul U2 SN74285N"],
+"521":["演算と記憶", "8ビット一致比較", "向かい合う二つの櫛と一条の隙間", "Rを00hと比較。全対一致した時だけZERO_nがL。", "左右に幅広い平足。片側は固定の八歯、反対側は値でずれる八歯。中央の一本だけが縦に落ちる。", "可動歯を鞘へ退避し、二枚の台を左右の縦軸で前後へ重ねる。脚の甲を下、比較面は内向き。", "左右から挟む二枚の楯。噛み合うと中央を一本の閂が通る。背のコア入口は跨がない。", "00→01で一歯だけ浮き、閂が止まる。どの一歯でも同じ結果になるか。", "新案", "未設定", 20, "rsel U3 SN74ALS521N"],
+"240":["バスと表示", "反転バッファ・4本×2・三態", "内へ返る巻き肩", "RAMの反転を戻してDOへ。Aと命令語の表示にも使う。", "二本の太い輪脚。左右四本の桟が肩で半周し、胸の内側へ出る。各肩の軸端に一つずつ反転環。", "環を肩の内溝に引き、桟ごと横軸で半回転。輪の外板を上げ、反転面が球の内を向く。", "左右に四枚一組の返し刃。組ごとに軸を切り離せる。常時許可のRAMでは接続したまま使う。", "89・189の反転した読出しを一度だけ返す。244と比べ、肩の下に陰が一周残るか。", "新案", "未設定", 20, "acc U2 SN74ALS240AN · pmem U6 SN74LS240N · pmem U7 SN74ALS240AN · ram U3 SN74LS240N"],
+"241":["バスと表示", "非反転・4本×2・許可極性が逆", "上下から噛む二つの庇", "制御表示八灯。片群の許可をL、他群をHに固定して両方通す。", "左右の二脚リンク。左に上から四枚、右に下から四枚の庇。先端の出力面は同じ高さまで揃える。", "上下の庇を逆向きの横軸で畳み、左を背上、右を胸下へ。平足を横から上げて下を閉じる。", "片肩は吊り、反対側はすくう形の四連の盾。支点の段差だけを目立たせて刃先は平行にする。", "両側の許可方向が逆でも出力は同相。片側のデータが反転して見えないか。", "新案", "未設定", 20, "ctrl U11 SN74LS241N"],
+"244":["バスと表示", "非反転・4本×2・三態", "同じ高さの二つの直線桁", "命令をIRへ、Bを表示へ。IN時はスイッチ八つをRへ通す。", "左右独立の短い四輪台車に四本ずつの角材。両肩は水平。真ん中に狭い縦の抜けを置く。", "二つの桁を側面の縦軸で後ろへ揃え、車輪台を横軸で折る。桁の背は左右面、覆いは下側。", "四連ずつの平行な衝角を別の台から前へ出す。二組の接触子が各々鞘へ引ける。", "片群だけを解放できる単体例と、INで両群を通す配線例を分ける。257と同時に橋を渡さない。", "新案", "未設定", 20, "bsel U3 SN74ALS244CN · io U3 SN74ALS244CN · pmem U3 SN74LS244N · pmem U4 SN74ALS244CN"],
+"541":["バスと表示", "非反転8本・共通の二許可", "一直線に通る幅広い橋床", "プログラム番地の表示とローダのPD駆動。二つの許可がともにLで八路が通る。", "前後四脚の上に長い一枚の床。入力の列から反対の縁まで八本を通し、両端に一本ずつ止めを置く。", "止めを引き、中央で繋いだ四路ずつの板を背で二つ折り。脚殻が下、橋の白い裏が上脇。", "左右の柱で一枚の八連盾を吊る。中央で割れず、両端の爪が揃うと全体が下りる。", "一方を禁止すると八本全部が離れる。244と違い四本だけ通る姿を作らない。", "新案", "未設定", 20, "pmem U5 SN74HC541N · loader LBUF"],
+"760":["バスと表示", "非反転OC・4本×2", "下へ開いた八本の鉤", "結果Rの黄LEDを駆動。入力Lで吸い込み点灯、Hで解放。", "二本の厚い車輪脚と四本ずつの垂れた指。掌の下側を大きく切り取り、押し返す上顎を作らない。", "指を掌の横軸で背へ巻き、二組を脚の溝へ引く。指先を内に隠し、輪覆いを下へ揃える。", "四本一組の吊り鉤が左右から下へ沈む。固定背板は白く広く、点灯は端の八つの窪みに限る。", "R=00で八灯、FFで消灯。黄は基板の観察色、機体は水色のまま。05の反転環を付けていないか。", "新案", "未設定", 20, "rsel U4 SN74ALS760N"],
+"273":["保持と受け渡し", "D-FF ×8・共通クリア", "八窓の上を横切る長い梁", "二個を組んでキー入力を4ビットずつ送る。桁送りは外の配線で行う。", "二腕四脚、各脚二輪。各脚に二つの保持部を振り、横一列の八窓に共通の棒を渡す。", "前掛けを受けで支えたまま前脚を胸、後脚を背に畳む。棒は窓の上に残し、脚の外板で下を受ける。", "背の八連筒と共通バー。両端の案内で一斉に蓋を閉める。梁の側面は無地にする。", "2・7・1・0の入力で2710を組む。クリアで全窓が0。出力解放と混同せず、途中で前掛けが浮かないか。", "既存 オクトフリッパー", "63 / 153 cm ・ 18 / 273 kg", 20, "loader LDATA"],
+"374":["保持と受け渡し", "正エッジD-FF ×8・三態", "交互に出る短い歯と深い胸", "Aレジスタ。ACK立上りで取り込み、Aバスを駆動する。", "二腕四脚の短い平足。入力と出力の隣り合う配置を、胸の周りに交互に出る短い歯で表す。", "歯を胸枠の内に引き、前後の脚を別軸で返す。腕を左右の殻に沿わせ、胸の厚みを球の前面へ。", "胸中央の一枚の押し型と両脇の櫛。八か所を一斉に打ち、表の窓だけ切り離せる構成。", "ACK後にRを変えても胸の値は残る。初回ACK前の無効を74で示し、273のクリア棒は足さない。", "新案", "未設定", 20, "acc U1 SN74ALS374AN"],
+"573":["保持と受け渡し", "透過ラッチ ×8・三態", "奥まで見通せる門", "PCの下位データと制御・クロックを中継。LEはH、出力許可は有効で常時透過。", "二本の車輪脚の間に開いた門を立てる。左右の縁に入力と出力を分け、八本の桟が水平に見通せる構成。", "門の笠を背へ倒し、柱を縦軸で抱き込む。脚を跳ね上げ門の空洞に置き、脛で球の底を閉じる。", "開いた門型の大盾。上の一本の梁で八枚をまとめて留める。展示の常時透過では梁を開けたまま。", "通過中の値を二回変えると二回とも追うか。閉めて値を残す演示は単体だけ。574と並べる。", "新案", "未設定", 20, "pc U3 CD74ACT573E"],
+"574":["保持と受け渡し", "正エッジD-FF ×8・三態", "片側から反対へ抜ける平たい箱", "OUTでAを取り込み、出力ポート8のLEDに残す。", "四輪の低い台に、左右に入口と出口を分けた一枚の厚い箱。端から端へ通る八筋を中央で断つ。", "左右の枠を横軸で折って背に重ね、前後の車軸を胸下に寄せる。外板で球の上下を分担。", "一方向に並ぶ八枚の板を横一文字の押さえで打つ。箱の出口側だけが次の拍まで張り出す。", "OUTの後にAを変えても表示は残る。573の空洞と374の交互の歯を使わず、箱の厚みで読む。", "新案", "未設定", 20, "reg8_574 U1 SN74ABT574AN"]
+}
+</script>
+<script>
+const data=JSON.parse(document.querySelector('#records').textContent);
+const ids=Object.keys(data).sort((a,b)=>Number(a)-Number(b));
+const pairs=[['157','257','選択と解放'],['284','285','積の上下'],['89','189','記憶の出口'],['181','182','演算と先読み'],['10','11','反転の有無'],['573','574','透過と保持'],['161','393','拍の違い'],['138','151','扇の向き']];
+const selects=[...document.querySelectorAll('select')];
+const white='#ebe8df',dark='#192939',gold='#edaf49',blue='#22d1dd',violet='#ae84e0',metal='#90a6b3';
+function diagram(k){
+ let s='';
+ function path(d,c=white,w=5,fill='none',cl=''){s+='<path class="'+cl+'" d="'+d+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+ function bar(x,y,X,Y,c=white,w=6){path('M'+x+' '+y+'L'+X+' '+Y,c,w)}
+ function dot(x,y,r,c=white,fill=dark,w=4){s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+ function rect(x,y,w,h,c=white){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" stroke="none" fill="'+c+'"/>'}
+ function row(n,fn,g=18,mid=0){for(let i=0;i<n;i++)fn(mid+(i-(n-1)/2)*g,i)}
+ function both(fn){for(let d of [-1,1])fn(d)}
+ function fan(n,a,b,y,Y){row(n,(x,i)=>{let X=x*b/a;bar(x,y,X,Y,white,8);dot(x,y,3,gold,gold,1);dot(X,Y,2,blue,blue,1)},a)}
+ function fork(x,y,d){path('M'+(x-d)+' '+(y-24)+'l'+d+' 24 '+d+' -24',gold,5);bar(x,y,x,y+21,white,8)}
+ const wheel='11 14 30 32 74 93 124 138 139 141 151 153 161 181 189 193 240 244 257 273 393 573 574 760'.split(' ').includes(k);
+ const quad='00 32 109 132 154 157 161 182 189 193 244 257 273 284 285 374 541 574 89'.split(' ').includes(k);
+ const tri=['10','11','93','138','151'].includes(k);
+ const span=({'89':94,'189':65,'30':27,'284':69,'285':95,'181':61,'154':98,'05':39,'10':86,'11':72})[k]||77;
+ // Support is a separate plan view, front towards the bottom.
+ function foot(x,y,w=wheel){if(w)dot(x,y,k==='181'?15:8,white,dark,k==='181'?9:5);else rect(x-11,y-6,22,12)}
+ if(quad){both(d=>{bar(d*span,139,d*span,164,metal,5);bar(0,151,d*span,151,metal,5);foot(d*span,138);foot(d*span,165)})}
+ else if(tri){let t=k==='10'?1:-1;both(d=>{bar(0,151+13*t,d*span,151-13*t,metal,5);foot(d*span,151-13*t,k==='138'?false:wheel)});foot(0,151+13*t)}
+ else{bar(-span,151,span,151,metal,6);both(d=>foot(d*span,151))}
+ if(!tri)rect(-13,146,26,10,metal);
+ switch(k){
+ case '00':case '32':case '132':
+  both(d=>[34,88].forEach(y=>{let x=d*55;
+   if(k==='32'){path('M'+(x-28)+' '+(y-16)+'q28 -17 56 0l-28 28Z',white,5,white);bar(x-10,y-14,x+10,y-14,gold,4)}
+   else {fork(x,y,18);dot(x,y+12,9,violet);if(k==='132')path('M'+(x-27)+' '+(y+12)+'v-11h10v-11',white,5)}
+  }));break;
+ case '10':case '11':
+  for(let [x,y] of (k==='10'?[[-62,32],[62,32],[0,83]]:[[0,32],[-62,83],[62,83]])){
+   row(3,X=>bar(X,y-22,x,y+2,gold,4),15,x);rect(x-22,y-5,44,12);if(k==='10')dot(x,y+15,9,violet);else bar(x,y+7,x,y+25,blue,6)
+  }break;
+ case '05':case '14':
+  both(d=>{bar(d*22,21,d*22,99,metal,9);row(3,(a,i)=>{let y=27+32*i;
+  path('M'+d*22+' '+y+'l'+d*38+' '+(i-1)*14+' '+d*37+' '+(k==='05'?(i-1)*4:15),white,9);
+  if(k==='14')dot(d*60,y+(i-1)*14,6,violet);else dot(d*22,y,6,violet)})});if(k==='14'){dot(0,61,16);dot(0,61,8,blue)}break;
+ case '30':case '141':case '154':
+  let count=k==='30'?8:k==='141'?10:16;
+  for(let i=0;i<count;i++){let a=k==='141'?(i-4.5)*.53:i*Math.PI*2/count;let x=Math.sin(a),y=-Math.cos(a);
+  bar(x*48,60+y*31,x*84,60+y*51,k==='30'?gold:i===2?blue:white,k==='30'?9:12)}
+  if(k==='30'){dot(0,60,25);dot(0,60,15,violet)}else row(4,x=>rect(x-2,51,4,18,gold),9);break;
+ case '74':case '109':case '139':case '221':case '124':case '393':case '153':case '156':
+  both(d=>{let x=d*52;
+   if(k==='74'){rect(x-28,13,56,96);rect(x-19,25,38,32,d===1?blue:dark);rect(x-19,65,38,32,d===1?dark:blue)}
+   if(k==='109'){path('M'+(x-27)+' 20h54v28h-35M'+(x+27)+' 101h-54V73h31',white,11);dot(x+10,73,8,violet)}
+   if(k==='139'){row(4,(a,i)=>rect(d>0?x-27:x+a-5,d>0?58+a:29,d>0?54:10,d>0?10:58,i===(d>0?1:2)?blue:white),17)}
+   if(k==='221'){rect(x-16,d>0?57:10,32,d>0?48:95);rect(x-4,d>0?68:21,8,d>0?26:73,dark);bar(x-9,81,x+9,81,gold,6)}
+   if(k==='124'){dot(x,56,38,white,dark,8);bar(x,56,x+d*17,36,gold,6);dot(x,56,5,blue);bar(x-26,106,x+26,106)}
+   if(k==='393')for(let i=0;i<4;i++)rect(x-16-6*i,16+24*i,32+12*i,14,i===3?blue:white);
+   if(k==='153')row(4,a=>{bar(x+a,20,x,82,white,7);bar(x,82,x,103,blue,7)},17)
+   if(k==='156')row(4,(a,i)=>{bar(x+a,38,x+a,i===1?101:78,i===1?blue:white,9);bar(x+a,78,x+a+7,78,gold,4)},17)
+  });if(['153','156'].includes(k))bar(-90,36,90,36,violet,6);
+  if(k==='393')path('M-15 95h15V23h35',gold,4);break;
+ case '93':dot(-54,58,37,white,dark,10);bar(-54,58,-54,26,gold,5);row(3,(x,i)=>rect(49-13*i,21+i*31,34+20*i,16));break;
+ case '161':case '193':row(4,x=>rect(x-14,31,28,54),38);bar(-84,57,84,57,violet,7);
+  if(k==='193')path('M-110 20l-22 38 22 38M110 20l22 38 -22 38',gold,8);else bar(-82,93,82,93,blue,6);break;
+ case '138':fan(8,4,25,23,97);break;
+ case '151':fan(8,25,3,17,74);path('M-34 109L0 74 34 109',blue,7);dot(34,106,7,violet);break;
+ case '157':case '257':row(4,x=>fork(x,53,17),51);
+  if(k==='157'){rect(-103,74,206,20);bar(-80,87,80,87,violet,4)}
+  else both(d=>{rect(d<0?-111:23,86,88,17);bar(23*d,86,23*d,103,blue,5)});break;
+ case '89':case '189':row(4,x=>row(4,y=>rect(x-11,y+51,22,18),24),28);
+  if(k==='189'){both(d=>rect(d*61-3,4,6,100,metal));row(4,y=>bar(-58,y+56,58,y+56,violet,7),24)}
+  else both(d=>path('M'+d*65+' 62l'+d*32+' 31h'+d*16,white,10));break;
+ case '181':both(d=>{dot(d*82,68,35,white,dark,12);bar(d*43,51,d*71,18,metal,10);rect(d*77-25,9,50,16);row(4,x=>rect(d*22+x-2,34,4,40,gold),8)});rect(-25,77,50,14);break;
+ case '182':rect(-54,22,108,43);row(3,x=>rect(x-6,35,12,13,blue),22);both(d=>{bar(d*47,48,d*93,103,metal,14);bar(d*23,58,d*33,113,white,17);bar(d*44,60,d*82,104,gold,4)});break;
+ case '284':case '285':both(d=>{row(4,(x,i)=>{let y=(k==='284'?15+12*i:105-12*i);bar(d*(98-15*i),y,d*(67-15*i),y,white,9);if(d===1)dot(d*(98-15*i),y,4,blue,blue,2);bar(d*(65-15*i),y,-d*(14+12*i),k==='284'?104:16,i%2?gold:metal,4)})});dot(0,60,10,violet);break;
+ case '521':both(d=>{rect(d*85-5,10,10,99);row(8,(y,i)=>bar(d*83,y+60,d*(i===4&&d===1?31:9),y+60,i===4?gold:white,6),12)});bar(0,6,0,91,violet,5);break;
+ case '240':case '241':case '244':case '760':both(d=>row(4,(a,i)=>{let x=d*58+a;let f=k==='241'&&d>0?-1:1;
+  if(k==='240'){path('M'+x+' 100V46q0 -20 '+(-d*12)+' -20',white,8);dot(x-d*6,26,6,violet)}
+  else{bar(x,60-f*39,x,60+f*33,white,9);rect(x-5,60-f*40,10,9,gold);if(k==='760')bar(x,95,x+11,83,blue,6)}
+  if(i===0)bar(d*17,60-f*15,d*98,60-f*15,metal,9)
+ },20));break;
+ case '541':case '273':case '374':case '573':case '574':
+  row(8,(x,i)=>{let off=k==='374'?i%2*24:0;rect(x-7,22+off,14,k==='374'?53:72);rect(x-5,26+off,10,7,gold);rect(x-5,k==='374'?63+off:82,10,7,blue)},22)
+  if(k==='541')both(d=>rect(d*95-6,9,12,98,violet));
+  if(k==='273')rect(-101,8,202,12,violet);
+  if(k==='374')rect(-96,54,192,10,metal);
+  if(k==='573')path('M-98 103V12h196v91',metal,9);
+  if(k==='574'){rect(-98,38,196,40,metal);rect(-95,52,190,10,violet)}break;
+ }
+ return '<svg viewBox="-155 0 310 180" role="img" aria-label="'+data[k][2]+'">'+s+'</svg>'
+}
+function show(){
+ let [a,b]=location.hash.slice(1).split('-');
+ if(!ids.includes(a))a='157';
+ if(!ids.includes(b))b=pairs.find(p=>p[0]===a)?.[1]||pairs.find(p=>p[1]===a)?.[0]||ids[(ids.indexOf(a)+1)%ids.length];
+ [a,b].forEach((k,i)=>{
+  const [family,logic,title,role,normal,core,armed,test,state,size,pins,ref]=data[k];
+  selects[i].value=k;
+  selects[i].nextElementSibling.innerHTML='<div class="title"><div class="num">'+k+'</div><div><small>'+state+'　/　'+family+'</small><h2>'+title+'</h2></div></div>'+
+   '<div class="drawing"><small>74x'+k+'</small>'+diagram(k)+'</div><dl>'+
+   [['機能',logic+'　·　'+pins+'ピン'],['回路',role],['通常',normal],['収納',core],['武装',armed],['比較',test]].map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+
+   '</dl><details><summary>回路の位置・寸法</summary>'+ref+'<br>通常高 / 武装高・本体 / 武装単体<br>'+size+'</details>'
+ });
+ document.querySelectorAll('nav button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.ids===a+'-'+b)))
+}
+for(let el of selects){
+ for(let k of ids)el.add(new Option(k+'　'+data[k][1],k));
+ el.onchange=()=>location.hash=selects.map(s=>s.value).join('-')
+}
+for(let [a,b,label] of pairs){
+ let el=document.createElement('button');el.textContent=label;el.dataset.ids=a+'-'+b;
+ el.onclick=()=>location.hash=el.dataset.ids;document.querySelector('nav').append(el)
+}
+document.querySelector('#mono').onchange=e=>document.querySelectorAll('section,#atlas').forEach(el=>el.classList.toggle('mono',e.target.checked));
+document.querySelector('#jump').onclick=e=>{
+ e.preventDefault();
+ const area=document.querySelector('#atlas');area.open=true;
+ area.querySelector('summary').focus();area.scrollIntoView({block:'start'})
+};
+for(let k of ids){
+ const button=document.createElement('button');
+ button.innerHTML='<b>'+k+'</b>'+diagram(k)+'<p>'+data[k][2]+'</p>';
+ button.onclick=()=>{
+  const which=document.querySelectorAll('#atlas input')[1].checked?1:0;
+  selects[which].value=k;
+  selects[which].onchange();
+  selects[which].focus({preventScroll:true});
+  document.querySelector('nav').scrollIntoView({block:'start'});
+ };
+ document.querySelector('#atlas div').append(button);
+}
+addEventListener('hashchange',show);show();
+</script></html>
