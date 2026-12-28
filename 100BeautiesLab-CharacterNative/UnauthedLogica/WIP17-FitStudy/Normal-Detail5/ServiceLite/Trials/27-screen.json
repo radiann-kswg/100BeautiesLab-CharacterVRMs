@@ -1,0 +1,359 @@
+{
+  "candidates": [
+    "Shoe rod sleeve R 473"
+  ],
+  "details": {
+    "Shoe rail shoe LR": {
+      "reason": "thinner_section",
+      "before": 9.99999,
+      "after": 8.271992
+    },
+    "Armour core frame B G008": {
+      "reason": "forbidden_bridge"
+    },
+    "Rail door post L": {
+      "reason": "forbidden_bridge"
+    },
+    "Shoe rail shoe RR": {
+      "reason": "thinner_section",
+      "before": 9.99999,
+      "after": 8.126199
+    },
+    "Armour core frame A G007": {
+      "reason": "forbidden_bridge"
+    },
+    "Rail door post R": {
+      "reason": "forbidden_bridge"
+    },
+    "Rail door rod L 383": {
+      "wall": [
+        5.492413,
+        5.492413
+      ],
+      "f1": [
+        14.0,
+        14.0
+      ],
+      "max_loss_mm": 0.0,
+      "stress": [
+        {
+          "part": "Rail door rod L 383",
+          "before": 88.64643778574165,
+          "after": 74.15147483825119,
+          "case": "B_free_X",
+          "ratio": 0.8364856692546995,
+          "force_N": 23.258954190777867,
+          "tetra": 48068,
+          "residual": 3.590087523228923e-10,
+          "peak_mm": [
+            111.7499,
+            -58.2735,
+            -110.1629
+          ]
+        },
+        {
+          "part": "Shoe hinge arm L 383",
+          "before": 112.21259453179644,
+          "after": 148.16576673254932,
+          "case": "B_free_X",
+          "ratio": 1.3204022895180916,
+          "force_N": 23.258954190777867,
+          "tetra": 48068,
+          "residual": 3.590087523228923e-10,
+          "peak_mm": [
+            84.0351,
+            -59.0928,
+            -114.2512
+          ]
+        },
+        {
+          "part": "Shoe hinge riser L 383",
+          "before": 63.726625320818755,
+          "after": 61.716135823102725,
+          "case": "B_free_Y",
+          "ratio": 0.9684513421573067,
+          "force_N": 23.258954190777867,
+          "tetra": 48068,
+          "residual": 3.0728538491647523e-10,
+          "peak_mm": [
+            83.2944,
+            -62.5273,
+            -114.8271
+          ]
+        }
+      ],
+      "reason": "stress",
+      "worst": "Shoe hinge arm L 383",
+      "ratio": 1.3204022895180916
+    },
+    "Shoe rod sleeve L 383": {
+      "wall": [
+        0.391389,
+        1.07688
+      ],
+      "f1": [
+        14.0,
+        14.0
+      ],
+      "max_loss_mm": 0.0,
+      "stress": [
+        {
+          "part": "Shoe door sleeve L 383",
+          "before": 3.1828822574770035,
+          "after": 3.688232455491375,
+          "case": "F1_seat_Y",
+          "ratio": 1.1587712510656774,
+          "force_N": 23.258954190777867,
+          "tetra": 38361,
+          "residual": 8.129065505020467e-13,
+          "peak_mm": [
+            104.8231,
+            -51.7731,
+            -86.4818
+          ]
+        },
+        {
+          "part": "Shoe rod sleeve L 383",
+          "before": 4.899447151195607,
+          "after": 7.97891168485296,
+          "case": "F1_seat_Y",
+          "ratio": 1.6285330647777017,
+          "force_N": 23.258954190777867,
+          "tetra": 38361,
+          "residual": 8.129065505020467e-13,
+          "peak_mm": [
+            115.6888,
+            -53.9554,
+            -92.7695
+          ]
+        }
+      ],
+      "reason": "stress",
+      "worst": "Shoe rod sleeve L 383",
+      "ratio": 1.6285330647777017
+    },
+    "Rail door rod L 473": {
+      "wall": [
+        5.492426,
+        5.492426
+      ],
+      "f1": [
+        14.0,
+        8.859866082668304
+      ],
+      "max_loss_mm": 5.1401413679122925,
+      "reason": "shorter_bearing"
+    },
+    "Shoe rod sleeve L 473": {
+      "wall": [
+        0.391401,
+        1.07691
+      ],
+      "f1": [
+        14.0,
+        14.0
+      ],
+      "max_loss_mm": 0.0,
+      "stress": [
+        {
+          "part": "Shoe door sleeve L 473",
+          "before": 2.7805725955784393,
+          "after": 3.009163015279084,
+          "case": "F1_seat_Y",
+          "ratio": 1.0822098369465845,
+          "force_N": 23.258954190777867,
+          "tetra": 39469,
+          "residual": 8.145566293587559e-13,
+          "peak_mm": [
+            114.934,
+            35.5955,
+            -87.5662
+          ]
+        },
+        {
+          "part": "Shoe rod sleeve L 473",
+          "before": 4.1482908336043955,
+          "after": 7.699352544210632,
+          "case": "F1_seat_Y",
+          "ratio": 1.8560300743235898,
+          "force_N": 23.258954190777867,
+          "tetra": 39469,
+          "residual": 8.145566293587559e-13,
+          "peak_mm": [
+            115.4342,
+            35.5726,
+            -92.6202
+          ]
+        }
+      ],
+      "reason": "stress",
+      "worst": "Shoe rod sleeve L 473",
+      "ratio": 1.8560300743235898
+    },
+    "Rail door rod R 383": {
+      "wall": [
+        5.492413,
+        5.492413
+      ],
+      "f1": [
+        14.0,
+        14.0
+      ],
+      "max_loss_mm": 0.0,
+      "stress": [
+        {
+          "part": "Rail door rod R 383",
+          "before": 98.16312178350339,
+          "after": 67.97498818276179,
+          "case": "B_free_X",
+          "ratio": 0.6924697070319252,
+          "force_N": 23.258950290955575,
+          "tetra": 47934,
+          "residual": 3.7248810275722024e-10,
+          "peak_mm": [
+            -111.782,
+            -59.0477,
+            -110.3897
+          ]
+        },
+        {
+          "part": "Shoe hinge arm R 383",
+          "before": 77.88804766255984,
+          "after": 84.8462791528106,
+          "case": "B_free_X",
+          "ratio": 1.0893363192308583,
+          "force_N": 23.258950290955575,
+          "tetra": 47934,
+          "residual": 3.7248810275722024e-10,
+          "peak_mm": [
+            -110.8963,
+            -58.7363,
+            -110.9336
+          ]
+        },
+        {
+          "part": "Shoe hinge riser R 383",
+          "before": 73.333039356311,
+          "after": 64.61030779409039,
+          "case": "B_free_Y",
+          "ratio": 0.8810531836838433,
+          "force_N": 23.258950290955575,
+          "tetra": 47934,
+          "residual": 3.1215254994819713e-10,
+          "peak_mm": [
+            -83.5738,
+            -54.6358,
+            -114.8333
+          ]
+        }
+      ],
+      "reason": "stress",
+      "worst": "Shoe hinge arm R 383",
+      "ratio": 1.0893363192308583
+    },
+    "Shoe rod sleeve R 383": {
+      "wall": [
+        0.391389,
+        1.07688
+      ],
+      "f1": [
+        14.0,
+        14.0
+      ],
+      "max_loss_mm": 0.0,
+      "stress": [
+        {
+          "part": "Shoe door sleeve R 383",
+          "before": 3.342948948798308,
+          "after": 3.4572447648087787,
+          "case": "F1_seat_Y",
+          "ratio": 1.0341901170975274,
+          "force_N": 23.258950290955575,
+          "tetra": 38461,
+          "residual": 8.758093858839017e-13,
+          "peak_mm": [
+            -104.9756,
+            -50.8987,
+            -92.4876
+          ]
+        },
+        {
+          "part": "Shoe rod sleeve R 383",
+          "before": 4.838301869476638,
+          "after": 5.829421663954685,
+          "case": "F1_seat_Y",
+          "ratio": 1.204848688902757,
+          "force_N": 23.258950290955575,
+          "tetra": 38461,
+          "residual": 8.758093858839017e-13,
+          "peak_mm": [
+            -115.6964,
+            -53.7893,
+            -82.4671
+          ]
+        }
+      ],
+      "reason": "stress",
+      "worst": "Shoe rod sleeve R 383",
+      "ratio": 1.204848688902757
+    },
+    "Rail door rod R 473": {
+      "wall": [
+        5.492426,
+        5.492426
+      ],
+      "f1": [
+        14.0,
+        8.863755285739899
+      ],
+      "max_loss_mm": 5.136252164840698,
+      "reason": "shorter_bearing"
+    },
+    "Shoe rod sleeve R 473": {
+      "wall": [
+        0.3914,
+        1.07691
+      ],
+      "f1": [
+        14.0,
+        14.0
+      ],
+      "max_loss_mm": 0.0,
+      "stress": [
+        {
+          "part": "Shoe door sleeve R 473",
+          "before": 3.0531553626954424,
+          "after": 2.991711260279039,
+          "case": "F1_seat_Y",
+          "ratio": 0.9798752126514263,
+          "force_N": 23.258950290955575,
+          "tetra": 38996,
+          "residual": 8.303985465830152e-13,
+          "peak_mm": [
+            -114.986,
+            27.3714,
+            -86.8418
+          ]
+        },
+        {
+          "part": "Shoe rod sleeve R 473",
+          "before": 5.575949175231417,
+          "after": 5.6787149091815525,
+          "case": "F1_seat_Y",
+          "ratio": 1.01843017766493,
+          "force_N": 23.258950290955575,
+          "tetra": 38996,
+          "residual": 8.303985465830152e-13,
+          "peak_mm": [
+            -114.9941,
+            35.61,
+            -89.6746
+          ]
+        }
+      ],
+      "reason": "eligible",
+      "worst": "Shoe rod sleeve R 473",
+      "ratio": 1.01843017766493
+    }
+  }
+}
