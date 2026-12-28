@@ -1,0 +1,6 @@
+from build30 import *
+fleet.HERE=ROOT
+fleet.run('30','After')
+j=read(ROOT/'After/30.json')
+for a,b,hit in j['hits']:
+ if b>=370 or a>=370 or a in (119,121) or b in (119,121):print(j['names'][a],j['names'][b],hit[:4])

@@ -1,0 +1,43 @@
+"""Read back every original motion and the four new child tracks."""
+from build30 import *
+from verify_fit import xyz, ConvexHull
+p=V.Rig(edited('30')); path=V.path('30',ROOT/'Models'); r=V.Rig(path)
+assert p.d['materials']==r.d['materials'] and 'VRMC_vrm' in r.d['extensions']
+assert len(r.d['animations'])==len(p.d['animations'])==5
+clips={}
+for c,b in zip(r.d['animations'],p.d['animations']):
+    assert c['name']==b['name'] and c['channels'][:-4]==b['channels']
+    for j in b['channels']:
+        for key in ['input','output']:
+            idx=b['samplers'][j['sampler']][key]
+            assert np.array_equal(p.acc(idx),r.acc(c['samplers'][j['sampler']][key]))
+    for j in c['channels'][-4:]:
+        v=r.acc(c['samplers'][j['sampler']]['output'])
+        assert np.all(np.isfinite(v))
+        if c['name']=='CoreDeploy':
+            assert len(v)==205 and np.allclose(v,v[::-1]) and not v[87:118].any()
+        else:assert np.allclose(v,v[0])
+    clips[c['name']]=len(c['channels'])
+T=np.linspace(1,205,817)
+sk=r.skin(r.interpolate(T))
+out=dict(sha=r.sha,prior=p.sha,clips=clips,mesh=len(r.parts),joints=len(r.joints),minimumY=float(r.floor(sk).min()))
+for side in 'LR':
+    rod,sleeve=[next(k for k in r.parts if k['name']==s+side+' 490') for s in ['Rail door rod ','Shoe rod sleeve ']]
+    a=sk[rod['bone']];b=sk[sleeve['bone']];rel=b[0]@np.linalg.inv(b)@a
+    q=rod['v']*1000@rel[:,:3,:3].transpose(0,2,1)+rel[:,None,:3,3]-V.C
+    z=base(sleeve,sk)[:,2]
+    out[side+'AxialOverlapMm']=float((np.minimum(q[:,:,2].max(1),z.max())-np.maximum(q[:,:,2].min(1),z.min())).min())
+
+out['support']='CPU double precision'
+t=np.arange(120000)+.5;y=1-2*t/len(t);a=t*2.39996322972865;rad=np.sqrt(1-y*y)
+d=np.c_[rad*np.cos(a),y,rad*np.sin(a)]
+def height(v):
+    H=v[ConvexHull(v).vertices]
+    return np.concatenate([(a@H.T).max(1) for a in np.array_split(d,120)])
+for F in [1,88,118,205]:
+    x,z=[np.vstack(list(xyz(m,F).values())) for m in (p,r)]
+    delta=height(x)-height(z)
+    out[str(F)]=dict(maxSupportDeltaMm=float(abs(delta).max()),changedAbove001mm=int((abs(delta)>.001).sum()),radius=float(np.linalg.norm(z,axis=1).max()))
+
+print(out)
+save(ROOT/'check.json',out)
