@@ -1,0 +1,27 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オクタナ 30 ｜ 窓と上レール</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw 4vw 8vw;max-width:1150px;background:#f7f7f3;color:#1a3445;font:16px/1.7 system-ui,sans-serif}header{border-top:5px solid;padding-top:1rem;display:flex;justify-content:space-between;flex-wrap:wrap}a{color:#155e72;text-underline-offset:4px;margin-right:.8em}b,small{letter-spacing:.08em}h1{font-size:clamp(28px,4vw,46px);line-height:1.3;margin-bottom:.5em}h2{margin:2em 0 .4em;border-top:1px solid #adbbc2;padding-top:1em}figure{margin:0}img{width:100%;display:block}figcaption{padding:.5em 0;font-weight:600}.pair,.frames{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}.frames{grid-template-columns:repeat(4,1fr)}.pair img{max-height:42vh;object-fit:contain;background:#ecf2f6}button{border:1px solid #84a2af;border-radius:6px;color:inherit;font:inherit;background:white;padding:.3em .8em;margin:4px;cursor:pointer}button[aria-pressed=true]{background:#1a3445;color:white}#detail{display:block;max-width:500px;margin:1em auto}#frames{margin:.5em 0}strong{color:#9a4118}@media(max-width:640px){.frames{grid-template-columns:repeat(2,1fr)}}
+</style>
+<header><b>7274 &nbsp; / &nbsp; IS30 &nbsp; · &nbsp; SeatBrake</b><small>比較用　f076b81f8174</small></header>
+<h1>オクタナの窓と上レール</h1>
+<nav><a href="Models/7274IS30/7274IS30-WIP.vrm">VRM</a><a href="Blender/7274IS30-SeatBrake.blend">Blender</a><a href="README.md">寸法と応力</a><a href="Physics/README.md">後退試験</a><a href="Unity/play.json">再生記録</a></nav>
+<h2>正面から25°見下ろした外周</h2><p>通常姿 F88。左右の切り欠きを閉じると、基準のFitBrakeと同じ輪郭に戻る。橙は基準との差。GPUで投影した外周を同じ範囲で拡大した。</p>
+<div class="pair"><figure><img src="Guide25.png" alt="左右の縁に橙色の差分"><figcaption>前版　832画素</figcaption></figure><figure><img src="Seat25.png" alt="両側の縁を復元した試作"><figcaption>今回　0画素</figcaption></figure></div>
+<h2>Unityでの展開と収納</h2><div class="frames" id="shots"></div><p>通常時の全高760 mm。展開中は棒の通り道を空け、窓はF13、上レールはF25で滑板が周囲と面一になる。収納時は逆順。</p>
+<h2>棒の軸から見た通り道</h2><p>棒と相手面、滑板を抽出した。棒に追従するので窓やレールが画面外へ移る区間がある。画像を選ぶと等倍で確認できる。</p>
+<div id="parts"></div><div id="frames"></div><a id="detail"><img id="part" alt="Unityでの対象部品拡大"></a>
+<h2>判定を保留した箇所</h2><p><strong>上段の受け</strong>　分割条件で応力が変わり、強度の判定条件を満たしていない。滑板の厚みと固定も未検証。</p><p><strong>後退</strong>　別試験の776では追加72走の平均位置誤差が85.0から71.8 mmに縮小。最大横ずれは312 mm。VRM内の走行は既存の再生動作。</p>
+<script>
+const get=id=>document.getElementById(id), file=f=>'Unity/7274IS30-F'+f+'.png';
+for(const f of ['037','050','088','205'])get('shots').insertAdjacentHTML('beforeend','<figure><a href="'+file(f)+'"><img alt="F'+f+'" src="'+file(f)+'"></a><figcaption>F'+f+'</figcaption></figure>');
+function buttons(id,list,select,initial){
+ const box=get(id);box.replaceChildren();
+ for(const [key,label] of list){const btn=document.createElement('button');btn.textContent=label;btn.onclick=()=>{for(const b of box.children)b.setAttribute('aria-pressed',String(b===btn));select(key)};box.append(btn)}
+ box.children[initial].click();
+}
+buttons('parts',[['L490','左上レール'],['R490','右上レール'],['L400','左窓'],['R400','右窓']],k=>{
+ const frames=k.endsWith('490')?['001','003','007','010','012','017','022','025']:['001','003','012','017'];
+ buttons('frames',frames.map(f=>[f,'F'+f]),f=>{get('detail').href=get('part').src=file(f+'-'+k);get('part').alt=k+' F'+f},0);
+},0);
+</script></html>
