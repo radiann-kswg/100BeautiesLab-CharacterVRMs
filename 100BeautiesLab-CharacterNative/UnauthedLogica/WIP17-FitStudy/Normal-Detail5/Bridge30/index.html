@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30 オクタナ ｜ 上段受けと後退制動の比較</title>
+<style>
+*{box-sizing:border-box}body{background:#11191f;color:#e5edf2;font:16px/1.75 system-ui,sans-serif;margin:0 auto;max-width:1250px;padding:4vw}a{color:#8de4d8;text-underline-offset:4px}h1{font-size:clamp(24px,4vw,44px);margin:.25em 0}h2{margin:2.2em 0 .5em;border-top:1px solid #44525b;padding-top:1em}h3{font-size:1rem;font-weight:500}em{color:#ffc277;font-style:normal}small,figcaption,nav{color:#bad0da;font-size:14px;font-variant-numeric:tabular-nums}small{letter-spacing:.09em}nav{display:flex;gap:1.4em;flex-wrap:wrap}p{max-width:55em}.strip{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;margin:1em 0}figure{margin:0}img{width:100%;height:auto;display:block;border-radius:4px}a:focus-visible img,a:hover img{outline:2px solid #8de4d8}figcaption{padding:.25em 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid #3c4851;padding:.65em;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:#c4d5df;font-weight:500}tbody tr:last-child{color:#95e5db;background:#183134}.table{overflow:auto}@media(max-width:750px){.strip{grid-template-columns:repeat(2,1fr)}th,td{font-size:14px}}
+</style>
+<main>
+<small>7274 IS 30　 /　BRIDGE 30　 /　比較試作</small>
+<h1>オクタナの上段受けと後退制動</h1>
+<nav><a href="#seat">受けの断面</a><a href="#brake">後退試験</a><a href="README.md">測定条件</a><a href="Models/7274IS30/7274IS30-WIP.vrm">VRM</a><a href="Blender/7274IS30-Bridge30.blend">編集用 Blender</a></nav>
+<p>SeatStrongの蓋と側板を、Cradle30の棒と可動板に組み合わせた。<em>受けと上レールの交差、部品強度、低速での後退に課題が残る。</em></p>
+<div class="strip" style="--n:6"><figure><a href="Unity/7274IS30-F205.png"><img src="Unity/7274IS30-F205.png" alt="オクタナ F205" loading="lazy"></a><figcaption>F205</figcaption></figure><figure><a href="Unity/7274IS30-F012.png"><img src="Unity/7274IS30-F012.png" alt="オクタナ F012" loading="lazy"></a><figcaption>F012</figcaption></figure><figure><a href="Unity/7274IS30-F037.png"><img src="Unity/7274IS30-F037.png" alt="オクタナ F037" loading="lazy"></a><figcaption>F037</figcaption></figure><figure><a href="Unity/7274IS30-F050.png"><img src="Unity/7274IS30-F050.png" alt="オクタナ F050" loading="lazy"></a><figcaption>F050</figcaption></figure><figure><a href="Unity/7274IS30-F063.png"><img src="Unity/7274IS30-F063.png" alt="オクタナ F063" loading="lazy"></a><figcaption>F063</figcaption></figure><figure><a href="Unity/7274IS30-F088.png"><img src="Unity/7274IS30-F088.png" alt="オクタナ F088" loading="lazy"></a><figcaption>F088</figcaption></figure></div>
+<small>Unity 6000.7.0f1　 /　RTX 5060 Ti　 /　24 fps　 /　先頭は閉姿に戻ったF205。画像を開くと原寸で確認できる。</small>
+<h2 id="seat">01　左上の棒と可動板</h2>
+<p>左上の棒・板・外装だけを表示。受けを0.60 mm延ばした。掛かりが最も浅いF70では12.942 mmで、目安の14 mmまで約1.06 mm残る。</p>
+<div class="strip" style="--n:4"><figure><a href="Unity/7274IS30-F010-L490.png"><img src="Unity/7274IS30-F010-L490.png" alt="オクタナ F010-L490" loading="lazy"></a><figcaption>F010</figcaption></figure><figure><a href="Unity/7274IS30-F012-L490.png"><img src="Unity/7274IS30-F012-L490.png" alt="オクタナ F012-L490" loading="lazy"></a><figcaption>F012</figcaption></figure><figure><a href="Unity/7274IS30-F017-L490.png"><img src="Unity/7274IS30-F017-L490.png" alt="オクタナ F017-L490" loading="lazy"></a><figcaption>F017</figcaption></figure><figure><a href="Unity/7274IS30-F022-L490.png"><img src="Unity/7274IS30-F022-L490.png" alt="オクタナ F022-L490" loading="lazy"></a><figcaption>F022</figcaption></figure></div>
+<h3>同じ4時点を2方向から比較</h3>
+<div class="strip" style="--n:4"><figure><a href="Unity/7274IS30-F001-Gate.png"><img src="Unity/7274IS30-F001-Gate.png" alt="オクタナ F001-Gate" loading="lazy"></a><figcaption>F001</figcaption></figure><figure><a href="Unity/7274IS30-F022-Gate.png"><img src="Unity/7274IS30-F022-Gate.png" alt="オクタナ F022-Gate" loading="lazy"></a><figcaption>F022</figcaption></figure><figure><a href="Unity/7274IS30-F059-Gate.png"><img src="Unity/7274IS30-F059-Gate.png" alt="オクタナ F059-Gate" loading="lazy"></a><figcaption>F059</figcaption></figure><figure><a href="Unity/7274IS30-F088-Gate.png"><img src="Unity/7274IS30-F088-Gate.png" alt="オクタナ F088-Gate" loading="lazy"></a><figcaption>F088</figcaption></figure></div><div class="strip" style="--n:4"><figure><a href="Unity/7274IS30-F001-GateAlt.png"><img src="Unity/7274IS30-F001-GateAlt.png" alt="オクタナ F001-GateAlt" loading="lazy"></a><figcaption>F001</figcaption></figure><figure><a href="Unity/7274IS30-F022-GateAlt.png"><img src="Unity/7274IS30-F022-GateAlt.png" alt="オクタナ F022-GateAlt" loading="lazy"></a><figcaption>F022</figcaption></figure><figure><a href="Unity/7274IS30-F059-GateAlt.png"><img src="Unity/7274IS30-F059-GateAlt.png" alt="オクタナ F059-GateAlt" loading="lazy"></a><figcaption>F059</figcaption></figure><figure><a href="Unity/7274IS30-F088-GateAlt.png"><img src="Unity/7274IS30-F088-GateAlt.png" alt="オクタナ F088-GateAlt" loading="lazy"></a><figcaption>F088</figcaption></figure></div>
+<div class="table"><table><thead><tr><th>試作</th><th>交差した組</th><th>うち途中だけ</th><th>延べ検出数</th></tr></thead><tbody>
+<tr><td>SeatStrong</td><td>1,190</td><td>385</td><td>345,270</td></tr>
+<tr><td>Cradle30</td><td>1,181</td><td>380</td><td>345,748</td></tr>
+<tr><td>Bridge30</td><td>1,173</td><td>372</td><td>345,700</td></tr></tbody></table></div>
+<p>全身817時点でCradle30から蓋と肩リンクの8組が解消。SeatStrongとの比較では継ぎ目の2組が増えた。最大反力は遠い側で124.41 Nから118.25 Nに下がったが、右扉側受けの一端では再細分後のピーク応力が29.3%増えた。部品ごとの収束確認が必要。</p>
+<nav><a href="comparison.json">交差の増減</a><a href="evaluation.json">応力の比較</a><a href="Unity/play.json">5機の再生記録</a></nav>
+<h2 id="brake">02　5秒で500 mm後退できたか</h2>
+<p>ClaudeのHoldout4と同じ2形状・9刻み・4摩擦条件。案2では横補正の開始を225 mmから255 mmへ遅らせた。距離はmm。平均誤差は8秒時点の目標位置との差、残留は5秒地点からの最大変位。</p>
+<div class="table"><table><thead><tr><th>制御</th><th>到達</th><th>最大横ずれ</th><th>平均誤差</th><th>最大累積逆行</th><th>残留</th></tr></thead><tbody>
+<tr><td>現行 336</td><td>66 / 72</td><td>325.50</td><td>156.16</td><td>131.02</td><td>8.72</td></tr>
+<tr><td>Cradle30 1076</td><td>61 / 72</td><td>261.78</td><td>173.43</td><td>127.56</td><td>2.52</td></tr>
+<tr><td>Bridge30 案2</td><td>64 / 72</td><td>258.25</td><td>147.52</td><td>109.16</td><td>9.61</td></tr></tbody></table></div>
+<p>案2は横ずれを抑えたが、形状Aの232・264 Hzで全8走が未達。<em>現行制御を維持。</em> VRMの記録再生と6 kgの重りを動かすPhysX試験は別に評価した。</p>
+<nav><a href="Physics/README.md">全1,116走の比較</a><a href="Physics/Blind/paired.csv">条件別データ</a><a href="support-gpu.json">GPUでの外形検査</a></nav>
+</main></html>
