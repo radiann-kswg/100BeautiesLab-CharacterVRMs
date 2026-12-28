@@ -1,0 +1,50 @@
+{
+  "TuneExtra": {
+    "pairs": 72,
+    "worse": 48,
+    "counts": {
+      "overshoot": 20,
+      "maxSide": 18,
+      "error": 23,
+      "drift": 25,
+      "distance5": 23,
+      "finalPeak": 24
+    },
+    "stalls": {
+      "116350305": 22,
+      "336350305": 6,
+      "476350305": 5,
+      "496350305": 4,
+      "416350305": 1
+    },
+    "source": {
+      "hulls.json": "b2d5c329325c81dfda2f5b2717f0f6be24ff467cb33bd8d5b1cc73e864a5657c",
+      "trials.csv": "3b486d368084752a0b680576d2d5741ef4f2374cec24b461b3222cd6051891c6",
+      "origins.bin": "041037274ba6b73a3c9d4a9918a3a9abc0985c5d863d704f7e6500c0186b828d",
+      "poses.bin": "9cf71cf7913a7ca1c56cd347f722a83b6a1c620b7f296c7bf2c78d11e6100993"
+    }
+  },
+  "Holdout2": {
+    "pairs": 72,
+    "worse": 38,
+    "counts": {
+      "distance5": 27,
+      "error": 15,
+      "drift": 24,
+      "maxSide": 11,
+      "finalPeak": 22,
+      "overshoot": 9
+    },
+    "stalls": {
+      "116350305": 10,
+      "336350305": 1,
+      "556350305": 1
+    },
+    "source": {
+      "hulls.json": "b2d5c329325c81dfda2f5b2717f0f6be24ff467cb33bd8d5b1cc73e864a5657c",
+      "trials.csv": "a5981e506bdb1b321de14452e9dceef43ae7340890aca186047a64fa8176d0b8",
+      "origins.bin": "c7e6fb15effdab4c8af5bb73b21304f7ff3b39b3ccf6b6417d4bd4ae7b7ecfa8",
+      "poses.bin": "cacab2e2cbf3c59ad7b8915667092e0dc5a0f1c4a2ef856f69712bf747493289"
+    }
+  }
+}
