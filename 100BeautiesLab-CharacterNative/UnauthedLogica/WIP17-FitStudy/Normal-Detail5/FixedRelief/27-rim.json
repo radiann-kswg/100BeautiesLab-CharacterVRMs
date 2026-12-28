@@ -1,0 +1,129 @@
+{
+  "source": "751adc4acff715a31657e54137de36fcf72c1d36ebbc6ce9ec5286b065b233ce",
+  "trial": "bf5614a445755c66b367afc22f96714a9f30ffc67347bea26390b5343401201e",
+  "changes": [
+    "Shoe rail shoe LR",
+    "Shoe rail shoe RR"
+  ],
+  "engagement": {
+    "L 383": {
+      "length": 46.64910212159157,
+      "bore": {
+        "F1": 14.0,
+        "minimum": 0.0,
+        "at": 78.0
+      },
+      "actual": {
+        "F1": 13.999998569488525,
+        "minimum": 0.0,
+        "at": 78.0
+      },
+      "travel_mm": 36.07751429080963
+    },
+    "L 473": {
+      "length": 46.64910212159157,
+      "bore": {
+        "F1": 14.0,
+        "minimum": 0.0,
+        "at": 78.0
+      },
+      "actual": {
+        "F1": 13.999998569488525,
+        "minimum": 0.0,
+        "at": 78.0
+      },
+      "travel_mm": 36.07751429080963
+    },
+    "R 383": {
+      "length": 46.64910212159157,
+      "bore": {
+        "F1": 14.0,
+        "minimum": 0.0,
+        "at": 78.0
+      },
+      "actual": {
+        "F1": 13.999998569488525,
+        "minimum": 0.0,
+        "at": 78.0
+      },
+      "travel_mm": 36.07751429080963
+    },
+    "R 473": {
+      "length": 46.64910212159157,
+      "bore": {
+        "F1": 14.0,
+        "minimum": 0.0,
+        "at": 78.0
+      },
+      "actual": {
+        "F1": 13.999998569488525,
+        "minimum": 0.0,
+        "at": 78.0
+      },
+      "travel_mm": 36.07751429080963
+    }
+  },
+  "whole": {
+    "before": 2777,
+    "after": 2775,
+    "new_pairs": 0,
+    "increased": 0,
+    "extra_samples": 0,
+    "changes": {
+      "Rail door rod L 473 / Shoe rail shoe LR": {
+        "before": 64,
+        "after": 0,
+        "extra": [],
+        "removed": 64
+      },
+      "Rail door rod R 473 / Shoe rail shoe RR": {
+        "before": 64,
+        "after": 0,
+        "extra": [],
+        "removed": 64
+      },
+      "Shoe rail shoe LR / Shoe rod sleeve L 473": {
+        "before": 72,
+        "after": 70,
+        "extra": [],
+        "removed": 2
+      },
+      "Shoe rail shoe RR / Shoe rod sleeve R 473": {
+        "before": 72,
+        "after": 70,
+        "extra": [],
+        "removed": 2
+      }
+    }
+  },
+  "Shoe rail shoe LR": {
+    "gap": 0.4150830007377098,
+    "baseline": {
+      "width": 9.999990463256836,
+      "wall": 9.99999,
+      "joint_mm3": 49.37542425901293,
+      "land_mm3": 619.9504938898426
+    },
+    "candidate": {
+      "width": 9.999990463256836,
+      "wall": 9.99999,
+      "joint_mm3": 49.37542704947381,
+      "land_mm3": 619.518551637812
+    }
+  },
+  "Shoe rail shoe RR": {
+    "gap": 0.40505788166947676,
+    "baseline": {
+      "width": 9.999990463256836,
+      "wall": 9.99999,
+      "joint_mm3": 49.37545508053882,
+      "land_mm3": 619.9505169702296
+    },
+    "candidate": {
+      "width": 9.999990463256836,
+      "wall": 9.99999,
+      "joint_mm3": 49.375453065117455,
+      "land_mm3": 619.5186139510903
+    }
+  }
+}

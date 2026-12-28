@@ -1,0 +1,1497 @@
+{
+  "order": [
+    "採用済み土台",
+    "検査した候補（変更なしの機体は不採用試作）"
+  ],
+  "local_samples": 1097,
+  "whole_samples": 817,
+  "units": {
+    "30": {
+      "verdict": "変更なし",
+      "source_sha256": "744fe74e12445a3213c4e5b4445163254cc3d3d821870eda82be48712668ac41",
+      "trial_sha256": "283e6be22978e02f7e0781f6bf623d7f551f32699d03b092d80d25250e6bda0c",
+      "retained_sha256": "744fe74e12445a3213c4e5b4445163254cc3d3d821870eda82be48712668ac41",
+      "trial_parts": [
+        "Armour L facet cap G035",
+        "Armour octagon helmet A Cheek L",
+        "Armour R facet cap G020",
+        "Armour octagon helmet A Cheek R"
+      ],
+      "parts_MPa": {
+        "Armour octagon helmet A Cheek L": {
+          "MPa": [
+            23.35333051118665,
+            18.52347536503271
+          ],
+          "increase_pct": -20.681654566745223,
+          "difference_pct": [
+            29.03146888389343,
+            27.678123487707907
+          ],
+          "notch_MPa": [
+            0.1708664930871879,
+            0.778448842923454
+          ]
+        },
+        "Armour L facet cap G035": {
+          "MPa": [
+            8.257997344429569,
+            6.621693936867253
+          ],
+          "increase_pct": -19.81477275075759,
+          "difference_pct": [
+            146.60169532459898,
+            129.02185674321726
+          ],
+          "notch_MPa": [
+            0.6914698722519027,
+            1.0848755520642461
+          ]
+        },
+        "Rail door rod L 490": {
+          "MPa": [
+            [
+              37.72940801514418,
+              48.4436146115031
+            ],
+            [
+              37.72940801514418,
+              48.4436146115031
+            ]
+          ],
+          "increase_pct": [
+            0.0,
+            0.0
+          ],
+          "difference_pct": [
+            [
+              3.426016664374054,
+              4.1582137155392385
+            ],
+            [
+              3.426016664374054,
+              4.1582137155392385
+            ]
+          ]
+        },
+        "Armour octagon helmet A Cheek R": {
+          "MPa": [
+            14.274102370068722,
+            14.139501836137912
+          ],
+          "increase_pct": -0.9429702158578634,
+          "difference_pct": [
+            56.2737658109112,
+            56.405365199558474
+          ],
+          "notch_MPa": [
+            0.3406432743958971,
+            3.666537848916185
+          ]
+        },
+        "Armour R facet cap G020": {
+          "MPa": [
+            5.313241522759304,
+            14.106810633552717
+          ],
+          "increase_pct": 165.50290577091414,
+          "difference_pct": [
+            7.136018026895707,
+            534.5812644424174
+          ],
+          "notch_MPa": [
+            0.5673581914261839,
+            0.8776820746514319
+          ]
+        },
+        "Rail door rod R 490": {
+          "MPa": [
+            [
+              37.73225402172586,
+              48.447255297479344
+            ],
+            [
+              37.73225402172586,
+              48.447255297479344
+            ]
+          ],
+          "increase_pct": [
+            0.0,
+            0.0
+          ],
+          "difference_pct": [
+            [
+              3.4260004580898284,
+              4.158198718304162
+            ],
+            [
+              3.4260004580898284,
+              4.158198718304162
+            ]
+          ]
+        }
+      },
+      "conditions": {
+        "1": {
+          "verdict": "合格",
+          "bars": {
+            "before": {
+              "L 400": {
+                "length": 65.39219431579113,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 14.0,
+                  "at": 1.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 13.999998569488525,
+                  "at": 1.0
+                },
+                "travel_mm": 36.077551543712616
+              },
+              "L 490": {
+                "length": 65.39219431579113,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 14.0,
+                  "at": 1.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 13.999998569488525,
+                  "at": 1.0
+                },
+                "travel_mm": 36.077551543712616
+              },
+              "R 400": {
+                "length": 65.39219990372658,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 14.0,
+                  "at": 1.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 13.999998569488525,
+                  "at": 1.0
+                },
+                "travel_mm": 36.07754409313202
+              },
+              "R 490": {
+                "length": 65.39219990372658,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 14.0,
+                  "at": 1.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 13.999998569488525,
+                  "at": 1.0
+                },
+                "travel_mm": 36.07754409313202
+              }
+            },
+            "after": {
+              "L 400": {
+                "length": 65.39219431579113,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 14.0,
+                  "at": 1.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 13.999998569488525,
+                  "at": 1.0
+                },
+                "travel_mm": 36.077551543712616
+              },
+              "L 490": {
+                "length": 65.39219431579113,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 14.0,
+                  "at": 1.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 13.999998569488525,
+                  "at": 1.0
+                },
+                "travel_mm": 36.077551543712616
+              },
+              "R 400": {
+                "length": 65.39219990372658,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 14.0,
+                  "at": 1.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 13.999998569488525,
+                  "at": 1.0
+                },
+                "travel_mm": 36.07754409313202
+              },
+              "R 490": {
+                "length": 65.39219990372658,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 14.0,
+                  "at": 1.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 13.999998569488525,
+                  "at": 1.0
+                },
+                "travel_mm": 36.07754409313202
+              }
+            }
+          }
+        },
+        "2": {
+          "verdict": "不合格",
+          "changed_max_MPa": [
+            23.35333051118665,
+            18.52347536503271
+          ],
+          "max_increase_pct": 165.50290577091414,
+          "loads_N": {
+            "L": 16.806332216254262,
+            "R": 16.80763740804054
+          }
+        },
+        "3": {
+          "verdict": "不合格",
+          "max_difference_pct": [
+            146.60169532459898,
+            534.5812644424174
+          ]
+        },
+        "4": {
+          "verdict": "合格",
+          "measured_mm": {
+            "Armour L facet cap G035": [
+              1.114712,
+              1.114712
+            ],
+            "Armour octagon helmet A Cheek L": [
+              3.097827,
+              3.097827
+            ],
+            "Armour R facet cap G020": [
+              1.123148,
+              1.123148
+            ],
+            "Armour octagon helmet A Cheek R": [
+              3.178334,
+              3.178333
+            ]
+          },
+          "bodies": {
+            "Armour L facet cap G035": 1,
+            "Armour octagon helmet A Cheek L": 1,
+            "Armour R facet cap G020": 1,
+            "Armour octagon helmet A Cheek R": 1
+          }
+        },
+        "5": {
+          "verdict": "合格",
+          "local": {
+            "before": 10,
+            "after": 6,
+            "new_pairs": 0,
+            "increased": 0,
+            "extra_samples": 0
+          },
+          "raw": {
+            "before": 10,
+            "after": 6,
+            "new_pairs": 0,
+            "increased": 0,
+            "extra_samples": 0
+          },
+          "whole": {
+            "before": 1190,
+            "after": 1186,
+            "new_pairs": 0,
+            "increased": 0,
+            "extra_samples": 0
+          }
+        },
+        "6": {
+          "verdict": "合格",
+          "outer_pixels_F1_F88": [
+            0,
+            0
+          ],
+          "radius_mm": [
+            174.3736940171472,
+            174.3736940171472
+          ],
+          "floor_delta_mm": 0.0,
+          "support_max_delta_mm": 3.0517578125e-05,
+          "clips": {
+            "CoreDeploy": {
+              "channels": 206,
+              "keys": 42230
+            },
+            "CoreRest": {
+              "channels": 206,
+              "keys": 218
+            },
+            "CoreBalance": {
+              "channels": 207,
+              "keys": 2511
+            },
+            "CoreForward": {
+              "channels": 207,
+              "keys": 25407
+            },
+            "CoreReverse": {
+              "channels": 207,
+              "keys": 25407
+            }
+          },
+          "all_existing_keys_bones_materials_meta_equal": true
+        }
+      },
+      "model": null,
+      "retained_pairs": {
+        "local": 10,
+        "whole": 1190
+      },
+      "section": {
+        "blue": "Armour octagon helmet A Cheek L",
+        "yellow": "Rail door rod L 490",
+        "frame": 5.59375,
+        "plane": "Y",
+        "center_mm": [
+          105.43658459958336,
+          39.926584116346675,
+          -69.68453310625026
+        ],
+        "trial_only": true,
+        "intersection_px": [
+          6171,
+          0
+        ],
+        "pixel_mm": 0.0625,
+        "device": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+      }
+    },
+    "11": {
+      "verdict": "変更なし",
+      "source_sha256": "47234910574f3cfc87d093132df51509925afa203974eb12a68474df9d9719e8",
+      "trial_sha256": "a04d9c7bc472ea1c81ee7ab090388a937815684066f05f29b70df3412e031787",
+      "retained_sha256": "47234910574f3cfc87d093132df51509925afa203974eb12a68474df9d9719e8",
+      "trial_parts": [
+        "Rail door post L",
+        "Armour core frame B G006",
+        "Rail door post R",
+        "Armour core frame A G005"
+      ],
+      "parts_MPa": {},
+      "conditions": {
+        "1": {
+          "verdict": "合格",
+          "bars": {
+            "before": {
+              "L 383": {
+                "length": 46.81460000574589,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "travel_mm": 36.62876784801483
+              },
+              "L 473": {
+                "length": 37.33076527714729,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "travel_mm": 36.62876784801483
+              },
+              "R 383": {
+                "length": 46.81459814310074,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "travel_mm": 36.62876784801483
+              },
+              "R 473": {
+                "length": 37.33466938138008,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "travel_mm": 36.62876784801483
+              }
+            },
+            "after": {
+              "L 383": {
+                "length": 46.81460000574589,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "travel_mm": 36.62876784801483
+              },
+              "L 473": {
+                "length": 37.33076527714729,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "travel_mm": 36.62876784801483
+              },
+              "R 383": {
+                "length": 46.81459814310074,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "travel_mm": 36.62876784801483
+              },
+              "R 473": {
+                "length": 37.33466938138008,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.0
+                },
+                "travel_mm": 36.62876784801483
+              }
+            }
+          }
+        },
+        "2": {
+          "verdict": "不合格",
+          "reason": "腕の掃引で柱・骨格の上下が分断され、荷重伝達が成立しない。最大応力は未定義。"
+        },
+        "3": {
+          "verdict": "評価不能",
+          "reason": "分離した剛体のため対応する静的解なし"
+        },
+        "4": {
+          "verdict": "不合格",
+          "measured_mm": {
+            "Rail door post L": [
+              8.82705,
+              8.827019
+            ],
+            "Armour core frame B G006": [
+              15.000001,
+              15.000001
+            ],
+            "Rail door post R": [
+              8.82705,
+              8.82702
+            ],
+            "Armour core frame A G005": [
+              15.000001,
+              11.58297
+            ]
+          },
+          "bodies": {
+            "Rail door post L": 2,
+            "Armour core frame B G006": 2,
+            "Rail door post R": 2,
+            "Armour core frame A G005": 2
+          },
+          "remaining_bridge_mm": 0
+        },
+        "5": {
+          "verdict": "不合格",
+          "local": {
+            "before": 12,
+            "after": 12,
+            "new_pairs": 0,
+            "increased": 0,
+            "extra_samples": 0
+          },
+          "raw": {
+            "before": 22,
+            "after": 18,
+            "new_pairs": 0,
+            "increased": 0,
+            "extra_samples": 0
+          },
+          "whole": {
+            "before": 1186,
+            "after": 1182,
+            "new_pairs": 0,
+            "increased": 0,
+            "extra_samples": 0
+          }
+        },
+        "6": {
+          "verdict": "合格",
+          "outer_pixels_F1_F88": [
+            0,
+            0
+          ],
+          "radius_mm": [
+            174.46528682402018,
+            174.46528682402018
+          ],
+          "floor_delta_mm": 0.0,
+          "support_max_delta_mm": 0.0,
+          "clips": {
+            "CoreDeploy": {
+              "channels": 197,
+              "keys": 40385
+            },
+            "CoreRest": {
+              "channels": 197,
+              "keys": 209
+            },
+            "CoreBalance": {
+              "channels": 197,
+              "keys": 2501
+            },
+            "CoreForward": {
+              "channels": 197,
+              "keys": 25397
+            },
+            "CoreReverse": {
+              "channels": 197,
+              "keys": 25397
+            }
+          },
+          "all_existing_keys_bones_materials_meta_equal": true
+        }
+      },
+      "model": null,
+      "retained_pairs": {
+        "local": 12,
+        "whole": 1186
+      },
+      "section": {
+        "blue": "Rail door post L",
+        "yellow": "Shoe hinge arm L 383",
+        "frame": 23.75,
+        "plane": "X",
+        "center_mm": [
+          107.83403061116329,
+          -56.91927665335783,
+          -87.1974221723527
+        ],
+        "trial_only": true,
+        "intersection_px": [
+          8192,
+          0
+        ],
+        "pixel_mm": 0.0625,
+        "device": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+      }
+    },
+    "27": {
+      "verdict": "変更なし",
+      "source_sha256": "751adc4acff715a31657e54137de36fcf72c1d36ebbc6ce9ec5286b065b233ce",
+      "trial_sha256": "bf5614a445755c66b367afc22f96714a9f30ffc67347bea26390b5343401201e",
+      "retained_sha256": "751adc4acff715a31657e54137de36fcf72c1d36ebbc6ce9ec5286b065b233ce",
+      "trial_parts": [
+        "Shoe rail shoe LR",
+        "Shoe rail shoe RR"
+      ],
+      "parts_MPa": {
+        "Rail door rod L 473": {
+          "MPa": [
+            55.58727290202531,
+            55.58727290202531
+          ],
+          "increase_pct": 0.0,
+          "difference_pct": [
+            1.1690382991152548,
+            1.1690382991152548
+          ]
+        },
+        "Shoe hinge arm L 473": {
+          "MPa": [
+            56.00760889600371,
+            56.00760889600371
+          ],
+          "increase_pct": 0.0,
+          "difference_pct": [
+            6.36351913007156,
+            6.36351913007156
+          ]
+        },
+        "Shoe hinge riser L 473": {
+          "MPa": [
+            27.24025448211172,
+            27.24025448211172
+          ],
+          "increase_pct": 0.0,
+          "difference_pct": [
+            6.165228609604389,
+            6.165228609604389
+          ]
+        },
+        "Rail door rod R 473": {
+          "MPa": [
+            57.48514147062627,
+            57.48514147062627
+          ],
+          "increase_pct": 0.0,
+          "difference_pct": [
+            2.929165935726208,
+            2.929165935726208
+          ]
+        },
+        "Shoe hinge arm R 473": {
+          "MPa": [
+            55.78420209437972,
+            55.78420209437972
+          ],
+          "increase_pct": 0.0,
+          "difference_pct": [
+            0.7990288286414016,
+            0.7990288286414016
+          ]
+        },
+        "Shoe hinge riser R 473": {
+          "MPa": [
+            27.963831172682543,
+            27.963831172682543
+          ],
+          "increase_pct": 0.0,
+          "difference_pct": [
+            5.033759676840665,
+            5.033759676840665
+          ]
+        },
+        "Shoe rail shoe LR": {
+          "MPa": [
+            0.6592115904381822,
+            0.6523097447606319
+          ],
+          "increase_pct": -1.0469848797656445,
+          "difference_pct": [
+            3.569878269593174,
+            1.2948940273053378
+          ],
+          "notch_MPa": [
+            0.38735759703046385,
+            0.40194350939710183
+          ]
+        },
+        "Rail rail cross rod LR": {
+          "MPa": [
+            61.83077446187193,
+            63.516575231521
+          ],
+          "increase_pct": 2.7264752614228005,
+          "difference_pct": [
+            1.5100310883220613,
+            0.8848026019934396
+          ]
+        },
+        "Shoe rail shoe RR": {
+          "MPa": [
+            0.6610236894356742,
+            0.6574119072931417
+          ],
+          "increase_pct": -0.5463922398327381,
+          "difference_pct": [
+            3.614875639832804,
+            3.763501663129054
+          ],
+          "notch_MPa": [
+            0.3796503121162492,
+            0.3982077191464478
+          ]
+        },
+        "Rail rail cross rod RR": {
+          "MPa": [
+            60.17058236884812,
+            60.51184546661754
+          ],
+          "increase_pct": 0.5671593731259916,
+          "difference_pct": [
+            6.262329341438044,
+            7.026868319746771
+          ]
+        }
+      },
+      "conditions": {
+        "1": {
+          "verdict": "合格",
+          "bars": {
+            "before": {
+              "L 383": {
+                "length": 46.64910212159157,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "travel_mm": 36.07751429080963
+              },
+              "L 473": {
+                "length": 46.64910212159157,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "travel_mm": 36.07751429080963
+              },
+              "R 383": {
+                "length": 46.64910212159157,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "travel_mm": 36.07751429080963
+              },
+              "R 473": {
+                "length": 46.64910212159157,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "travel_mm": 36.07751429080963
+              }
+            },
+            "after": {
+              "L 383": {
+                "length": 46.64910212159157,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "travel_mm": 36.07751429080963
+              },
+              "L 473": {
+                "length": 46.64910212159157,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "travel_mm": 36.07751429080963
+              },
+              "R 383": {
+                "length": 46.64910212159157,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "travel_mm": 36.07751429080963
+              },
+              "R 473": {
+                "length": 46.64910212159157,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 78.0
+                },
+                "travel_mm": 36.07751429080963
+              }
+            }
+          }
+        },
+        "2": {
+          "verdict": "合格",
+          "changed_max_MPa": [
+            0.6610236894356742,
+            0.6574119072931417
+          ],
+          "max_increase_pct": 2.7264752614228005,
+          "loads_N": {
+            "L": 23.258954190777867,
+            "R": 23.258950290955575
+          }
+        },
+        "3": {
+          "verdict": "合格",
+          "max_difference_pct": [
+            6.36351913007156,
+            7.026868319746771
+          ]
+        },
+        "4": {
+          "verdict": "合格",
+          "measured_mm": {
+            "Shoe rail shoe LR": [
+              9.99999,
+              9.99999
+            ],
+            "Shoe rail shoe RR": [
+              9.99999,
+              9.99999
+            ]
+          },
+          "bodies": {
+            "Shoe rail shoe LR": 1,
+            "Shoe rail shoe RR": 1
+          },
+          "width_mm": {
+            "Shoe rail shoe LR": [
+              9.999990463256836,
+              9.999990463256836
+            ],
+            "Shoe rail shoe RR": [
+              9.999990463256836,
+              9.999990463256836
+            ]
+          },
+          "min_gap_mm": {
+            "Shoe rail shoe LR": 0.4150830007377098,
+            "Shoe rail shoe RR": 0.40505788166947676
+          }
+        },
+        "5": {
+          "verdict": "合格",
+          "local": {
+            "before": 22,
+            "after": 20,
+            "new_pairs": 0,
+            "increased": 0,
+            "extra_samples": 0
+          },
+          "raw": {
+            "before": 30,
+            "after": 28,
+            "new_pairs": 0,
+            "increased": 0,
+            "extra_samples": 0
+          },
+          "whole": {
+            "before": 2777,
+            "after": 2775,
+            "new_pairs": 0,
+            "increased": 0,
+            "extra_samples": 0
+          }
+        },
+        "6": {
+          "verdict": "不合格",
+          "outer_pixels_F1_F88": [
+            0,
+            52
+          ],
+          "radius_mm": [
+            174.5148543256273,
+            174.5148543256273
+          ],
+          "floor_delta_mm": 0.0,
+          "support_max_delta_mm": 0.0,
+          "clips": {
+            "CoreDeploy": {
+              "channels": 274,
+              "keys": 56170
+            },
+            "CoreRest": {
+              "channels": 274,
+              "keys": 286
+            },
+            "CoreBalance": {
+              "channels": 275,
+              "keys": 2579
+            },
+            "CoreForward": {
+              "channels": 275,
+              "keys": 25475
+            },
+            "CoreReverse": {
+              "channels": 275,
+              "keys": 25475
+            }
+          },
+          "all_existing_keys_bones_materials_meta_equal": true
+        }
+      },
+      "model": null,
+      "retained_pairs": {
+        "local": 22,
+        "whole": 2777
+      },
+      "section": {
+        "blue": "Shoe rail shoe LR",
+        "yellow": "Rail door rod L 473",
+        "frame": 5.65625,
+        "plane": "Z",
+        "center_mm": [
+          112.89837203448572,
+          33.334395471530485,
+          -86.85989262620653
+        ],
+        "trial_only": true,
+        "intersection_px": [
+          590,
+          0
+        ],
+        "pixel_mm": 0.0625,
+        "device": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+      }
+    },
+    "280": {
+      "verdict": "変更なし",
+      "source_sha256": "22dcc0401e541aba0312a965c0fdb05bc02f7dd95612b534d01c80cec2ab80f7",
+      "trial_sha256": "0fd304a21fd601ac565cab01416e48e241b30e4e3049ef7315080fc76bded5e3",
+      "retained_sha256": "22dcc0401e541aba0312a965c0fdb05bc02f7dd95612b534d01c80cec2ab80f7",
+      "trial_parts": [
+        "Shoe rail shoe LR",
+        "Shoe rail shoe RR"
+      ],
+      "parts_MPa": {
+        "Shoe rail shoe LR": {
+          "MPa": [
+            0.6086018318130669,
+            0.6022298626560073
+          ],
+          "increase_pct": -1.0469848797656556,
+          "difference_pct": [
+            3.569878269593163,
+            1.2948940273053378
+          ],
+          "notch_MPa": [
+            0.35761892924659566,
+            0.3710850349913386
+          ]
+        },
+        "Rail rail cross rod LR": {
+          "MPa": [
+            57.08383035999524,
+            58.64020687303307
+          ],
+          "increase_pct": 2.7264752614228005,
+          "difference_pct": [
+            1.5100310883220835,
+            0.8848026019934396
+          ]
+        },
+        "Shoe rail shoe RR": {
+          "MPa": [
+            0.6119368574696133,
+            0.608593281967723
+          ],
+          "increase_pct": -0.5463922398327492,
+          "difference_pct": [
+            3.6148756398328263,
+            3.763501663129054
+          ],
+          "notch_MPa": [
+            0.3514579320630886,
+            0.36863728814719354
+          ]
+        },
+        "Rail rail cross rod RR": {
+          "MPa": [
+            55.70238657913112,
+            56.018307885669536
+          ],
+          "increase_pct": 0.5671593731259916,
+          "difference_pct": [
+            6.262329341438044,
+            7.026868319746771
+          ]
+        },
+        "Rail door rod L 473": {
+          "MPa": [
+            55.526337189073445,
+            55.526337189073445
+          ],
+          "increase_pct": 0.0,
+          "difference_pct": [
+            3.7533922893983718,
+            3.7533922893983718
+          ]
+        },
+        "Shoe hinge arm L 473": {
+          "MPa": [
+            51.07803313641762,
+            51.07803313641762
+          ],
+          "increase_pct": 0.0,
+          "difference_pct": [
+            1.9909105596334298,
+            1.9909105596334298
+          ]
+        },
+        "Shoe hinge riser L 473": {
+          "MPa": [
+            26.04758692043477,
+            26.04758692043477
+          ],
+          "increase_pct": 0.0,
+          "difference_pct": [
+            2.637921332732107,
+            2.637921332732107
+          ]
+        },
+        "Rail door rod R 473": {
+          "MPa": [
+            55.14950332299629,
+            55.14950332299629
+          ],
+          "increase_pct": 0.0,
+          "difference_pct": [
+            2.1863561329096948,
+            2.1863561329096948
+          ]
+        },
+        "Shoe hinge arm R 473": {
+          "MPa": [
+            51.63954804441642,
+            51.63954804441642
+          ],
+          "increase_pct": 0.0,
+          "difference_pct": [
+            3.334418011229001,
+            3.334418011229001
+          ]
+        },
+        "Shoe hinge riser R 473": {
+          "MPa": [
+            25.85334450296714,
+            25.85334450296714
+          ],
+          "increase_pct": 0.0,
+          "difference_pct": [
+            0.1515743188638563,
+            0.1515743188638563
+          ]
+        }
+      },
+      "conditions": {
+        "1": {
+          "verdict": "合格",
+          "bars": {
+            "before": {
+              "L 383": {
+                "length": 35.98647192120552,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "travel_mm": 36.07751429080963
+              },
+              "L 473": {
+                "length": 46.64910025894642,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "actual": {
+                  "F1": 19.349999725818634,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "travel_mm": 36.07751429080963
+              },
+              "R 383": {
+                "length": 46.64909839630127,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "travel_mm": 36.07751429080963
+              },
+              "R 473": {
+                "length": 46.64909839630127,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "travel_mm": 36.07751429080963
+              }
+            },
+            "after": {
+              "L 383": {
+                "length": 35.98647192120552,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "travel_mm": 36.07751429080963
+              },
+              "L 473": {
+                "length": 46.64910025894642,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "actual": {
+                  "F1": 19.349999725818634,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "travel_mm": 36.07751429080963
+              },
+              "R 383": {
+                "length": 46.64909839630127,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "travel_mm": 36.07751429080963
+              },
+              "R 473": {
+                "length": 46.64909839630127,
+                "bore": {
+                  "F1": 14.0,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "actual": {
+                  "F1": 13.999998569488525,
+                  "minimum": 0.0,
+                  "at": 82.75
+                },
+                "travel_mm": 36.07751429080963
+              }
+            }
+          }
+        },
+        "2": {
+          "verdict": "合格",
+          "changed_max_MPa": [
+            0.6119368574696133,
+            0.608593281967723
+          ],
+          "max_increase_pct": 2.7264752614228005,
+          "loads_N": {
+            "L": 21.47329071862102,
+            "R": 21.53176834137402
+          }
+        },
+        "3": {
+          "verdict": "合格",
+          "max_difference_pct": [
+            6.262329341438044,
+            7.026868319746771
+          ]
+        },
+        "4": {
+          "verdict": "合格",
+          "measured_mm": {
+            "Shoe rail shoe LR": [
+              9.99999,
+              9.99999
+            ],
+            "Shoe rail shoe RR": [
+              9.99999,
+              9.99999
+            ]
+          },
+          "bodies": {
+            "Shoe rail shoe LR": 1,
+            "Shoe rail shoe RR": 1
+          },
+          "width_mm": {
+            "Shoe rail shoe LR": [
+              9.999990463256836,
+              9.999990463256836
+            ],
+            "Shoe rail shoe RR": [
+              9.999990463256836,
+              9.999990463256836
+            ]
+          },
+          "min_gap_mm": {
+            "Shoe rail shoe LR": 0.42010470912029196,
+            "Shoe rail shoe RR": 0.4050427111227683
+          }
+        },
+        "5": {
+          "verdict": "合格",
+          "local": {
+            "before": 20,
+            "after": 18,
+            "new_pairs": 0,
+            "increased": 0,
+            "extra_samples": 0
+          },
+          "raw": {
+            "before": 30,
+            "after": 28,
+            "new_pairs": 0,
+            "increased": 0,
+            "extra_samples": 0
+          },
+          "whole": {
+            "before": 2603,
+            "after": 2601,
+            "new_pairs": 0,
+            "increased": 0,
+            "extra_samples": 0
+          }
+        },
+        "6": {
+          "verdict": "不合格",
+          "outer_pixels_F1_F88": [
+            0,
+            52
+          ],
+          "radius_mm": [
+            174.87797309622627,
+            174.87797309622627
+          ],
+          "floor_delta_mm": 0.0,
+          "support_max_delta_mm": 0.0,
+          "clips": {
+            "CoreDeploy": {
+              "channels": 438,
+              "keys": 89790
+            },
+            "CoreRest": {
+              "channels": 438,
+              "keys": 450
+            },
+            "CoreBalance": {
+              "channels": 439,
+              "keys": 2743
+            },
+            "CoreForward": {
+              "channels": 439,
+              "keys": 25639
+            },
+            "CoreReverse": {
+              "channels": 439,
+              "keys": 25639
+            }
+          },
+          "all_existing_keys_bones_materials_meta_equal": true
+        }
+      },
+      "model": null,
+      "retained_pairs": {
+        "local": 20,
+        "whole": 2603
+      },
+      "section": {
+        "blue": "Shoe rail shoe LR",
+        "yellow": "Rail door rod L 473",
+        "frame": 4.84375,
+        "plane": "Z",
+        "center_mm": [
+          112.89113474202422,
+          33.34371911442414,
+          -86.85988724129298
+        ],
+        "trial_only": true,
+        "intersection_px": [
+          599,
+          0
+        ],
+        "pixel_mm": 0.0625,
+        "device": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2"
+      }
+    }
+  },
+  "files_sha256": {
+    "11-routes.json": "5951c773434d44b127dc457fc595648fd1905a79da5a1c87a665baa24227d10f",
+    "11-section.json": "6b3365eb7d971dcc60ad86a17f09c2838bed2700c9f88e74294f2d480532af09",
+    "11-section.png": "24874c1b1bfd417822dabfa1166e770e6f0d6ae7d6a4970b41ca019389c22203",
+    "27-corner.json": "7e33b611f9cf522e29c2c073fd51d8aa2f8bd40ba01a7a8fe215bb4c5a5a55cf",
+    "27-minimum-cut.json": "7bbc6de88310a9296480b50c2297c0fc4f307edc272c0a58fcb7b40c9b2308f1",
+    "27-minimum-views.json": "65ea473eee88a0cd638759a67aa49a476dfe7d9e35af412ecd3ba2c967b4e092",
+    "27-profiles.json": "ce5a9d49959d0b1002818627073fb37903a5f3319a1467e7767e68a1930a36a4",
+    "27-rim.json": "0df6c93086e01ee4af7b35d49f782f961f2adde5bca77b8bffdf1f1da427dc31",
+    "27-routes.json": "50ef10f1c77cd9f7e13fc8849824cfb093894f48e9b63af29011982047f41b6f",
+    "27-section.json": "a81d763a8cae782b1fd74ab75ecf1a5a56da902641f3354b225b751dfdc493eb",
+    "27-section.png": "ec3d3ff4dbf533015ed66e1b9ab2a1c5de8ae3273649f36ea89d004dc4e90630",
+    "27-shoes.json": "901a8b7adffa38635c95f5d2e990ed617934eb0be2be4db4f87e4ccbbea8f5d2",
+    "27-stress.json": "875978c613b9b0ef20472dc106489ba5355481e952377d8a65983006cb951c1d",
+    "280-minimum-cut.json": "cbaf0205fabb306c44670e5921c835e66005600b4d2e11d0b0f32f93d28beeaf",
+    "280-minimum-views.json": "e0bfad89edcf6d5bd4ca8bd15a278b7f797c8217948607601e745981fcf9d381",
+    "280-rim.json": "364dfb99c92a76e8e072357c21fe99c74734550dd095c1df9b9d564fe48a839d",
+    "280-routes.json": "103391c717a7cc088faf1c9f051a002ba0f7d0197f25453338ffea12d7809e16",
+    "280-section.json": "8722e24532dc448b96e850b26212b5a0c3e0811d0b0d771960dd7f179d59247e",
+    "280-section.png": "e204a3a024c8c0c86fb986ce859281f3f75479176cd75c7912a16dd1242acb45",
+    "280-shoes.json": "1263ccd7240b13dba7f4adc3e23cdd57803d8ee5faa80d433be1ea235c619d13",
+    "280-stress.json": "610f34915d349195e833941fb47d393ef3de990b759acc548c5f4dc85b1469aa",
+    "30-caps.json": "ddf4d84fc30a286108d907d60dae56513272d6caeb384bba10389ad1b387371c",
+    "30-cut.json": "7acf8be6101507018b7416853fac9612565c1c3eafeb30f8431b2734e51f27e3",
+    "30-placement.json": "0626a7953c3f978da5fddfc366108ed7a006f86e40a2dd46e9291e46396f251b",
+    "30-screen.json": "f8c19ea907ca2ed7e720eb98b7393e2bd9742bd947a227586981f7de2fb7eed8",
+    "30-section.json": "1de2e383fb68eafd7ecda29498aab15fee05cb55309e8ba3528929399f15bf64",
+    "30-section.png": "9dfeec9669a787cc2c20e3379858914d8c3ce5835795870b694d2f8b8ff1cbbd",
+    "30-skin.json": "45c8010793cd7f40c77804dc119e6af4dfb04f64b9672573a6a14f289ad6ad94",
+    "30-stress.json": "c8f186be557266dfb7cac261af40b02e90e46413ec5709c05ddaff3bd2b79dd7",
+    "corner.py": "61e1e1b05ac35a332bb0cbb672b4edee75ca748ec8bd71d2eaca6e0314fdbd90",
+    "curve.py": "7864420695e204ff3209b936a5a30c7d02d82613cc5e51bed1b537ebc19eb08c",
+    "edit.py": "359c2840d6a2cb2c9eaf4e5d2ba1367913e440f5cc965bd06d8e0459a4a6f7f2",
+    "fixed.py": "f0ae2e7b63f51ac627e57c47253aa43ca48f2d83070e977fdaa3ad294ab6cd38",
+    "focus.py": "4224213ad8f612dc2473b9f0bde41566b62b2b3180384c1043bd01f8a1a029e0",
+    "limit.py": "9527f569c54fb35dcdc5ac7605ec1bb576ab8beffb7e7e599e1c6c9f60e07199",
+    "loads.py": "8451ee930068d70782278fb2dd8584685707451d17de34c04b1e7b86be9ed51d",
+    "machine.py": "82e2f7fe75e43183e58ef533174504e0031edf651f7af4b42babacbdd071566a",
+    "METHOD.md": "4c9af8ba2cbc348f1544c99559cdd2c563fc155bd999896d21aefab7923a43cb",
+    "paired.py": "ab22cf3f16563085a8d19a3bb77f06c6d75df37bf3c68717468ef9bc4cc1dd0f",
+    "quadratic.py": "6819bf99d212342b07a311ae6d1799c7dcc76d40b36a0baac6a2f6de99b8cab4",
+    "README.md": "69d24eb5350262561fe12a42889e396296db1daea5e084edb9a4e8a2025c8ff4",
+    "rejected.py": "04c83d7852239adf00cb79b03f5c48d597d3a20b47d7df05cd05d3d3881fcce1",
+    "report.py": "6c4d694d3caa7a2be2fed7676c24c97997413ea3d597c208bb4c168e9dd4819d",
+    "rim.py": "202d110bf15d85278b97fe01f5877e4ed5fde7bdb6d7570d498ac9cbbe90605f",
+    "routes.py": "61084e4b95d9a45d4cbb2b2ac8622631f8fac29b654055ac78135958d3cf7e3d",
+    "scale.py": "d7f30c6fde9180c0fd4e218f3ba26195081ab02f78113494202496fcf1de8882",
+    "sections_fixed.py": "dc1a6ad65d5216c10a8e547f34c719b22bafd045a2bc1655a7a0220129d36628",
+    "skin.py": "f2c9c70d53af75b0918a1ffc0bc40cb8bc7fcba693fffb7e8944ecd7a70968ed",
+    "targets.py": "ade82750cf873d5f824b1a56e601794a90097a9da26743dd7e25c752310d466e",
+    "Trials/11-contacts.json": "11324905a732cb859876814f1e9c285dac07e64c06dc21751a811d6a245b8b4f",
+    "Trials/11-engagement.json": "37cfabddd12f43feba48b6bed90371a901e09c9e35452a107d7347ebcfe969a6",
+    "Trials/11-fit.json": "6e657e35e189608271e22661e622eeadf4803f4cccb79566d0b53eace0990ff9",
+    "Trials/11-gpu.json": "8dc5e226d248e3956f6723f4d4bd2c49c64db634a5caa4f25862a4a4ffb85e69",
+    "Trials/11-verify.json": "28c0198744bef57252a2888a55b1f3befc07160b536e1233da73b33d8ba8d586",
+    "Trials/11-views.json": "1d48a7ad8e72dcffc97b44c5423d5dba2bd240f9f8992d14d842ba8499eb2273",
+    "Trials/11-walls.json": "6292f19ccc514928a3a994a9978cfb7705c8f3b23142643ba978b00094412731",
+    "Trials/27-contacts.json": "706ebd9b57edf8ccbfbde04b7418d50697189c92977aa8c2f22032604fed6bf2",
+    "Trials/27-engagement.json": "5d57e7cee3ef7528ec2e3603c124774d24bfc0c888ed76dcba62bb358771bab2",
+    "Trials/27-fit.json": "177142181a8d131348f328731ed0d0c190be5ffe1923f4fd3107ac29a1bc497c",
+    "Trials/27-full-height.json": "07102d505651b185049b32af0b82e2965efd0aac9c3e0f8f7b04d3bcd7040cb3",
+    "Trials/27-gpu.json": "f2a92ff78a1b974b9b8e6b466d586f6a238b45b492d484557e9ef8cbe0f29427",
+    "Trials/27-linear.json": "bd41be209016742b07e7347bf27784b84a4119101777acdcabdc8e012951f181",
+    "Trials/27-verify.json": "3f230fe3ed010c45aa48094a2089259fce624fc5dc20998dd230114e43e67dca",
+    "Trials/27-views.json": "b1365950f2b1eaa78e86c67724871e7814de2f3c0a02c78aafc53bd1a53ec6b5",
+    "Trials/27-walls.json": "3c693e4b89f863f6765d29863e1db16176733999ed21bd9d82e76bb48783c7f8",
+    "Trials/280-contacts.json": "81b18dfada869b157cc50815ab14917131e57feea531860f5d24cc22ead2406b",
+    "Trials/280-engagement.json": "f36403a992e01cd1b1141bc0062e2427f15635a3b9134a44ec18690b6a88ed25",
+    "Trials/280-fit.json": "d87c44923ea023f9ceae9b99d4d79934d267ccbb7780ba4aaca149e94a061c01",
+    "Trials/280-gpu.json": "4eb6ea7c3303b9cc33d15e7b5d73fa39647976eb6e9ccadfbf3bf6e7e83431bb",
+    "Trials/280-verify.json": "545d7b25ab65b43580ad783eada33a28982b990e44f5183fdcbd522ddd589b8e",
+    "Trials/280-views.json": "65daa9b662f5a726312f96bb7f7aabb2b3a09f917faff9620ffe3f2fac52b492",
+    "Trials/280-walls.json": "040a8db438e08199d056c8fcb5411e8153e6b7d46add04e8280eb59f418fed1a",
+    "Trials/30-contacts.json": "7a2eb7d539c0c077f048b836e1dace2e27f3370119c04862b7c4c0113557830d",
+    "Trials/30-engagement.json": "d8e67b4610c1fffdd57bc97e9a9435f9d8d71b333bfaada662095fa2b14d528d",
+    "Trials/30-fit.json": "11aade9c47ac9ae8e0e09cbaa22ca4de10f3a6cdda1fda2a30072e774f4d054d",
+    "Trials/30-gpu.json": "3612cbd39cb7d619381c7af2283a41ca926ea41820fe577f46f38fe14c652f19",
+    "Trials/30-verify.json": "28e1a4cafb6f93894f471966c6a64a4258a383bddad831eca846caf23619d63b",
+    "Trials/30-views.json": "8eb2a8adbfced96e461ad7a49efa27c9b4e70f5305ca4150cda41387d06bad7c",
+    "Trials/30-walls.json": "f0aaee063b704ea6cd077c9767a0a6496e972f4271e9f899215e71cbf52710d0",
+    "verify.py": "9722a66f086e8caaa2b3e57a195fc9820580fa1b3c7cf82fe3d7a6f16fb06c5d"
+  }
+}

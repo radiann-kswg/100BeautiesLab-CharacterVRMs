@@ -1,0 +1,123 @@
+{
+  "source": "22dcc0401e541aba0312a965c0fdb05bc02f7dd95612b534d01c80cec2ab80f7",
+  "trial": "0fd304a21fd601ac565cab01416e48e241b30e4e3049ef7315080fc76bded5e3",
+  "changes": [
+    "Shoe rail shoe LR",
+    "Shoe rail shoe RR"
+  ],
+  "engagement": {
+    "L 383": {
+      "length": 35.98647192120552,
+      "bore": {
+        "F1": 14.0,
+        "minimum": 0.0,
+        "at": 82.75
+      },
+      "actual": {
+        "F1": 13.999998569488525,
+        "minimum": 0.0,
+        "at": 82.75
+      },
+      "travel_mm": 36.07751429080963
+    },
+    "L 473": {
+      "length": 46.64910025894642,
+      "bore": {
+        "F1": 14.0,
+        "minimum": 0.0,
+        "at": 82.75
+      },
+      "actual": {
+        "F1": 19.349999725818634,
+        "minimum": 0.0,
+        "at": 82.75
+      },
+      "travel_mm": 36.07751429080963
+    },
+    "R 383": {
+      "length": 46.64909839630127,
+      "bore": {
+        "F1": 14.0,
+        "minimum": 0.0,
+        "at": 82.75
+      },
+      "actual": {
+        "F1": 13.999998569488525,
+        "minimum": 0.0,
+        "at": 82.75
+      },
+      "travel_mm": 36.07751429080963
+    },
+    "R 473": {
+      "length": 46.64909839630127,
+      "bore": {
+        "F1": 14.0,
+        "minimum": 0.0,
+        "at": 82.75
+      },
+      "actual": {
+        "F1": 13.999998569488525,
+        "minimum": 0.0,
+        "at": 82.75
+      },
+      "travel_mm": 36.07751429080963
+    }
+  },
+  "whole": {
+    "before": 2603,
+    "after": 2601,
+    "new_pairs": 0,
+    "increased": 0,
+    "extra_samples": 0,
+    "changes": {
+      "Rail door rod L 473 / Shoe rail shoe LR": {
+        "before": 50,
+        "after": 0,
+        "extra": [],
+        "removed": 50
+      },
+      "Rail door rod R 473 / Shoe rail shoe RR": {
+        "before": 50,
+        "after": 0,
+        "extra": [],
+        "removed": 50
+      },
+      "Shoe rail shoe RR / Shoe rod sleeve R 473": {
+        "before": 56,
+        "after": 52,
+        "extra": [],
+        "removed": 4
+      }
+    }
+  },
+  "Shoe rail shoe LR": {
+    "gap": 0.42010470912029196,
+    "baseline": {
+      "width": 9.999990463256836,
+      "wall": 9.99999,
+      "joint_mm3": 49.375490541256006,
+      "land_mm3": 619.9503477970092
+    },
+    "candidate": {
+      "width": 9.999990463256836,
+      "wall": 9.99999,
+      "joint_mm3": 49.375493331720016,
+      "land_mm3": 619.5185698190529
+    }
+  },
+  "Shoe rail shoe RR": {
+    "gap": 0.4050427111227683,
+    "baseline": {
+      "width": 9.999990463256836,
+      "wall": 9.99999,
+      "joint_mm3": 49.37553896631078,
+      "land_mm3": 619.9501991776929
+    },
+    "candidate": {
+      "width": 9.999990463256836,
+      "wall": 9.99999,
+      "joint_mm3": 49.3755369508002,
+      "land_mm3": 619.5183805976395
+    }
+  }
+}
