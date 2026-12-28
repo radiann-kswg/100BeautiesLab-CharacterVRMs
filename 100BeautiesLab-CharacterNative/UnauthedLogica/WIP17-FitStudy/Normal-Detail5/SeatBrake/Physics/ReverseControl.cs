@@ -1,0 +1,73 @@
+#if UNITY_EDITOR
+using UnityEngine;
+
+// Overlay on calibrated 336350305. Progress is positive in -X, SI units.
+public struct ReverseControl
+{
+    public static bool UsesFeedback(int code) => code == 616350305 || code == 636350305 || code == 656350305 || code == 676350305 || code == 756350305 || code == 776350305 || code == 796350305 || code == 816350305 || code == 836350305 || code == 856350305 || code == 876350305 || code == 896350305;
+    public float Trigger { get; private set; }
+    static float Ease(float x) => Mathf.SmoothStep(0f,1f,x);
+    public Vector3 Apply(int code,float t,float travel,float z,Vector3 slow,Vector3 original)
+    {
+        // Only reclaim forward stroke at a ridge when measured progress slows.
+        // Never select by step rate, friction or shape.
+        bool recover=code>=756350305 && code<=816350305;
+        // Separate ridge test. A short reversal of the internal mass ends before
+        // braking. Only spend stroke on oscillation when progression is stalling.
+        if(code>=836350305){
+            float phase = code==836350305?3f:code==856350305?4.5f:3.5f;
+            float weight = Ease((t-1.52f)/.19f)*Ease((2.75f-t)/.29f)
+                *Ease((travel-.245f)/.09f)*Ease((.66f-travel)/.16f)
+                *Ease((.235f+slow.x)/.157f);
+            float pulse=Mathf.Max(0f,Mathf.Cos(2f*Mathf.PI*phase*(t-1.85f)));
+            float steer=Mathf.Clamp(-.065f*z-.055f*slow.z,-.019f,.019f);
+            Vector3 targetPulse=Vector3.ClampMagnitude(new Vector3(-.055f+.109f*pulse,0,steer),.055f);
+            if(code==896350305 && travel>.70f && t>=1.7f && t<3f){
+                float predicted=travel-.28f*slow.x;
+                float breakForce=Ease((predicted-1.015f)/.085f)*Ease(-slow.x/.3f);
+                original.x+=.004f*breakForce;
+                original=Vector3.ClampMagnitude(original,.055f);
+            }
+            if(weight>0) original=Vector3.Lerp(original,targetPulse,weight);
+        }
+        if(recover && t>1.28f && t<2.68f && travel>.32f && travel<.67f){
+            float speed=-slow.x;
+            float need=Ease((.230f-speed)/.135f)*Ease((travel-.32f)/.065f)*Ease((.67f-travel)/.14f);
+            float duty=need*Ease((t-1.28f)/.15f)*Ease((2.68f-t)/.32f);
+            float recoveryZ=code==756350305?0f:Mathf.Clamp(-z*.075f-slow.z*.09f,-.021f,.021f);
+            if(code>=796350305) recoveryZ=Mathf.Clamp(-z*.065f-slow.z*.045f,-.016f,.016f);
+            if(code==816350305) duty*=Ease((.127f-speed)/.080f);
+            if(duty>.00001f) original=Vector3.Lerp(original,new Vector3(-Mathf.Sqrt(.055f*.055f-recoveryZ*recoveryZ),0,recoveryZ),duty);
+        }
+        // Apply gentle opposing feedback only when projected overrun is positive.
+        if(code>=796350305 && code<=816350305 && t>1.75f && t<3.55f && travel>.78f && slow.x<0f){
+            float overrun=Ease((travel-.36f*slow.x-1.032f)/.095f);
+            float taper=Ease((travel-.78f)/.10f)*Ease((3.55f-t)/.26f);
+            original.x+=.007f*overrun*taper*Ease(-slow.x/.17f);
+            original=Vector3.ClampMagnitude(original,.055f);
+        }
+        // Limit residual swing during braking using a damped transverse request.
+        if(code==676350305 && t>=2.65f && t<4.6f && travel>.60f){
+            float v = Ease((t-2.65f)/.22f)*Ease((4.60f-t)/.52f);
+            float pull = Mathf.Clamp(-slow.z*.082f-z*.030f,-.012f,.012f);
+            return Vector3.ClampMagnitude(original+new Vector3(0,0,v*pull),.055f);
+        }
+        if(t<.6f || t>=2.65f || travel<.255f || travel>.75f) return original;
+        float lead = code==636350305 ? .25f : .30f;
+        float risk = Ease((-(z+lead*slow.z)-.177f)/.038f);
+        float gate = Ease((travel-.255f)/.070f)*Ease((.75f-travel)/.13f)*Ease((2.65f-t)/.38f);
+        float gain = risk*gate*Ease((-slow.z-.024f)/.06f);
+        if(gain<=0) return original;
+        if(Trigger==0) Trigger=t;
+        // Keep the longitudinal impulse as the first ridge passes.
+        float side=.025f;
+        if(code!=616350305){
+            float margin=Ease((-z-.147f)/.055f);
+            float lateral=Ease((-slow.z-.045f)/.085f);
+            side+=margin*lateral*(code==636350305?.012f:.022f);
+        }
+        Vector3 target = new Vector3(-Mathf.Sqrt(.055f*.055f-side*side),0,side);
+        return Vector3.ClampMagnitude(Vector3.Lerp(original,target,gain),.055f);
+    }
+}
+#endif
