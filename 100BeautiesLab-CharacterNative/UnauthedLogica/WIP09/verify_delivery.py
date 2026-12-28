@@ -85,7 +85,7 @@ def collect(data):
             else:collect(v)
     elif isinstance(data,list):
         for v in data:collect(v)
-collect(j(db.parent.parent/'DataBases/db_PrimaryMobs.json'))
+collect(j(db.parent.parent/'DataBases/db_Mobs7274.json'))
 assert len(refs)==28 and len(set(refs))==27,len(refs)
 print('28 DB references including both routes to 181-182 verified')
 
