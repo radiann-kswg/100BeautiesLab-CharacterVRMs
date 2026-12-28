@@ -1,0 +1,735 @@
+{
+  "date": "2026-12-28",
+  "basis": "ServiceDrive",
+  "scope": "依頼書の相対比較。採用・実機の安全率判定は含まない。",
+  "samples": {
+    "local": 1097,
+    "raw": 1097,
+    "whole": 817
+  },
+  "order": [
+    "ServiceDrive",
+    "ServiceLite または現状維持"
+  ],
+  "stress": "同じ片側荷重Bで比較。changed_max は変更部品間の最大値。30の扉は補足解析の最細分割。27のSHAは現行品。",
+  "units": {
+    "11": {
+      "source_sha256": "3cc80ebdc4ad0bbda64965ca504cd077a154a0d65cfa2049c3d83d96065c0109",
+      "reference_A": {
+        "case": "AZ",
+        "part": "Armour core frame B G006",
+        "peak_MPa": 386.4155024792759,
+        "change_pct": 24.57451664459665,
+        "Al_SF": 0.6340325334466614,
+        "ABS_SF": 0.10351551566476105,
+        "max_displacement_mm": 5.043760016308649
+      },
+      "solid_check": {
+        "Rail door rod L 473": {
+          "removed_mm3": 227.63218647793238,
+          "added_mm3": 0.0,
+          "stop_Z_mm": [
+            -66.51616655290127,
+            -76.00000128149986
+          ]
+        },
+        "Rail door rod R 473": {
+          "removed_mm3": 227.53842816322106,
+          "added_mm3": 0.0,
+          "stop_Z_mm": [
+            -66.5200725197792,
+            -76.00000128149986
+          ]
+        },
+        "Shoe rod sleeve R 473": {
+          "removed_mm3": 0.0,
+          "added_mm3": 140.40119736586348
+        }
+      },
+      "verdict": "合格",
+      "sha256": "47234910574f3cfc87d093132df51509925afa203974eb12a68474df9d9719e8",
+      "output": "Models/7274IS11/7274IS11-WIP.vrm",
+      "changes": [
+        "Rail door rod L 473",
+        "Rail door rod R 473",
+        "Shoe rod sleeve R 473"
+      ],
+      "intersections": {
+        "local": {
+          "before": 14,
+          "after": 12,
+          "new_pairs": 0,
+          "increased": 0,
+          "extra_samples": 0
+        },
+        "raw": {
+          "before": 24,
+          "after": 22,
+          "new_pairs": 0,
+          "increased": 0,
+          "extra_samples": 0
+        },
+        "whole": {
+          "before": 1188,
+          "after": 1186,
+          "new_pairs": 0,
+          "increased": 0,
+          "extra_samples": 0
+        }
+      },
+      "stress_MPa": {
+        "changed_max": [
+          139.19473584357397,
+          73.93966113494889
+        ],
+        "checked_members_max": [
+          139.19473584357397,
+          73.93966113494889
+        ],
+        "highest_increase_pct": 4.183509937036223,
+        "part": "Shoe door sleeve R 473",
+        "by_part": {
+          "Rail door rod L 473": [
+            134.15046705543526,
+            73.93966113494889
+          ],
+          "Shoe door sleeve L 473": [
+            2.5084645141239874,
+            2.5084645141239874
+          ],
+          "Shoe hinge arm L 473": [
+            104.61879601696161,
+            62.28062765179935
+          ],
+          "Shoe hinge riser L 473": [
+            68.3958113224356,
+            62.44257350439477
+          ],
+          "Shoe rod sleeve L 473": [
+            8.7050344835583,
+            8.7050344835583
+          ],
+          "Rail door rod R 473": [
+            139.19473584357397,
+            73.66083525055926
+          ],
+          "Shoe door sleeve R 473": [
+            2.6464028664737844,
+            2.7571153933667265
+          ],
+          "Shoe hinge arm R 473": [
+            106.1957872455182,
+            65.13635535902556
+          ],
+          "Shoe hinge riser R 473": [
+            78.17551869741463,
+            54.9545270388125
+          ],
+          "Shoe rod sleeve R 473": [
+            4.597142832909127,
+            4.007544357717682
+          ]
+        }
+      },
+      "max_engagement_loss_mm": 0.0,
+      "geometry": {
+        "radius_mm": 174.46528682402018,
+        "max_support_delta_mm": 0.0,
+        "outline_changed_pixels": 0,
+        "max_floor_delta_mm": 0.0,
+        "min_wall_mm": {
+          "Rail door rod L 473": [
+            5.492413,
+            5.492413
+          ],
+          "Rail door rod R 473": [
+            5.492413,
+            5.492413
+          ],
+          "Shoe rod sleeve R 473": [
+            0.391405,
+            1.07691
+          ]
+        },
+        "keys": 93889,
+        "blender_sha256": "82b467a7c0a115703d53435796415a4fadf448e4d9d1ecdd51ce21a3491469c4",
+        "blender_max_bounds_error_mm": 0.0009622508260918039
+      }
+    },
+    "27": {
+      "source_sha256": "751adc4acff715a31657e54137de36fcf72c1d36ebbc6ce9ec5286b065b233ce",
+      "reference_A": {
+        "case": "AZ",
+        "part": "Rail door post R",
+        "peak_MPa": 403.36242811715493,
+        "change_pct": 4.284034505180464,
+        "Al_SF": 0.607394201645476,
+        "ABS_SF": 0.09916640026864913,
+        "max_displacement_mm": 4.938979617377952
+      },
+      "verdict": "変更なし",
+      "sha256": "751adc4acff715a31657e54137de36fcf72c1d36ebbc6ce9ec5286b065b233ce",
+      "output": null,
+      "changes": [],
+      "intersections": {
+        "local": {
+          "before": 22,
+          "after": 22,
+          "new_pairs": 0,
+          "increased": 0,
+          "extra_samples": 0,
+          "changes": {}
+        },
+        "raw": {
+          "before": 30,
+          "after": 30,
+          "new_pairs": 0,
+          "increased": 0,
+          "extra_samples": 0,
+          "changes": {}
+        },
+        "whole": {
+          "before": 2777,
+          "after": 2777,
+          "new_pairs": 0,
+          "increased": 0,
+          "extra_samples": 0,
+          "changes": {}
+        }
+      },
+      "stress_MPa": {
+        "changed_max": null,
+        "reference_part": "Shoe rod sleeve R 473",
+        "retained": [
+          5.575949175231417,
+          5.575949175231417
+        ],
+        "rejected_trial": [
+          5.575949175231417,
+          5.6787149091815525
+        ]
+      },
+      "reason": "右上受けの増厚だけでは交差組数が減らない。下段棒の変更は相手の応力増が5%超。"
+    },
+    "30": {
+      "source_sha256": "dab86750bc5814c02836ea053b073be24bdee9b56f6a5d3428ea72c932613f23",
+      "reference_A": {
+        "case": "AZ",
+        "part": "Armour core frame B G006",
+        "peak_MPa": 146.9342385557422,
+        "change_pct": 2.5704409617772264,
+        "Al_SF": 1.6674125949688352,
+        "ABS_SF": 0.2722306277500139,
+        "max_displacement_mm": 1.4732389176839922
+      },
+      "notch_sections_mm": {
+        "L": [
+          {
+            "x": 73.5,
+            "y": -41.65,
+            "z_before_mm": 13.698942750455103,
+            "z_after_mm": 8.983521961627815,
+            "loss_mm": 4.715420788827288
+          },
+          {
+            "x": 73.5,
+            "y": 48.35,
+            "z_before_mm": 12.682827011132247,
+            "z_after_mm": 8.991853374491996,
+            "loss_mm": 3.6909736366402512
+          }
+        ],
+        "R": [
+          {
+            "x": -73.5,
+            "y": -41.65,
+            "z_before_mm": 13.094291359974761,
+            "z_after_mm": 8.552038862810662,
+            "loss_mm": 4.5422524971641
+          },
+          {
+            "x": -73.5,
+            "y": 48.35,
+            "z_before_mm": 12.049605651463253,
+            "z_after_mm": 8.251975201695245,
+            "loss_mm": 3.7976304497680076
+          }
+        ]
+      },
+      "solid_check": {
+        "Armour back shell A Door A L": {
+          "removed_mm3": 290.6942705260795,
+          "added_mm3": 0.0,
+          "reconstructed_volume_delta_mm3": 0.0012463484599720687,
+          "separate_panel_gap_mm": {
+            "Shoe panel lug L382": [
+              21.967315536432597,
+              21.96731336080435
+            ],
+            "Shoe panel lug L512": [
+              19.43810021356425,
+              19.438102727655394
+            ],
+            "Shoe panel shoe L382": [
+              18.468977935358524,
+              18.468973664641958
+            ],
+            "Shoe panel shoe L512": [
+              18.10797092021998,
+              18.107972957696667
+            ]
+          }
+        },
+        "Armour back shell A Door A R": {
+          "removed_mm3": 283.318588664561,
+          "added_mm3": 0.0,
+          "reconstructed_volume_delta_mm3": 0.0022195377241587266,
+          "separate_panel_gap_mm": {
+            "Shoe panel lug R382": [
+              21.967315536432597,
+              21.96731336080435
+            ],
+            "Shoe panel lug R512": [
+              19.43810021356425,
+              19.438102727655394
+            ],
+            "Shoe panel shoe R382": [
+              18.468977935358524,
+              18.468973664641958
+            ],
+            "Shoe panel shoe R512": [
+              18.10797092021998,
+              18.107972957696667
+            ]
+          }
+        }
+      },
+      "verdict": "合格",
+      "sha256": "654c60a6e827028d6f61582ee54f121044f6ce64bd38e7c1426e860d438aad74",
+      "output": "Models/7274IS30/7274IS30-WIP.vrm",
+      "changes": [
+        "Armour back shell A Door A L",
+        "Armour back shell A Door A R"
+      ],
+      "intersections": {
+        "local": {
+          "before": 18,
+          "after": 14,
+          "new_pairs": 0,
+          "increased": 0,
+          "extra_samples": 0
+        },
+        "raw": {
+          "before": 22,
+          "after": 14,
+          "new_pairs": 0,
+          "increased": 0,
+          "extra_samples": 0
+        },
+        "whole": {
+          "before": 1210,
+          "after": 1202,
+          "new_pairs": 0,
+          "increased": 0,
+          "extra_samples": 0
+        }
+      },
+      "stress_MPa": {
+        "changed_max": [
+          6.339337148539462,
+          6.257479004547122
+        ],
+        "checked_members_max": [
+          65.06792073253925,
+          65.06792073253925
+        ],
+        "highest_increase_pct": 2.9513265885664497,
+        "part": "Shoe door strap R 490",
+        "by_part": {
+          "Rail door rod L 400": [
+            65.06792073253925,
+            65.06792073253925
+          ],
+          "Shoe door sleeve L 400": [
+            8.452560086277021,
+            8.452560086277021
+          ],
+          "Shoe rod sleeve L 400": [
+            9.831869921961873,
+            9.831869921961873
+          ],
+          "Rail door rod L 490": [
+            40.78908297550857,
+            40.78908297550857
+          ],
+          "Shoe door sleeve L 490": [
+            17.529639210229526,
+            17.529639210229526
+          ],
+          "Shoe rod sleeve L 490": [
+            17.529639210229526,
+            17.529639210229526
+          ],
+          "Rail door rod R 400": [
+            39.68265352869478,
+            39.68265352869478
+          ],
+          "Shoe door sleeve R 400": [
+            9.632539719034861,
+            9.632539719034861
+          ],
+          "Shoe rod sleeve R 400": [
+            10.665586028659387,
+            10.665586028659387
+          ],
+          "Rail door rod R 490": [
+            41.40261592328997,
+            41.40261592328997
+          ],
+          "Shoe door sleeve R 490": [
+            53.59858887228249,
+            53.59858887228249
+          ],
+          "Shoe rod sleeve R 490": [
+            39.14672502625676,
+            39.14672502625676
+          ],
+          "Armour back shell A Door A L": [
+            5.796389477069179,
+            5.700552781196314
+          ],
+          "Pin door knuckle L 400": [
+            4.175847225649547,
+            4.262849596490912
+          ],
+          "Pin door knuckle L 490": [
+            4.746447657927874,
+            4.4596727457070555
+          ],
+          "Shoe door strap L 400": [
+            1.8563838558856,
+            1.841860927065628
+          ],
+          "Shoe door strap L 490": [
+            1.8594608567074835,
+            1.8290562896169127
+          ],
+          "Pin hinge pin L": [
+            11.648739192160708,
+            11.648739192160708
+          ],
+          "Rail hinge rod L 400": [
+            22.99506464249453,
+            22.99506464249453
+          ],
+          "Rail hinge rod L 490": [
+            8.79038183486087,
+            8.79038183486087
+          ],
+          "Armour back shell A Door A R": [
+            6.339337148539462,
+            6.257479004547122
+          ],
+          "Pin door knuckle R 400": [
+            3.0410609053134516,
+            3.1113243962954242
+          ],
+          "Pin door knuckle R 490": [
+            3.2875611698643725,
+            3.2339085947845057
+          ],
+          "Shoe door strap R 400": [
+            2.681507561202894,
+            2.4670189974676013
+          ],
+          "Shoe door strap R 490": [
+            1.7479658630236754,
+            1.7995540442981581
+          ],
+          "Pin hinge pin R": [
+            11.335599414045047,
+            11.335599414045047
+          ],
+          "Rail hinge rod R 400": [
+            9.544933080344627,
+            9.544933080344627
+          ],
+          "Rail hinge rod R 490": [
+            7.978466028051009,
+            7.978466028051009
+          ]
+        },
+        "door_ratios_by_grid": {
+          "coarse": 1.0258448359536514,
+          "fine": 1.0200647187712408,
+          "check": 1.0295132658856645
+        },
+        "notch_only": {
+          "Armour back shell A Door A L": [
+            1.255040728127467,
+            3.233602399886447
+          ],
+          "Armour back shell A Door A R": [
+            1.447521797044915,
+            5.490484417611913
+          ]
+        }
+      },
+      "max_engagement_loss_mm": 0.0,
+      "geometry": {
+        "radius_mm": 174.3736940171472,
+        "max_support_delta_mm": 1.52587890625e-05,
+        "outline_changed_pixels": 0,
+        "max_floor_delta_mm": 0.0,
+        "min_wall_mm": {
+          "Armour back shell A Door A L": [
+            2.381236,
+            2.381233
+          ],
+          "Armour back shell A Door A R": [
+            2.384866,
+            2.384868
+          ]
+        },
+        "keys": 95773,
+        "blender_sha256": "f49a366ffdd82e1b95e09e20534d30d6c09b867a758e0639bccf6f81bb181168",
+        "blender_max_bounds_error_mm": 0.0023169942301208835
+      }
+    },
+    "280": {
+      "source_sha256": "b29d77915922963a17eaec4601c26f93a0db0b566a71e93ab748dbedc43b4d01",
+      "reference_A": {
+        "case": "AZ",
+        "part": "Rail door post L",
+        "peak_MPa": 381.4206994353909,
+        "change_pct": 48.31626373039191,
+        "Al_SF": 0.6423353540137396,
+        "ABS_SF": 0.10487107820632485,
+        "max_displacement_mm": 4.688877565685099
+      },
+      "solid_check": {
+        "Rail door rod L 383": {
+          "removed_mm3": 255.9261315896998,
+          "added_mm3": 0.0,
+          "stop_Z_mm": [
+            -66.93737022578716,
+            -77.59999856352806
+          ]
+        },
+        "Shoe rod sleeve L 473": {
+          "removed_mm3": 0.0,
+          "added_mm3": 166.84915011321326
+        },
+        "Shoe rod sleeve R 383": {
+          "removed_mm3": 0.0,
+          "added_mm3": 192.30726578336908
+        }
+      },
+      "verdict": "合格",
+      "sha256": "22dcc0401e541aba0312a965c0fdb05bc02f7dd95612b534d01c80cec2ab80f7",
+      "output": "Models/7274IS280/7274IS280-WIP.vrm",
+      "changes": [
+        "Rail door rod L 383",
+        "Shoe rod sleeve L 473",
+        "Shoe rod sleeve R 383"
+      ],
+      "intersections": {
+        "local": {
+          "before": 22,
+          "after": 20,
+          "new_pairs": 0,
+          "increased": 0,
+          "extra_samples": 0
+        },
+        "raw": {
+          "before": 32,
+          "after": 30,
+          "new_pairs": 0,
+          "increased": 0,
+          "extra_samples": 0
+        },
+        "whole": {
+          "before": 2605,
+          "after": 2603,
+          "new_pairs": 0,
+          "increased": 0,
+          "extra_samples": 0
+        }
+      },
+      "stress_MPa": {
+        "changed_max": [
+          141.22211234857673,
+          102.47124074105179
+        ],
+        "checked_members_max": [
+          193.13898909061396,
+          193.13898909061396
+        ],
+        "highest_increase_pct": 0.9358628611172648,
+        "part": "Shoe door sleeve R 383",
+        "by_part": {
+          "Rail door rod L 383": [
+            141.22211234857673,
+            102.47124074105179
+          ],
+          "Shoe door sleeve L 383": [
+            2.951335609737202,
+            2.951335609737202
+          ],
+          "Shoe hinge arm L 383": [
+            157.3591273399295,
+            114.31295184150471
+          ],
+          "Shoe hinge riser L 383": [
+            60.82428025176507,
+            60.82621970173587
+          ],
+          "Shoe rod sleeve L 383": [
+            6.450821364714008,
+            6.450821364714008
+          ],
+          "Rail door rod L 473": [
+            89.92669399561187,
+            89.92669399561187
+          ],
+          "Shoe door sleeve L 473": [
+            3.105152486502931,
+            3.0354147022211166
+          ],
+          "Shoe hinge arm L 473": [
+            74.18492347168466,
+            74.18492347168466
+          ],
+          "Shoe hinge riser L 473": [
+            87.63532436037194,
+            87.63532436037194
+          ],
+          "Shoe rod sleeve L 473": [
+            5.8454102579228495,
+            5.4048783092399875
+          ],
+          "Rail door rod R 383": [
+            138.8206813668482,
+            138.8206813668482
+          ],
+          "Shoe door sleeve R 383": [
+            2.856333452797561,
+            2.8830648167719617
+          ],
+          "Shoe hinge arm R 383": [
+            193.13898909061396,
+            193.13898909061396
+          ],
+          "Shoe hinge riser R 383": [
+            56.6205533893274,
+            56.6205533893274
+          ],
+          "Shoe rod sleeve R 383": [
+            7.156270778723695,
+            6.497348926453236
+          ]
+        }
+      },
+      "max_engagement_loss_mm": 0.0,
+      "geometry": {
+        "radius_mm": 174.87797309622627,
+        "max_support_delta_mm": 0.0,
+        "outline_changed_pixels": 0,
+        "max_floor_delta_mm": 0.0,
+        "min_wall_mm": {
+          "Rail door rod L 383": [
+            5.49242,
+            5.492419
+          ],
+          "Shoe rod sleeve L 473": [
+            0.391416,
+            1.076925
+          ],
+          "Shoe rod sleeve R 383": [
+            0.391386,
+            1.07688
+          ]
+        },
+        "keys": 144261,
+        "blender_sha256": "19ac70eef229d7fa396d0a408d33ada8b58c709a71b8f5b3649f633db0551f3e",
+        "blender_max_bounds_error_mm": 0.0008961472073565346
+      }
+    }
+  },
+  "files_sha256": {
+    "11-contacts.json": "f01cb0a766e9134271d081391c76598a4ae81030fbfa1512eefaf5545e8d7f41",
+    "11-fit.json": "d9509d45243ebc3de98981372b561391211ff7b474f729f4bae92720d396ac36",
+    "11-stress.json": "26137fa7cd1099e52d7d56220680fc20f6c9e1de4aa28cf4262ce54f0c330764",
+    "11-verify.json": "51e06fe6b17410d4e70cc03afcf3e5948c6b1cabb1c7658b4d93900fcba7c4bb",
+    "11-views.json": "0948a45740dd8b86e371aaae065869753ee0bde894afc504702147ad2a6fc474",
+    "11-walls.json": "6ffa407e61e910b7c1105f7c284e482abc16cfff128208a17db696a9ff7d0e12",
+    "280-contacts.json": "5f53cd57c24346eb35cebaae1338343a229112737b5c4806dc23ad070dda68dc",
+    "280-fit.json": "4b8a8bdad843792b54e15cccf2fb2b50b071e45751fd6ea4836dea4d3b7e269f",
+    "280-stress.json": "446222c839a07064bdd54f38a6c56eda46579a4c05f565f5cce5a4ea2f5c61f6",
+    "280-verify.json": "e74efa34f14f3d30fe0902cf5f41634b49b1dfa8bce2ab1f4baca587b08f2b7b",
+    "280-views.json": "fc554abeda8b67fc170bfaaded724772f1d13025aad1d7bb526a43b94ef190ab",
+    "280-walls.json": "dac22a1466fdbee356753c753141d6f2bc5a8ceb9760769ebded3289f3bdd869",
+    "30-contacts.json": "4a9171a47d40409b2a7caa632aba0a4e5212319dd15fcb099ceef5c1fce55881",
+    "30-door.csv": "c5bb7fa8ad8072cfdc28d8b68a76acac80a8cc7246121cb00faeaadc43a42480",
+    "30-fit.json": "99968dbb03dac33f81354fb60156a73ad06cd13a45f39b1ce79b437d0c6a68af",
+    "30-hinge.json": "6160b01214a11956ffbb4d14842e71e3ce58706b6831e576b7d8249c563bb317",
+    "30-stress.json": "f4850d75326f750aa29078fe05a498dce34fc0799f5ac245442cc7b8530e08b3",
+    "30-verify.json": "d8a8b5d379d083a082af52a3026065d53cd4a5241999373bfd6359db3b935189",
+    "30-views.json": "55f81d23337aceb2183c1fa60d5c975390aec59eb03a00700ed3e6de71156cf8",
+    "30-walls.json": "71734caad9bb90b7de4882954df99c147764f9faa4333754687352d87793a7e5",
+    "adjust.py": "4bddc77e409ebe7013ccbd8b5bc57066cfe6640166d6d359a6da69312103173a",
+    "After/11.json": "6bc51e5183c2d45b7c90ce548e936fa42adbd93217e77d97d45d40a23861e76c",
+    "After/280.json": "58966630e660209917903f7e831e9b381d50de669297b3e3b6b61323fe93d2c5",
+    "After/30.json": "836773834640dd17aaeabacc426fb6b224a30c12db31bc772cc76a98c4dcf15e",
+    "Blender/7274IS11-bounds.json": "77854ca367dab1311c3e1737b7e3a144450811c35c092485a60f3cbe65b32d72",
+    "Blender/7274IS11-ServiceLite.blend": "82b467a7c0a115703d53435796415a4fadf448e4d9d1ecdd51ce21a3491469c4",
+    "Blender/7274IS11.json": "da681f3157bb6422947208ea35059480d8d7ca80ee5584df74ad4b9f6608e03c",
+    "Blender/7274IS280-bounds.json": "dea09048f7b92d1b2834a05ba83b99088fd5076c2b59f1847a529c09fb3b48d0",
+    "Blender/7274IS280-ServiceLite.blend": "19ac70eef229d7fa396d0a408d33ada8b58c709a71b8f5b3649f633db0551f3e",
+    "Blender/7274IS280.json": "663c69372d7463f5ad30d9a495735f6fbe721b1f9836ef749466ba149f84a9dc",
+    "Blender/7274IS30-bounds.json": "df87347205cdada36294815a8abf55d8ee63af88bda4bae5d4a87a59e3943fa4",
+    "Blender/7274IS30-ServiceLite.blend": "f49a366ffdd82e1b95e09e20534d30d6c09b867a758e0639bccf6f81bb181168",
+    "Blender/7274IS30.json": "94755dc784ebdcbf9e13e43b49b0a11ec3a5aaa0b82fd6e8b66a28c30102eb46",
+    "blender_lite.py": "086186b158be94040c9f2b4302c2fe0c14f40841d8e4c9d3c8c8e2da9ce7354d",
+    "compare_blend.py": "389ce1394db60cd93f1bc23996fcffa061a443247d09bb7442de474a433b7f70",
+    "contacts_lite.py": "7ffce693d3b72ddcc7f0e63b27297a4353bacbb4a1c4ad09b0d1d0995d8a771d",
+    "door.py": "bf6756295406d8bd3a0a43741627db0ad2ba2a38adc2f82fe1c469f1f1a5ba74",
+    "hinge.py": "2eb2e93ed272a35deabd972bc06f9d3f936d72c9871ce5191eabe38a283430ff",
+    "lite.py": "82b760a5da41d07d5f473a948a20d33ce8ea1e299beedd8900b64cfe521cb2a7",
+    "Models/7274IS11/7274IS11-balance.json": "84569c8cdd901e2c34eb01959dace184700c633f26ae9fbe18890678c8e3bfea",
+    "Models/7274IS11/7274IS11-motion.json": "fc6136d7321783c582be59cc4fb1ae3a7199172e9738a744c58c12e007426959",
+    "Models/7274IS11/7274IS11-rest.json": "9d8e1bfc5333fc1678b70e33b644fba0088eb56cbe50b2a4d37de143905e633a",
+    "Models/7274IS11/7274IS11-ride.json": "c85f5c83862d88cfadd9e5d96206a98528efc74d662e5e2f1e828acac0dcdd01",
+    "Models/7274IS11/7274IS11-surface.json": "013f615aa4f0391d99e89041ea14d994c1b695b92bef1e7f7779129c4e1f0fe4",
+    "Models/7274IS11/7274IS11-WIP.vrm": "47234910574f3cfc87d093132df51509925afa203974eb12a68474df9d9719e8",
+    "Models/7274IS280/7274IS280-balance.json": "f13d4b3d4aeb74284dd56ae9918e9f3ba6433798f232575a26fc8bafa7d85031",
+    "Models/7274IS280/7274IS280-motion.json": "9ba9f4bb7301a8a4c26e0a6be74a6dd83cb078fd09f8f51801d7e5615c023d0f",
+    "Models/7274IS280/7274IS280-rest.json": "9873547dc3d23d6adcc32cbc5b22231bbe27d039856a984fbca431cabefcc4ed",
+    "Models/7274IS280/7274IS280-ride.json": "0dac9c2900462b4a1187628113b9d78c145b2f02f72c09e2df701255381f7017",
+    "Models/7274IS280/7274IS280-surface.json": "9aeb30276a67c0e08fbee0fcadf69c1c09dc67977a1c0ae13dcd0d4c5df84859",
+    "Models/7274IS280/7274IS280-WIP.vrm": "22dcc0401e541aba0312a965c0fdb05bc02f7dd95612b534d01c80cec2ab80f7",
+    "Models/7274IS30/7274IS30-balance.json": "56bddf09261a844347dd5ed88bcc0ec72e8ab1d79e0b8474881a107430f21554",
+    "Models/7274IS30/7274IS30-motion.json": "8a317bb564b8e30915169114602c69f6ef7fce6f69e600a80ae920cb32a4db0c",
+    "Models/7274IS30/7274IS30-rest.json": "b5efc1dae3aadef349a0907475988ad1727cd7e4d811b293b8e03152f13f209d",
+    "Models/7274IS30/7274IS30-ride.json": "4d70461bb72fb082c7cbf5285dd2fc3025173e9b2a8fe307c71618f375c48df2",
+    "Models/7274IS30/7274IS30-surface.json": "96170015071375ef01eee3b73bd213a9c66abd2353402f41cac50b551e127c0f",
+    "Models/7274IS30/7274IS30-WIP.vrm": "654c60a6e827028d6f61582ee54f121044f6ce64bd38e7c1426e860d438aad74",
+    "promote.py": "571b65e07fb1502e9826c530d8466e6d269f736042524a8a4dd3fb08b4f18958",
+    "qualify.py": "ff1dad19d2cd2ea74e33b6b6b76db9d4683ee86b472b8a8ea02a69e2ae303ec2",
+    "qualify30.py": "373e49b1427741929d9c9014d77e7de5118b76f7e4f10abf14b25e1c4a369b8e",
+    "README.md": "c505890c7b127f9c4f9dfc0ef95b8ac8ee3b139115700416cb6c72422a28cede",
+    "Receivers/11-raw.json": "5ce9126051c39d3455cec90688125d5f0f84d521e3dbc6c96b23a5a46ddfe786",
+    "Receivers/280-raw.json": "6abfd23ae6b946cbdd0b12db6413d1b700886de4f4cd8492ed642893d3f80c1f",
+    "Receivers/30-raw.json": "3c62670f1d41082c199d644ffd8f9b9aa668dbc7eada29a57a541c2c0b3d9210",
+    "report_lite.py": "c919c7f96c21307271026b527e15681bd458cd4985a0ae527c2b52b155087a25",
+    "screen.py": "04a556a825d93b0f0cae2f8234c84d291ba23dea6ff2c45de1ef19458a3283b3",
+    "Trials/11-first.json": "8c27f348b76b3d0eee5ad0ed89d38d72e20c04d66c086e90235eb21c8c21de98",
+    "Trials/11-screen.json": "b4ef242ecb7b4f970480d6b65fb4d6fae908e4fd341fdfa5e58fcf5effb4a4be",
+    "Trials/27-first.json": "ee9710c61013f5f2d3e58cb4ede1931184b01212c4eb53811deac478976c2df2",
+    "Trials/27-screen.json": "dc1a2e2cef401a02513e96a42ea6348efec4551f5eb460e489532f45af606df8",
+    "Trials/280-first.json": "eb8fe678a1bcd2a9a53a2c14642ba7018400497e34881bee13dcb23bd0a2c7b1",
+    "Trials/280-screen.json": "947be6553be002172737bb02244e00e3aec811e4c38d578f736cc9b14b7fc450",
+    "Trials/30-cut-depth.json": "5442220ef11974b1fb7c7f0ddca1df9ff704ec5bb33c7a37cd6ded79713f7c50",
+    "Trials/30-first.json": "e90adb947ba61fe5de61c9bcf672eaec172c8909a133a43de8dcd4c6dab63a5b"
+  }
+}
