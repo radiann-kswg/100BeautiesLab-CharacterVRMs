@@ -1,12 +1,12 @@
 {
  "file": "755IU-LR1-LD1-Docked-WIP.vrm",
- "sha256": "da8c79e908fbe8a85e1c5602a8bf5408cd8eb54393c530db2bdbeb5da835b3ac",
+ "sha256": "857eddc86fb611f1318d8426924ff243427352955a430e22b863214cfebb7150",
  "bones_with_mesh": 138,
  "clips": {
   "Dock": {
    "frames": 393,
    "tested_pairs": 8953,
-   "hit_pairs": 77,
+   "hit_pairs": 78,
    "max_pairs_in_a_frame": 74,
    "pairs": {
     "Fit_Rail00 | Fit_Rail01": {
@@ -49,18 +49,28 @@
       "Fit Rail02 | Fit Bearing0"
      ]
     },
+    "Fit_Rail02 | Fit_Jack02": {
+     "frames": 71,
+     "first": 204,
+     "last": 393,
+     "peak_triangles": 1,
+     "service": false,
+     "parts": [
+      "Fit Rail02 | Fit Jack02"
+     ]
+    },
     "Fit_Rail03 | Fit_Bearing0": {
      "frames": 245,
      "first": 149,
      "last": 393,
-     "peak_triangles": 29,
+     "peak_triangles": 27,
      "service": false,
      "parts": [
       "Fit Rail03 | Fit Bearing0"
      ]
     },
     "Fit_Rail03 | Fit_Jack01": {
-     "frames": 305,
+     "frames": 306,
      "first": 1,
      "last": 393,
      "peak_triangles": 54,
@@ -73,7 +83,7 @@
      "frames": 302,
      "first": 1,
      "last": 393,
-     "peak_triangles": 54,
+     "peak_triangles": 52,
      "service": false,
      "parts": [
       "Fit Rail03 | Fit Jack02"
@@ -93,7 +103,7 @@
      "frames": 7,
      "first": 150,
      "last": 156,
-     "peak_triangles": 33,
+     "peak_triangles": 31,
      "service": false,
      "parts": [
       "Fit Bearing0 | Fit Jack00"
@@ -103,7 +113,7 @@
      "frames": 7,
      "first": 150,
      "last": 156,
-     "peak_triangles": 31,
+     "peak_triangles": 29,
      "service": false,
      "parts": [
       "Fit Bearing0 | Fit Jack01"
@@ -130,10 +140,10 @@
      ]
     },
     "Fit_Fork0 | Fit_Jack01": {
-     "frames": 303,
+     "frames": 302,
      "first": 1,
      "last": 393,
-     "peak_triangles": 48,
+     "peak_triangles": 46,
      "service": false,
      "parts": [
       "Fit Fork0 | Fit Jack01"
@@ -143,17 +153,17 @@
      "frames": 393,
      "first": 1,
      "last": 393,
-     "peak_triangles": 30,
+     "peak_triangles": 29,
      "service": false,
      "parts": [
       "Fit Jack00 | Fit Jack01"
      ]
     },
     "Fit_Jack00 | Fit_Jack02": {
-     "frames": 309,
+     "frames": 308,
      "first": 1,
      "last": 393,
-     "peak_triangles": 29,
+     "peak_triangles": 28,
      "service": false,
      "parts": [
       "Fit Jack00 | Fit Jack02"
@@ -220,10 +230,10 @@
      ]
     },
     "Fit_Rail12 | Fit_Jack11": {
-     "frames": 199,
+     "frames": 200,
      "first": 1,
      "last": 393,
-     "peak_triangles": 12,
+     "peak_triangles": 11,
      "service": false,
      "parts": [
       "Fit Rail12 | Fit Jack11"
@@ -250,7 +260,7 @@
      ]
     },
     "Fit_Rail13 | Fit_Jack11": {
-     "frames": 305,
+     "frames": 306,
      "first": 1,
      "last": 393,
      "peak_triangles": 54,
@@ -263,7 +273,7 @@
      "frames": 302,
      "first": 1,
      "last": 393,
-     "peak_triangles": 54,
+     "peak_triangles": 52,
      "service": false,
      "parts": [
       "Fit Rail13 | Fit Jack12"
@@ -293,7 +303,7 @@
      "frames": 7,
      "first": 150,
      "last": 156,
-     "peak_triangles": 31,
+     "peak_triangles": 29,
      "service": false,
      "parts": [
       "Fit Bearing1 | Fit Jack11"
@@ -320,10 +330,10 @@
      ]
     },
     "Fit_Fork1 | Fit_Jack11": {
-     "frames": 303,
+     "frames": 302,
      "first": 1,
      "last": 393,
-     "peak_triangles": 48,
+     "peak_triangles": 46,
      "service": false,
      "parts": [
       "Fit Fork1 | Fit Jack11"
@@ -333,17 +343,17 @@
      "frames": 393,
      "first": 1,
      "last": 393,
-     "peak_triangles": 29,
+     "peak_triangles": 30,
      "service": false,
      "parts": [
       "Fit Jack10 | Fit Jack11"
      ]
     },
     "Fit_Jack10 | Fit_Jack12": {
-     "frames": 309,
+     "frames": 308,
      "first": 1,
      "last": 393,
-     "peak_triangles": 29,
+     "peak_triangles": 28,
      "service": false,
      "parts": [
       "Fit Jack10 | Fit Jack12"
@@ -353,7 +363,7 @@
      "frames": 393,
      "first": 1,
      "last": 393,
-     "peak_triangles": 29,
+     "peak_triangles": 31,
      "service": false,
      "parts": [
       "Fit Jack11 | Fit Jack12"
@@ -496,7 +506,7 @@
      "frames": 314,
      "first": 1,
      "last": 314,
-     "peak_triangles": 56,
+     "peak_triangles": 54,
      "service": false,
      "parts": [
       "Fit Fore1 | Fit Collar0"
@@ -506,7 +516,7 @@
      "frames": 317,
      "first": 1,
      "last": 317,
-     "peak_triangles": 46,
+     "peak_triangles": 42,
      "service": false,
      "parts": [
       "Fit Fore2 | Fit Cross0"
@@ -593,7 +603,7 @@
      ]
     },
     "Fit_Fore3 | Fit_Lift01": {
-     "frames": 367,
+     "frames": 366,
      "first": 1,
      "last": 393,
      "peak_triangles": 60,
@@ -706,7 +716,7 @@
      ]
     },
     "Fit_Lift00 | Fit_Wrist0": {
-     "frames": 367,
+     "frames": 366,
      "first": 1,
      "last": 393,
      "peak_triangles": 56,
@@ -716,7 +726,7 @@
      ]
     },
     "Fit_Lift01 | Fit_Wrist0": {
-     "frames": 368,
+     "frames": 367,
      "first": 1,
      "last": 393,
      "peak_triangles": 52,
@@ -736,7 +746,7 @@
      ]
     },
     "Fit_Lift02 | Fit_Wrist0": {
-     "frames": 371,
+     "frames": 370,
      "first": 1,
      "last": 393,
      "peak_triangles": 48,
@@ -746,7 +756,7 @@
      ]
     },
     "Fit_Lift02 | Fit_Collar0": {
-     "frames": 363,
+     "frames": 362,
      "first": 1,
      "last": 393,
      "peak_triangles": 20,
@@ -756,10 +766,10 @@
      ]
     },
     "Fit_Lift03 | Fit_Wrist0": {
-     "frames": 378,
+     "frames": 377,
      "first": 1,
      "last": 393,
-     "peak_triangles": 34,
+     "peak_triangles": 36,
      "service": false,
      "parts": [
       "Fit Lift03 | Fit Wrist0"

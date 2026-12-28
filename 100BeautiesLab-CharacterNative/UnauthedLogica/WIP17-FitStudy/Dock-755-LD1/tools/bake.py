@@ -1,5 +1,5 @@
 """755IU.LD1（60）と LE2（23）・LR1（50）・LR3（53）の合体を、1 組ずつ 1 つの VRM に焼く。
-動きは Unity の合同再生（LD1-fold/Receiver/LD1Docking.cs）が書き出した全骨の行列が元。変えるのは cassette() と arms() の 2 か所だけ。
+動きは Unity の合同再生（LD1-fold/Receiver/LD1Docking.cs）が書き出した全骨の行列が元。変えるのは cassette()・arms()・deck() の 3 か所だけ。
 blender -b --factory-startup --python-exit-code 1 -P bake.py -- <LE2|LR1|LR3> <LE2.bin と LE2.txt のあるフォルダ>
 内部の単位は mm、座標は glTF（x=左、y=上、z=前）。原点は合体した時の使い手の足元。"""
 import sys,json,struct,hashlib
@@ -146,8 +146,37 @@ def host_of(k):
     if n.startswith(('Rail','Bearing','Fork','Jack')):return 'chest'
     i=int(next(c for c in n if c.isdigit())) if not n.startswith('Fore') else 0
     return ('right','left')[i]+('LowerArm' if n.startswith(('Cross','Fore')) else 'Hand')
+def deck():
+    """元の記録は床を足裏に合わせていて、移動台が床の下 27.5 mm にあった。台を床に置き、使い手をその上に立たせる。
+    床に立つ 60 との高さの差は 2 か所で吸収する。コアの受け渡し：レールとフォークを床から見て元の高さに吊り（軸受けとジャッキを長くする）、
+    コアを持ち上げる量を増やす。武器の受け取り：手を下ろす支柱を長く伸ばす"""
+    c=K['host/Carriage'];up=float(size['host/Carriage'][1]*500-W[0,c,1,3]);assert 27<up<28 and np.ptp(W[:,c,1,3])<1e-3
+    y=lambda k:W[:,K['host/'+k],1,3].copy()
+    fork=y('Fork0')-y('hips');top=int(np.flatnonzero(FR==51)[0]);u=np.clip((fork-fork[0])/(fork[top]-fork[0]),0,1)    # フォークが上がった割合
+    core=np.maximum.accumulate(u)
+    lock=int(np.flatnonzero(FR>120)[0])
+    drop={}
+    for s in ('right','left')[:1+twin]:h=y(s+'Hand');drop[s]=(h.max()-h)/np.ptp(h)
+    off=np.full((len(W),len(keys)),up)
+    for i,k in enumerate(keys):
+        g,n=k.split('/')
+        if g=='LD1':
+            s='left' if twin and n in SIDE else 'right'
+            off[:,i]=up*(core if n=='Core' else 0 if i in TRAY else np.where(np.arange(len(W))<lock,0,1-drop[s]))
+        elif k in hw and n.startswith('Fork') or n[:4]=='Jack' and n[-1]=='2':off[:,i]=up*u
+        elif n[:4]=='Jack' and n[-1]=='1':off[:,i]=up*u/2
+        elif k in hw and n[:4]in('Jack','Rail'):off[:,i]=0
+        elif k in hw and n.startswith('Bearing'):off[:,i]=up/2;size[k][1]+=up/1000        # 上の端はそのまま、下へ伸ばす
+        else:
+            s=n[:-4] if n in('rightHand','leftHand') else {'R':'right','L':'left'}[n[-1]] if n.startswith('GunSocket') else host_of(k)[:-4] if k in hw and host_of(k).endswith('Hand') else None
+            if s in drop and not n.startswith('Collar'):off[:,i]=up*(1-drop[s]*(int(n[-1])/4 if n.startswith('Lift') else 1))
+    W[:,:,1,3]+=off
+    for k in hw:
+        if k.startswith('host/Jack'):size[k][1]+=up/2000;W[:,K[k],1,3]-=up/4   # 段の重なりを元と同じ 20 mm に保つ
+    assert abs(W[:,c,1,3]-size['host/Carriage'][1]*500).max()<1e-3
 cassette()
 if twin:arms()
+deck()
 N=len(W)
 base=W[-1,K['host/hips']]@np.linalg.inv(np.linalg.inv(A.ib['hips']));base[1,3]=0   # 使い手の原点
 assert np.allclose(base[:3,:3],np.eye(3),atol=1e-5);W=np.linalg.inv(base)@W

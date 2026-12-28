@@ -10,7 +10,7 @@ def sub(a,b):
     global t
     assert t.count(a)==1,a;t=t.replace(a,b)
 sub("src=Path(__file__).resolve().parent.parent/'7274IS181-182-Docked-WIP.vrm'",f"src=Path({str(base/name/(name+'-WIP.vrm'))!r})")
-sub("primitive_plane_add(size=200)","primitive_plane_add(size=200,location=(0,0,-.001))")   # 送り台の上の面だけが床に見える
+sub("primitive_plane_add(size=200)","primitive_plane_add(size=200,location=(0,0,-.0001))")   # 台の底と床が同じ面にならないように 0.1 mm 下げる
 sub("VIEW={","VIEW={'film':None,")
 sub(",'film':((1,-.62,.36),(0,.60,.78),3.3)","")
 sub("dr,fo,sc=VIEW[view]","""VIEW.update(front=((.62,-1,.34),(0,-.36,.80),3.2),side=((1,-.06,.10),(0,-.36,.80),3.1),rear=((-.75,1,.42),(0,-.24,.70),3.6),top=((0,-.02,1),(0,-.42,.8),4.3))

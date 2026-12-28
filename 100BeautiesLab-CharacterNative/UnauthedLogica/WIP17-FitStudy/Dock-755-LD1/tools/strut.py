@@ -20,11 +20,11 @@ for u in('LE2','LR1','LR3'):
         if 'mesh' in x and 'skin' in x:
             for p in d['meshes'][x['mesh']]['primitives']:
                 a=p['attributes'];js=d['skins'][x['skin']];b=js['joints'][int(get(a['JOINTS_0'])[0,0])];nm=N[b]['name']
-                if re.search(r'Lift|Fore\d|Fore[A-Z]?\d',nm):
+                if re.search(r'^Fit_(Lift|Fore|Jack)',nm):
                     ib=get(js['inverseBindMatrices'])[int(get(a['JOINTS_0'])[0,0])].reshape(4,4).T;v=get(a['POSITION']);B.setdefault(b,[]).append((ib@np.c_[v,np.ones(len(v))].T).T)
     names=sorted((N[b]['name'],b) for b in B);print(u,[x for x,_ in names])
     for (a,ba),(c,bc) in zip(names,names[1:]):
-        if re.sub(r'\d+$','',a)!=re.sub(r'\d+$','',c):continue
+        if a[:-1]!=c[:-1]:continue
         g=[]
         for f in range(0,F,3):
             P=[(world(b,f)@np.vstack(B[b]).T).T[:,:3] for b in(ba,bc)]
