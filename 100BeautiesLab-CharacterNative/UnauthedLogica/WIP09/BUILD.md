@@ -44,7 +44,7 @@ node qa.cjs
 
 ビューアの再構築は CreationsDB の vendor/three、rolldown、Playwright を使う。bundle.mjs と qa.cjs の依存パスを確認。検証用Unityプロジェクトでは Assets/7274Automata にVRMと同名系列のmotion.jsonとAutomatonDeployment.cs、Assets/Editor にValidationの2本を入れ、Check7274.Run、DeploymentPlayCheck.Begin の順に実行した。配布用パッケージにEditor検査スクリプトは含めない。
 
-`verify_delivery.py` の引数はUnity検証コピー、DBのVRMs/DB_PrimaryMobsフォルダの順。検証コピー直下に workbench09-*.log とエクスポートしたunitypackageが必要。照合するだけでDBには書き込まない。
+`verify_delivery.py` の引数はUnity検証コピー、DBのVRMs/DB_Mobs7274フォルダの順。検証コピー直下に workbench09-*.log とエクスポートしたunitypackageが必要。照合するだけでDBには書き込まない。
 
 最初に Source、series09/Armored/7274-armored-wip.json、ArmStudy/Armored/7274-armored-wip.json とスクリプトを新しい作業用ディレクトリへコピーする。旧データの BeforeCrown は混ぜない。刻印時には最初の原本をここに残して再計算に使う。型番の輪郭は機体の色面と分割線に従い、面ごとに切り分ける。分割前後の面積と字形の被覆を確認する。武装銘板の立体文字だけは前面に付け、同一ボーンに固定する。接触回避のため肩当て等への彫り込み深さはゼロとした。
 

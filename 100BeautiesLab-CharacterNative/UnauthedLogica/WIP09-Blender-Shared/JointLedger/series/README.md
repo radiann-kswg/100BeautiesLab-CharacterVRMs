@@ -9,7 +9,7 @@
 - `<機番>/`：Blender ファイル `7274IS<機番>-jointed.blend`、8 コマの並べ図 `<機番>-steps.png`、本検査の結果 `verify.json`
 - `tools/`：作った道具
 
-VRM の本体はここには置いていません（CreationsDB の `VRMs/DB_PrimaryMobs/normalBodyWip/` へ渡しています）。
+VRM の本体はここには置いていません（CreationsDB の `VRMs/DB_Mobs7274/normalBodyWip/` へ渡しています）。
 
 ## 2026-12-25 の変更（Codex の WIP15 の所見への対応）
 

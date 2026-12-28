@@ -40,7 +40,7 @@
 
 ## 追加10機と母体の対応案
 
-現行の CreationsDB の `data/Works_UnauthedLogica/DataBases/db_PrimaryMobs.json` のうち、74x かつ通常・武装VRMとメカWIP未登録の10機を選んだ。40・45・K155と既存13機は新規制作から除外。母体はClaude側の設計案による。数値は各母体のWIP16通常VRMを実測したもの。新規機の完成寸法ではない。
+現行の CreationsDB の `data/Works_UnauthedLogica/DataBases/db_Mobs7274.json`（選定時は分割前の `db_PrimaryMobs.json`）のうち、74x かつ通常・武装VRMとメカWIP未登録の10機を選んだ。40・45・K155と既存13機は新規制作から除外。母体はClaude側の設計案による。数値は各母体のWIP16通常VRMを実測したもの。新規機の完成寸法ではない。
 
 | 候補 | 母体 | 仮全高 mm | 先に試す部位と制約 |
 | --- | --- | ---: | --- |
