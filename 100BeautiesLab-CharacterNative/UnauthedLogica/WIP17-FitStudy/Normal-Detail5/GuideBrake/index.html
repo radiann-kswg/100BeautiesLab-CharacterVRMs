@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7274IS30 ｜ 窓と上レールの通路</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1120px;color:#ecf1f7;background:#121b26;font:16px/1.7 system-ui,sans-serif}small,a,figcaption{color:#9fdccc}h1{font-size:clamp(24px,4vw,42px);margin:.25em 0}h2{font-size:21px;border-top:1px solid #455665;padding-top:1em;margin-top:2em}figure{margin:0}img{width:100%;display:block;border-radius:5px}figcaption{font-variant-numeric:tabular-nums;margin:.5em 0}section{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}button{font:inherit;background:#24364b;color:white;border:1px solid #405367;border-radius:6px;padding:7px 17px;margin:0 6px 12px 0;cursor:pointer}button[aria-pressed=true]{color:#102227;background:#9fdccc}strong{color:#ffcb87}table{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:.45em;border-bottom:1px solid #34485b}td:first-child,th:first-child{text-align:left}div{overflow:auto}table{white-space:nowrap}
+</style>
+<small>7274IS30　 /　 GUIDE BRAKE　 /　 94533f186cdd</small>
+<h1>扉の棒が通る窓と上レール</h1>
+<p>両窓の縁に丸い切り欠きを設け、左右の上レールには横移動から下へ曲がる溝を開けた。4組とも検査中の表面交差は0。<strong>強度と斜めからの輪郭に課題が残る試作。</strong></p>
+<h2>01　上段の棒とレール</h2>
+<p>Unityの再生中に対象部品だけを表示した。左右は機体の部品名に従う。コマを選ぶと左右を同時に切り替えられる。</p>
+<nav id="frames" aria-label="上段のコマ"></nav>
+<section id="rail"></section>
+<h2>02　下段の棒と窓</h2>
+<section id="windows"></section>
+<h2>03　全体の変形</h2>
+<section id="body"></section>
+<p>Unity 6000.7.0f1 ／ RTX 5060 Ti ／ Direct3D 11 ／ 24 fps。11・27・30・273・280の5機で変形205、揺動49、走行398時点を各機で確認。全機の復帰差は0 mm。30の通常姿は別の61方向検査で最大832画素の外周差があった。</p>
+<h2>04　後退の横流れと制動</h2>
+<p>独立したPhysX試験。前後走行の再生クリップは従来のまま。横ずれと再移動は最大値、目標誤差は平均値。単位はmm。</p>
+<div><table><tr><th>系列・制御</th><th>500 mm到達</th><th>横ずれ</th><th>目標誤差</th><th>5秒後の再移動</th></tr>
+<tr><td>基本　現行</td><td>99/102</td><td>478.52</td><td>95.58</td><td>4.25</td></tr>
+<tr><td>基本　656案</td><td>102/102</td><td>219.75</td><td>64.56</td><td>1.10</td></tr>
+<tr><td>追加　現行</td><td>67/72</td><td>562.81</td><td>142.78</td><td>7.18</td></tr>
+<tr><td>追加　656案</td><td>71/72</td><td>226.45</td><td>83.44</td><td>0.88</td></tr></table></div>
+<p>追加の摩擦0.425、332 Hz、形状Bで384.29 mmに留まった。追加の最大行き過ぎも60.73から81.91 mmへ増えた。656案は比較用に残し、採用は保留。</p>
+<a href="README.md">形状の検査</a>　<a href="Unity/play.json">再生記録</a>　<a href="Physics/README.md">走行比較</a>　<a href="Models/7274IS30/7274IS30-WIP.vrm">試作VRM</a>　<a href="Blender/7274IS30-GuideBrake.blend">Blender</a>
+<script>
+const by=id=>document.getElementById(id)
+function pic(target,file,label){
+ const f=document.createElement('figure'),img=new Image(),caption=document.createElement('figcaption')
+ img.src='Unity/7274IS30-F'+file+'.png';img.alt=caption.textContent=label
+ f.append(img,caption);by(target).append(f)
+}
+for(const frame of ['001','003','007','010','012']){
+ const b=document.createElement('button');b.textContent='F'+frame;by('frames').append(b)
+ b.onclick=()=>{for(const x of by('frames').children)x.setAttribute('aria-pressed',x===b)
+ by('rail').replaceChildren();for(const s of ['L','R'])pic('rail',frame+'-'+s+'490',s+'490　F'+frame+'　全区間の最小間隔 '+(s==='L'?'0.299':'0.250')+' mm')}
+}
+by('frames').children[2].click()
+for(const t of ['001','003'])for(const s of ['L','R'])pic('windows',t+'-'+s+'400',s+'400　F'+t+'　全区間の最小間隔 '+(s==='L'?'0.380':'0.250')+' mm')
+for(const t of ['037','050','088','205'])pic('body',t,'F'+t)
+</script></html>
