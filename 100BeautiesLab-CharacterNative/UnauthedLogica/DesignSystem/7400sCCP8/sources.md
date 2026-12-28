@@ -11,7 +11,7 @@
 | [00](index.html#00) | 既存 ノアンド ・ 74 / 145 cm ・ 18 / 245 kg | 四隅が独立した低い箱 | ctrl U5 SN74AS00N · ctrl U6 SN74ALS00AN · loader LGLUE | 14 | SDAD001B / D2661 p.2-3 (PDF 42) |
 | [05](index.html#05) | 既存 インベルト ・ 78 / 150 cm ・ 17 / 255 kg | 細い二脚と背の隙間 | clk U8 SN74ALS05AN · ctrl U12 SN74ALS05AN | 14 | SDAS190A p.1 |
 | [10](index.html#10) | 新案 ・ 未設定 | 逆三角の肩と内巻きの膝 | loader LGLUE | 14 | [SN74HC10](https://www.ti.com/product/SN74HC10) 参照例 |
-| [11](index.html#11) | 既存 トラインアンド ・ 73 / 143 cm ・ 18 / 245 kg | 一脚を正面に出す三角塔 | ctrl U7 SN74ALS11AN · pmem U14 CD74HCT11E | 14 | SDAD001B p.2-31 (PDF 70) |
+| [11](index.html#11) | 既存 トライアンド ・ 73 / 143 cm ・ 18 / 245 kg | 一脚を正面に出す三角塔 | ctrl U7 SN74ALS11AN · pmem U14 CD74HCT11E | 14 | SDAD001B p.2-31 (PDF 70) |
 | [14](index.html#14) | 既存 シュミッツ ・ 74 / 145 cm ・ 18 / 244 kg | 二重の目と段のある踵 | loader KSOSC | 14 | [SN74HC14](https://www.ti.com/product/SN74HC14) 参照例 |
 | [30](index.html#30) | 既存 オクタナ ・ 76 / 150 cm ・ 19 / 270 kg | 八角の頭から一点に絞る腰 | ctrl U8 SN74ALS30AN | 14 | SDAD001B p.2-55 (PDF 94) |
 | [32](index.html#32) | 新案 ・ 未設定 | 外へ膨らむ四枚の肩 | ctrl U9 SN74AS32N · ctrl U10 SN74ALS32N · pmem U12 SN74HCT32N | 14 | SDAD001B / D2661 p.2-59 (PDF 98) |
