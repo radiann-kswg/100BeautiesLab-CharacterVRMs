@@ -1,0 +1,221 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEditor;
+
+using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
+
+// Editor-only harness. Copy to the top level of Assets in the disposable project.
+[DefaultExecutionOrder(30000)]
+public sealed class TS350Probe : MonoBehaviour
+{
+    const string Flag="TS350Probe.Play";
+    static string dir => Path.GetFullPath(Path.Combine(Application.dataPath,"../../TSRound"));
+    public static void Begin(){
+        if(!Application.isBatchMode || !Application.dataPath.Replace('\\','/').EndsWith("/.cache/pr8-core35/Project/Assets"))
+            throw new Exception("Use the isolated .cache/pr8-core35/Project batch project only.");
+        // UniGLTF expects Linear. Set it in the disposable copy before any VRM starts.
+        if(PlayerSettings.colorSpace!=ColorSpace.Linear)PlayerSettings.colorSpace=ColorSpace.Linear;
+        EditorApplication.delayCall+=()=>EditorApplication.delayCall+=Launch;
+    }
+    static void Launch(){
+        if(EditorApplication.isUpdating || EditorApplication.isCompiling){EditorApplication.delayCall+=Launch;return;}
+        SessionState.SetBool(Flag,true);
+        Resume();
+        EditorApplication.EnterPlaymode();
+    }
+    [InitializeOnLoadMethod] static void Resume(){
+        EditorApplication.update-=StartCheck;
+        if(SessionState.GetBool(Flag,false))EditorApplication.update+=StartCheck;
+    }
+    static void StartCheck(){
+        if(!Application.isPlaying || EditorApplication.isCompiling)return;
+        EditorApplication.update-=StartCheck;
+        SessionState.EraseBool(Flag);
+        Time.captureFramerate=24;
+        Time.timeScale=1;
+        QualitySettings.vSyncCount=0;
+        new GameObject("72TS Play Mode inspection").AddComponent<TS350Probe>();
+    }
+    [Serializable] class Item {public string id,sha,file;public int nodes,tri,extra;}
+    [Serializable] class Batch {public Item[] items;}
+    TS350StepRotations steps;
+    Batch batch; int index=-1,frame,first; Item item;
+    GameObject body; Animation anim; AnimationState motion; Transform[] nodes;
+    Camera cam; Light key; RenderTexture target; MeshRenderer[] meshes;
+    int[] marks; float[] times,data; TextWriter log; int bad,other;
+    readonly int[] shots={0,102,150,198,217,245,285,315,383,402,450,498,600};
+    static void Need(bool ok,string why){if(!ok)throw new Exception(why);}
+    void Fail(Exception e){log?.Dispose();enabled=false;Debug.LogException(e);EditorApplication.Exit(2);}
+    void Start(){
+        try{
+            System.Threading.Thread.CurrentThread.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
+            Need(Application.isPlaying && SystemInfo.supportsComputeShaders && SystemInfo.graphicsDeviceName.Contains("NVIDIA"),"GPU Play Mode required");
+            foreach(var c in Camera.allCameras)c.enabled=false;
+            foreach(var l in Object.FindObjectsByType<Light>())l.enabled=false;
+            RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.64f,.66f,.69f);
+            key=new GameObject("Key").AddComponent<Light>();key.type=LightType.Directional;key.intensity=1.36f;
+            cam=new GameObject("Study").AddComponent<Camera>();cam.enabled=false;cam.orthographic=true;cam.cullingMask=1<<6;
+            cam.nearClipPlane=.01f;cam.farClipPlane=16;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.73f,.79f,.85f);
+            target=new RenderTexture(960,720,24);target.antiAliasing=2;cam.targetTexture=target;
+            batch=JsonUtility.FromJson<Batch>(File.ReadAllText(Path.Combine(dir,"inputs.json")));
+            Debug.Log("TS350 "+Application.unityVersion+" "+SystemInfo.graphicsDeviceName+" "+SystemInfo.graphicsDeviceType);
+            Next();
+        }catch(Exception e){Fail(e);}
+    }
+    void Next(){
+        if(body){body.SetActive(false);Destroy(body);}
+        if(++index==batch.items.Length){enabled=false;Debug.Log("TS350 COMPLETE "+index);EditorApplication.Exit(0);return;}
+        item=batch.items[index];string file=Path.Combine(File.ReadAllText(Path.Combine(dir,"location.txt")).Trim(),item.file);
+        using(var h=System.Security.Cryptography.SHA256.Create())
+            Need(BitConverter.ToString(h.ComputeHash(File.ReadAllBytes(file))).Replace("-","").ToLowerInvariant()==item.sha,"Changed input");
+        UniGLTF.RuntimeGltfInstance instance;
+        using(var gltf=new UniGLTF.AutoGltfFileParser(file).Parse())
+        using(var importer=new UniGLTF.ImporterContext(gltf))
+        {
+            instance=UniGLTF.ImporterContextExtensions.Load(importer);
+            steps=File.Exists(Path.Combine(dir,"native-only"))?null:new TS350StepRotations(gltf,instance.gameObject);
+            Debug.Log($"TS350 {item.id} STEP rotations restored {steps?.Count ?? 0}");
+        }
+        instance.ShowMeshes();body=instance.gameObject;anim=body.GetComponent<Animation>();
+        Need(anim && anim.GetClipCount()==1 && anim["CoreDeploy"]!=null,"Missing CoreDeploy");
+        anim.playAutomatically=false;anim.cullingType=AnimationCullingType.AlwaysAnimate;
+
+        motion=anim["CoreDeploy"];motion.speed=0;motion.wrapMode=WrapMode.ClampForever;
+        Need(Mathf.Abs(motion.length-25f)<.00001f,"Wrong length");
+        var map=body.GetComponentsInChildren<Transform>(true).ToDictionary(t=>t.name);
+        foreach(var t in map.Values)t.gameObject.layer=6;
+        meshes=body.GetComponentsInChildren<MeshRenderer>(true);
+        var tri=body.GetComponentsInChildren<MeshFilter>(true).Sum(x=>{
+            Mesh m=x.sharedMesh;return Enumerable.Range(0,m.subMeshCount).Sum(i=>(int)m.GetIndexCount(i)/3);});
+        Need(tri==item.tri,"Triangles "+tri+" vs "+item.tri);
+        Need(meshes.All(m=>m.enabled && m.gameObject.activeInHierarchy && m.sharedMaterials.All(x=>x && x.shader.isSupported && !x.shader.name.Contains("Error"))),"Renderers or materials");
+        using(var r=new BinaryReader(File.OpenRead(Path.Combine(dir,item.id+".bin")))){
+            int count=r.ReadInt32(),nt=r.ReadInt32();Need(count==item.nodes && nt==601+item.extra,"Size");
+            nodes=new Transform[count];int[] parent=new int[count];
+            for(int i=0;i<count;i++){
+                parent[i]=r.ReadInt32();var name=System.Text.Encoding.UTF8.GetString(r.ReadBytes(r.ReadInt32()));
+                Need(map.TryGetValue(name,out nodes[i]),"Missing node "+name);
+            }
+            for(int i=0;i<count;i++)Need(nodes[i].parent==(parent[i]<0?body.transform:nodes[parent[i]]),"Hierarchy "+nodes[i].name);
+            times=new float[nt];for(int i=0;i<nt;i++)times[i]=r.ReadSingle();
+            data=new float[nt*count*7];var bytes=r.ReadBytes(data.Length*4);
+            Need(bytes.Length==data.Length*4,"Truncated");Buffer.BlockCopy(bytes,0,data,0,bytes.Length);
+        }
+        for(int i=0;i<nodes.Length;i++){
+            int k=i*7;
+            Need((nodes[i].localPosition-new Vector3(data[k],data[k+1],data[k+2])).sqrMagnitude<1e-10f && Mathf.Abs(Quaternion.Dot(nodes[i].localRotation,new Quaternion(data[k+3],data[k+4],data[k+5],data[k+6])))>.999999f,"Initial pose "+nodes[i].name);
+        }
+        Need(anim.Play("CoreDeploy"),"Cannot play");
+        motion.speed=0;motion.wrapMode=WrapMode.ClampForever;
+        marks=new[]{"Transfer__Core","Landing__pad","Study__Lift","Study__Contact","Shell__-1","Head__TS head",item.id+"_Door_1"}.Select(name=>Array.IndexOf(nodes,map[name])).ToArray();
+        log=new StreamWriter(Path.Combine(dir,item.id+".csv"));log.WriteLine("sample,seconds,max_mm,node_t,max_deg,node_q,bad_count,coreY,padBottom,liftZ,contactY,shellX,shellY,shellZ,headX,headY,headZ,doorX,doorY,doorZ");
+        frame=bad=other=0;first=-1;
+        Debug.Log($"TS350 {item.id} {nodes.Length} nodes {meshes.Length} meshes {tri} triangles {times.Length} samples");
+    }
+    void LateUpdate(){
+        try{
+            if(first<0)first=Time.frameCount;
+            if(frame<=600)Need(Time.frameCount==first+frame,"Skipped tick");
+            int limit=frame<=600?frame+1:Math.Min(times.Length,frame+16);
+            for(;frame<limit;frame++)Sample();
+            if(frame==times.Length){
+                log.Dispose();log=null;
+                Debug.Log($"TS350 {item.id} grid bad samples={bad} key bad samples={other}");
+                Next();first=Time.frameCount+1;
+            }
+        }catch(Exception e){Fail(e);}
+    }
+    void Sample(){
+        Need(anim.isPlaying,"Animation stopped");
+        motion.time=times[frame];anim.Sample();steps?.Apply(times[frame]);
+        int k=frame*nodes.Length*7,ip=0,iq=0,errors=0;float dp=0,dq=0;
+        for(int i=0;i<nodes.Length;i++){
+            var p=nodes[i].localPosition;var q=nodes[i].localRotation;
+            var delta=p-new Vector3(data[k++],data[k++],data[k++]);
+            var b=new Quaternion(data[k++],data[k++],data[k++],data[k++]);
+            float sign=Quaternion.Dot(q,b)<0?-1:1;
+            var d=new Vector4(q.x-sign*b.x,q.y-sign*b.y,q.z-sign*b.z,q.w-sign*b.w);
+            float pe=delta.sqrMagnitude,qe=d.sqrMagnitude;
+            if(!(pe>=0 && qe>=0))throw new Exception("Invalid transform");
+            if(pe>dp){dp=pe;ip=i;}if(qe>dq){dq=qe;iq=i;}
+            if(pe>1e-10f || qe>7.61544e-9f)errors++;
+        }
+        if(errors>0){if(frame<=600)bad++;else other++;}
+        var core=nodes[marks[0]];var pad=nodes[marks[1]];var lift=nodes[marks[2]];var contact=nodes[marks[3]];
+        log.Write($"{frame},{times[frame]:R},{Mathf.Sqrt(dp)*1000:R},{ip},{Mathf.Asin(Mathf.Clamp01(Mathf.Sqrt(dq)*.5f))*4*Mathf.Rad2Deg:R},{iq},{errors},{core.localPosition.y*1000:R},{pad.position.y*1000-2:R},{lift.position.y*1000-174.7f:R},{contact.localPosition.y*1000:R}");
+        for(int j=4;j<7;j++){var v=nodes[marks[j]].localPosition*1000;log.Write($",{v.x:R},{v.y:R},{-v.z:R}");}
+        log.WriteLine();
+        if(Array.IndexOf(shots,frame)>=0){
+            var box=meshes[0].bounds;foreach(var m in meshes)box.Encapsulate(m.bounds);
+            var v=new Vector3(.94f,.34f,.52f).normalized;
+            Shot(box.center,v,Mathf.Max(box.size.y+.4f*box.size.z,(box.size.z+.6f*box.size.x)*.75f)*.54f,"");
+            if(frame==285){
+                var plaque=meshes.Single(m=>m.name=="Head__Plaque").bounds;
+                var head=nodes[marks[5]].GetComponent<MeshRenderer>().bounds;
+                Vector3 dir=plaque.center-head.center;
+                var size=plaque.size;
+                int axis=size.x<size.y && size.x<size.z?0:(size.y<size.z?1:2);
+                var n=Vector3.zero;n[axis]=Mathf.Sign(dir[axis]);
+                cam.nearClipPlane=5.86f;
+                Shot(plaque.center,n,Mathf.Max(size.x*.45f,size.y*.60f,size.z*.6f),"-plate");
+                cam.nearClipPlane=.01f;
+            }
+            if(frame==102 || frame==217 || frame==285)Shot(core.position+Vector3.up*(frame==285?.35f:.19f),new Vector3(.43f,.36f,.9f).normalized,frame==102?.29f:.58f,"-close");
+        }
+    }
+    void Shot(Vector3 at,Vector3 dirToCam,float half,string suffix){
+        cam.orthographicSize=half;cam.transform.position=at+dirToCam*6;
+        cam.transform.rotation=Quaternion.LookRotation(-dirToCam,Mathf.Abs(dirToCam.y)>.99f?Vector3.forward:Vector3.up);
+        key.transform.rotation=cam.transform.rotation*Quaternion.Euler(30,28,0);
+        var old=RenderTexture.active;cam.Render();RenderTexture.active=target;
+        var tex=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
+        tex.ReadPixels(new Rect(0,0,target.width,target.height),0,0);tex.Apply();
+        RenderTexture.active=old;
+        File.WriteAllBytes(Path.Combine(dir,item.id+"-"+frame.ToString("000")+suffix+".png"),tex.EncodeToPNG());
+        Destroy(tex);
+    }
+}
+// Only for this study's single clip, unique node names and UniGLTF's default Z reflection.
+// Construct before disposing GltfData. Apply immediately after Animation.Sample() at the same clip time.
+// No access to the test's expected transforms. Keep LINEAR door rotations on the native animation.
+public sealed class TS350StepRotations
+{
+    sealed class Track {
+        public Transform node;
+        public float[] times;
+        public Quaternion[] rotations;
+    }
+    readonly List<Track> tracks=new List<Track>();
+    public int Count=>tracks.Count;
+    public TS350StepRotations(UniGLTF.GltfData data,GameObject root){
+        var names=root.GetComponentsInChildren<Transform>(true).ToDictionary(t=>t.name);
+        var anim=data.GLTF.animations.Single();
+        foreach(var channel in anim.channels){
+            if(channel.target.path!="rotation")continue;
+            var s=anim.samplers[channel.sampler];
+            if(s.interpolation!="STEP")continue;
+            var t=data.GetArrayFromAccessor<float>(s.input).ToArray();
+            var q=data.FlatternFloatArrayFromAccessor(s.output);
+            if(t.Length==0||q.Length!=4*t.Length)throw new InvalidDataException("Bad STEP track");
+            var rot=new Quaternion[t.Length];
+            for(int i=0;i<t.Length;i++){
+                if(i>0 && t[i]<=t[i-1])throw new InvalidDataException("Unordered STEP times");
+                rot[i]=new Quaternion(-q[i*4],-q[i*4+1],q[i*4+2],q[i*4+3]).normalized;
+            }
+            tracks.Add(new Track{node=names[data.GLTF.nodes[channel.target.node].name],times=t,rotations=rot});
+        }
+    }
+    public void Apply(float seconds){
+        foreach(var t in tracks){
+            int i=Array.BinarySearch(t.times,seconds);
+            if(i<0)i=Math.Max(0,(~i)-1);
+            t.node.localRotation=t.rotations[i];
+        }
+    }
+}
+#endif
