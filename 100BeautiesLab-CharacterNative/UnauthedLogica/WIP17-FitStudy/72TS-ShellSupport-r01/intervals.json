@@ -1,0 +1,156 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+  "unit": "mm",
+  "roundoff_deducted": 0.0003,
+  "controls": [
+    [
+      26.4497127532959,
+      -3.0002999305725098,
+      230.99969482421875,
+      0.0003000000142492354
+    ],
+    [
+      26.4497127532959,
+      7.99970006942749,
+      230.99969482421875,
+      0.0003000000142492354
+    ],
+    [
+      257.94970703125,
+      89.2997055053711,
+      -0.5002999901771545,
+      0.0003000000142492354
+    ]
+  ],
+  "results": [
+    {
+      "key": "4030",
+      "inputs": {
+        "4030-audit.json": "1d4011a1f2473e528c954733345a15ac2a1a4116bc8138f8ebb13c2bbc5c19e7",
+        "sweep.py": "96936ceca866494a3f0f4781d98c3de24703a4b35bef7a82e3c884a009c2edfb",
+        "sweep.json": "d51aabfa961d37be413c40241c2c3c275a179c8f53b4e9754d5a648f97897676"
+      },
+      "normal_team_internal": {
+        "unit": "4030",
+        "intervals": 348,
+        "pairs": 18703608,
+        "unresolved": []
+      },
+      "guide": {
+        "gap": 0.44999998807907104,
+        "part": "Landing/post",
+        "inner_t": [
+          0.0,
+          0.25
+        ]
+      },
+      "next_guide": {
+        "gap": 2.8800034523010254,
+        "part": "Landing/1/foot",
+        "inner_t": [
+          0.0,
+          0.25
+        ]
+      },
+      "open_halfspace": {
+        "gap": 22.11810874938965,
+        "part": "X0/sole",
+        "inner_t": [
+          0.0,
+          0.25
+        ]
+      },
+      "largest_angular_allowance": 4.194260120391846,
+      "intervals": 348,
+      "interval_part_tests": 114492,
+      "directions": 2,
+      "analytic_closure_bound": 2.7182319309441993
+    },
+    {
+      "key": "4052",
+      "inputs": {
+        "4052-audit.json": "2b7058b6251719a051275ae86827a147379b070d498d91849342f01f058d8816",
+        "sweep.py": "96936ceca866494a3f0f4781d98c3de24703a4b35bef7a82e3c884a009c2edfb",
+        "sweep.json": "d51aabfa961d37be413c40241c2c3c275a179c8f53b4e9754d5a648f97897676"
+      },
+      "normal_team_internal": {
+        "unit": "4052",
+        "intervals": 348,
+        "pairs": 6645408,
+        "unresolved": []
+      },
+      "guide": {
+        "gap": 0.44999998807907104,
+        "part": "Landing/post",
+        "inner_t": [
+          0.0,
+          0.25
+        ]
+      },
+      "next_guide": {
+        "gap": 2.880000114440918,
+        "part": "Landing/1/foot",
+        "inner_t": [
+          0.0,
+          0.25
+        ]
+      },
+      "open_halfspace": {
+        "gap": 21.077795028686523,
+        "part": "Wheel0/tyre",
+        "inner_t": [
+          0.0,
+          0.25
+        ]
+      },
+      "largest_angular_allowance": 4.130471706390381,
+      "intervals": 348,
+      "interval_part_tests": 68556,
+      "directions": 2,
+      "analytic_closure_bound": 1.3640859946743547
+    },
+    {
+      "key": "4060",
+      "inputs": {
+        "4060-audit.json": "718ea4bb3cc9254aca5d8312fdd905cf1c35dcfd937451bc3ef4c5b4e8a384f0",
+        "sweep.py": "96936ceca866494a3f0f4781d98c3de24703a4b35bef7a82e3c884a009c2edfb",
+        "sweep.json": "d51aabfa961d37be413c40241c2c3c275a179c8f53b4e9754d5a648f97897676"
+      },
+      "normal_team_internal": {
+        "unit": "4060",
+        "intervals": 348,
+        "pairs": 42131664,
+        "unresolved": []
+      },
+      "guide": {
+        "gap": 0.44999998807907104,
+        "part": "Landing/post",
+        "inner_t": [
+          0.0,
+          0.25
+        ]
+      },
+      "next_guide": {
+        "gap": 7.99970006942749,
+        "part": "Landing/1/foot",
+        "inner_t": [
+          0.0,
+          0.25
+        ]
+      },
+      "open_halfspace": {
+        "gap": 24.7009334564209,
+        "part": "Head/TS eye",
+        "inner_t": [
+          0.0,
+          0.25
+        ]
+      },
+      "largest_angular_allowance": 4.229381561279297,
+      "intervals": 348,
+      "interval_part_tests": 172260,
+      "directions": 2,
+      "analytic_closure_bound": 0.46250565565244983
+    }
+  ]
+}
