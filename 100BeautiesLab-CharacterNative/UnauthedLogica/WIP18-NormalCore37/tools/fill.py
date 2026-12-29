@@ -38,7 +38,7 @@ def occupied(un, bones, pts):                          # pts=測り終えた部�
 def deepen(un, pts, cap=46., skip=("Head", "Ear", "Lamp")):
     """装甲の板を箱にする。縁の内側から球の中心へ向けて側面を立てる。深さは、誰も通らない所まで"""
     import detail; log = {}
-    for o in [o for o in un.parts if "patch" in o and "tf" not in o and o["patch_t"] >= 6.5 and not o.name.startswith(skip)]:
+    for o in [o for o in un.parts if "patch" in o and "tf" not in o and "thin" not in o and o["patch_t"] >= 6.5 and not o.name.startswith(skip)]:
         P, c, x, y = META[o["patch"]]; P = [V(p) for p in P]; pl = detail.sphere_place(c, x, y); t = o["patch_t"]; oc = occupied(un, [o["bone"]], pts)[o["bone"]]
         def ray(q, d=3., cap=cap):                     # 点 q から奥へ、誰も通らない深さ
             while d < cap:

@@ -26,7 +26,7 @@ def headset(un, rise=(61.4, .22, .62), foot=-38, inset=0, vee=False):   # rise=(
         ear = [up(j * x, y).normalized() for x, y in dense([V(q) for q in ((95.6, -44), (108, -33), (108, 33), (95.6, 44))], 6)]; add(f"Ear {j}", patch(ear, b=2, floor=lambda p: V((p.x, p.y, 88))), "light", "head")
         if vee: add(f"Ear ring {j}", rod((j * 100, 0, 104), (j * 108.8, 0, 104), 17, .6), "dark", "head"); add(f"Ear light {j}", tube((j * 100, 0, 104), (j * 109.2, 0, 104), 9, 13, 28, .3), "cyan", "head"); continue
         for y in (-18, 18): add(f"Ear groove {j}{y}", box((j * 108.2, y, 106), (1.6, 8, 30), .5), "dark", "head")
-    add("Visor", prof([(-74, 126), (-74, 110), (0, 92), (74, 110), (74, 126), (0, 112)][::-1] if vee else [(x, z + 109) for x, z in rrect(134, 38, 9)], -85 + inset, -79 + inset, 1.5), "black", "head"); add("Eye", rod((0, -88.5 + inset * 1.8, 102 if vee else 109), (0, -80 + inset, 102 if vee else 109), 9 if vee else 14, 1.5), "cyan", "head")
+    add("Visor", prof([(-74, 126), (-74, 110), (0, 92), (74, 110), (74, 126), (0, 112)][::-1] if vee else [(x, z + 109) for x, z in rrect(134, 38, 9)], -85 + inset, -79 + inset, 1.5), "black", "head"); add("Eye", rod((0, max(-88.5 + inset * 1.8, -82.05 if inset else -99), 102 if vee else 109), (0, -80 + inset, 102 if vee else 109), 9 if vee else 14, 1.5), "cyan", "head")
     add("Neck post", rod((0, 0, foot), (0, 0, 79), 17, 1), "steel", "head"); add("Neck collar", tube((0, 0, 70), (0, 0, 77.5), 16, 40), "dark", "head")
     ontop = lambda dy: (lambda x, y: (up(x, y + dy), up(x, y + dy).normalized()))
     add("Logo top", decal(logo(50), ontop(30)), "ink", "head"); add("Number top", decal(text(un.n, 40), ontop(-34)), "ink", "head")

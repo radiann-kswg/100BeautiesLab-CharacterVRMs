@@ -7,8 +7,8 @@ def lift(un, d, x0=(-36, 36)):                         # 腹の板：二段の�
     add("Belly", cut(patch([sph(a, 135.3) for a in np.arange(0, 360, 6)], 7), *[cyl(x, y) for x in (-1, 1) for y in (-1, 1)]), "ivory", b)
     for x in x0: add(f"Lift rod {x}", rod((x, 0, -166), (x, 0, -62), 4), "steel", b); add(f"Lift tube {x}", tube((x, 0, -76), (x, 0, 44), 4.4, 7), "joint", m); add(f"Lift sleeve {x}", tube((x, 0, 34), (x, 0, 62), 7.4, 11), "joint", "chest")
 def b161(n):
-    un = Unit(n); un.trunk((0, 0, 0), (0, 0, 40)); add = un.add; H = headline(GAP); LK = lambda *q: un.links.add(frozenset(q)); s_ = 9; B = (0, 45, 90)
-    headset(un, (100, .0, .26), -48, 4.); add("Neck sleeve", tube((0, 0, 27), (0, 0, 66), 17.6, 23), "joint", "chest")
+    un = Unit(n); wheels = []; un.trunk((0, 0, 0), (0, 0, 40)); add = un.add; H = headline(GAP); LK = lambda *q: un.links.add(frozenset(q)); s_ = 9; B = (0, 45, 90)
+    headset(un, (100, .0, .26), -48, 3.4); add("Neck sleeve", tube((0, 0, 27), (0, 0, 66), 17.6, 23), "joint", "chest")
     for a in (45, 135, 225, 315): add(f"Frame arm {a}", box((61, 0, 47), (82, 26, 24), 2), "dark", "chest", tf=Z(a))
     for k in (-1, 1):
         add(f"Spine post {k}", join(box((0, k * 98, 90), (24, 12, 52), 2), box((0, k * 66, 65), (20, 92, 8), 2)), "joint", "chest")
@@ -43,11 +43,11 @@ def b161(n):
         az = 0 if j > 0 else 180; pp = (j * 166, 0, 0); sk = un.bone("Skirt" + s, pa, spin(pp, (0, 1, 0), j * 62, .38, .52), pp); LK(pa, sk); add("Skirt hinge " + s, rod((j * 166, -30, 0), (j * 166, 30, 0), 3), "brass", pa)
         for a0, a1 in (((az - 38.2, az - 17), (az + 17, az + 38.2)) if j > 0 else ((az - 38.2, az + 38.2),)): add(f"Skirt {s}{round(a0)}", cut(patch(gore(a0, a1, 90, 135, n=14), 7), cyl(j, 1), cyl(j, -1)), "ivory", sk)
         if j > 0: cl = un.bone("Pawl", pa, spin(pp, (0, 1, 0), -84, .66, .92), pp); LK(pa, cl); add("Carry pawl", cut(patch(gore(-17, 17, 90, 135, n=14), 7), cyl(j, 1), cyl(j, -1)), "violet", cl)      # 桁上げの爪
-        for k in (-1, 1): drive(un, j, k, (144, 103, 1), P=(84, 60), t=(.52, .76, .54, .80), out=72, level=1)
-    lift(un, 62); return un
+        for k in (-1, 1): wheels.append(drive(un, j, k, (144, 103, 1), P=(84, 60), t=(.52, .76, .54, .80), out=72, level=1))
+    lift(un, 62); import dress; return dress.dress(un, wheels)
 def boat(n):
-    S = SPEC[n]; un = Unit(n); un.trunk((0, 0, 0), (0, 0, 40)); add = un.add; H = headline(GAP); LK = lambda *q: un.links.add(frozenset(q)); G = -23; T0, PT0 = 39.5, 28.5
-    headset(un, (360 + G - 87 - 174, .0, .30), -30, 4.); add("Neck sleeve", tube((0, 0, 20), (0, 0, 58), 17.6, 23), "joint", "chest")
+    S = SPEC[n]; un = Unit(n); wheels = []; un.trunk((0, 0, 0), (0, 0, 40)); add = un.add; H = headline(GAP); LK = lambda *q: un.links.add(frozenset(q)); G = -23; T0, PT0 = 39.5, 28.5
+    headset(un, (360 + G - 87 - 174, .0, .30), -30, 3.4); add("Neck sleeve", tube((0, 0, 20), (0, 0, 58), 17.6, 23), "joint", "chest")
     for y in (-70, 70): add(f"Cross beam {y}", box((0, y, 24), (150, 16, 14), 2), "dark", "chest")
     add("Keel beam", join(box((0, -50, 24), (24, 52, 14), 2), box((0, 50, 24), (24, 52, 14), 2), box((55, 0, 24), (16, 156, 12), 2), box((-55, 0, 24), (16, 156, 12), 2)), "dark", "chest")
     lift(un, 52)
@@ -62,7 +62,7 @@ def boat(n):
         for y0 in (-70, 60): add(f"Hull rib {s}{y0}", box((0, y0 + 5, 146), (66, 10, 10), 2), "dark", hu, tf=T)
         on = lambda x, y, T=T: (lambda d: (d * R, d))((T @ V((x, y, math.sqrt(max(1, R * R - x * x - y * y))))).normalized())
         loc = lambda t, p, T=T: (T.inverted() @ (bd(j * t, p) * R)).to_2d()
-        if j > 0: add("Type A", decal(text("AM-LG", 9), lambda x, y: on(x - 12, y + 10)), "ink", hu); add("Type B", decal(text("7274IS" + n, 9, 60), lambda x, y: on(x - 12, y - 7)), "ink", hu)
+        if j > 0: add("Type A", decal(text("AM-LG", 9), lambda x, y: on(x + (-12 if S.get('dial') else 16), y + 10)), "ink", hu); add("Type B", decal(text("7274IS" + n, 9, 60), lambda x, y: on(x + (-12 if S.get('dial') else 16), y - 7)), "ink", hu)
         if not S.get("dial"):                              # 193：上りと下り、別々の送り口。左右で向きが逆
             add("Direction " + s, decal(ribbon([(-j * 22, y) for y in np.linspace(-96, 96, 28)], 6), on, .4), "gold", hu); y1 = j * 66
             add("Pawl " + s, decal(poly([(x - j * 22, y * j + y1) for x, y in ((-11, -14), (11, -14), (0, 14))][::j], 0, .01, 0), on, .7), "violet" if j < 0 else "cyan", hu)
@@ -70,7 +70,7 @@ def boat(n):
             c = bd(tm, k * PHI) * (R - 5); co = bd(j * T0, k * PHI) * R; q = un.bone(f"Bow{s}{k}", hu, lambda u, c=c, ex=ex, k=k, co=co, nr=nr, j=j: M.Translation((0, k * 14 * ease(u, .32, .42), 0)) @ about(co, nr, rad(-j * k * 40) * ease(u, .48, .62)) @ about(c, ex, rad(-k * 56) * ease(u, .34, .48)), c); LK(hu, q)
             add(f"Bow {s}{k}", patch(sel.strip(T0, 90, *sorted((k * PHI, k * TIP)), j, m=14), 7), "ivory", q); add(f"Bow pin {s}{k}", rod(c - ex * 20, c + ex * 20, 2.6), "brass", q)
         ke = un.bone("Keel" + s, hu, lambda u, pp=pp, j=j: about(pp, (0, 1, 0), rad(j * (-(90 - tc) * ease(u, .22, .38) + 68 * ease(u, .62, .73)))), pp); LK(hu, ke); add("Keel " + s, cut(patch(gore(az - 38.2, az + 38.2, 90, 118, n=20), 7), cyl(j, 1), cyl(j, -1)), "ivory", ke); add("Bilge " + s, cut(patch(gore(az - 38.2, az + 38.2, 118.6, 135, n=20), 7), cyl(j, 1), cyl(j, -1)), "ivory", "Belly")
-        for k in (-1, 1): drive(un, j, k, (152, 103, G), t=(.62, .85, .70, .92), level=1)
+        for k in (-1, 1): wheels.append(drive(un, j, k, (152, 103, G), t=(.62, .85, .70, .92), level=1))
     # ---- 前後の中央の板：二本の送り軸で前へ出て、板裏の柱に沿って上がり、舟形が開いたら戻る
     for k in (-1, 1):
         N = "Front" if k > 0 else "Rear"; y = -k; a = rad(66); nr = V((0, y * sin(a), cos(a))); ur = V((0, -y * cos(a), sin(a))); end = 58 if k < 0 and S.get("dial") else 12
@@ -82,7 +82,7 @@ def boat(n):
         add(f"Rack post {N}", join(rod((0, y * 152, 0), at(-54), 5), rod(at(-54), at(44), 5)), "steel", ra); add(f"Rack slider {N}", tube(at(-38), at(-10), 5.4, 8), "joint", sh); add(f"Rack bracket {N}", box((0, 0, 159), (12, 14, 10), 1), "joint", sh, tf=M(((1, 0, 0, 0), (0, ur.y, nr.y, ur.y * -20), (0, ur.z, nr.z, ur.z * -20), (0, 0, 0, 1))))
         add(f"Lamp {N}", cap(-k), "cyan" if k > 0 else "gold", ra); add(f"Lamp bar {N}", join(rod((-16, y * 152, 0), (16, y * 152, 0), 3), rod((0, y * 152, 0), (0, y * 160, 0), 5)), "steel", ra)
     if S.get("dial"): dial(un)
-    return un
+    import dress; return dress.dress(un, wheels)
 def plate(un, N, rim, sh, k):
     un.add("Rack " + N, patch(rim, 6), "ivory", sh); on = lambda x, y: (lambda d: (d * R, d))(V((x, y, math.sqrt(max(1, R * R - x * x - y * y)))).normalized())
     for i, p in enumerate((38, 48, 58, 68)): y = -k * R * sin(rad(p)); w = (62, 50, 38, 26)[i]; un.add(f"Step {N}{i}", decal(ribbon([(x, y) for x in np.linspace(-w, w, 12)], 7 * cos(rad(p)) + 1), on, .5), "gold" if i else "cyan", sh)
@@ -98,7 +98,7 @@ def dial(un):                                           # 背の計数盤：十�
     add("Dial hand", box((0, 20, 139), (7, 48, 2.4), .6), "cyan", d, tf=T)
     for i in range(16):
         q = 2 * math.pi * (i + .5) / 16; h = 125 if i % 2 else 131; b = un.bone(f"Petal{i}", d, slide(P(42, q, 0), .84, .98), P(36, q, h)); LK(d, b)
-        R_ = M.Rotation(q - math.pi / 2, 4, "Z"); w = lambda r: r * math.tan(math.pi / 8) - .5
+        R_ = M.Rotation(q - math.pi / 2, 4, "Z"); w = lambda r: r * math.tan(math.pi / 8) - 1.8
         pts = [(-2, 9), (2, 9), (w(17), 17), (w(46), 46), (6, 50), (-6, 50), (-w(46), 46), (-w(17), 17)]
         add(f"Petal {i}", poly([(R_ @ V((x, y, 0))).to_2d() for x, y in pts], 0, 5, .6), "ivory", b, tf=T @ M.Translation((0, 0, h)))
         for z_ in (-.5, 5): add(f"Mark {i}{z_}", poly([(R_ @ V((x, y + 42, 0))).to_2d() for x, y in rrect(7, 7, 1.5)], 0, .5, 0), "cyan" if i == 3 else "gold", b, tf=T @ M.Translation((0, 0, h + z_)))
