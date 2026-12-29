@@ -5,7 +5,7 @@ from pathlib import Path
 import kit, detail, gclash
 from kit import *
 HERE = Path(__file__).resolve().parent; NORMAL = HERE.parents[1] / "7274Automatons" / "Normal"
-n = sys.argv[sys.argv.index("--") + 1]; SRC_ = {"393": "93", "374": "273", "573": "273", "574": "273", "283": "82", "521": "82", "10": "11", "109": "112", **dict.fromkeys(("132", "138", "139", "154", "156", "238"), "182")}[n]; UP = {"374": 10, "573": 10, "574": 10}.get(n, 0)      # UP=首で足す身長 (mm)
+n = sys.argv[sys.argv.index("--") + 1]; SRC_ = {"393": "93", "374": "273", "573": "273", "574": "273", "283": "82", "521": "82", "10": "11", "109": "112", **dict.fromkeys(("132", "138", "139", "154", "156", "238", "240"), "182")}[n]; UP = {"374": 10, "573": 10, "574": 10}.get(n, 0)      # UP=首で足す身長 (mm)
 LIFT = {"521": [("hips", -20), ("leftLowerLeg", 20), ("rightLowerLeg", 20)]}.get(n, [("head", UP)] if UP else [])      # 立ち姿だけ、その骨から先を上下へ動かす (mm)
 bpy.ops.preferences.addon_enable(module="bl_ext.blender_org.vrm"); bpy.ops.wm.open_mainfile(filepath=str(NORMAL / f"7274IS{SRC_}" / f"7274IS{SRC_}-jointed.blend"))
 sc = bpy.context.scene; arm = next(o for o in bpy.data.objects if o.type == "ARMATURE"); obs = lambda: [o for o in bpy.data.objects if o.type == "MESH" and o.vertex_groups and o.data.vertices]
@@ -30,6 +30,24 @@ def lift(root, dz):                                    # 骨と部品を基準�
             if k in top_ and fc.data_path.endswith("location"):
                 ax = (arm.data.bones[k].matrix_local.to_3x3().inverted() @ V((0, 0, 1)))[fc.array_index]
                 for kp in fc.keyframe_points: d = -ax * dz / 1000 * (1 - e_(kp.co.x)); kp.co.y += d; kp.handle_left.y += d; kp.handle_right.y += d
+CAR = {"240": 410}.get(n)                              # 脚の無い車両形。値は身長 (mm)
+LEGS = {"leftFrontLowerLeg": (0, 1, 53.6, 24), "rightFrontLowerLeg": (0, 0, -53.6, -24), "leftLowerLeg": (0, 3, 126.4, 156), "rightLowerLeg": (0, 2, -126.4, -156)}      # 骨: (_, 組, 立ち姿の向き, 車輪の向き)
+WR, WD, WO = 36, 111, 22                               # 車輪の半径、股から車軸まで下へ、外へ (脚が真下を向いた時)
+if CAR:                                                # 182 の脛を股から外へ倒し、装甲を泥よけにする。脹脛と足は車輪へ替える
+    import re
+    feet = {b.name for k in ("leftFoot", "rightFoot", "leftFrontFoot", "rightFrontFoot") for b in (arm.data.bones[k], *arm.data.bones[k].children_recursive)}
+    for o in [o for o in obs() if bone(o) in feet or re.search(r"calf|ankle|Rail hip rail|group\d window|Pin post|_group\d blade|Shoe hip (rail|tube|shoe)|shin armour Collar", o.name)]: bpy.data.objects.remove(o)
+    drop_ = 520 - CAR - 18; lo_, hi_ = 0., 100.        # 残り 18 mm は冠で下げる
+    for _ in range(50): th = (lo_ + hi_) / 2; h = WD * math.cos(rad(th)) - WO * math.sin(rad(th)) + WR; lo_, hi_ = (th, hi_) if h > 172 - drop_ else (lo_, th)
+    print("DERIVE tilt", round(th, 1)); SWING = {}; sc.frame_set(88); bpy.context.view_layer.update()
+    for k, (_, g, a, a2) in LEGS.items():
+        pb = arm.pose.bones[k]; pb.rotation_mode = "QUATERNION"; B_ = (arm.matrix_world @ pb.matrix).to_3x3().normalized(); basis = pb.matrix_basis.to_3x3().normalized(); t_ = V((math.cos(rad(a)), math.sin(rad(a)), 0)); SWING[k] = (arm.matrix_world @ pb.matrix).translation * 1000
+        prev = None
+        for f in range(1, 206):
+            u = ((f - 1) if f <= 88 else (205 - f) if f >= 118 else 87) / 87; e = ease(min(1, max(0, u)), .35, 1.); R3 = (M.Rotation(rad((a2 - a) * e), 3, "Z") @ M.Rotation(rad(th * e), 3, -t_)); q = (basis @ B_.inverted() @ R3 @ B_).to_quaternion()
+            if prev and prev.dot(q) < 0: q.negate()
+            prev = q; pb.rotation_quaternion = q; pb.keyframe_insert("rotation_quaternion", frame=f)
+    LIFT = [("hips", -drop_)]
 for k in LIFT: lift(*k)
 if n == "521":                                         # 脛が上がった分、腿から下りる棒の下の端を詰める
     sc.frame_set(88); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
@@ -202,9 +220,9 @@ if SRC_ == "182":
     for o in obs():                                    # 首を縮めると胴に当たるので、冠だけを低くして DB の身長にする
         if bone(o) == "Guide001":
             T = S88[bone(o)] @ rest(o); Ti = T.inverted()
-            H_, B_ = (510, 480) if n == "132" else (500, 470)
-            for v in o.data.vertices: p = T @ v.co; p.z = min(p.z, B_ + (p.z - B_) * (H_ - B_) / (520.03 - B_)); v.co = Ti @ p
-    C = "Guide006"; bed = front(["V2_breast face", "V2_breast edge"], "y"); box = lambda x0, z0, w, h, r=2: [(x + x0, z + z0) for x, z in rrect(w, h, r)]
+            H_, B_ = (510, 480) if n == "132" else (500, 470); Z0 = 520.03 - (drop_ if CAR else 0); H_, B_ = (CAR, Z0 - 50) if CAR else (H_, B_)
+            for v in o.data.vertices: p = T @ v.co; p.z = min(p.z, B_ + (p.z - B_) * (H_ - B_) / (Z0 - B_)); v.co = Ti @ p
+    C = "Guide006"; YC = -drop_ if CAR else 0; bed = front(["V2_breast face", "V2_breast edge"], "y"); box = lambda x0, z0, w, h, r=2: [(x + x0, z + z0 + YC) for x, z in rrect(w, h, r)]
     put = lambda nm, ring, d, mt, b=C, pl=bed, lo=-1., hole=None, st=4: add(f"{n} {nm}", detail.slab([flat(ring)] + ([flat(hole)[::-1]] if hole else []), pl, lo, d, min(.7, abs(d) * .25), st), mt, b)
     def path(ps, w):                                   # 折れ線を幅 w の帯にする (左回り)
         ps = [V((p[0], p[1], 0)) for p in ps]; L_, R_ = [], []
@@ -217,6 +235,15 @@ if SRC_ == "182":
         for i, (x, z) in enumerate(((-40, 348), (-40, 338))): put(f"Input {i}", box(x, z, 16, 5, 1), 2., "v2_brass", lo=0)
         put("Inverted out", detail.disc(6.5, 42, 312, 24), 2.4, "v2_cyan", lo=0, hole=detail.disc(3.6, 42, 312, 24))
         for i in range(4): put(f"Gate {i}", box((i - 1.5) * 15, 281, 9, 5, 1), 1.2, "v2_cyan")
+    elif CAR:                                          # 八本の流れが四本ずつ二組。金の入口から入り、先で巻いて (反転して) 出る。外側の紫の柵が、組ごとに通す・止める
+        back = front(["Armour back pack G010"], "y", yaw=180)
+        for where, pl, b, w, zc, h, up in (("", bed, C, 100, 326, 34, 2.), ("Back ", back, "Guide010", 128, 348, 58, 2.4)):
+            for g in (-1, 1):
+                put(f"{where}Gate {g}", box(g * (w / 2 + 1), zc - 4, 4, h + 14, 1.5), up, "v2_violet", b, pl, lo=0)
+                for i in range(4):
+                    x = g * (w / 2 - 8 - i * (w - 26) / 7.4); put(f"{where}Lane {g}{i}", box(x, zc, w * .092, h, 2), up, "v2_ivory", b, pl, lo=0); put(f"{where}In {g}{i}", box(x, zc + h / 2 + 4.5, w * .06, 4, 1), up, "v2_brass", b, pl, lo=0)
+                    put(f"{where}Curl {g}{i}", detail.disc(w * .038, x, YC + zc - h / 2 - 5.4, 24), up, "v2_cyan", b, pl, lo=0, hole=detail.disc(w * .02, x, YC + zc - h / 2 - 5.4, 24))
+        put("Back rail", box(0, 390, 140, 4, 1.5), 1.2, "v2_steel", "Guide010", back)
     else:                                              # 番地で一枚だけを選ぶ。138・139・154・156 は選んだ板が下がり、238 は上がる。154 は十六枚、139・156 は四枚が二組
         N_, G_, A_ = {"138": (8, 1, 3), "238": (8, 1, 3), "139": (4, 2, 2), "156": (4, 2, 2), "154": (16, 1, 4)}[n]; back = front(["Armour back pack G010"], "y", yaw=180)
         for where, pl, b, w, zc, h in (("", bed, C, 100, 318, 40), ("Back ", back, "Guide010", 128, 344, 66)):
@@ -237,7 +264,28 @@ if SRC_ == "182":
     for sd, b in ((1, "L"), (-1, "R")):                # 番号札の跡は、縦の通気口にする
         t = front([f"Flank {b} number seat"], "y"); b_ = bone(bpy.data.objects[f"Flank {b} number seat"])
         for i in range(4): put(f"Flank vane {b}{i}", box(sd * 141 + (i - 1.5) * 6, 349.5, 2.6, 15, 1), .8, "v2_steel", b_, t, -.3)
-    for g, k, yaw in ((0, "G051", -53.6), (1, "G062", 53.6), (2, "G073", -126.4), (3, "G084", 126.4)):      # 外側を下る二本の導きと、上下二つの爪。出口は輪
+    if CAR:                                            # 股の軸から二股の腕が下り、車輪を両側から持つ。装甲は腕に付いた泥よけ
+        def lathe(prof, c, ax, seg=48, cut=None):      # prof=[(半径, 軸方向)…] を軸のまわりに回す (閉じた断面)
+            bm = bmesh.new(); u = ax.orthogonal().normalized(); w = ax.cross(u); R_ = []
+            for i in range(seg):
+                d = u * cos(2 * math.pi * i / seg) + w * sin(2 * math.pi * i / seg); R_.append([bm.verts.new(c + d * (q - (cut if cut and i % 4 == 0 and q > WR - .5 else 0)) + ax * h) for q, h in prof])
+            for A, B in zip(R_, R_[1:] + R_[:1]):
+                for j in range(len(prof)): bm.faces.new((A[j], A[j - 1], B[j - 1], B[j]))
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return bm
+        def beam(p, q, ax, w, t):                      # p から q への、角を落とした平たい腕
+            d = (q - p).normalized(); m = d.cross(ax); L_ = (q - p).length; ring = [(-w * .3, -w / 2), (L_ + w * .3, -w / 2 * .8), (L_ + w / 2 * .8, 0), (L_ + w * .3, w / 2 * .8), (-w * .3, w / 2), (-w / 2, 0)]
+            bm = bmesh.new(); v = [[bm.verts.new(p + d * x + m * y + ax * (h * t / 2)) for x, y in ring] for h in (-1, 1)]; bm.faces.new(v[0][::-1]); bm.faces.new(v[1])
+            for i in range(6): bm.faces.new((v[0][i - 1], v[0][i], v[1][i], v[1][i - 1]))
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bmesh.ops.bevel(bm, geom=bm.edges[:], offset=1.2, segments=2, affect="EDGES", profile=.5); return bm
+        for (k, (_, g, a, a2)), sh in zip(LEGS.items(), ("G062", "G051", "G084", "G073")):
+            R3 = M.Rotation(rad(a2 - a), 3, "Z") @ M.Rotation(rad(th), 3, -V((cos(rad(a)), sin(rad(a)), 0))); p0 = SWING[k] - V((0, 0, drop_)); c = p0 + R3 @ (V((sin(rad(a)), -cos(rad(a)), 0)) * WO - V((0, 0, WD))); ax = (R3 @ V((cos(rad(a)), sin(rad(a)), 0))).normalized(); b_ = bone(bpy.data.objects[f"Armour group{g} shin armour {sh}"]); W2 = 15; p1 = p0.lerp(c, .5)          # 腕は、畳んだ時に股の部品が下りてくる所を空けて、泥よけの内側から始める
+            add(f"{n} Tyre {g}", lathe([(WR, -W2 + 5), (WR, W2 - 5), (WR - 2, W2 - 2), (WR - 6, W2), (WR - 15, W2 - 1), (WR - 15, -W2 + 1), (WR - 6, -W2), (WR - 2, -W2 + 2)], c, ax, 72, 1.6), "v2_black", b_)
+            add(f"{n} Wheel rim {g}", lathe([(WR - 14.5, -W2 + 2), (WR - 14.5, W2 - 2), (WR - 17.5, W2 - .5), (WR - 19, W2 - 4), (WR - 19, -W2 + 4), (WR - 17.5, -W2 + .5)], c, ax), "v2_steel", b_)
+            add(f"{n} Wheel disc {g}", lathe([(WR - 18.5, -W2 + 5), (WR - 18.5, W2 - 5), (12, W2 - 2), (6, W2 - 2), (6, -W2 + 2), (12, -W2 + 2)], c, ax), "v2_ivory", b_)
+            add(f"{n} Axle {g}", lathe([(6.2, -W2 - 8), (6.2, W2 + 8), (4.5, W2 + 9.5), (.5, W2 + 9.5), (.5, -W2 - 9.5), (4.5, -W2 - 9.5)], c, ax, 32), "v2_brass", b_)
+            for j in (-1, 1): add(f"{n} Fork {g}{j}", beam(p1 + ax * j * (W2 + 4), c + ax * j * (W2 + 4), ax, 12, 5), "v2_joint", b_)
+            for j in (-1, 1): add(f"{n} Fork stud {g}{j}", lathe([(.5, W2 + 1.5), (5, W2 + 1.5), (5, W2 + 14), (3.5, W2 + 15.5), (.5, W2 + 15.5)], p1, ax * j, 24), "v2_steel", b_)      # 腕を泥よけの内側へ留める
+    for g, k, yaw in () if CAR else ((0, "G051", -53.6), (1, "G062", 53.6), (2, "G073", -126.4), (3, "G084", 126.4)):      # 外側を下る二本の導きと、上下二つの爪。出口は輪
         t = front([f"Armour group{g} shin armour {k}"], "y", yaw=yaw); b_ = bone(bpy.data.objects[f"Armour group{g} shin armour {k}"])
         for j in (-1, 1): put(f"Shin rail {g}{j}", box(j * 25, 98, 5, 64, 2), .4, "v2_brass", b_, t)
         if n == "132": put(f"Shin pawl {g}", box(0, 88, 22, 14, 3), .5, "v2_violet", b_, t); put(f"Shin step {g}", box(0, 104, 36, 5, 1.5), .6, "v2_dark", b_, t)
