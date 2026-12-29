@@ -81,4 +81,5 @@ rad = max(((o.evaluated_get(dg).matrix_world @ v.co) - C).length for o in left_ 
 arm.data.vrm_addon_extension.vrm1.meta.vrm_name = arm.name + " core lite"; f = D / f"7274IS{n}-core-{'cull' if CULL else 'lite'}"; bpy.ops.wm.save_as_mainfile(filepath=str(f) + ".blend", compress=True)
 for o in left_: o.select_set(True)
 assert bpy.ops.export_scene.vrm(filepath=str(f) + ".vrm", use_addon_preferences=False, export_only_selections=True, armature_object_name=arm.name, export_gltf_animations=False, ignore_warning=True) == {"FINISHED"}
+if not n.endswith("A"): sys.path.insert(0, str(Path(__file__).resolve().parent)); from lamps import lamps; assert lamps(Path(str(f) + ".vrm"))      # A は土台の素材のまま
 print("LITE", json.dumps(dict(unit=n, cull=CULL, before=len(T), seen=int(keep.sum()), after=sum(len(o.data.polygons) for o in left_), worstNormalDiff=round(max(turn), 6), flatError_mm=round(worst * 1000, 4), parts=len(obs), partsAfter=left, radius=round(rad, 2), worstPixelDiff=round(max(lost), 6), meanPixelDiff=round(float(np.mean(lost)), 7))))
