@@ -39,9 +39,16 @@ def flat(b, me, tol=2e-5):                             # 陰影まで平らな�
     if E: bmesh.ops.dissolve_limit(c, angle_limit=math.radians(.1), use_dissolve_boundaries=False, verts=W, edges=E, delimit={"SHARP", "MATERIAL"}); bmesh.ops.triangulate(c, faces=c.faces); t = BVHTree.FromBMesh(c); d = max(t.find_nearest(p)[3] for p in P)
     if E and d < tol and len(c.faces) < len(b.faces): c.to_mesh(me); worst = max(worst, d)
     c.free(); nn = np.empty(len(me.loops) * 3, np.float32); me.attributes["n0"].data.foreach_get("vector", nn); me.attributes.remove(me.attributes["n0"]); me.normals_split_custom_set(nn.reshape(-1, 3))
+PIX = {}
+def near(o):                                           # 元の素材も画像付きの部品：その部品に貼られた色の中央値に、いちばん近い無地の素材を選ぶ
+    im = next(l.from_node.image for n in o.data.materials[0].node_tree.nodes if n.type == "BSDF_PRINCIPLED" for l in n.inputs[0].links if l.from_node.type == "TEX_IMAGE"); w, h = im.size
+    if im.name not in PIX: a = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(a); PIX[im.name] = a.reshape(h, w, 4)[..., :3]
+    uv = np.empty(len(o.data.loops) * 2, np.float32); o.data.uv_layers.active.data.foreach_get("uv", uv); uv = uv.reshape(-1, 3, 2).mean(1) % 1; c = np.median(PIX[im.name][(uv[:, 1] * h).astype(int) % h, (uv[:, 0] * w).astype(int) % w], 0)
+    c = np.where(c < .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4); col = lambda m: np.array(next(n for n in bpy.data.materials[m].node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs[0].default_value[:3])
+    m = min(("v2_ivory", "v2_steel", "v2_dark", "v2_black", "v2_joint"), key=lambda m: float(((col(m) ** .45 - c ** .45) ** 2).sum())); print("PLAIN", o.name, c.round(3), m); return m
 def plain(o):                                          # 表面の仕上げの画像は、格納用のコアへは載せない (既存の格納コアと同じ)
     if not any(x.type == "TEX_IMAGE" for x in o.data.materials[0].node_tree.nodes): return
-    m = o.get("plain") or ("v2_dark" if " calf " in o.name else "v2_steel" if "elbow cap" in o.name else "v2_ivory"); o.data.materials.clear(); o.data.materials.append(bpy.data.materials[m])
+    m = o.get("plain"); m = near(o) if m and m not in bpy.data.materials else m or ("v2_dark" if " calf " in o.name else "v2_steel" if "elbow cap" in o.name else "v2_ivory"); o.data.materials.clear(); o.data.materials.append(bpy.data.materials[m])
 def soup(L):                                           # 部品の三角形と、角の法線 (外の座標)
     A, B = [], []
     for o in L:
