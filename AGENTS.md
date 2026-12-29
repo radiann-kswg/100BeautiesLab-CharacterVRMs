@@ -105,8 +105,9 @@
 - 本リポジトリは百花繚乱研究所のキャラクター VRM を扱う **Unity プロジェクト**。`Library/` `Temp/` `Logs/` `obj/` `UserSettings/` などの生成物ディレクトリはエージェントが編集・コミット対象にしない。
 - `.meta` ファイルは Unity が管理する。アセットの追加・移動・削除時は対応する `.meta` の整合に注意し、手動で乱造しない。
 - VRM モデル等のバイナリアセットの改変は User の明示的な依頼がある場合のみ行う。
-- **編集用の Blender ファイル（`.blend`）は必ず Unity の `Assets/` フォルダの外に置く。** 原本・作業コピー・バックアップ（`.blend1` など）を含め、`Assets/` 配下には一時的にも保存しない。保存先には `100BeautiesLab-CharacterNative/` 配下の該当作品・機体のフォルダを使う。
 - キャラクターの不変特徴（外見・設定）を改変する提案はしない（創作内容は User 監修）。
+- **編集用の Blender ファイルは、必ず `Assets/` の外に置く**（2026-12-29 User 指定。Claude・Codex 共通）。
+  - `.blend` と控えの `.blend1` は `100BeautiesLab-CharacterNative/` の作品・制作段階のフォルダに置く。`Assets/` に置くと、Unity が Blender を起動して取り込もうとし、不要な `.meta` もできる。
 - **CPU が圧迫してきたら GPU も活用する**（2026-12-29 User 指定。Claude・Codex 共通）。
   - Blender のレンダーは GPU で行う。`--factory-startup` で起動すると設定が空になり CPU に落ちるので、Cycles の計算デバイスに OPTIX（無ければ CUDA）だけを有効にし、`scene.cycles.device = "GPU"` とデノイズの GPU 使用をスクリプトで指定する。描画の時間やログで、GPU が使われたことを確かめる。
   - GPU に載らない形状計算・当たり検査・書き出しは、`-t` でスレッド数を絞り、優先度を下げて、同時に動かす本数を抑える。ほかのエージェントや User の作業も同じ PC で動いている前提で数を決める。
