@@ -5,7 +5,7 @@ from pathlib import Path
 import kit, detail, gclash
 from kit import *
 HERE = Path(__file__).resolve().parent; NORMAL = HERE.parents[1] / "7274Automatons" / "Normal"
-n = sys.argv[sys.argv.index("--") + 1]; SRC_ = {"393": "93", "374": "273", "573": "273", "574": "273", "283": "82", "521": "82", "284": "82", "285": "82", "10": "11", "109": "112", **dict.fromkeys(("132", "138", "139", "154", "156", "238", "240"), "182")}[n]; UP = {"374": 10, "573": 10, "574": 10}.get(n, 0)      # UP=首で足す身長 (mm)
+n = sys.argv[sys.argv.index("--") + 1]; SRC_ = {"393": "93", "374": "273", "573": "273", "574": "273", "283": "82", "521": "82", "284": "82", "285": "82", "221": "82", "74": "225", "10": "11", "109": "112", **dict.fromkeys(("132", "138", "139", "154", "156", "238", "240", "32"), "182")}[n]; UP = {"374": 10, "573": 10, "574": 10}.get(n, 0)      # UP=首で足す身長 (mm)
 LIFT = {"521": [("hips", -20), ("leftLowerLeg", 20), ("rightLowerLeg", 20)]}.get(n, [("head", UP)] if UP else [])      # 立ち姿だけ、その骨から先を上下へ動かす (mm)
 bpy.ops.preferences.addon_enable(module="bl_ext.blender_org.vrm"); bpy.ops.wm.open_mainfile(filepath=str(NORMAL / f"7274IS{SRC_}" / f"7274IS{SRC_}-jointed.blend"))
 sc = bpy.context.scene; arm = next(o for o in bpy.data.objects if o.type == "ARMATURE"); obs = lambda: [o for o in bpy.data.objects if o.type == "MESH" and o.vertex_groups and o.data.vertices]
@@ -30,24 +30,25 @@ def lift(root, dz):                                    # 骨と部品を基準�
             if k in top_ and fc.data_path.endswith("location"):
                 ax = (arm.data.bones[k].matrix_local.to_3x3().inverted() @ V((0, 0, 1)))[fc.array_index]
                 for kp in fc.keyframe_points: d = -ax * dz / 1000 * (1 - e_(kp.co.x)); kp.co.y += d; kp.handle_left.y += d; kp.handle_right.y += d
-CAR = {"240": 410}.get(n)                              # 脚の無い車両形。値は身長 (mm)
+CAR = {"240": 410, "32": 560}.get(n)                              # 脚の無い車両形。値は身長 (mm)
 LEGS = {"leftFrontLowerLeg": (0, 1, 53.6, 24), "rightFrontLowerLeg": (0, 0, -53.6, -24), "leftLowerLeg": (0, 3, 126.4, 156), "rightLowerLeg": (0, 2, -126.4, -156)}      # 骨: (_, 組, 立ち姿の向き, 車輪の向き)
 WR, WD, WO = 36, 111, 22                               # 車輪の半径、股から車軸まで下へ、外へ (脚が真下を向いた時)
 if CAR:                                                # 182 の脛を股から外へ倒し、装甲を泥よけにする。脹脛と足は車輪へ替える
     import re
     feet = {b.name for k in ("leftFoot", "rightFoot", "leftFrontFoot", "rightFrontFoot") for b in (arm.data.bones[k], *arm.data.bones[k].children_recursive)}
-    for o in [o for o in obs() if bone(o) in feet or re.search(r"calf|ankle|Rail hip rail|group\d window|Pin post|_group\d blade|Shoe hip (rail|tube|shoe)|shin armour Collar", o.name)]: bpy.data.objects.remove(o)
-    drop_ = 520 - CAR - 18; lo_, hi_ = 0., 100.        # 残り 18 mm は冠で下げる
-    for _ in range(50): th = (lo_ + hi_) / 2; h = WD * math.cos(rad(th)) - WO * math.sin(rad(th)) + WR; lo_, hi_ = (th, hi_) if h > 172 - drop_ else (lo_, th)
+    for o in [o for o in obs() if bone(o) in feet or re.search(r"calf|ankle|group\d window|Pin post|_group\d blade|shin armour Collar" + ("" if n == "32" else r"|Rail hip rail|Shoe hip (rail|tube|shoe)"), o.name)]: bpy.data.objects.remove(o)
+    EX, SD = (46, (.84, .5435)) if n == "32" else (0, (0, 0)); drop_ = 0 if EX else 520 - CAR - 18; lo_, hi_ = 0., 100.        # 残り 18 mm は冠で下げる。EX=泥よけが股から離れる長さ、SD=その向き (外, 下)
+    for _ in range(50): th = (lo_ + hi_) / 2; h = (WD + EX * SD[1]) * math.cos(rad(th)) - (WO + EX * SD[0]) * math.sin(rad(th)) + WR; lo_, hi_ = (th, hi_) if h > 172 - drop_ else (lo_, th)
     print("DERIVE tilt", round(th, 1)); SWING = {}; sc.frame_set(88); bpy.context.view_layer.update()
     for k, (_, g, a, a2) in LEGS.items():
         pb = arm.pose.bones[k]; pb.rotation_mode = "QUATERNION"; B_ = (arm.matrix_world @ pb.matrix).to_3x3().normalized(); basis = pb.matrix_basis.to_3x3().normalized(); t_ = V((math.cos(rad(a)), math.sin(rad(a)), 0)); SWING[k] = (arm.matrix_world @ pb.matrix).translation * 1000
-        prev = None
+        prev = None; leg_ = lambda q: V((math.sin(rad(a)), -math.cos(rad(a)), 0)) * q[0] - V((0, 0, q[1])); lc = {fc.array_index: fc for l in arm.animation_data.action.layers for st in l.strips for cb in st.channelbags for fc in cb.fcurves if fc.data_path == f'pose.bones["{k}"].location'}; base = {f: V([lc[i].evaluate(f) if i in lc else pb.location[i] for i in range(3)]) for f in range(1, 206)}
         for f in range(1, 206):
             u = ((f - 1) if f <= 88 else (205 - f) if f >= 118 else 87) / 87; e = ease(min(1, max(0, u)), .35, 1.); R3 = (M.Rotation(rad((a2 - a) * e), 3, "Z") @ M.Rotation(rad(th * e), 3, -t_)); q = (basis @ B_.inverted() @ R3 @ B_).to_quaternion()
             if prev and prev.dot(q) < 0: q.negate()
             prev = q; pb.rotation_quaternion = q; pb.keyframe_insert("rotation_quaternion", frame=f)
-    LIFT = [("hips", -drop_)]
+            if EX: pb.location = base[f] + (B_ @ basis.inverted()).inverted() @ (R3 @ leg_(SD)) * EX / 1000 * ease(min(1, max(0, u)), .62, 1.); pb.keyframe_insert("location", frame=f)
+    LIFT = [("head", 40)] if EX else [("hips", -drop_)]
 for k in LIFT: lift(*k)
 if n == "521":                                         # 脛が上がった分、腿から下りる棒の下の端を詰める
     sc.frame_set(88); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
@@ -58,6 +59,10 @@ if n == "521":                                         # 脛が上がった分�
         if bone(o) in ("Collar L", "Collar R"):        # 襟は下の端を残し、上の端を下げる
             z = [(o.evaluated_get(dg).matrix_world @ v.co).z for v in o.evaluated_get(dg).data.vertices]; lo, hi = min(z), max(z); R_ = o.matrix_world.inverted().to_3x3(); print("DERIVE collar", o.name, round(lo * 1000), round(hi * 1000))
             for v, h in zip(o.data.vertices, z): v.co -= R_ @ V((0, 0, min(.02, (hi - lo) * .75) * (h - lo) / (hi - lo)))
+if n in ("221", "74"):                                 # 腕を付けない。肩の覆いは残し、空いた所へ背負う筒をしまう
+    gone = {b.name for a in ("leftLowerArm", "rightLowerArm") for b in arm.data.bones[a].children_recursive} | {"Guide035", "Guide021", "Cap in L", "Cap in R"}
+    if n == "74": gone -= {"Guide035"}; gone |= {"Guide019", "Guide034", "Guide036", "Strut link", "Wheel stem", *(f"Strut {i}" for i in (1, 2, 3)), *(f"Guide0{i}" for i in range(88, 94))}      # 後ろの補助輪も付けない
+    for o in [o for o in obs() if bone(o) in gone or o.name.startswith(("Shoe cap shoe", "Shoe strut", "Pin strut", "FIFO"))]: bpy.data.objects.remove(o)
 P = {f: deform(f) for f in range(1, 89)}; S88 = P[88]
 def rest(o): return MM @ o.matrix_world
 def front(names, axis, box=None, yaw=0):                                # 立ち姿での面へ置く。axis="y" 正面から / "z" 上から。yaw=正面から左へ回した向き (度)
@@ -171,6 +176,11 @@ if SRC_ == "273":                                      # 八ビットのレジ�
     add(f"{n} Eye rim", detail.slab([detail.disc(11.5, 0, z, 32), detail.disc(9.2, 0, z, 32)[::-1]], vis, -.5, 1.8, .4, 4), "v2_steel", E_); add(f"{n} Eye", detail.slab([detail.disc(9, 0, z, 32)], vis, -.5, 2.6, .8, 4), "v2_cyan", E_)
     plate("V2_helmet B", 3, 50, -8, 23, text(n, 21, 41), "Guide001"); relabel("LTI_V2_L cap", "Armour L cap G038", f"AM-LG 7274IS{n}", 0)
     drop(*[o.name for o in obs() if o.name.startswith(("V2_motif", "V2_eye", "Seat eye", "V2_no 273")) and o.name != "V2_motif panel"], "Seat no 273", "V2_number plate", "LTI_V2_helmet B")
+def ribbon(ps, w):                                     # 折れ線を幅 w の帯にする (左回り)
+    ps = [V((p[0], p[1], 0)) for p in ps]; L_, R_ = [], []
+    for i, p in enumerate(ps):
+        ns = [V((-(b - a).y, (b - a).x, 0)).normalized() for a, b in zip(ps, ps[1:])]; a, b = ns[max(0, i - 1)], ns[min(i, len(ns) - 1)]; m = (a + b).normalized() * (w / 2 / max(.4, (a + b).normalized().dot(a))); L_.append(p + m); R_.append(p - m)
+    return [(q.x, q.y) for q in R_ + L_[::-1]]
 if SRC_ == "82":
     C = "Guide019"; bed = front(["82 Adder bank", "82 Adder bank.001"], "y"); put = lambda nm, ring, pl, lo, d, mt, b, hole=None: add(f"{n} {nm}", detail.slab([flat(ring)] + ([flat(hole)[::-1]] if hole else []), pl, lo, d, min(.8, d * .25), 5), mt, b)
     box = lambda x0, z0, w, h, r=2: [(x + x0, z + z0) for x, z in rrect(w, h, r)]; Y = -20 if n == "521" else 0      # Y=胴と頭の下がり
@@ -217,6 +227,71 @@ if n == "285":                                         # 主役は腰の裾の�
     for sd, S_ in ((1, "L"), (-1, "R")):
         side = front([f"Armour {S_} shin armour Flank {S_} 1", f"Armour {S_} calf Flank {S_}"], "y", yaw=sd * 90); b = bone(bpy.data.objects[f"Armour {S_} shin armour Flank {S_} 1"])
         for i in range(4): put(f"Ankle step {sd}{i}", box(-20 * sd, 51 + i * 11, 62 - i * 5, 9, 2.5), side, -.6, 9 - i * 2.2, "v2_ivory", b)
+if n == "221":                                         # 単発のパルスが二組。長い筒と短い筒の背丈が、そのまま二つのパルスの幅になる
+    for z, w, k in ((357, 92, "long"), (296, 34, "short")):
+        put(f"Trace rim {k}", box(0, z, 164, 54, 5), bed, -.8, 1.8, "v2_steel", C, box(0, z, 156, 46, 3)); put(f"Trace bed {k}", box(0, z, 155, 45, 3), bed, -.8, .4, "v2_black", C)
+        put(f"Pulse {k}", ribbon([(-50, z - 14), (-34, z - 14), (-34, z + 14), (-34 + w, z + 14), (-34 + w, z - 14), (70, z - 14)], 5.5), bed, 0, 2.2, "v2_cyan", C)
+        put(f"Trigger {k}", [(-71, z - 21), (-58, z - 14), (-71, z - 7)], bed, 0, 2.2, "v2_brass", C); put(f"Clear {k}", box(-66, z + 13, 9, 9, 2), bed, 0, 2., "v2_violet", C)
+if n == "74":                                          # D型フリップフロップが二つ。左から入力と時計、右へ出力と、反転した出力 (輪)
+    C = "Guide018"; bed = front(["225 Control bed"], "y"); house = front(["225 Display housing"], "y"); plt = front(["V2_number plate"], "y"); box = lambda x0, z0, w, h, r=2: [(x + x0, z + z0) for x, z in rrect(w, h, r)]
+    put = lambda nm, ring, pl, lo, d, mt, b, hole=None: add(f"{n} {nm}", detail.slab([flat(ring)] + ([flat(hole)[::-1]] if hole else []), pl, lo, d, min(.8, d * .25), 5), mt, b)
+    for j in (-1, 1):
+        x = j * 41; put(f"Latch {j}", box(x, 324, 44, 100, 4), bed, -.8, 2.6, "v2_ivory", C, box(x, 330, 22, 58, 3)); put(f"Latch bed {j}", box(x, 330, 22, 58, 3), bed, -.8, .4, "v2_black", C)
+        put(f"State {j}", box(x, 330 - j * 13, 16, 26, 2), bed, 0, 2., "v2_cyan" if j < 0 else "v2_violet", C)
+        for k, z in (("data", 354), ("clock", 292)): put(f"In {k} {j}", box(x - 28, z, 11, 6, 1.5), bed, -.6, 2., "v2_brass", C)
+        put(f"Edge {j}", [(x - 21, 284), (x - 9, 292), (x - 21, 300)], bed, 1.5, 1.2, "v2_brass", C)
+        put(f"Out {j}", box(x + 28, 354, 11, 6, 1.5), bed, -.6, 2.2, "v2_cyan", C); put(f"Out inverted {j}", detail.disc(5.6, x + 28.4, 292, 20), bed, -.6, 2.2, "v2_cyan", C, detail.disc(3, x + 28.4, 292, 20))
+    for i in range(3): put(f"Housing slot {i}", box(19, 403 + (i - 1) * 5.4, 30, 2.2, 1), house, -.4, .9, "v2_steel", C); put(f"Brow vane {i}", box(0, 582.5 + (i - 1) * 5.4, 46, 3, 1.2), plt, -.5, 1.6, "v2_steel", "Guide001")
+    plate("V2_octagon helmet B", 5, 45, -22, 5, text(n, 21, 36), "Guide001"); relabel("LTI_V2_L facet cap", "Armour L facet cap G035", f"AM-LG 7274IS{n}", 0)
+    drop(*[o.name for o in obs() if o.name.startswith("225 ") and o.name.split(".")[0] not in ("225 Control bed", "225 Display housing", "225 Pilot lamp", "225 Pilot socket")], "Seat no 225", "LTI_V2_octagon helmet B")
+if n in ("221", "74"):                                 # 入れ子の角筒。コアでは肩の覆いの下に寝て、振り腕で回って起き、段が伸びる。221 は背中へ、74 は前後を逆にして腕になる
+    FLIP = n == "74"; F_ = M.Translation((0, -27, 0)) @ M.Diagonal((1, -1, 1, 1)) if FLIP else M()
+    def loft(rs, m=1):                                 # rs=[(幅 x, 高さ z, 角, 筒に沿った位置 y)…] を順につなぐ。両端は閉じる。筒の芯は (XT, ZT)
+        bm = bmesh.new(); L_ = [[bm.verts.new((m * (XT + x), y, ZT + z)) for x, z in rrect(w, h, r)] for w, h, r, y in rs]
+        for A, B in zip(L_, L_[1:]):
+            for i in range(len(A)): bm.faces.new((A[i - 1], A[i], B[i], B[i - 1]))
+        bm.faces.new(L_[0]); bm.faces.new(L_[-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return bm
+    def shell(w, h, r, y0, y1, t, c=1.6): return [(w - 2 * c, h - 2 * c, r, y0), (w, h, r, y0 + c), (w, h, r, y1 - c), (w - 2 * c, h - 2 * c, r, y1), (w - 2 * t, h - 2 * t, max(.6, r - t), y1), (w - 2 * t, h - 2 * t, max(.6, r - t), y0 + 4)]
+    def block(m, x0, x1, y0, y1, z0, z1, c=.8):
+        bm = bmesh.ops.create_cube(q := bmesh.new(), size=1) and q; bm.transform(M.Translation((m * (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)) @ M.Diagonal((x1 - x0, y1 - y0, z1 - z0, 1))); bmesh.ops.bevel(bm, geom=bm.edges[:], offset=c, segments=2, affect="EDGES", profile=.5); return bm
+    def rod(m, r, x0, x1, y, z, seg=32, c=.8):
+        bm = bmesh.new(); R_ = [[bm.verts.new((m * x, y + q * cos(2 * math.pi * i / seg), z + q * sin(2 * math.pi * i / seg))) for i in range(seg)] for x, q in ((x0, r - c), (x0 + c, r), (x1 - c, r), (x1, r - c))]
+        for A, B in zip(R_, R_[1:]):
+            for i in range(seg): bm.faces.new((A[i - 1], A[i], B[i], B[i - 1]))
+        bm.faces.new(R_[0]); bm.faces.new(R_[-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return bm
+    XT, ZT, Y1, Y2, ZH = (133, 143, 14, -44, 156.5) if FLIP else (133, 157.5, 28, -52, 175)          # 筒の芯、根元の軸と先の軸 (コアの座標 mm)
+    up = lambda b: P[88][b] @ P[1][b].inverted()       # コアの座標から、その骨の立ち姿へ
+    def part(nm, bm, mt, b): bm.transform(up(b) @ F_); FLIP and bmesh.ops.reverse_faces(bm, faces=bm.faces); return add(f"{n} {nm}", bm, mt, b)
+    def jt(nm, b, p, angle=0, slide=(0, 0, 0), a=.6, c=.9): U_ = up(b); joint(nm, b, U_ @ F_ @ V(p), U_.to_3x3() @ V((1, 0, 0)), -angle if FLIP else angle, U_.to_3x3() @ F_.to_3x3() @ V(slide), a, c); return nm
+    for m, s_, wall, reach in ((1, "L", "Guide006", (60, 58, 56) if FLIP else (40,)), (-1, "R", "Guide005", (60, 58, 56) if FLIP else (62, 60, 58))):
+        p = (m * 109, Y1, ZH); slv = jt(f"Sling sleeve {s_}", wall, p, slide=(m * 18, 0, 0), a=.57, c=.67); shf = jt(f"Sling shaft {s_}", slv, p, slide=(m * 21, 0, 0), a=.57, c=.67)
+        lk = jt(f"Sling arm {s_}", shf, p, 180, a=.69, c=.88); tb = jt(f"Tube {s_}", lk, (m * 112, Y2, ZH), -90, a=.69, c=.88)
+        part(f"Sling collar {s_}", rod(m, 7.8, 103.5, 105.4, Y1, ZH), "v2_steel", wall); part(f"Sling sleeve {s_}", rod(m, 6.5, 80, 105, Y1, ZH), "v2_violet" if FLIP else "v2_joint", slv); part(f"Sling shaft {s_}", rod(m, 4.4, 79, 106.4, Y1, ZH), "v2_steel", shf)
+        bm = bmesh.new(); ring = [(Y1 + 9 * cos(q), ZH + 9 * sin(q)) for q in np.linspace(-math.pi / 2, math.pi / 2, 14)] + [(Y2 + 9 * cos(q), ZH + 9 * sin(q)) for q in np.linspace(math.pi / 2, 3 * math.pi / 2, 14)]
+        v_ = [[bm.verts.new((m * x, y, z)) for y, z in ring] for x in (105.6, 111.4)]; bm.faces.new(v_[0]); bm.faces.new(v_[1])
+        for i in range(len(ring)): bm.faces.new((v_[0][i - 1], v_[0][i], v_[1][i], v_[1][i - 1]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bmesh.ops.bevel(bm, geom=[e for e in bm.edges if len({round(v.co.x, 2) for v in e.verts}) == 1], offset=1.2, segments=2, affect="EDGES", profile=.5); part(f"Sling arm {s_}", bm, "v2_joint", lk)
+        for i, y in enumerate((Y1, Y2)): part(f"Sling hub {s_}{i}", rod(m, 6.4, 111, 114, y, ZH, c=.4), "v2_violet", lk if i == 0 else tb)
+        W, H, YB = (40, 42, -52) if FLIP else (40, 59, -58); part(f"Tube {s_}", loft(shell(W, H, 6, YB, 28, 1.6 if FLIP else 2.4), m), "v2_ivory", tb); part(f"Tube foot {s_}", loft([(W - 6, H - 6, 4, YB - 2.4), (W - 4, H - 4, 5, YB - 1), (W - 4, H - 4, 5, YB + 1)], m), "v2_black", tb)
+        if FLIP:                                       # 指は二枚の板。筒の前後に畳んであり、下の端で半回転して開く
+            for k in (-1, 1):
+                fb = jt(f"Finger {s_}{k}", tb, (m * XT, YB - 5, ZT + k * 22.2), k * 180, a=.9, c=1.); z0, z1 = sorted((ZT + k * 22.3, ZT + k * 27.7)); t0, t1 = sorted((ZT + k * 27.5, ZT + k * 28.5))
+                part(f"Finger {s_}{k}", block(m, XT - 15, XT + 15, YB - 4, -6, z0, z1, 1.4), "v2_ivory", fb); part(f"Finger pad {s_}{k}", block(m, XT - 12, XT + 12, -26, -8, t0, t1, .3), "v2_black", fb)
+                part(f"Finger pin {s_}{k}", rod(m, 2.4, XT - 17, XT + 17, YB - 5, ZT + k * 22.2, 20, .5), "v2_violet", tb); part(f"Finger lug {s_}{k}", block(m, XT - 6, XT + 6, YB - 5.6, YB + 1, *sorted((ZT + k * 16.5, ZT + k * 20.9)), .5), "v2_joint", tb)
+            q = [(m * (XT + x), y) for x, y in ribbon([(-9, -24), (0, -36), (9, -24)], 4.4)]; bm = bmesh.new(); v_ = [[bm.verts.new((x, y, z)) for x, y in q] for z in (ZT - 22.7, ZT - 21.7)]; bm.faces.new(v_[0]); bm.faces.new(v_[1])      # 時計の縁の印。開くと前を向く
+            for i in range(len(q)): bm.faces.new((v_[0][i - 1], v_[0][i], v_[1][i], v_[1][i - 1]))
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces); part(f"Finger edge {s_}", bm, "v2_brass", f"Finger {s_}-1")
+        part(f"Tube band {s_}", loft([(W - .2, H - .2, 6, 15), (W + 1.6, H + 1.6, 6.6, 16), (W + 1.6, H + 1.6, 6.6, 22), (W - .2, H - .2, 6, 23)], m), "v2_steel", tb)
+        def slot(nm, w, h, y0, y1, mt, b, g, hi):      # 外側の面と、立つと後ろを向く下の面の両方へ
+            part(f"{nm} side", block(m, XT + w / 2 - .6, XT + w / 2 + hi, y0, y1, ZT - g, ZT + g, .25), mt, b); part(f"{nm} back", block(m, XT - g, XT + g, y0, y1, ZT - h / 2 - hi, ZT - h / 2 + .6, .25), mt, b)
+        slot(f"Tube slot {s_}", W, H, YB + 20, 10, "v2_black", tb, 11 if FLIP else 5.5, .5); part(f"Tube hub {s_}", rod(m, 8, XT + W / 2 - 1, XT + W / 2 + .9, YB + 10, ZT, c=.4), "v2_violet", tb)
+        a = tb
+        for i, r_ in enumerate(reach):
+            w, h, y0, y1 = *((W - 4.8 - 4.4 * i, H - 4.8 - 4.4 * i) if FLIP else (W - 7.6 - 6.8 * i, H - 8 - 7.5 * i)), YB + 5 + 3.5 * i, 25.5 - 1.2 * i; last = i == len(reach) - 1
+            b_ = jt(f"Tube {s_}{i + 1}", a, (m * XT, 0, ZT), slide=(0, r_, 0), a=.83 + i * .02, c=.96 + i * .02); a = b_; e = max(1.2, 5 - i)
+            part(f"Tube stage {s_}{i}", loft([(w - 2, h - 2, e, y0), (w, h, e, y0 + 1), (w, h, e, y1 - 1.6), (w - 3, h - 3, e, y1)] if last else shell(w, h, e, y0, y1, 1.4 if FLIP else 2.), m), "v2_ivory", b_)
+            slot(f"Tube stage slot {s_}{i}", w, h, y0 + 16, y1 - 7, "v2_black", b_, 10 if FLIP else 4.5, .4)
+            if last: slot(f"Tube knob {s_}", w, h, y1 - (44 if FLIP else 21), y1 - 9, "v2_violet" if FLIP and m > 0 else "v2_cyan", b_, 8 if FLIP else 6.5, .7 if FLIP else 1.); part(f"Tube cap {s_}", loft([(w - 5, h - 5, 1.2, y1 - .6), (w - 5, h - 5, 1.2, y1 + 1.4), (w - 7, h - 7, 1, y1 + 2.4)], m), "v2_black", b_)
 if SRC_ == "82":
     house = front(["82 Display housing"], "y")
     for i in range(3): put(f"Housing slot {i}", box(22, 406.5 + Y + (i - 1) * 5.4, 34, 2.2, 1), house, -.4, .9, "v2_steel", C)
@@ -265,23 +340,26 @@ if SRC_ in ("11", "112"):
     drop(*[o.name for o in obs() if o.name.startswith("V2_motif") and o.name != "V2_motif panel"], "LTI_V2_helmet B")
 if SRC_ == "182":
     for o in obs():                                    # 首を縮めると胴に当たるので、冠だけを低くして DB の身長にする
-        if bone(o) == "Guide001":
+        if bone(o) == "Guide001" and n != "32":
             T = S88[bone(o)] @ rest(o); Ti = T.inverted()
             H_, B_ = (510, 480) if n == "132" else (500, 470); Z0 = 520.03 - (drop_ if CAR else 0); H_, B_ = (CAR, Z0 - 50) if CAR else (H_, B_)
             for v in o.data.vertices: p = T @ v.co; p.z = min(p.z, B_ + (p.z - B_) * (H_ - B_) / (Z0 - B_)); v.co = Ti @ p
     C = "Guide006"; YC = -drop_ if CAR else 0; bed = front(["V2_breast face", "V2_breast edge"], "y"); box = lambda x0, z0, w, h, r=2: [(x + x0, z + z0 + YC) for x, z in rrect(w, h, r)]
     put = lambda nm, ring, d, mt, b=C, pl=bed, lo=-1., hole=None, st=4: add(f"{n} {nm}", detail.slab([flat(ring)] + ([flat(hole)[::-1]] if hole else []), pl, lo, d, min(.7, abs(d) * .25), st), mt, b)
-    def path(ps, w):                                   # 折れ線を幅 w の帯にする (左回り)
-        ps = [V((p[0], p[1], 0)) for p in ps]; L_, R_ = [], []
-        for i, p in enumerate(ps):
-            ns = [V((-(b - a).y, (b - a).x, 0)).normalized() for a, b in zip(ps, ps[1:])]; a, b = ns[max(0, i - 1)], ns[min(i, len(ns) - 1)]; m = (a + b).normalized() * (w / 2 / max(.4, (a + b).normalized().dot(a))); L_.append(p + m); R_.append(p - m)
-        return [(q.x, q.y) for q in R_ + L_[::-1]]
     put("Loop bed", box(0, 324, 112, 70, 7), .5, "v2_black"); put("Loop rim", box(0, 324, 116, 74, 9), 1.6, "v2_steel", hole=box(0, 324, 110, 68, 6))
     if n == "132":                                     # 二入力 NAND が四組。入力がゆっくり動いても、上る道と下る道が別なので出口は迷わない
-        put("Loop up", path([(-44, 303), (14, 303), (24, 343), (46, 343)], 5), 1.9, "v2_violet", lo=0); put("Loop down", path([(21, 343), (-10, 343), (-19, 306)], 5), 1.9, "v2_ivory", lo=0)
+        put("Loop up", ribbon([(-44, 303), (14, 303), (24, 343), (46, 343)], 5), 1.9, "v2_violet", lo=0); put("Loop down", ribbon([(21, 343), (-10, 343), (-19, 306)], 5), 1.9, "v2_ivory", lo=0)
         for i, (x, z) in enumerate(((-40, 348), (-40, 338))): put(f"Input {i}", box(x, z, 16, 5, 1), 2., "v2_brass", lo=0)
         put("Inverted out", detail.disc(6.5, 42, 312, 24), 2.4, "v2_cyan", lo=0, hole=detail.disc(3.6, 42, 312, 24))
         for i in range(4): put(f"Gate {i}", box((i - 1.5) * 15, 281, 9, 5, 1), 1.2, "v2_cyan")
+    elif n == "32":                                    # OR が四つ。左から金の入力が二本、右へ水色の出力が一本
+        back = front(["Armour back pack G010"], "y", yaw=180); T_ = np.linspace(0, 1, 13)
+        for where, pl, b, k, zc, px, pz in (("", bed, C, .66, 324, 26, 16), ("Back ", back, "Guide010", 1., 344, 36, 24)):
+            for g, (x, z) in enumerate(((-px, zc + pz), (px, zc + pz), (-px, zc - pz), (px, zc - pz))):
+                sh = lambda q: [(x + (-16 + 6 * math.sin(math.pi * t)) * q, z + (17 - 34 * t) * q) for t in T_] + [(x + (-16 + 38 * t) * q, z - 17 * q * (1 - t ** 2.2)) for t in T_[1:]] + [(x + (22 - 38 * t) * q, z + 17 * q * (1 - (1 - t) ** 2.2)) for t in T_[1:-1]]
+                for j in (-1, 1): put(f"{where}In {g}{j}", box(x - 17 * k, z + j * 8 * k, 20 * k, 4.6 * k, 1), 1.4, "v2_brass", b, pl, lo=0)
+                put(f"{where}Gate {g}", sh(k), 2.4, "v2_joint" if where else "v2_ivory", b, pl, lo=0); put(f"{where}Gate bed {g}", sh(k * .5), 1., "v2_violet", b, pl, lo=1.8); put(f"{where}Out {g}", box(x + 24 * k, z, 12 * k, 5.4 * k, 1), 1.8, "v2_cyan", b, pl, lo=0)
+        put("Back rail", box(0, 390, 72, 4, 1.5), 1.2, "v2_steel", "Guide010", back)
     elif CAR:                                          # 八本の流れが四本ずつ二組。金の入口から入り、先で巻いて (反転して) 出る。外側の紫の柵が、組ごとに通す・止める
         back = front(["Armour back pack G010"], "y", yaw=180)
         for where, pl, b, w, zc, h, up in (("", bed, C, 100, 326, 34, 2.), ("Back ", back, "Guide010", 128, 348, 58, 2.4)):
@@ -307,7 +385,7 @@ if SRC_ == "182":
         put("Back rail", box(0, 384, 140, 4, 1.5), 1.2, "v2_steel", "Guide010", back)
     for sd, k in ((1, "V2_temple plate1"), (-1, "V2_temple plate-1")):
         t = front([k], "y", yaw=sd * 90)
-        for i in range(3): put(f"Temple vane {sd}{i}", box(sd * 15, 475.5 + (i - 1) * 6, 50, 3, 1.2), 1., "v2_steel", "Guide001", t, -.4)
+        for i in range(3): put(f"Temple vane {sd}{i}", box(sd * 15, 475.5 + (40 if n == "32" else 0) + (i - 1) * 6, 50, 3, 1.2), 1., "v2_steel", "Guide001", t, -.4)
     for sd, b in ((1, "L"), (-1, "R")):                # 番号札の跡は、縦の通気口にする
         t = front([f"Flank {b} number seat"], "y"); b_ = bone(bpy.data.objects[f"Flank {b} number seat"])
         for i in range(4): put(f"Flank vane {b}{i}", box(sd * 141 + (i - 1.5) * 6, 349.5, 2.6, 15, 1), .8, "v2_steel", b_, t, -.3)
@@ -325,13 +403,48 @@ if SRC_ == "182":
             for i in range(6): bm.faces.new((v[0][i - 1], v[0][i], v[1][i], v[1][i - 1]))
             bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bmesh.ops.bevel(bm, geom=bm.edges[:], offset=1.2, segments=2, affect="EDGES", profile=.5); return bm
         for (k, (_, g, a, a2)), sh in zip(LEGS.items(), ("G062", "G051", "G084", "G073")):
-            R3 = M.Rotation(rad(a2 - a), 3, "Z") @ M.Rotation(rad(th), 3, -V((cos(rad(a)), sin(rad(a)), 0))); p0 = SWING[k] - V((0, 0, drop_)); c = p0 + R3 @ (V((sin(rad(a)), -cos(rad(a)), 0)) * WO - V((0, 0, WD))); ax = (R3 @ V((cos(rad(a)), sin(rad(a)), 0))).normalized(); b_ = bone(bpy.data.objects[f"Armour group{g} shin armour {sh}"]); W2 = 15; p1 = p0.lerp(c, .5)          # 腕は、畳んだ時に股の部品が下りてくる所を空けて、泥よけの内側から始める
+            R3 = M.Rotation(rad(a2 - a), 3, "Z") @ M.Rotation(rad(th), 3, -V((cos(rad(a)), sin(rad(a)), 0))); p0 = SWING[k] - V((0, 0, drop_)); c = p0 + R3 @ (V((sin(rad(a)), -cos(rad(a)), 0)) * WO - V((0, 0, WD))); ax = (R3 @ V((cos(rad(a)), sin(rad(a)), 0))).normalized(); b_ = bone(bpy.data.objects[f"Armour group{g} shin armour {sh}"]); W2 = 15; p1 = p0.lerp(c, .5); og = V((sin(rad(a)), -cos(rad(a)), 0)); E_ = R3 @ (og * SD[0] - V((0, 0, SD[1]))) * EX; c = c + E_; p1 = p1 + E_          # 腕は、畳んだ時に股の部品が下りてくる所を空けて、泥よけの内側から始める
             add(f"{n} Tyre {g}", lathe([(WR, -W2 + 5), (WR, W2 - 5), (WR - 2, W2 - 2), (WR - 6, W2), (WR - 15, W2 - 1), (WR - 15, -W2 + 1), (WR - 6, -W2), (WR - 2, -W2 + 2)], c, ax, 72, 1.6), "v2_black", b_)
             add(f"{n} Wheel rim {g}", lathe([(WR - 14.5, -W2 + 2), (WR - 14.5, W2 - 2), (WR - 17.5, W2 - .5), (WR - 19, W2 - 4), (WR - 19, -W2 + 4), (WR - 17.5, -W2 + .5)], c, ax), "v2_steel", b_)
             add(f"{n} Wheel disc {g}", lathe([(WR - 18.5, -W2 + 5), (WR - 18.5, W2 - 5), (12, W2 - 2), (6, W2 - 2), (6, -W2 + 2), (12, -W2 + 2)], c, ax), "v2_ivory", b_)
             add(f"{n} Axle {g}", lathe([(6.2, -W2 - 8), (6.2, W2 + 8), (4.5, W2 + 9.5), (.5, W2 + 9.5), (.5, -W2 - 9.5), (4.5, -W2 - 9.5)], c, ax, 32), "v2_brass", b_)
             for j in (-1, 1): add(f"{n} Fork {g}{j}", beam(p1 + ax * j * (W2 + 4), c + ax * j * (W2 + 4), ax, 12, 5), "v2_joint", b_)
             for j in (-1, 1): add(f"{n} Fork stud {g}{j}", lathe([(.5, W2 + 1.5), (5, W2 + 1.5), (5, W2 + 14), (3.5, W2 + 15.5), (.5, W2 + 15.5)], p1, ax * j, 24), "v2_steel", b_)      # 腕を泥よけの内側へ留める
+            if EX:                                     # 弓の腕。閉じると泥よけの中に収まり、開くと股に残る。上の面に金の二本線
+                Ra = lambda q: R3 @ (og * q[0] - V((0, 0, q[1]))); D_ = Ra(SD).normalized(); N_ = D_.cross(ax); N_ = N_ if N_.z > 0 else -N_; ho = bpy.data.objects[f"Armour group{g} shin armour {sh}"]; tn = [(S88[b_] @ rest(ho) @ v.co - p0 - E_).dot(ax) for v in ho.data.vertices]; CT = ax * (min(tn) + max(tn)) / 2; q0 = p0 + E_ + CT + Ra((15, 27.5)); s0 = 35
+                def bar(rs, dx=0):                     # rs=[(沿う位置, 幅の半分, 下, 上, 角)…]
+                    bm = bmesh.new(); L_ = [[bm.verts.new(q0 + D_ * s_ + ax * (x + dx) + N_ * (y + (lo + hi) / 2)) for x, y in rrect(2 * w, hi - lo, r_)] for s_, w, lo, hi, r_ in rs]
+                    for A, B in zip(L_, L_[1:]):
+                        for i in range(len(A)): bm.faces.new((A[i - 1], A[i], B[i], B[i - 1]))
+                    bm.faces.new(L_[0]); bm.faces.new(L_[-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return bm
+                tube_ = lambda x0, x1, w, t, u=1.6: bar([(x0, w - 1, -t + 1, t - 1, 4), (x0 + 1, w, -t, t, 5), (x1 - 1, w, -t, t, 5), (x1, w - 1, -t + 1, t - 1, 4), (x1, w - u, -t + u, t - u, 3.6), (x0, w - u, -t + u, t - u, 3.6)][:4] + [(x1, w - u, -t + u, t - u, 3.6), (x0 + 2, w - u, -t + u, t - u, 3.6)])
+                mid, rt = f"Arch mid {g}", f"Arch arm {g}"; K1 = joint(mid, b_, p0 + E_, ax, slide=-E_ / 2, a=.62, b=1.); K2 = joint(rt, mid, p0 + E_, ax, slide=-E_ / 2, a=.62, b=1.); K2 = P[88][rt] @ S88[b_].inverted()
+                def on(nm, bm, mt, b): bm.transform({b_: M(), mid: K1, rt: K2}[b]); add(f"{n} Arch {nm} {g}", bm, mt, b)
+                on("sleeve", tube_(s0 + 3, 70, 25, 12.6), "v2_ivory", b_); on("mid", tube_(s0 + 1, 69, 22.8, 10.4), "v2_ivory", mid); on("arm", bar([(s0 - 2, 19, -7, 7, 4), (s0, 20.6, -8.2, 8.2, 5), (67, 20.6, -8.2, 8.2, 5), (68, 19, -7, 7, 4)]), "v2_ivory", rt)
+                for j in (-1, 1):
+                    for nm, x0, x1, top_, b in (("sleeve", s0 + 6, 68, 12.6, b_), ("mid", s0 + 4, 67, 10.4, mid), ("arm", s0 + 8, 65, 8.2, rt)): on(f"line {nm}{j}", bar([(x0, 2, top_ - .4, top_ + .35, .3), (x1, 2, top_ - .4, top_ + .35, .3)], j * 9), "v2_brass", b)
+                    fo = min((o for o in obs() if o.name.startswith("Shoe hip rail foot") and bone(o) == b_), key=lambda o: ((S88[b_] @ rest(o) @ o.data.vertices[0].co) - p0 - E_ - CT - ax * j * 42).length); f0 = sum((S88[b_] @ rest(fo) @ v.co for v in fo.data.vertices), V()) / len(fo.data.vertices); h0 = q0 + D_ * s0; y_ = (h0 - f0).dot(ax); pc = q0 - CT + CT; cx = (f0 - q0).dot(ax); bx = ax * (j * 35.2)
+                    P0 = f0 - ax * cx + bx; P1 = h0 + bx; on(f"cheek {j}", beam(P0, P1, ax, 8, 2.2), "v2_joint", rt)
+                on("hub", lathe([(6.6, -36), (6.6, 36), (5.2, 37.5), (.5, 37.5), (.5, -37.5), (5.2, -37.5)], q0 + D_ * s0, ax, 40), "v2_violet", rt)
+                def cover(x0, x1, lo, hi, c=2.5):      # 股の外側を覆う弓形の板。上は股の輪の前、下は紫の軸の外
+                    o0 = p0 + E_ + CT; ln = [(33.5, -26), (38, -14), (41.5, 0), (44, 14), (45.5, 28), (46, 42)]; bm = bmesh.new(); L_ = []
+                    for i_, (u, d) in enumerate(ln):
+                        A, B = ln[max(0, i_ - 1)], ln[min(len(ln) - 1, i_ + 1)]; tx, ty = B[0] - A[0], B[1] - A[1]; q_ = math.hypot(tx, ty); nx, ny = ty / q_, -tx / q_; w = (min(1, .78 + .11 * i_) if g < 2 else (.5, .5, .58, .76, .92, 1)[i_]) if x1 - x0 > 20 else 1; xm = (x0 + x1) / 2; hw = (x1 - x0) / 2 * w
+                        L_.append([bm.verts.new(o0 + ax * (xm + hw * a_) + Ra((u + nx * h, d + ny * h))) for a_, h in ((-1, lo), (-1, hi - c), (-1 + c / hw, hi), (1 - c / hw, hi), (1, hi - c), (1, lo))])
+                    for A, B in zip(L_, L_[1:]):
+                        for i_ in range(6): bm.faces.new((A[i_ - 1], A[i_], B[i_], B[i_ - 1]))
+                    bm.faces.new(L_[0]); bm.faces.new(L_[-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); return bm
+                on("cover", cover(-33, 33, 0, 4.5), "v2_ivory", rt)
+                for j in (-1, 1): on(f"cover line {j}", cover(j * 9 - 2, j * 9 + 2, 4.2, 5.1, .3), "v2_brass", rt)
+                for o in [o for o in obs() if bone(o) == b_ and o.name.startswith(("Rail hip rail", "Shoe hip rail foot"))]: o.vertex_groups[b_].name = rt      # 股の筒に入る棒は、離れていく泥よけでなく弓の付け根が持つ
+    if EX if CAR else False:                           # 首は三段の筒。頭の中にしまってあり、頭が上がると下りてくる
+        a = "Guide001"
+        for i, r_ in enumerate((21, 18.4, 15.8)): c = V((0, 0, 0)); k = f"Neck tube {i}"; K = joint(k, a, V((0, 0, 456)), V((0, 0, 1)), slide=(0, 0, -22), a=.13, b=.45); a = k; bm = lathe([(r_ - 1, 475), (r_, 476), (r_, 502), (r_ - 1, 503), (r_ - 2.2, 503), (r_ - 2.2, 475)], c, V((0, 0, 1)), 48); bm.transform(P[88][k] @ S88["Guide001"].inverted()); add(f"{n} Neck tube {i}", bm, "v2_joint" if i else "v2_steel", k)
+    if EX if CAR else False:                           # 泥よけの表。金の二本線が下りて、紫の結び目で一つになり、水色の出口へ
+        for (k, (_, g, a, a2)), sh in zip(LEGS.items(), ("G062", "G051", "G084", "G073")):
+            t = front([f"Armour group{g} shin armour {sh}"], "y", yaw=a); b_ = bone(bpy.data.objects[f"Armour group{g} shin armour {sh}"]); v = [S88[b_] @ rest(bpy.data.objects[f"Armour group{g} shin armour {sh}"]) @ q.co for q in bpy.data.objects[f"Armour group{g} shin armour {sh}"].data.vertices]; w = [(M.Rotation(rad(-a), 3, "Z") @ q) for q in v]; X0 = sum(min(q.x for q in w) for _ in (0,)) / 2 + max(q.x for q in w) / 2; print("DERIVE fender", g, round(X0), [round(f_(q.z for q in w)) for f_ in (min, max)])
+            for j in (-1, 1): put(f"Fender line {g}{j}", box(X0 + j * 9, 89, 4, 46, 1.5), .35, "v2_brass", b_, t, lo=-.4)
+            put(f"Fender knot {g}", box(X0, 60, 34, 10, 3), .5, "v2_violet", b_, t, lo=-.4); put(f"Fender out {g}", box(X0, 48, 26, 9, 3), .8, "v2_cyan", b_, t, lo=-.4)
     for g, k, yaw in () if CAR else ((0, "G051", -53.6), (1, "G062", 53.6), (2, "G073", -126.4), (3, "G084", 126.4)):      # 外側を下る二本の導きと、上下二つの爪。出口は輪
         t = front([f"Armour group{g} shin armour {k}"], "y", yaw=yaw); b_ = bone(bpy.data.objects[f"Armour group{g} shin armour {k}"])
         for j in (-1, 1): put(f"Shin rail {g}{j}", box(j * 25, 98, 5, 64, 2), .4, "v2_brass", b_, t)
@@ -349,6 +462,7 @@ class U: parts = [q for _, q in mm]; links = set()
 MOUNT = ("V2_door1", "V2_door-1", "Armour L shin armour G075", "Armour R shin armour G056", "393 Control bed", "393 Display housing", "V2_motif panel", "82 Adder bank", "82 Adder bank.001", "82 Display housing", "V2_number plate", "Armour R cap G020", "Armour L cap G034", "Armour pelvis plate G049", "V2_breast display", "V2_visor", "EdgeVisor plate", "V2_helmet A", "V2_helmet B", "Armour L cap G038", "Armour L facet cap G034", "Armour L facet cap G038", "Armour back pack G010", "V2_brow", "V2_breast face", "V2_breast edge", "V2_temple plate1", "V2_temple plate-1", "Flank L number seat", "Flank R number seat", "Flank L cheek", "Armour group0 shin armour G051", "Armour group1 shin armour G062", "Armour group2 shin armour G073", "Armour group3 shin armour G084")      # 足した部品を留めている、元からある部品
 old = gclash.clash(U, P, range(1, 89), {q for o, q in mm if o.name in MOUNT}); partner = {x for k in old for x in k}
 hit = gclash.clash(U, P, list(P), {q for o, q in mm if o in new}); r = max((P[1][q["bone"]] @ v.co - V((0, 0, 174.7))).length for o, q in mm if o in new for v in q.data.vertices)
+nn = {o.name for o in new}; [print("DERIVE meets", " | ".join(x[4:] for x in k), len(v), min(v), max(v)) for k, v in hit.items() if n in ("221", "74", "32", "04") and len({x[4:] for x in k} & nn) == 1 and {bone(bpy.data.objects[x[4:]]) for x in k}.__len__() == 2]
 lab = [(o.name, [m.name for m in o.data.materials]) for o in obs() if "LTI" in o.name]
 print("DERIVE far", sorted(((round(max((P[1][q["bone"]] @ v.co - V((0, 0, 174.7))).length for v in q.data.vertices), 2), o.name) for o, q in mm if o in new), reverse=True)[:6]); print("DERIVE", json.dumps(dict(unit=n, source=SRC_, parts=len(mm), tris=sum(len(p.vertices) - 2 for o, _ in mm for p in o.data.polygons), newRadius=round(r, 2), inherited=len(hit), clash={" | ".join(k): sorted(v) for k, v in hit.items() if not all(x in partner or x[4:] in {o.name for o in new} for x in k)}, ink=lab), ensure_ascii=False))
 for _, q in mm: bpy.data.objects.remove(q)
