@@ -51,10 +51,24 @@ if not OUTS:                                        # 砲の無い機体は、�
     HOT = [k for k in rest if k[0].split(" ", 1)[1] == "Heat" and rest[k][0].data.materials[0] == B]
     for k in HOT: lamp(rest[k][0], f"Heat{int((rest[k][0].matrix_basis @ V(rest[k][0].bound_box[0])).x > 0)}", B)
     OUTS = [0, 1] if HOT else []
-dress(list(col.objects))
+RAW = list(col.objects); dress(RAW[:])
+import math; exec((HERE / "rich.py").read_text("utf8")); exec((HERE / "tank.py").read_text("utf8")); (tank if len(UNIT) == 4 else rich)(RAW, UNIT); UNIT in ("10", "221") and (exec((HERE / "plus.py").read_text("utf8")), plus(RAW, UNIT))
+for o in col.objects:                                # 本物のコア（約8〜11万）を入れても25万に収まるよう、小物の面取りは一段、本体の細い面取りは二段
+    q = o.modifiers.get("Chamfer") if o.type == "MESH" else None
+    if q and q.segments < 6: q.segments = 1 if o in ROOT or q.width < 3 or nm(o) in ("Bore", "Hub", "Cap", "Intake", "Barrel") else 2; o in ROOT and nm(o) in ("Collar ring", "Boss", "Pin", "Race in", "Rim in", "Gun ring") and o.modifiers.remove(q)
+    elif q: q.segments = 2 if o in ROOT or "vent" in nm(o) else 5 if re.match("TS (head|front|deck|breech|cover|foot|hull|leaf|fender)$", nm(o)) else 3
+    if o.type == "CURVE": o.data.bevel_resolution = 1 if o.data.bevel_depth < 10 else 2
+    if o.type == "MESH" and nm(o) in ("Bolt", "Screw") and len(o.data.polygons) == 12:   # 八角の頭にする
+        P_ = [v.co for v in o.data.vertices]; r_, z0_, z1_ = max(p.x for p in P_), min(p.z for p in P_), max(p.z for p in P_); m_0 = o.data.materials[0]; bm = bmesh.new()
+        lo_, hi_ = ([bm.verts.new((r_ * cos(TAU * i / 8), r_ * sin(TAU * i / 8), z)) for i in range(8)] for z in (z0_, z1_)); bm.faces.new(hi_); bm.faces.new(lo_[::-1]); [bm.faces.new((lo_[i], lo_[(i + 1) % 8], hi_[(i + 1) % 8], hi_[i])) for i in range(8)]
+        me = bpy.data.meshes.new("Bolt"); bm.to_mesh(me); bm.free(); me.materials.append(m_0); o.data = me
 if len(UNIT) == 4:
     m_ = {A: W, D: S, G: S, B: GO, P: RD, T: RD}
     for o in col.objects: o.data.materials and o.data.materials[0] in m_ and o.data.materials.__setitem__(0, m_[o.data.materials[0]])
+if os.environ.get("PROF"):                           # 部品名ごとの三角形
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); C_ = defaultdict(lambda: [0, 0])
+    for o in col.objects: m = o.evaluated_get(dg).to_mesh(); q = C_[("+" if o in ROOT else "") + nm(o)]; q[0] += sum(len(p.vertices) - 2 for p in m.polygons); q[1] += 1; o.evaluated_get(dg).to_mesh_clear()
+    print("PROF", UNIT, sorted(((v, *q) for v, q in C_.items()), key=lambda t: -t[1])[:26]); sys.stdout.flush(); os._exit(0)
 rev = {o: k for k, (o, _, _) in rest.items()}
 arm = bpy.data.objects.new("rig", bpy.data.armatures.new("rig")); sc.collection.objects.link(arm); bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode="EDIT"); BN = {}
 for ks in grp.values():
@@ -67,7 +81,7 @@ for o in col.objects: parts[BN[rev[ROOT.get(o, o)]]].append(o)
 for b, os_ in parts.items():                         # 骨ごとに一つの物体へまとめ、重み 1.0 で付ける
     bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in os_]; bpy.context.view_layer.objects.active = os_[0]; bpy.ops.object.convert(target="MESH"); 
     if len(os_) > 1: bpy.ops.object.join()
-    o = bpy.context.object; o.data = o.data.copy() if o.data.users > 1 else o.data; o.data.transform(o.matrix_basis); o.matrix_basis = M(); o.name = o.data.name = b; o.vertex_groups.new(name=b).add(range(len(o.data.vertices)), 1.0, "REPLACE"); o.parent = arm; o.modifiers.new("Rig", "ARMATURE").object = arm
+    o = bpy.context.object; o.data = o.data.copy() if o.data.users > 1 else o.data; o.data.transform(o.matrix_basis); o.matrix_basis = M(); o.name = o.data.name = b; o.vertex_groups.new(name=b).add(range(len(o.data.vertices)), 1.0, "REPLACE"); o.parent = arm; o.modifiers.new("Rig", "ARMATURE").object = arm; o.data.shade_smooth(); o.data.set_sharp_from_angle(angle=radians(23.5))
 i0 = 0; arm.animation_data_create()
 for act, (N, fn) in ACTS.items():
     a = bpy.data.actions.new(act); a.use_fake_user = True; arm.animation_data.action = a

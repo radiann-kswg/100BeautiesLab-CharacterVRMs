@@ -14,4 +14,4 @@ def lamps(p):                                          # 灯 (cyan・gold) を M
     p.write_bytes(struct.pack("<4sIIII", b"glTF", 2, 20 + len(j) + len(rest), len(j), 0x4E4F534A) + j + rest)
 for f in ("pack.py", "vproof.py"):
     sys.argv = [f, str(r / "WIP13"), o, *ns]; runpy.run_path(str(t / f))
-    if f == "pack.py": [lamps(pathlib.Path(o) / f"7274IS{n}/7274IS{n}-WIP.vrm") for n in ns]
+    if f == "pack.py": [lamps(pathlib.Path(o) / f"7274IS{n}/7274IS{n}-WIP.vrm") for n in ns if not n.endswith("A")]      # A は土台の機体の MToon を引き継ぐ

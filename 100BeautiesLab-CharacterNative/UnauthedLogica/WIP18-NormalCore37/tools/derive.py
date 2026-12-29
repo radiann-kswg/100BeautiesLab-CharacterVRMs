@@ -5,9 +5,10 @@ from pathlib import Path
 import kit, detail, gclash
 from kit import *
 HERE = Path(__file__).resolve().parent; NORMAL = HERE.parents[1] / "7274Automatons" / "Normal"
-n = sys.argv[sys.argv.index("--") + 1]; SRC_ = {"393": "93", "374": "273", "573": "273", "574": "273"}[n]; UP = {"374": 10, "573": 10, "574": 10}.get(n, 0)      # UP=首で足す身長 (mm)
-bpy.ops.wm.open_mainfile(filepath=str(NORMAL / f"7274IS{SRC_}" / f"7274IS{SRC_}-jointed.blend"))
+n = sys.argv[sys.argv.index("--") + 1]; SRC_ = {"393": "93", "374": "273", "573": "273", "574": "273", "283": "82"}[n]; UP = {"374": 10, "573": 10, "574": 10}.get(n, 0)      # UP=首で足す身長 (mm)
+bpy.ops.preferences.addon_enable(module="bl_ext.blender_org.vrm"); bpy.ops.wm.open_mainfile(filepath=str(NORMAL / f"7274IS{SRC_}" / f"7274IS{SRC_}-jointed.blend"))
 sc = bpy.context.scene; arm = next(o for o in bpy.data.objects if o.type == "ARMATURE"); obs = lambda: [o for o in bpy.data.objects if o.type == "MESH" and o.vertex_groups and o.data.vertices]
+for o in [o for o in obs() if o.hide_render or o.hide_viewport]: bpy.data.objects.remove(o)      # 書き出されない控えの部品は使わない
 def bone(o): return o.vertex_groups[max(o.data.vertices[0].groups, key=lambda g: g.weight).group].name
 MM = M.Scale(1000, 4)
 def deform(f):                                         # その骨の部品が、元の位置からどう動いたか (mm)
@@ -122,15 +123,38 @@ if SRC_ == "273":                                      # 八ビットのレジ�
     add(f"{n} Eye rim", detail.slab([detail.disc(11.5, 0, z, 32), detail.disc(9.2, 0, z, 32)[::-1]], vis, -.5, 1.8, .4, 4), "v2_steel", E_); add(f"{n} Eye", detail.slab([detail.disc(9, 0, z, 32)], vis, -.5, 2.6, .8, 4), "v2_cyan", E_)
     plate("V2_helmet B", 3, 50, -8, 23, text(n, 21, 41), "Guide001"); relabel("LTI_V2_L cap", "Armour L cap G038", f"AM-LG 7274IS{n}", 0)
     drop(*[o.name for o in obs() if o.name.startswith(("V2_motif", "V2_eye", "Seat eye", "V2_no 273")) and o.name != "V2_motif panel"], "Seat no 273", "V2_number plate", "LTI_V2_helmet B")
+if n == "283":                                         # 四桁の加算。和の窓が縦に四段、桁上げが下から上へ左右交互に渡る。284 の肩の積み板と 285 の腰の裾を小さく添える
+    C = "Guide019"; bed = front(["82 Adder bank", "82 Adder bank.001"], "y"); put = lambda nm, ring, pl, lo, d, mt, b, hole=None: add(f"{n} {nm}", detail.slab([flat(ring)] + ([flat(hole)[::-1]] if hole else []), pl, lo, d, min(.8, d * .25), 5), mt, b)
+    box = lambda x0, z0, w, h, r=2: [(x + x0, z + z0) for x, z in rrect(w, h, r)]; Z = (277, 306, 344, 375)
+    for i, z in enumerate(Z):
+        put(f"Sum {i}", box(0, z, 84, 15), bed, -.8, 2.4, "v2_ivory", C); put(f"Sum rim {i}", box(0, z, 94, 23, 3), bed, -.8, 1.6, "v2_steel", C, box(0, z, 86, 17))
+        x = 64 if i % 2 == 0 else -64; put(f"Carry lamp {i}", detail.disc(4.6, -x, z, 14), bed, -.8, 3., "v2_cyan", C)
+        if i < 3: put(f"Carry {i}", box(x, (z + Z[i + 1]) / 2, 20, Z[i + 1] - z + 6, 3), bed, -.8, 2.6, "v2_brass", C, box(x, (z + Z[i + 1]) / 2, 10, Z[i + 1] - z - 5, 1.5))
+    house = front(["82 Display housing"], "y")
+    for i in range(3): put(f"Housing slot {i}", box(22, 406.5 + (i - 1) * 5.4, 34, 2.2, 1), house, -.4, .9, "v2_steel", C)
+    plt = front(["V2_number plate"], "y")
+    for i in range(3): put(f"Brow vane {i}", box(0, 588 + (i - 1) * 6, 44, 3.4, 1.2), plt, -.5, 1.6, "v2_light", "Guide001")
+    for sd, k, b in ((1, "Armour L cap G034", "Guide034"), (-1, "Armour R cap G020", "Guide020")):
+        cap = front([k], "y")
+        for i, (w, z) in enumerate(((46, 436), (36, 420))): put(f"Shoulder leaf {sd}{i}", box(sd * 214, z, w, 11, 2.5), cap, -.6, 1.8, "v2_ivory", b); put(f"Shoulder lamp {sd}{i}", box(sd * 214, z, 14, 4, 1.2), cap, 1., 2.4, "v2_cyan", b)
+    hem = front(["Armour pelvis plate G049"], "y")
+    for sd in (-1, 1): put(f"Hem leaf {sd}", box(sd * 23, 188, 38, 26, 4), hem, -.6, 3., "v2_ivory", "Guide049"); put(f"Hem lamp {sd}", box(sd * 23, 188, 9, 15, 2), hem, 2., 4., "v2_cyan", "Guide049")
+    plate("V2_helmet B", 4, 47, -10, 24, text(n, 21, 40), "Guide001"); relabel("LTI_V2_L cap", "Armour L cap G034", f"AM-LG 7274IS{n}", 0)
+    drop(*[o.name for o in obs() if o.name.startswith("82 ") and o.name not in ("82 Adder bank", "82 Adder bank.001", "82 Display housing", "82 Pilot lamp", "82 Pilot socket")], "Seat no 82", "LTI_V2_helmet B")
 arm.name = arm.data.name = f"7274IS{n}"
 # ---- 検査：足した部品だけを、ほかの全部品と全88コマで比べる
 mm = []
 for o in obs(): me = o.data.copy(); me.transform(rest(o)); q = bpy.data.objects.new("chk " + o.name, me); q["bone"] = bone(o); mm.append((o, q))
 class U: parts = [q for _, q in mm]; links = set()
-MOUNT = ("393 Control bed", "393 Display housing", "V2_motif panel", "V2_breast display", "V2_visor", "EdgeVisor plate", "V2_helmet A", "V2_helmet B", "Armour L cap G038", "Armour L facet cap G034")      # 足した部品を留めている、元からある部品
+MOUNT = ("393 Control bed", "393 Display housing", "V2_motif panel", "82 Adder bank", "82 Adder bank.001", "82 Display housing", "V2_number plate", "Armour R cap G020", "Armour L cap G034", "Armour pelvis plate G049", "V2_breast display", "V2_visor", "EdgeVisor plate", "V2_helmet A", "V2_helmet B", "Armour L cap G038", "Armour L facet cap G034")      # 足した部品を留めている、元からある部品
 old = gclash.clash(U, P, range(1, 89), {q for o, q in mm if o.name in MOUNT}); partner = {x for k in old for x in k}
 hit = gclash.clash(U, P, list(P), {q for o, q in mm if o in new}); r = max((P[1][q["bone"]] @ v.co - V((0, 0, 174.7))).length for o, q in mm if o in new for v in q.data.vertices)
 lab = [(o.name, [m.name for m in o.data.materials]) for o in obs() if "LTI" in o.name]
 print("DERIVE", json.dumps(dict(unit=n, source=SRC_, parts=len(mm), tris=sum(len(p.vertices) - 2 for o, _ in mm for p in o.data.polygons), newRadius=round(r, 2), inherited=len(hit), clash={" | ".join(k): sorted(v) for k, v in hit.items() if not all(x in partner or x[4:] in {o.name for o in new} for x in k)}, ink=lab), ensure_ascii=False))
 for _, q in mm: bpy.data.objects.remove(q)
+import re
+for q in [*obs(), *bpy.data.materials, *arm.data.bones, *[o.data for o in obs()]]:       # 名前に残る土台の機番を、この機番へ
+    k = re.sub(rf"(?<!\d){SRC_}(?!\d)", n, q.name)
+    if k != q.name: q.name = k
+kit.vrm(arm, n)
 D = HERE.parent / "out" / f"7274IS{n}A"; D.mkdir(exist_ok=True); sc.frame_set(88); dg = bpy.context.evaluated_depsgraph_get(); z = [(o.evaluated_get(dg).matrix_world @ v.co).z * 1000 for o in obs() for v in o.evaluated_get(dg).data.vertices]; print("DERIVE height", round(min(z), 2), round(max(z), 2)); sc.frame_set(1); bpy.ops.wm.save_as_mainfile(filepath=str(D / f"7274IS{n}A-jointed.blend"), compress=True)
