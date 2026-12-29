@@ -5,7 +5,8 @@ from pathlib import Path
 import kit, detail, gclash
 from kit import *
 HERE = Path(__file__).resolve().parent; NORMAL = HERE.parents[1] / "7274Automatons" / "Normal"
-n = sys.argv[sys.argv.index("--") + 1]; SRC_ = {"393": "93", "374": "273", "573": "273", "574": "273", "283": "82"}[n]; UP = {"374": 10, "573": 10, "574": 10}.get(n, 0)      # UP=首で足す身長 (mm)
+n = sys.argv[sys.argv.index("--") + 1]; SRC_ = {"393": "93", "374": "273", "573": "273", "574": "273", "283": "82", "521": "82", "10": "11", "109": "112"}[n]; UP = {"374": 10, "573": 10, "574": 10}.get(n, 0)      # UP=首で足す身長 (mm)
+LIFT = {"521": [("hips", -20), ("leftLowerLeg", 20), ("rightLowerLeg", 20)]}.get(n, [("head", UP)] if UP else [])      # 立ち姿だけ、その骨から先を上下へ動かす (mm)
 bpy.ops.preferences.addon_enable(module="bl_ext.blender_org.vrm"); bpy.ops.wm.open_mainfile(filepath=str(NORMAL / f"7274IS{SRC_}" / f"7274IS{SRC_}-jointed.blend"))
 sc = bpy.context.scene; arm = next(o for o in bpy.data.objects if o.type == "ARMATURE"); obs = lambda: [o for o in bpy.data.objects if o.type == "MESH" and o.vertex_groups and o.data.vertices]
 for o in [o for o in obs() if o.hide_render or o.hide_viewport]: bpy.data.objects.remove(o)      # 書き出されない控えの部品は使わない
@@ -13,23 +14,32 @@ def bone(o): return o.vertex_groups[max(o.data.vertices[0].groups, key=lambda g:
 MM = M.Scale(1000, 4)
 def deform(f):                                         # その骨の部品が、元の位置からどう動いたか (mm)
     sc.frame_set(f); bpy.context.view_layer.update(); A = arm.matrix_world; return {b.name: MM @ A @ b.matrix @ arm.data.bones[b.name].matrix_local.inverted() @ A.inverted() @ MM.inverted() for b in arm.pose.bones}
-if UP:                                                 # 頭の骨と部品を、基準の姿ごと持ち上げる。コアでは元の高さへ戻す
-    sc.frame_set(88); kids = {b.name for b in arm.data.bones["head"].children_recursive} | {"head"}; top_ = {b.name for b in arm.data.bones["head"].children}
+def lift(root, dz):                                    # 骨と部品を基準の姿ごと動かし、コアでは元の位置へ戻す
+    sc.frame_set(88); act = arm.animation_data.action; kids = {b.name for b in arm.data.bones[root].children_recursive} | {root}; cbs = [cb for l in act.layers for st in l.strips for cb in st.channelbags]
+    has = lambda k: any(f'"{k}"' in fc.data_path and fc.data_path.endswith("location") for cb in cbs for fc in cb.fcurves); top_ = {root} if has(root) else {b.name for b in arm.data.bones[root].children}; assert all(map(has, top_)), (root, [k for k in top_ if not has(k)])
     for o in obs():
-        if bone(o) in kids: o.data.transform(o.matrix_world.inverted() @ M.Translation((0, 0, UP / 1000)) @ o.matrix_world)
+        if bone(o) in kids: o.data.transform(o.matrix_world.inverted() @ M.Translation((0, 0, dz / 1000)) @ o.matrix_world)
     bpy.context.view_layer.objects.active = arm; arm.hide_set(False); bpy.ops.object.mode_set(mode="EDIT")
     for b in arm.data.edit_bones: b.use_connect = False if b.name in kids or (b.parent and b.parent.name in kids) else b.use_connect
     q = {b.name: (b.head.copy(), b.tail.copy()) for b in arm.data.edit_bones if b.name in kids}
-    for k, (h, t) in q.items(): arm.data.edit_bones[k].head = h + V((0, 0, UP / 1000)); arm.data.edit_bones[k].tail = t + V((0, 0, UP / 1000))
+    for k, (h, t) in q.items(): arm.data.edit_bones[k].head = h + V((0, 0, dz / 1000)); arm.data.edit_bones[k].tail = t + V((0, 0, dz / 1000))
     bpy.ops.object.mode_set(mode="OBJECT"); e_ = lambda f: ease(min(1, max(0, ((f - 1) if f <= 88 else (205 - f) if f >= 118 else 87) / 87)), .02, .4)
-    for l in arm.animation_data.action.layers:
-        for st in l.strips:
-            for cb in st.channelbags:
-                for fc in cb.fcurves:
-                    k = fc.data_path.split('"')[1] if '"' in fc.data_path else ""
-                    if k in top_ and fc.data_path.endswith("location"):
-                        ax = (arm.data.bones[k].matrix_local.to_3x3().inverted() @ V((0, 0, 1)))[fc.array_index]
-                        for kp in fc.keyframe_points: d = -ax * UP / 1000 * (1 - e_(kp.co.x)); kp.co.y += d; kp.handle_left.y += d; kp.handle_right.y += d
+    for cb in cbs:
+        for fc in cb.fcurves:
+            k = fc.data_path.split('"')[1] if '"' in fc.data_path else ""
+            if k in top_ and fc.data_path.endswith("location"):
+                ax = (arm.data.bones[k].matrix_local.to_3x3().inverted() @ V((0, 0, 1)))[fc.array_index]
+                for kp in fc.keyframe_points: d = -ax * dz / 1000 * (1 - e_(kp.co.x)); kp.co.y += d; kp.handle_left.y += d; kp.handle_right.y += d
+for k in LIFT: lift(*k)
+if n == "521":                                         # 脛が上がった分、腿から下りる棒の下の端を詰める
+    sc.frame_set(88); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    for o in obs():
+        if o.name.startswith("Rail shank rod"):
+            z = [(o.evaluated_get(dg).matrix_world @ v.co).z for v in o.evaluated_get(dg).data.vertices]; zm = (min(z) + max(z)) / 2; T = o.matrix_world.inverted().to_3x3() @ V((0, 0, .02))
+            for v, h in zip(o.data.vertices, z): v.co += T if h < zm else V()
+        if bone(o) in ("Collar L", "Collar R"):        # 襟は下の端を残し、上の端を下げる
+            z = [(o.evaluated_get(dg).matrix_world @ v.co).z for v in o.evaluated_get(dg).data.vertices]; lo, hi = min(z), max(z); R_ = o.matrix_world.inverted().to_3x3(); print("DERIVE collar", o.name, round(lo * 1000), round(hi * 1000))
+            for v, h in zip(o.data.vertices, z): v.co -= R_ @ V((0, 0, min(.02, (hi - lo) * .75) * (h - lo) / (hi - lo)))
 P = {f: deform(f) for f in range(1, 89)}; S88 = P[88]
 def rest(o): return MM @ o.matrix_world
 def front(names, axis, box=None):                                # 立ち姿での面へ置く。axis="y" 正面から / "z" 上から
@@ -53,6 +63,13 @@ def front(names, axis, box=None):                                # 立ち姿で�
         f = fit[0]; v = f(x, y); dx, dy = (f(x + .1, y) - v) / .1, (f(x, y + .1) - v) / .1
         return (V((x, v, y)), V((dx, -1, dy)).normalized()) if axis == "y" else (V((x, y, v)), V((-dx, -dy, 1)).normalized())
     return place
+if "v2_violet" not in bpy.data.materials:
+    v = bpy.data.materials["v2_ivory"].copy(); v.name = "v2_violet"; c = (*kit.PAL["violet"][0], 1); v.diffuse_color = c
+    for q in v.node_tree.nodes:
+        for i in q.inputs:
+            if i.name in ("Base Color", "Lit Color, Alpha", "Lit Color") and i.type == "RGBA": i.default_value = c
+    mt = v.vrm_addon_extension.mtoon1 if hasattr(v, "vrm_addon_extension") else None
+    if mt and mt.enabled: mt.pbr_metallic_roughness.base_color_factor = c
 new = []
 def add(name, bm, mat, b):                             # bm は立ち姿の座標 (mm)
     bm.transform(MM.inverted() @ S88[b].inverted()); me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(bpy.data.materials[mat]); me.shade_smooth(); me.set_sharp_from_angle(angle=rad(30))
@@ -68,10 +85,10 @@ def plate(host, x0, x1, y0, y1, label, b, L=M(), tag="top", eye=900, on=None, de
         fs = [f for f in bm.faces if f.calc_center_median().z > zm - 40 and any(x0 - 9 < v.co.x < x1 + 9 and y0 - 9 < v.co.y < y1 + 9 for v in f.verts)]; bmesh.ops.bisect_plane(bm, geom=list({e for f in fs for e in (*f.verts, *f.edges, f)}), plane_co=p, plane_no=q, dist=1e-4)
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if (lambda m: x0 < m.x < x1 and y0 < m.y < y1 and m.z > zm - 14)(f.calc_center_median())], context="FACES"); bm.transform(T.inverted()); bm.to_mesh(o.data); bm.free(); o.data.shade_smooth(); o.data.set_sharp_from_angle(angle=rad(30))
     for nm, q, mt in ((f"{n} Plate {tag}", detail.slab([rr(.7)], top, -deep, 0, .4, 4), "v2_ivory"), (f"{n} Text {tag}", decal(label, lambda x, y: top(x + (x0 + x1) / 2, y + (y0 + y1) / 2), .12), "Burnt umber")): q.transform(L); add(nm, q, mt, b)
-def relabel(old, host, label, h, margin=1.6):          # 彫り込まれた型番の区画を、向きと位置を保って差し替える
+def relabel(old, host, label, h, margin=1.6, deep=1.6):          # 彫り込まれた型番の区画を、向きと位置を保って差し替える
     o = bpy.data.objects[old]; T = S88[bone(o)] @ rest(o); p = np.array([(T @ v.co)[:] for v in o.data.vertices]); c = p.mean(0); N_ = V(np.linalg.svd(p - c)[2][2]); N_ = N_ if N_.dot(V(c) - V((0, 0, 300))) > 0 else -N_
     ax = V(np.linalg.svd(p - c)[2][0]); ax = (ax - N_ * ax.dot(N_)).normalized(); ax = ax if V((0, 0, 1)).dot(N_.cross(ax)) > 0 else -ax; up_ = N_.cross(ax); L = M.Translation(V(c)) @ M((ax, up_, N_)).transposed().to_4x4(); q = np.array([(L.inverted() @ V(v))[:] for v in p]); lo, hi = q.min(0), q.max(0)
-    print("DERIVE label", old, [round(q, 2) for q in map(float, (*c, *N_, *ax))], lo.round(1).tolist(), hi.round(1).tolist()); w = (hi[0] - lo[0]) / 2 + margin; plate(host, -w + (lo[0] + hi[0]) / 2, w + (lo[0] + hi[0]) / 2, lo[1] - margin, hi[1] + margin, text(label, h or (hi[1] - lo[1]), 2 * w - 5), bone(o), L, "shoulder", 9, [tuple(v) for v in q if v[2] > np.median(q[:, 2])], 1.6); drop(old)
+    print("DERIVE label", old, [round(q, 2) for q in map(float, (*c, *N_, *ax))], lo.round(1).tolist(), hi.round(1).tolist()); w = (hi[0] - lo[0]) / 2 + margin; plate(host, -w + (lo[0] + hi[0]) / 2, w + (lo[0] + hi[0]) / 2, lo[1] - margin, hi[1] + margin, text(label, h or (hi[1] - lo[1]), 2 * w - 5), bone(o), L, "shoulder", 9, [tuple(v) for v in q if v[2] > np.median(q[:, 2])], deep); drop(old)
 def drop(*ks):
     for k in ks: bpy.data.objects.remove(bpy.data.objects[k])
 flat = lambda pts: [V(p) for p in pts]
@@ -92,13 +109,6 @@ if n == "393":                                         # 四段の計数が左�
         if o.name.startswith("93 "): o.name = "393 " + o.name[3:]
 if SRC_ == "273":                                      # 八ビットのレジスタ三機。体は同じで、胸の仕組みを替える
     C = "Guide020"; bed = front(["V2_motif panel"], "y"); bar = lambda nm, w, h, x0, z0, d, mt, r=2, lo=-1: add(f"{n} {nm}", detail.slab([flat((x + x0, z + z0) for x, z in rrect(w, h, r))], bed, lo, d, min(.9, d * .25), 12 if n == "574" or nm == "Panel back" else 5), mt, C)
-    if "v2_violet" not in bpy.data.materials:
-        v = bpy.data.materials["v2_ivory"].copy(); v.name = "v2_violet"; c = (*kit.PAL["violet"][0], 1); v.diffuse_color = c
-        for q in v.node_tree.nodes:
-            for i in q.inputs:
-                if i.name in ("Base Color", "Lit Color, Alpha", "Lit Color") and i.type == "RGBA": i.default_value = c
-        mt = v.vrm_addon_extension.mtoon1 if hasattr(v, "vrm_addon_extension") else None
-        if mt and mt.enabled: mt.pbr_metallic_roughness.base_color_factor = c
     bar("Panel back", 200, 100, 0, 366, -.8, "v2_black", 6, -1.8)      # 273 の表示を外した穴を、裏からふさぐ
     brd = front(["V2_breast display"], "y"); add(f"{n} Breast blank", detail.slab([flat((x + 21, z + 454) for x, z in rrect(50, 19, 2))], brd, -.8, .35, .2, 4), "v2_black", C)
     for i in range(3): add(f"{n} Breast slot {i}", detail.slab([flat((x + 21, z + 454 + (i - 1) * 5.6) for x, z in rrect(38, 2.2, 1))], brd, .1, .9, .2, 4), "v2_steel", C)
@@ -123,30 +133,77 @@ if SRC_ == "273":                                      # 八ビットのレジ�
     add(f"{n} Eye rim", detail.slab([detail.disc(11.5, 0, z, 32), detail.disc(9.2, 0, z, 32)[::-1]], vis, -.5, 1.8, .4, 4), "v2_steel", E_); add(f"{n} Eye", detail.slab([detail.disc(9, 0, z, 32)], vis, -.5, 2.6, .8, 4), "v2_cyan", E_)
     plate("V2_helmet B", 3, 50, -8, 23, text(n, 21, 41), "Guide001"); relabel("LTI_V2_L cap", "Armour L cap G038", f"AM-LG 7274IS{n}", 0)
     drop(*[o.name for o in obs() if o.name.startswith(("V2_motif", "V2_eye", "Seat eye", "V2_no 273")) and o.name != "V2_motif panel"], "Seat no 273", "V2_number plate", "LTI_V2_helmet B")
-if n == "283":                                         # 四桁の加算。和の窓が縦に四段、桁上げが下から上へ左右交互に渡る。284 の肩の積み板と 285 の腰の裾を小さく添える
+if SRC_ == "82":
     C = "Guide019"; bed = front(["82 Adder bank", "82 Adder bank.001"], "y"); put = lambda nm, ring, pl, lo, d, mt, b, hole=None: add(f"{n} {nm}", detail.slab([flat(ring)] + ([flat(hole)[::-1]] if hole else []), pl, lo, d, min(.8, d * .25), 5), mt, b)
-    box = lambda x0, z0, w, h, r=2: [(x + x0, z + z0) for x, z in rrect(w, h, r)]; Z = (277, 306, 344, 375)
+    box = lambda x0, z0, w, h, r=2: [(x + x0, z + z0) for x, z in rrect(w, h, r)]; Y = -20 if n == "521" else 0      # Y=胴と頭の下がり
+if n == "521":                                         # 八桁の一致。左右から八本ずつの歯が噛み合い、中央の閂が全部そろった時だけ落ちる
+    for i in range(8):
+        for j, mt in ((-1, "v2_brass"), (1, "v2_violet")): z = 326.5 + Y + (i - 3.5) * 14.4 + j * 3.6; put(f"Tooth {i}{j}", box(j * 27, z, 84, 5, 1.2), bed, -.8, 2.2, mt, C)
+    for j, mt in ((-1, "v2_brass"), (1, "v2_violet")): put(f"Jaw {j}", box(j * 73, 326.5 + Y, 13, 122, 3), bed, -.8, 2.5, mt, C)
+    put("Bolt", box(0, 326.5 + Y, 13, 124, 3), bed, -.8, 2.9, "v2_cyan", C)
+if n == "283":                                         # 四桁の加算。和の窓が縦に四段、桁上げが下から上へ左右交互に渡る。284 の肩の積み板と 285 の腰の裾を小さく添える
+    Z = (277, 306, 344, 375)
     for i, z in enumerate(Z):
         put(f"Sum {i}", box(0, z, 84, 15), bed, -.8, 2.4, "v2_ivory", C); put(f"Sum rim {i}", box(0, z, 94, 23, 3), bed, -.8, 1.6, "v2_steel", C, box(0, z, 86, 17))
         x = 64 if i % 2 == 0 else -64; put(f"Carry lamp {i}", detail.disc(4.6, -x, z, 14), bed, -.8, 3., "v2_cyan", C)
         if i < 3: put(f"Carry {i}", box(x, (z + Z[i + 1]) / 2, 20, Z[i + 1] - z + 6, 3), bed, -.8, 2.6, "v2_brass", C, box(x, (z + Z[i + 1]) / 2, 10, Z[i + 1] - z - 5, 1.5))
-    house = front(["82 Display housing"], "y")
-    for i in range(3): put(f"Housing slot {i}", box(22, 406.5 + (i - 1) * 5.4, 34, 2.2, 1), house, -.4, .9, "v2_steel", C)
-    plt = front(["V2_number plate"], "y")
-    for i in range(3): put(f"Brow vane {i}", box(0, 588 + (i - 1) * 6, 44, 3.4, 1.2), plt, -.5, 1.6, "v2_light", "Guide001")
     for sd, k, b in ((1, "Armour L cap G034", "Guide034"), (-1, "Armour R cap G020", "Guide020")):
         cap = front([k], "y")
         for i, (w, z) in enumerate(((46, 436), (36, 420))): put(f"Shoulder leaf {sd}{i}", box(sd * 214, z, w, 11, 2.5), cap, -.6, 1.8, "v2_ivory", b); put(f"Shoulder lamp {sd}{i}", box(sd * 214, z, 14, 4, 1.2), cap, 1., 2.4, "v2_cyan", b)
     hem = front(["Armour pelvis plate G049"], "y")
     for sd in (-1, 1): put(f"Hem leaf {sd}", box(sd * 23, 188, 38, 26, 4), hem, -.6, 3., "v2_ivory", "Guide049"); put(f"Hem lamp {sd}", box(sd * 23, 188, 9, 15, 2), hem, 2., 4., "v2_cyan", "Guide049")
+if SRC_ == "82":
+    house = front(["82 Display housing"], "y")
+    for i in range(3): put(f"Housing slot {i}", box(22, 406.5 + Y + (i - 1) * 5.4, 34, 2.2, 1), house, -.4, .9, "v2_steel", C)
+    plt = front(["V2_number plate"], "y")
+    for i in range(3): put(f"Brow vane {i}", box(0, 588 + Y + (i - 1) * 6, 44, 3.4, 1.2), plt, -.5, 1.6, "v2_light", "Guide001")
     plate("V2_helmet B", 4, 47, -10, 24, text(n, 21, 40), "Guide001"); relabel("LTI_V2_L cap", "Armour L cap G034", f"AM-LG 7274IS{n}", 0)
     drop(*[o.name for o in obs() if o.name.startswith("82 ") and o.name not in ("82 Adder bank", "82 Adder bank.001", "82 Display housing", "82 Pilot lamp", "82 Pilot socket")], "Seat no 82", "LTI_V2_helmet B")
+if SRC_ in ("11", "112"):
+    C = {"11": "Guide017", "112": "Guide020"}[SRC_]; bed = front(["V2_motif panel"], "y"); brd = front(["V2_breast display"], "y"); box = lambda x0, z0, w, h, r=2: [(x + x0, z + z0) for x, z in rrect(w, h, r)]
+    put = lambda nm, ring, d, mt, b=C, pl=bed, lo=-1., hole=None, st=5: add(f"{n} {nm}", detail.slab([flat(ring)] + ([flat(hole)[::-1]] if hole else []), pl, lo, d, min(.8, abs(d) * .25), st), mt, b)
+    circ = lambda nm, x, z, r1, r0, d, mt: put(nm, detail.disc(r1, x, z, 24), d, mt, hole=detail.disc(r0, x, z, 24))
+if n == "10":                                          # 三入力 NAND が三組。V字の斜面を三本ずつの線が下り、出口は輪 (反転) になる
+    put("Panel back", box(0, 435, 200, 142, 6), -.8, "v2_black", lo=-1.8, st=12)
+    for j in (-1, 1):
+        q = [(100, 508), (40, 508), (9, 437), (9, 402), (32, 402), (100, 462)]; q = [(j * x, z) for x, z in q]; put(f"Slope {j}", q if j > 0 else q[::-1], 1.6, "v2_ivory")
+        for i in range(3):
+            w = [(j * x, z) for x, z in ((88 - 15 * i, 501), (83 - 15 * i, 501), (18 + 1 - 0 * i, 415 + 9 * i), (22, 411 + 9 * i))]; put(f"Input {j}{i}", w[::-1] if j < 0 else w, 2.9, "v2_brass", lo=1.)
+        circ(f"Inverted out {j}", j * 62, 389, 13, 7.5, 3., "v2_cyan"); put(f"Out stem {j}", box(j * 38, 389, 24, 5, 1), 1.8, "v2_steel")
+    put("Gate", box(0, 389, 52, 20, 4), 3.2, "v2_violet"); circ("Inverted out 0", 0, 368, 9.5, 5., 3., "v2_cyan")
+    for i in range(3): put(f"Input 0{i}", box((i - 1) * 9, 484, 4, 40, 1), 2., "v2_brass")
+    put("Breast blank", box(27, 545, 34, 23, 2), .35, "v2_black", pl=brd, lo=-.8)
+    for i in range(3): put(f"Breast slot {i}", box(27, 545 + (i - 1) * 5.6, 26, 2.2, 1), .9, "v2_steel", pl=brd, lo=.1)
+    hel = front(["V2_helmet A", "V2_helmet B"], "y", (-20, 664, 30, 704)); put("Brow back", box(5, 684, 25, 21, 2), -2., "v2_black", "Guide001", hel, -4.)
+    for i in range(3): put(f"Brow vane {i}", box(5, 684 + (i - 1) * 5.8, 20, 3.2, 1.2), -.4, "v2_steel", "Guide001", hel, -3.)
+    plate("V2_helmet B", 7, 49, -30, 13, text(n, 26, 34), "Guide001")
+    drop("V2_no 11", "V2_no 11 2", "Seat no 11")
+if n == "109":                                         # JとK (反転) の顎が二組。大きな上顎と、輪で折り返す小さな下顎が、立ち上がりで噛む
+    put("Panel back", box(0, 353, 204, 110, 6), -.8, "v2_black", lo=-1.8, st=12)
+    for j in (-1, 1):
+        a = lambda pts: [(j * x, z) for x, z in (pts if j > 0 else pts[::-1])]
+        put(f"Jaw J {j}", a([(8, 384), (8, 404), (62, 408), (98, 396), (98, 378), (90, 372), (12, 372)]), 2.6, "v2_ivory"); put(f"Jaw J line {j}", a([(14, 397), (14, 401), (60, 404), (92, 394), (92, 390), (60, 399)]), 3.6, "v2_brass", lo=1.5)
+        for i in range(4): x = 20 + 19 * i; put(f"Tooth {j}{i}", a([(x - 7, 373), (x, 356), (x + 7, 373)]), 2., "v2_dark")
+        put(f"Jaw K {j}", a([(8, 318), (8, 338), (56, 338), (68, 328), (68, 318), (60, 312), (16, 312)]), 2.6, "v2_ivory"); put(f"Jaw K line {j}", box(j * 34, 331, 42, 4, 1), 3.4, "v2_brass", lo=1.5)
+        circ(f"Inverted K {j}", j * 84, 323, 12.5, 7., 3., "v2_cyan"); put(f"Hinge {j}", detail.disc(9, j * 92, 352, 24), 3., "v2_violet"); put(f"Rise {j}", a([(40, 343), (46, 353), (52, 343)]), 2.4, "v2_white")
+    put("Breast blank", box(26, 445, 40, 26, 2), .35, "v2_black", pl=brd, lo=-.8)
+    for i in range(3): put(f"Breast slot {i}", box(26, 445 + (i - 1) * 5.6, 32, 2.2, 1), .9, "v2_steel", pl=brd, lo=.1)
+    vis = front(["V2_visor"], "y"); E_ = "Guide002"
+    for x in (-24, 24): put(f"Visor blank {x}", detail.disc(12, x, 539.5, 24), .12, "v2_black", E_, vis, -1.2)
+    put("Eye rim", detail.disc(11.5, 0, 539.5, 32), 1.8, "v2_steel", E_, vis, -.5, detail.disc(9.2, 0, 539.5, 32)); put("Eye", detail.disc(9, 0, 539.5, 32), 2.6, "v2_cyan", E_, vis, -.5)
+    plt = front(["V2_number plate"], "y")
+    for i in range(3): put(f"Brow vane {i}", box(0, 591 + (i - 1) * 6, 44, 3.4, 1.2), 1.6, "v2_light", "Guide001", plt, -.5)
+    plate("V2_helmet B", 4, 48, -10, 25, text(n, 21, 40), "Guide001")
+    drop("V2_no 112", "V2_no 112 2", "Seat no 112", "V2_eye0", "V2_eye1", "Seat eye0", "Seat eye1")
+if SRC_ in ("11", "112"):
+    relabel("LTI_V2_L facet cap", {"11": "Armour L facet cap G034", "112": "Armour L facet cap G038"}[SRC_], f"AM-LG 7274IS{n}", 0, deep={"11": 1.6, "112": .7}[SRC_])
+    drop(*[o.name for o in obs() if o.name.startswith("V2_motif") and o.name != "V2_motif panel"], "LTI_V2_helmet B")
 arm.name = arm.data.name = f"7274IS{n}"
 # ---- 検査：足した部品だけを、ほかの全部品と全88コマで比べる
 mm = []
 for o in obs(): me = o.data.copy(); me.transform(rest(o)); q = bpy.data.objects.new("chk " + o.name, me); q["bone"] = bone(o); mm.append((o, q))
 class U: parts = [q for _, q in mm]; links = set()
-MOUNT = ("393 Control bed", "393 Display housing", "V2_motif panel", "82 Adder bank", "82 Adder bank.001", "82 Display housing", "V2_number plate", "Armour R cap G020", "Armour L cap G034", "Armour pelvis plate G049", "V2_breast display", "V2_visor", "EdgeVisor plate", "V2_helmet A", "V2_helmet B", "Armour L cap G038", "Armour L facet cap G034")      # 足した部品を留めている、元からある部品
+MOUNT = ("393 Control bed", "393 Display housing", "V2_motif panel", "82 Adder bank", "82 Adder bank.001", "82 Display housing", "V2_number plate", "Armour R cap G020", "Armour L cap G034", "Armour pelvis plate G049", "V2_breast display", "V2_visor", "EdgeVisor plate", "V2_helmet A", "V2_helmet B", "Armour L cap G038", "Armour L facet cap G034", "Armour L facet cap G038")      # 足した部品を留めている、元からある部品
 old = gclash.clash(U, P, range(1, 89), {q for o, q in mm if o.name in MOUNT}); partner = {x for k in old for x in k}
 hit = gclash.clash(U, P, list(P), {q for o, q in mm if o in new}); r = max((P[1][q["bone"]] @ v.co - V((0, 0, 174.7))).length for o, q in mm if o in new for v in q.data.vertices)
 lab = [(o.name, [m.name for m in o.data.materials]) for o in obs() if "LTI" in o.name]

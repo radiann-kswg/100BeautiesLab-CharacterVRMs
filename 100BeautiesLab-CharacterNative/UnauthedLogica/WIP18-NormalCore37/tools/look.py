@@ -10,5 +10,5 @@ views = {"q": (30, 14), "f": (0, 4), "b": (205, 14), "t": (20, 65), "u": (30, -3
 for f in map(int, a[1].split(",")):
     s.frame_set(f); core = f in (1, 205)
     for v in (a[2] if len(a) > 2 else "q"):
-        y, p = map(math.radians, views[v]); d = V((-math.sin(y) * math.cos(p), -math.cos(y) * math.cos(p), math.sin(p))); c.data.ortho_scale = .42 if core else .78
-        c.location = V((0, 0, .175 if core else .25)) + d * 3; c.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); s.render.filepath = f"{a[0]}{f:03d}{v}.png"; bpy.ops.render.render(write_still=True)
+        y, p = map(math.radians, views[v]); d = V((-math.sin(y) * math.cos(p), -math.cos(y) * math.cos(p), math.sin(p))); c.data.ortho_scale = .42 if core else .84
+        c.location = V((0, 0, .175 if core else .34)) + d * 3; c.rotation_euler = d.to_track_quat("Z", "Y").to_euler(); s.render.filepath = f"{a[0]}{f:03d}{v}.png"; bpy.ops.render.render(write_still=True)
