@@ -1,0 +1,23 @@
+using System; using System.IO; using System.Linq; using System.Collections.Generic; using UnityEditor; using UnityEngine;
+// 武装姿と合体のプレハブを作る。.cs にして Editor フォルダへ置き、環境変数 DIRS（; 区切り、UnauthedLogica からの相対）を付けて -executeMethod ArmedBuild.Run
+public static class ArmedBuild {
+    public static void Run(){
+        const string root="Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/"; var log=new List<string>(); int bad=0;
+        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+        foreach(var rel in Environment.GetEnvironmentVariable("DIRS").Split(';')){
+            GameObject go=null;
+            try{
+                var path=Directory.GetFiles(root+rel,"*-WIP.vrm").Single().Replace('\\','/'); var b=path.Substring(0,path.Length-8);
+                var vrm=AssetDatabase.LoadAssetAtPath<GameObject>(path); if(!vrm)throw new Exception("import");
+                TextAsset J(string k)=>AssetDatabase.LoadAssetAtPath<TextAsset>(b+"-"+k+".json");
+                go=(GameObject)PrefabUtility.InstantiatePrefab(vrm); go.name=Path.GetFileName(b)+"-cycle";
+                var d=go.AddComponent<ArmedMotion>(); d.tray=J("tray"); d.cycle=J("cycle"); d.lights=J("lights"); if(!d.tray||!d.cycle||!d.lights)throw new Exception("clips");
+                PrefabUtility.SaveAsPrefabAsset(go,b+"-cycle.prefab",out bool ok); if(!ok)throw new Exception("save");
+                var smr=go.GetComponentsInChildren<SkinnedMeshRenderer>(true); if(smr.Length==0||smr.Any(r=>!r.sharedMesh||r.sharedMaterials.Any(m=>!m)))throw new Exception("mesh/material");
+                log.Add("OK "+rel+" smr "+smr.Length+" tri "+smr.Sum(r=>r.sharedMesh.triangles.Length/3));
+            }catch(Exception e){bad++;log.Add("NG "+rel+" "+e.Message);}
+            finally{if(go)UnityEngine.Object.DestroyImmediate(go);}
+        }
+        AssetDatabase.SaveAssets(); log.Add("bad "+bad); File.WriteAllLines(".cache/armed37-build.txt",log); EditorApplication.Exit(bad);
+    }
+}

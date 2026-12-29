@@ -1,0 +1,2 @@
+B="/c/Program Files (x86)/Steam/steamapps/common/Blender/blender.exe"; R="D:/Unity UserFile/Claude Cowork Projects/100BeautiesLab-CharacterVRMs"
+for k in 284 285 dock; do "$B" -b rig28x.blend -P vrm28x.py -- "$R/.cache/armed37unity/Project/Assets/Trial" "$R/Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/7274Automatons/Armed/7274IS05/7274IS05-Armored-WIP.vrm" $k 2>&1 | grep -E "^VRM|Error|line [0-9]" | grep -vi hip.dyn & done; wait
