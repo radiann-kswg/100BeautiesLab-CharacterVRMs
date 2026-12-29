@@ -1,6 +1,6 @@
 """コアを軽くする前後のVRMを、出し入れの途中の姿勢で描き、画素を比べる。元のファイルは読むだけ。
 blender -b --factory-startup -P trayck.py -- <前.vrm> <後.vrm>"""
-import gpu, sys, json, math, struct, time, numpy as np
+import os, gpu, sys, json, math, struct, time, numpy as np
 from mathutils import Matrix as M, Vector as V, Quaternion as Q
 from gpu_extras.batch import batch_for_shader
 f0, f1 = sys.argv[sys.argv.index("--") + 1:][:2]; t0 = time.time(); DT = {5121: "u1", 5123: "<u2", 5125: "<u4", 5126: "<f4"}; NC = dict(SCALAR=1, VEC2=2, VEC3=3, VEC4=4, MAT4=16); PX = 1024
@@ -17,7 +17,7 @@ class G:
         s.X, s.N, s.J, s.W, s.D, s.C = (np.concatenate(q) for q in (s.X, s.N, s.J, s.W, s.D, s.C)); s.ib = {}
         for sk in g["skins"]:
             for j, m in zip(sk["joints"], s.rd(sk["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1)): s.ib[j] = m.astype(float)
-        a = next(a for a in g["animations"] if a["name"] in ("CoreTray", "tray")); s.ch = [(c["target"]["node"], c["target"]["path"], s.rd(a["samplers"][c["sampler"]]["input"]).ravel(), s.rd(a["samplers"][c["sampler"]]["output"])) for c in a["channels"]]; s.end = max(c[2][-1] for c in s.ch)
+        a = next(a for a in g["animations"] if a["name"] in (os.environ.get("CLIP") or "CoreTray tray").split()); s.ch = [(c["target"]["node"], c["target"]["path"], s.rd(a["samplers"][c["sampler"]]["input"]).ravel(), s.rd(a["samplers"][c["sampler"]]["output"])) for c in a["channels"]]; s.end = max(c[2][-1] for c in s.ch)
     def rd(s, i):
         a = s.g["accessors"][i]; v = s.g["bufferViews"][a["bufferView"]]; d = np.dtype(DT[a["componentType"]]); w = NC[a["type"]]; return np.frombuffer(s.b, d, a["count"] * w, v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(a["count"], w)
     def pose(s, t):
@@ -49,7 +49,7 @@ def look(B, m):
         fb.read_color(0, 0, PX, PX, 4, 0, "UBYTE", data=buf)
     return np.array(buf, np.uint8, copy=True).reshape(PX, PX, 4).astype(int)
 a, b = G(f0), G(f1); core = np.zeros(len(a.X), bool); cn = [i for i, n in enumerate(a.g["nodes"]) if n.get("name", "").split("_")[-1] == "Core" or n.get("name", "").endswith("Core_1") or n.get("name") == "Core"]; worst = [0, 0, 0]; tot = 0; views = 0; shown = 0
-for fr in (1, 25, 33, 45, 57, 69, 81, 93, 103, 121, 137, 153, 169):
+for fr in ([1 + round(i * a.end * 24 / 12) for i in range(13)] if os.environ.get("CLIP") else (1, 25, 33, 45, 57, 69, 81, 93, 103, 121, 137, 153, 169)):
     t = (fr - 1) / 24; A, X = batches(a, t); B, _ = batches(b, t); lo, hi = X.min(0), X.max(0); C = V(((lo + hi) / 2).tolist()); r = float(np.linalg.norm(X - np.array(C), axis=1).max()) * 1.01; o = M(((1 / r, 0, 0, 0), (0, 1 / r, 0, 0), (0, 0, -1 / (2 * r), 0), (0, 0, 0, 1)))
     for az in range(15, 360, 30):
         for el in (-12, 20, 50):

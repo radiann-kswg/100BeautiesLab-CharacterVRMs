@@ -15,9 +15,9 @@ for f in map(pathlib.Path, sys.argv[2:]):
             jt = np.array(g["skins"][n["skin"]]["joints"])
             for p in g["meshes"][n["mesh"]]["primitives"]: a = p["attributes"]; X.append(rd(a["POSITION"])); J.append(jt[rd(a["JOINTS_0"]).astype(int)]); W.append(rd(a["WEIGHTS_0"]))
     X, J, W = (np.concatenate(q) for q in (X, J, W)); assert (W.max(1) > .999).all(), "剛体でない"; J = J[np.arange(len(J)), W.argmax(1)]; clips = []
-    for nm, a in zip(("tray", "cycle"), g["animations"]):   # 2つ目は機体ごとに名前が違う（Arms・Gun・Blade・Turret）
-        assert nm == "cycle" or a["name"] == "CoreTray"; ch = [(c["target"]["node"], c["target"]["path"], rd(a["samplers"][c["sampler"]]["input"]).ravel(), rd(a["samplers"][c["sampler"]]["output"])) for c in a["channels"]]; rows = []
-        for fr in sorted({*range(0, 205 if nm == "tray" else 96, 24 if nm == "tray" else 48), 96 if nm == "tray" else 48}):
+    for nm, a in zip(("tray", "cycle", "fuse"), sorted(g["animations"], key=lambda a: a["name"] == "Dock")):   # 2つ目は機体ごとに名前が違う（Arms・Gun・Blade・Turret）
+        assert a["name"] == {"tray": "CoreTray", "fuse": "Dock"}.get(nm, a["name"]); ch = [(c["target"]["node"], c["target"]["path"], rd(a["samplers"][c["sampler"]]["input"]).ravel(), rd(a["samplers"][c["sampler"]]["output"])) for c in a["channels"]]; rows = []
+        for fr in (range(0, round(max(g["accessors"][q["input"]]["max"][0] for q in a["samplers"]) * 24) + 1, 12) if any(q["name"] == "Dock" for q in g["animations"]) else sorted({*range(0, 205 if nm == "tray" else 96, 24 if nm == "tray" else 48), 96 if nm == "tray" else 48})):
             L = [dict(translation=n.get("translation", [0, 0, 0]), rotation=n.get("rotation", [0, 0, 0, 1])) for n in g["nodes"]]
             for n, p, k, v in ch: L[n][p] = v[int(np.argmin(abs(k - fr / 24)))]
             M = {}
@@ -31,5 +31,5 @@ for f in map(pathlib.Path, sys.argv[2:]):
     b = f.name[:-8]; t = json.dumps(dict(clips=clips))
     for tag, src in ((b, pathlib.Path("full") / f.name), *()):
         shutil.copyfile(src, O / f"{tag}-WIP.vrm"); (O / f"{tag}-truth.json").write_text(t, encoding="utf8")
-        for s in ("tray", "cycle", "lights"): (O / f"{tag}-{s}.json").write_text((f.parent / f"{b}-{s}.json").read_text(encoding="utf8").replace(b, tag, 1), encoding="utf8")
+        for s in ("tray", "cycle", "lights", *(["fuse"] if (f.parent / f"{b}-fuse.json").exists() else [])): (O / f"{tag}-{s}.json").write_text((f.parent / f"{b}-{s}.json").read_text(encoding="utf8").replace(b, tag, 1), encoding="utf8")
     print(b, len(clips[0]["rows"]), flush=True)
