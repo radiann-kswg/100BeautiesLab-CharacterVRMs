@@ -108,8 +108,15 @@ w('components/DetailZones/README.md','''外から見える面を「静かな面�
 - 離れて見て輪郭、近づいて板の分割、さらに近づいて細部が読める順にする。黒塗りの輪郭で機番が分からなければ、細部より先に輪郭を直す。
 - 作者は、細かさについて「このくらいがちょうどいいな」（ラフ2版、12/26 09:19）と答え、その後 Codex へ先行事例を調べながらのディテールアップを指示した（12/26 11:31）。2版の静かな面は残し、働く面の質を上げる。''')
 # --- 銘板
-card('Nameplate','刻印',300,'武装姿の左右の銘板と、755IU の番号','.row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.pl{background:var(--shell);color:var(--stamp);height:170px;border-radius:10px;border:1px solid var(--page-line);display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--font-stamp)}.v{flex-direction:column;gap:12px;font-size:23px;line-height:1}.x{font-size:40px;line-height:.92}.n{font-size:86px;line-height:1}[data-theme=iu755] .pl{border-radius:2px;border:7px solid var(--shell-2)}figure{margin:0}figcaption{margin-top:8px;font-size:13px}',
- '<div class="row"><figure data-theme="us7274"><div class="pl"><span class="x">72<br>74</span><span class="n">181</span></div><figcaption><b>7274　機体の右肩</b><br>72・74 の2段組みと番号</figcaption></figure><figure data-theme="us7274"><div class="pl v">%s<span>АМ-ЛГ 7274ИС181</span></div><figcaption><b>7274　機体の左肩</b><br>産業のロゴと型番</figcaption></figure><figure data-theme="iu755"><div class="pl v">%s<span>АМ-ЛГ 755ИУ.ЛЕ2</span></div><figcaption><b>755IU　番号のそば</b><br>同じロゴを白銀で彫る</figcaption></figure></div>'%(logo(92),logo(84)))
+from pathlib import Path
+from shutil import copytree
+for maker in ('ShohBai', 'Symphony'):
+    art = Path(__file__).resolve().parents[1] / 'components/Nameplate' / maker
+    target = Path('project/components/Nameplate') / maker
+    if art != target.resolve():
+        copytree(art, target, dirs_exist_ok=True)
+card('Nameplate','刻印',550,'7274・755IU・72TSの銘板とシンフォニーの烙印','.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.row .ts{background:#f1efea;color:#22262b;font-size:clamp(24px,4.1vw,42px);gap:8px}.ts img{max-width:70%;height:auto}.row .ts.v{font-size:clamp(14px,2vw,21px)}.pl{background:var(--shell);color:var(--stamp);height:170px;border-radius:10px;border:1px solid var(--page-line);display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--font-stamp)}.v{flex-direction:column;gap:12px;font-size:23px;line-height:1}.x{font-size:40px;line-height:.92}.n{font-size:86px;line-height:1}[data-theme=iu755] .pl{border-radius:2px;border:7px solid var(--shell-2)}figure{margin:0}figcaption{margin-top:8px;font-size:13px}',
+ '<div class="row"><figure data-theme="us7274"><div class="pl"><span class="x">72<br>74</span><span class="n">181</span></div><figcaption><b>7274　機体の右肩</b><br>72・74 の2段組みと番号</figcaption></figure><figure data-theme="us7274"><div class="pl v">%s<span>АМ-ЛГ 7274ИС181</span></div><figcaption><b>7274　機体の左肩</b><br>産業のロゴと型番</figcaption></figure><figure data-theme="iu755"><div class="pl v">%s<span>АМ-ЛГ 755ИУ.ЛЕ2</span></div><figcaption><b>755IU　番号のそば</b><br>同じロゴを白銀で彫る</figcaption></figure><figure><div class="pl ts"><img alt="照梅テクノロジー" width="72" height="72" src="ShohBai/ShohBai-stamp.svg"><span>4030</span></div><figcaption><b>72TS　通常姿・コア</b><br>照梅テクノロジーの烙印例</figcaption></figure><figure><div class="pl ts v"><img alt="シンフォニー.XVI" width="104" height="96" src="Symphony/Symphony-XVI-stamp.svg"><span>AM-LG 72TS4030</span></div><figcaption><b>72TS　武装外装</b><br>シンフォニー.XVIと型番</figcaption></figure><figure><div class="pl ts"><img alt="シンフォニー.X" width="132" height="122" src="Symphony/Symphony-X-stamp.svg"></div><figcaption><b>シンフォニー.X</b><br>単独の烙印見本</figcaption></figure></div>'%(logo(92),logo(84)))
 w('components/Nameplate/README.md','''番号・型番・ロゴは、静かな面に彫り込みで入れる。
 
 | 姿 | 番号 | 型番 | ロゴ |
@@ -117,8 +124,12 @@ w('components/Nameplate/README.md','''番号・型番・ロゴは、静かな面
 | 7274 通常姿・コアモード | 頭頂に大きく | `AM-LG 7274IS<機番>` | ラストラステクニカ・インストゥルメント |
 | 7274 武装姿 | 機体の右肩に `72/74` と番号 | 機体の左肩に `АМ-ЛГ 7274ИС<機番>` | ロジケスキーロマンティカ産業だけ |
 | 755IU | 頭に74系の番号 | 胸にキリル文字の型番 | ロジケスキーロマンティカ産業 |
+| 72TS 通常姿・コアモード | 胴の正面に小さく、コア上面に大きく | `AM-LG 72TS<機番>` | [照梅テクノロジーの烙印用SVG](ShohBai/ShohBai-stamp.svg) |
+| 72TS 武装姿 | 右肩に `72/TS` と番号 | 左肩に `AM-LG 72TS<機番>` | [シンフォニー.XVI](Symphony/Symphony-XVI-stamp.svg)を型番のそばに置く。4060は左右の側面を使う |
 
 - 数字は `PenchantManufacture`、`0` は `numeral-zero` の字形。ニッキー（ID1）の砲台番号だけは、`5` を `2` の上下反転、`6` を `9` の180°回転、`0` を `O` で作る。
+- 72TSの照梅印は黒一色で彫り、抜きは外板の地色を残す。武装外装のシンフォニー.XVIの枠とは分ける。[縮小見本・彫り込み用データ](ShohBai/README.md)を参照。
+- [シンフォニー.X](Symphony/Symphony-X-stamp.svg)と.XVIは、下の曲線と右下のローマ数字で見分ける。.Xは単独見本として扱う。[2点の原画と縮小版](Symphony/README.md)を参照。
 - ロゴは提供された図案をそのまま使う。反転、縦横の別倍率、線の太らせ、重ね書きをしない。左右どちらに置いても、外から見て同じ向き。
 - 銘板の面に、ねじ・溝・蓋を重ねない。ディテールアップで銘板を動かさない。
 - 国旗、国章、赤い星、実在の軍やメーカーの印は使わない。
