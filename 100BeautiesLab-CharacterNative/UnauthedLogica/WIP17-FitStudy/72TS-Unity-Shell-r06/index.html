@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>72TS　球殻付きr06 ｜ Unity実測</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#18323f;background:#f6f6f3;font:15px/1.6 "Yu Gothic UI",Meiryo,sans-serif}
+main{max-width:1540px;margin:auto;padding:clamp(12px,3vw,50px)}
+header,nav,footer,.row{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+h1{font-size:clamp(18px,2.1vw,30px);margin:2px 0}
+header b,span,figcaption a{font:600 13px/1.5 ui-monospace,Consolas,monospace}
+header b{letter-spacing:.08em;color:#88412f}
+nav{gap:6px;margin:22px 0 10px;padding-block:10px;border-block:1px solid #c6d2d6}
+button{font:inherit;font-weight:600;color:#194054;min-height:40px;background:white;border:1px solid #c4d2d7;border-radius:6px;padding:5px 12px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#174a57;border-color:#174a57}
+button:focus-visible,a:focus-visible{outline:3px solid #ce6336;outline-offset:2px}
+@media(hover:hover){button[aria-pressed=false]:hover{background:#d4e9e9}}
+a{color:#0c5363;text-underline-offset:4px}
+#stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+figure{margin:0}
+img{width:100%;height:auto;background:#b9c9d9;display:block;border-radius:9px}
+h2,h3{margin:12px 0 8px}h2{font-size:20px}h3{font-size:18px}
+p,footer{font-size:14px;color:#415965}footer{border-top:1px solid #c6d2d6;padding-top:14px}
+span{font-size:14px}
+#drive{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:780px){#stage{grid-template-columns:1fr}#drive{grid-template-columns:repeat(2,minmax(0,1fr))}button{padding-inline:9px}}
+</style>
+<main><header><div><b>72TS　／　UNITY　／　r06</b><h1>球殻の開閉と変形を見比べる</h1></div>
+<a href="../72TS-ShellSupport-r06/index.html">3Dで動かす ↗</a></header>
+<nav aria-label="変形の段階"></nav>
+<div id="stage"></div>
+<p>上は同じ時刻でのUnity撮影。4060の殻は前後に開くので、この視点では顔の一部が隠れます。「銘板」で3機の印と型番を確認できます。画像を選ぶと960 × 720の原寸で開きます。</p>
+<div class="row"><h2>4060　履板の一周送り</h2><a href="4060-drive.csv">1,045時点の測定値</a></div>
+<div id="drive"></div>
+<p>履板送りは全開固定での別試験です。3機の変形と合わせて5,020時点を測定。STEP回転補正を使用し、位置0.01 mm・回転0.01°の許容超過は0。荷重や実時間の描画速度は測っていません。</p>
+<footer>Unity 6000.7.0f1　／　UniGLTF 0.131.5　／　RTX 5060 Ti　／　Direct3D 11<a href="README.md">測定方法</a><a href="results.json">集計と入力ファイルの識別値</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+const points=[['000','収納'],['010','開殻中'],['019','全開'],['060','展開中'],['106','通常姿'],['106-plate','銘板'],['174','格納中'],['223','閉殻前'],['242','復帰']]
+function photo(src,alt){const link=document.createElement('a');link.href=src;link.target='_blank';link.rel='noopener';const im=new Image();im.width=960;im.height=720;im.alt=alt;im.src=src;link.append(im);return link}
+function choose(j){
+ const [number,action]=points[j]
+ const frame=1+parseInt(number,10)
+ const view=['4030','4052','4060'].map(k=>{
+  const f=document.createElement('figure')
+  const caption=document.createElement('figcaption');caption.className='row'
+  caption.innerHTML='<h3>72TS'+k+'</h3><span>F'+frame+'</span><a href="'+k+'.csv">CSV</a>'
+  f.append(caption,photo(k+'-'+number+'.png','72TS'+k+' '+action))
+  return f
+ })
+ $('#stage').replaceChildren(...view)
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===j?'true':'false'))
+}
+points.forEach(([n,x],j)=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>choose(j);$('nav').append(b)})
+for(const frame of [0,130,261,391,522]){
+ const t=(frame/24).toFixed(2)+' s'
+ const f=document.createElement('figure'),c=document.createElement('span');c.textContent=t
+ f.append(photo('4060-drive-'+String(frame).padStart(3,'0')+'.png','4060 '+t),c);$('#drive').append(f)
+}
+choose(4)
+</script></html>
