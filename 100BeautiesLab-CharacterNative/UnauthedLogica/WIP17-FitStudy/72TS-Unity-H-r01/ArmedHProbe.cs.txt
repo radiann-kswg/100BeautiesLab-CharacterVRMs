@@ -1,0 +1,158 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEditor;
+
+using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
+
+// Editor-only harness. Copy to the top level of Assets in the disposable project.
+[DefaultExecutionOrder(30000)]
+public sealed class ArmedHProbe : MonoBehaviour
+{
+    const string Flag="HProbe.Play";
+    static string dir => Path.GetFullPath(Path.Combine(Application.dataPath,"../../ArmedHOutput"));
+    public static void Begin(){
+        if(!Application.isBatchMode || !Application.dataPath.Replace('\\','/').EndsWith("/.cache/pr8-core35/Project/Assets"))
+            throw new Exception("Use the isolated .cache/pr8-core35/Project batch project only.");
+        // UniGLTF expects Linear. Set it in the disposable copy before any VRM starts.
+        if(PlayerSettings.colorSpace!=ColorSpace.Linear)PlayerSettings.colorSpace=ColorSpace.Linear;
+        EditorApplication.delayCall+=()=>EditorApplication.delayCall+=Launch;
+    }
+    static void Launch(){
+        if(EditorApplication.isUpdating || EditorApplication.isCompiling){EditorApplication.delayCall+=Launch;return;}
+        SessionState.SetBool(Flag,true);
+        Resume();
+        EditorApplication.EnterPlaymode();
+    }
+    [InitializeOnLoadMethod] static void Resume(){
+        EditorApplication.update-=StartCheck;
+        if(SessionState.GetBool(Flag,false))EditorApplication.update+=StartCheck;
+    }
+    static void StartCheck(){
+        if(!Application.isPlaying || EditorApplication.isCompiling)return;
+        EditorApplication.update-=StartCheck;
+        SessionState.EraseBool(Flag);
+        Time.captureFramerate=24;
+        Time.timeScale=1;
+        QualitySettings.vSyncCount=0;
+        new GameObject("72TS Play Mode inspection").AddComponent<ArmedHProbe>();
+    }
+
+
+        [Serializable] class Entry {public string id; public string version; public string sha;public int triangles;}
+    [Serializable] class Set {public Entry[] list;}
+    Set tests;Entry current;int ix=-1,frame;
+    GameObject body;Camera cam;Light key;SkinnedMeshRenderer[] skins;ArmedMotion arm;
+    RenderTexture target;Transform core;Vector3 at;Material[] sel;
+    readonly List<string> csv=new List<string>();
+    int[] counts; float travel;
+    string Base => "Assets/ArmedHProbe/"+current.version+"/"+current.id+"/";
+    void Start(){
+        try{
+            if(!Application.isPlaying || !SystemInfo.supportsComputeShaders)throw new Exception("GPU Play Mode required");
+            foreach(var c in Camera.allCameras)c.enabled=false;
+            foreach(var l in Object.FindObjectsByType<Light>())l.enabled=false;
+            RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.53f,.55f,.58f);
+            key=new GameObject("Key").AddComponent<Light>();key.type=LightType.Directional;key.intensity=1.23f;
+            cam=new GameObject("Study").AddComponent<Camera>();cam.enabled=false;cam.orthographic=true;cam.cullingMask=1<<6;
+            cam.nearClipPlane=.008f;cam.farClipPlane=15;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.76f,.82f,.87f);
+            Directory.CreateDirectory(dir);
+            tests=JsonUtility.FromJson<Set>(File.ReadAllText("Assets/ArmedHProbe/tests.json"));
+            Debug.Log("H-PROBE "+Application.unityVersion+" "+SystemInfo.graphicsDeviceName+" "+SystemInfo.graphicsDeviceType);
+            Next();
+        }catch(Exception e){Fail(e);}
+    }
+    void Fail(Exception e){Debug.LogException(e);enabled=false;EditorApplication.Exit(2);}
+    void Next(){
+        if(body){body.SetActive(false);Destroy(body);}
+        if(++ix==tests.list.Length){enabled=false;Debug.Log("H-PROBE COMPLETE "+ix);EditorApplication.Exit(0);return;}
+        current=tests.list[ix];
+        string file=Base+current.id+"-Armored-WIP.vrm";string hash;
+        using(var h=System.Security.Cryptography.SHA256.Create())hash=BitConverter.ToString(h.ComputeHash(File.ReadAllBytes(file))).Replace("-","").ToLowerInvariant();
+        if(hash!=current.sha)throw new Exception("Mixed files "+file);
+        body=Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(file));
+        foreach(var t in body.GetComponentsInChildren<Transform>(true))t.gameObject.layer=6;
+        skins=body.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+        foreach(var s in skins)s.updateWhenOffscreen=true;
+        var a=body.GetComponentInChildren<Animator>(true);
+        int tris=skins.Sum(s=>Enumerable.Range(0,s.sharedMesh.subMeshCount).Sum(i=>(int)s.sharedMesh.GetIndexCount(i)/3));
+        if(!a||!a.avatar||!a.avatar.isValid||!a.avatar.isHuman||tris!=current.triangles||!skins.SelectMany(s=>s.sharedMaterials).All(m=>m&&m.shader&&m.shader.isSupported&&!m.shader.name.Contains("InternalError")))throw new Exception("VRM "+current.id+" "+tris);
+        TextAsset FileOf(string tail)=>AssetDatabase.LoadAssetAtPath<TextAsset>(Base+current.id+"-Armored-"+tail+".json");
+        core=body.GetComponentsInChildren<Transform>().Single(t=>t.name.EndsWith("_Core_1"));
+        arm=body.AddComponent<ArmedMotion>();arm.autoplay=false;arm.tray=FileOf("tray");arm.cycle=FileOf("cycle");arm.lights=FileOf("lights");
+        arm.frame=1;frame=-1;counts=new int[6];travel=0;csv.Clear();
+        csv.Add("clip,frame,red,base_and_shade_rgba_hex");
+    }
+    void LateUpdate(){
+        try{
+            if(frame<0){frame=0;return;}
+            if(frame==0){
+                if(arm.Frames(ArmedMotion.Sequence.CoreTray)!=205||arm.Frames(ArmedMotion.Sequence.ArmsCycle)!=96)throw new Exception("No clips");
+                at=core.position;
+                sel=skins.SelectMany(s=>s.sharedMaterials).Where(m=>m.name.Contains("TS selection")).Distinct().OrderBy(m=>m.name).ToArray();
+                if(current.id=="72TS4052" && sel.Length!=4)throw new Exception("selection count "+sel.Length);
+                if(sel.Length>0)Debug.Log("H-PROBE selection "+sel[0].name+" "+sel[0].shader.name+" "+string.Join(" ",sel[0].GetTexturePropertyNames()));
+            }
+            int red=0;string colors="";
+            for(int n=0;n<sel.Length;n++){
+                var m=sel[n];
+                var value=m.HasProperty("_Color")?m.GetColor("_Color"):m.color;
+                var shade=m.HasProperty("_ShadeColor")?m.GetColor("_ShadeColor"):Color.black;
+                if(value.g<value.r*.38f)red=red==0?n+1:5;
+                colors+=" "+ColorUtility.ToHtmlStringRGBA(value)+"/"+ColorUtility.ToHtmlStringRGBA(shade);
+            }
+            if(frame>=205)counts[red]++;
+            csv.Add(arm.sequence+","+arm.frame+","+red+","+colors);
+            travel=Mathf.Max(travel,Vector3.Distance(core.position,at));
+            string label=current.id+"-"+current.version;
+            if(frame==0||frame==87||frame==204||(sel.Length>0&&frame>=205&&counts[red]==1)){
+                var b=WorldBounds();
+                Draw(label+"-"+frame,b.center,frame==87?new Vector3(-.65f,.54f,-1):new Vector3(-.42f,.56f,1),Vector3.up,Mathf.Max(b.size.x,b.size.y,b.size.z)*1.48f,864);
+            }
+            if(frame==204&&Vector3.Distance(core.position,at)>.0001f)throw new Exception("Core return");
+            if(++frame==301){
+                Debug.Log("H-PROBE "+label+" "+current.sha+" frames=301 lamps="+arm.LampCount+" counts="+string.Join("/",counts)+" error="+arm.maxError+" lampErr="+arm.lampError+" travel="+travel+" "+csv[1]);
+                File.WriteAllLines(Path.Combine(dir,label+".csv"),csv);
+                if(arm.lampError>.0001f||arm.maxError>.0001f||travel<.01f)throw new Exception(label+" motion");
+                Next();return;
+            }
+            arm.sequence=frame<205?ArmedMotion.Sequence.CoreTray:ArmedMotion.Sequence.ArmsCycle;
+            arm.frame=frame<205?frame+1:frame-204;
+        }catch(Exception e){Fail(e);}
+    }
+
+    Bounds WorldBounds(){
+        var m=new Mesh();var b=new Bounds();bool init=true;
+        foreach(var s in skins){
+            s.BakeMesh(m);m.RecalculateBounds();
+            var bb=m.bounds;var size=bb.extents;var c=bb.center;
+            for(int i=0;i<8;i++){
+                var p=s.transform.TransformPoint(c+new Vector3((i&1)==0?size.x:-size.x,(i&2)==0?size.y:-size.y,(i&4)==0?size.z:-size.z));
+                if(init){b=new Bounds(p,Vector3.zero);init=false;}else b.Encapsulate(p);
+            }
+        }
+        Destroy(m);return b;
+    }
+    void Draw(string file,Vector3 at,Vector3 dirToCam,Vector3 up,float width,int n){
+        if(!target || target.width!=n){
+            if(target){cam.targetTexture=null;target.Release();Destroy(target);}
+            target=new RenderTexture(n,n,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB){antiAliasing=4};
+            target.Create();cam.targetTexture=target;
+        }
+        cam.orthographicSize=width*.5f;cam.transform.position=at+dirToCam.normalized*4;
+        cam.transform.rotation=Quaternion.LookRotation(-dirToCam,up);
+        key.transform.rotation=cam.transform.rotation*Quaternion.Euler(32,30,0);
+        var save=RenderTexture.active;cam.Render();target.ResolveAntiAliasedSurface();
+        if(file!=null){
+            RenderTexture.active=target;var tex=new Texture2D(n,n,TextureFormat.RGB24,false);
+            tex.ReadPixels(new Rect(0,0,n,n),0,0);tex.Apply();
+            File.WriteAllBytes(Path.Combine(dir,file+".png"),tex.EncodeToPNG());Destroy(tex);
+        }
+        RenderTexture.active=save;
+    }
+}
+#endif
