@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>72TS　球殻と支持機構の動作確認</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font-family:"Yu Gothic UI","Meiryo",sans-serif;color:#1b3541;background:#f5f4f0;font-variant-numeric:tabular-nums}
+body{margin:auto;max-width:1340px;padding:clamp(12px,2vw,32px)}
+header,nav,.lane,.controls,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{justify-content:space-between}
+h1{font-size:clamp(18px,2vw,28px);line-height:1.35;letter-spacing:.035em;margin:6px 0 12px}
+small,.sub,footer{color:#49616b;font-size:13px}.tag{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.14em;color:#7f4533}
+button,select{font:inherit;font-size:14px;color:inherit;min-height:38px;border-radius:8px;border:1px solid #c4cccc;background:#fff;padding:6px 13px;cursor:pointer;touch-action:manipulation;transition:background-color .14s ease-out,transform .12s ease-out}
+button:active{transform:scale(.975)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da774a;outline-offset:3px}
+button[aria-pressed=true],#go{color:white;background:#1b4655;border-color:#1b4655}
+nav button{font-weight:700;letter-spacing:.05em;padding-inline:18px}
+@media(hover:hover){button:hover,select:hover{background:#e0e9eb}#go:hover{background:#256378}}
+main{display:grid;grid-template-columns:minmax(0,1fr) 298px;gap:18px;margin:8px 0 16px}
+section,aside{background:white;box-shadow:0 3px 18px #10273209;border:1px solid #dce2e2;border-radius:14px;overflow:hidden}
+section{display:flex;flex-direction:column}.stage{flex:1 0 clamp(360px,55vh,790px);background:radial-gradient(ellipse at 50% 57%,#385362,#162932 85%);position:relative}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#label,#counts,#error{position:absolute;color:white;pointer-events:none;font-size:14px;padding:5px 10px;background:#102431b8;border-radius:6px}
+#label{top:12px;left:12px}#counts{right:10px;bottom:10px;font:13px ui-monospace,monospace}#error{top:40%;left:10%;width:80%;text-align:center}
+.controls{padding:14px 16px 8px}.lane{padding:0 16px 13px}#go{min-width:76px}
+input[type=range]{flex:1;min-width:105px;accent-color:#ad5537;cursor:ew-resize;height:28px}
+output{font:600 15px ui-monospace,monospace}aside{padding:16px}h2{font-size:19px;margin:5px 0 6px}p{font-size:14px;line-height:1.64;margin:6px 0 14px}
+dl{font-size:14px;margin:10px 0}dl div{border-top:1px solid #e0e7e7;display:flex;justify-content:space-between;gap:8px;padding:8px 0}dd{margin:0;font-weight:650}aside .lane{padding:0 0 10px;gap:6px}aside button{font-size:13px;padding:5px 10px}
+footer{line-height:1.6}a{color:#135066;text-underline-offset:3px}
+@media(max-width:880px){main{grid-template-columns:1fr}section .stage{flex:0 0 max(52vw,290px)}.controls,.lane{padding-inline:10px;gap:5px}.controls input{order:5;flex-basis:100%}button{padding:5px 9px}}
+@media(prefers-reduced-motion:reduce){button,select{transition:none}button:active{transform:none}}
+</style>
+<header><div><span class="tag">72TS &nbsp; / &nbsp; MECHANISM STUDY &nbsp; 01</span><h1>球殻と支持機構の動作確認</h1></div>
+<nav aria-label="機体"><button data-k="4030">4030</button><button data-k="4052">4052</button><button data-k="4060">4060</button></nav></header>
+<main><section>
+<div class="stage"><canvas id="c" aria-label="ドラッグで回転、ホイールで拡大。視点のボタンからも切り替えられます。"></canvas>
+<span id="label"></span><span id="counts"></span><div id="error" role="status">モデルを展開中</div></div>
+<div class="controls"><button id="go">再生</button><select id="speed" aria-label="再生速度"><option value="1">等速</option><option value=".5">½ 倍</option><option value=".25">¼ 倍</option></select>
+<input id="time" type="range" min="0" max="816" step="1" value="348" aria-label="コマ"><output for="time" id="clock"></output></div>
+<div class="lane" aria-label="工程"><button data-f="1">収納</button><button data-f="20">全開</button><button data-f="52">展開中</button><button data-f="88">通常</button><button data-f="154">格納中</button><button data-f="186">閉鎖前</button><button data-f="205">復帰</button></div>
+</section>
+<aside><div class="tag" id="badge"></div><h2 id="unit"></h2><p id="piece"></p>
+<div class="lane"><button data-v="0">全体</button><button data-v="1">片殻</button><button data-v="2">内側</button><button data-v="3">支持部</button></div>
+<div class="lane"><button data-a="0">基準</button><button data-a="1">正面</button><button data-a="2">上面</button><button data-a="3">底面</button></div>
+<dl id="metrics"></dl><p class="sub">寸法は mm。収納径は接地板を含む上限。余裕は設計上の下限で、製造誤差や変形は含みません。<br>¹ 接地板を除く内部と曲面の間。底の開口部と接地板のすき間は別に 0.497 mm。</p>
+<p class="sub">ドラッグで回転、ホイールで拡大。スライダーの左右キーで¼コマずつ移動。片殻・内側・支持部の表示は観察用です。</p>
+<a id="glb">動作付き GLB</a>　<a href="intervals.json">区間検査</a></aside></main>
+<footer><span>通常機構 r04 ＋ 球殻 r01　｜　24 fps ・ 205コマ　｜　機構試験用。武装のトレーと復元前の外板は含みません。</span><a href="README.md">検査範囲と制約</a></footer>
+<script>
+"use strict";
+const sources=DATA_PLACEHOLDER;
+async function parse(src){
+ const raw=Uint8Array.from(atob(src),x=>x.charCodeAt(0));
+ const bytes=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer();
+ const size=new DataView(bytes).getUint32(12,true);
+ const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,size)));
+ const view=(i,T)=>{const v=doc.bufferViews[i];return new T(bytes,28+size+v.byteOffset,v.byteLength/T.BYTES_PER_ELEMENT)};
+ const at=i=>{let a=doc.accessors[i];return view(a.bufferView,a.componentType===5125?Uint32Array:Float32Array)};
+ const clip=doc.animations[0], frames=at(clip.samplers[0].input).length;
+ const poses=new Float32Array(doc.nodes.length*3*frames*4);
+ function set(i,p,a){
+    const row={translation:0,rotation:1,weights:2}[p];
+    const n=[3,4,2][row];
+    if(a.length!==n && a.length!==frames*n)throw Error("キーデータが不正です");
+    for(let t=0;t<frames;t++){
+       let base=((3*i+row)*frames+t)*4;
+       for(let j=0;j<n;j++)poses[base+j]=a[(t*n+j)%a.length];
+    }
+ }
+ // Local axes inside the GLB are already Z-up. Its viewer root maps them to glTF Y-up.
+ for(let i=1;i<doc.nodes.length;i++){
+    const n=doc.nodes[i]; set(i,"translation",n.translation||[0,0,0]);set(i,"rotation",n.rotation||[0,0,0,1]);
+ }
+ for(const c of clip.channels)set(c.target.node,c.target.path,at(clip.samplers[c.sampler].output));
+ const vertices=[],indices=[];
+ for(let i=1;i<doc.nodes.length;i++){
+    const n=doc.nodes[i],layer=n.name=="Shell/-1"?1:n.name=="Shell/1"?2:/^(ShellRail|Landing|Keel)/.test(n.name)?3:0;
+    for(const p of doc.meshes[n.mesh].primitives){
+        const v=at(p.attributes.POSITION),uv=p.attributes.TEXCOORD_0==null?null:at(p.attributes.TEXCOORD_0);
+        const deltas=(p.targets||[]).map(t=>at(t.POSITION)),color=doc.materials[p.material].pbrMetallicRoughness.baseColorFactor;
+        const table=new Map();
+        for(const id of at(p.indices)){
+            if(!table.has(id)){
+                table.set(id,vertices.length/17);
+                for(const b of [v,deltas[0],deltas[1]])for(let j=0;j<3;j++)vertices.push(b?b[id*3+j]:0);
+                vertices.push(color[0],color[1],color[2],uv?uv[id*2]:0,uv?uv[id*2+1]:0,i,layer,uv?1:0);
+            }
+            indices.push(table.get(id));
+        }
+    }
+ }
+ return {poses,vertices:new Float32Array(vertices),indices:new Uint32Array(indices),frames,texture:view(doc.images[0].bufferView,Uint8Array)};
+}
+const vs=`#version 300 es
+precision highp float;
+precision highp sampler2D;
+layout(location=0) in vec3 V;
+layout(location=1) in vec3 A;
+layout(location=2) in vec3 B;
+layout(location=3) in vec3 C;
+layout(location=4) in vec2 UV;
+layout(location=5) in vec3 info;
+uniform int tick,mode;
+uniform mat3 view;
+uniform vec3 cam;
+uniform sampler2D poses;
+out vec3 tint,point;
+out vec3 uv;
+vec4 row(int k){return texelFetch(poses,ivec2(tick,int(info.x)*3+k),0);}
+void main(){
+  vec2 d=row(2).xy;
+  vec3 x=V+d.x*A+d.y*B;
+  vec4 q=row(1);
+  vec3 p=x+2.*cross(q.xyz,cross(q.xyz,x)+q.w*x)+row(0).xyz;
+  point=view*(p-vec3(0.,0.,cam.z));
+  uv=vec3(UV,info.z);tint=C;
+  int l=int(info.y);
+  bool hide=(mode==1&&l==1)||(mode==2&&(l==1||l==2))||(mode==3&&l!=3);
+  gl_Position=hide?vec4(3.,3.,3.,1.):vec4(point.xy*cam.xy,-point.z,1.);
+}`;
+const fs=`#version 300 es
+precision highp float;
+in vec3 tint,point,uv;
+uniform sampler2D stamp;
+out vec4 fragColor;
+void main(){
+  vec3 n=normalize(cross(dFdx(point),dFdy(point)));
+  vec3 L=normalize(vec3(-.45,.82,.8));
+  float diffuse=.45+.58*max(dot(n,L),0.)+.11*max(n.y,0.);
+  float shine=.10*pow(max(0.,dot(n,normalize(L+vec3(0.,0.,1.)))),48.);
+  vec3 coat=tint*mix(vec3(1.),texture(stamp,uv.xy).rgb,uv.z);
+  vec3 rim=vec3(.1,.17,.21)*pow(clamp(1.-n.z,0.,1.),3.);
+  fragColor=vec4(pow(max(vec3(0.),diffuse*coat+shine+rim),vec3(.454545)),1.);
+}`;
+const $=id=>document.getElementById(id),canvas=$("c"),bar=$("time");
+const all=q=>Array.from(document.querySelectorAll(q));
+const gpu=canvas.getContext("webgl2",{alpha:true,antialias:true});
+const units={
+ 4030:[22,"交差軸と四脚","四脚の交差軸を保ち、上下の棒を縮めながら座面を下げます。"],
+ 4052:[-23,"二段の葉と薄型車輪","上下の葉が異なる高さに移り、直径60 mmの内輪が中央へ寄ります。"],
+ 4060:[74,"14節の渦と履帯","渦の14組を引き寄せ、左右の履帯を同じ周長のまま折り返します。"]
+};
+let key="4030",mode=0,az,el,zoom=1,anim=0,serial=0;
+let program,buf,ibuf,tx,mark,count=0;
+function fail(e){$("error").hidden=false;$("error").textContent=String(e.message||e)+"　同じフォルダのGLBでも確認できます。"}
+function setup(){
+ if(!gpu)throw Error("WebGL 2 を利用できません。");
+ const g=gpu;
+ program=g.createProgram();
+ for(const [type,src] of [[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]]){
+    const s=g.createShader(type);g.shaderSource(s,src);g.compileShader(s);
+    if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(s));g.attachShader(program,s);
+ }
+ g.linkProgram(program);if(!g.getProgramParameter(program,g.LINK_STATUS))throw Error(g.getProgramInfoLog(program));
+ g.useProgram(program);g.enable(g.DEPTH_TEST);
+ buf=g.createBuffer();ibuf=g.createBuffer();tx=g.createTexture();mark=g.createTexture();
+ g.bindBuffer(g.ARRAY_BUFFER,buf);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,ibuf);
+ let b=0;
+ [3,3,3,3,2,3].forEach((n,i)=>{g.enableVertexAttribArray(i);g.vertexAttribPointer(i,n,g.FLOAT,false,68,b);b+=4*n});
+ g.uniform1i(uniform("poses"),0);g.uniform1i(uniform("stamp"),1);
+}
+function uniform(n){return gpu.getUniformLocation(program,n)}
+function group(tag,value){for(const b of all("[data-"+tag+"]"))b.setAttribute("aria-pressed",String(b.dataset[tag]==value))}
+function angle(index){
+ const o=[[units[key][0],19],[0,4],[0,90],[0,-90]][index];az=o[0]*Math.PI/180;el=o[1]*Math.PI/180;zoom=1;group("a",index);draw();
+}
+function pause(){cancelAnimationFrame(anim);anim=0;$("go").textContent="再生"}
+async function choose(k){
+ const order=++serial;pause();count=0;
+ $("error").textContent="モデルを展開中";$("error").hidden=false;
+ const m=await parse(sources[k].glb);
+ const image=await createImageBitmap(new Blob([m.texture],{type:"image/png"}),{colorSpaceConversion:"none"});
+ if(order!==serial){image.close();return}
+ const g=gpu;
+ g.bufferData(g.ARRAY_BUFFER,m.vertices,g.STATIC_DRAW);
+ g.bufferData(g.ELEMENT_ARRAY_BUFFER,m.indices,g.STATIC_DRAW);
+ g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,tx);
+ for(const p of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,p,g.NEAREST);
+ g.texImage2D(g.TEXTURE_2D,0,g.RGBA32F,m.frames,m.poses.length/4/m.frames,0,g.RGBA,g.FLOAT,m.poses);
+ g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,mark);
+ for(const p of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,p,g.CLAMP_TO_EDGE);
+ g.texImage2D(g.TEXTURE_2D,0,g.SRGB8_ALPHA8,g.RGBA,g.UNSIGNED_BYTE,image);
+ g.generateMipmap(g.TEXTURE_2D);image.close();
+ if(g.getError()!=g.NO_ERROR)throw Error("GPUへの転送を完了できませんでした。");
+ key=k;count=m.indices.length;
+ $("badge").textContent="72TS"+k+"　/　r04 × r01";
+ $("unit").textContent=units[k][1];$("piece").textContent=units[k][2];
+ $("glb").href="72TS"+k+"-ShellSupport.glb";
+ $("counts").textContent=(count/3).toLocaleString()+" tris";
+ $("metrics").innerHTML=["収納径の上限","片側の移動量","殻を開いた時の余裕","殻を閉じた時の余裕¹","支柱とレール","レールの最小重なり"].map((s,i)=>"<div><dt>"+s+"</dt><dd>"+sources[k].metrics[i]+"</dd></div>").join("");
+ $("error").hidden=true;group("k",k);group("v",mode);angle(0);
+}
+function draw(){
+ if(!count)return;
+ const g=gpu,r=Math.min(2,devicePixelRatio||1);
+ let w=Math.max(1,Math.round(canvas.clientWidth*r)),h=Math.max(1,Math.round(canvas.clientHeight*r));
+ if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h}
+ g.viewport(0,0,w,h);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+ const t=Number(bar.value),frame=1+t/4;
+ const step=t<=348?t:t>=468?t-119:348;
+ const a=Math.cos(az),b=Math.sin(az),c=Math.cos(el),s=Math.sin(el);
+ g.uniformMatrix3fv(uniform("view"),false,new Float32Array([a,-b*s,b*c,b,a*s,-a*c,0,c,s]));
+ const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+ const edge=Math.min(frame-1,205-frame),spread=smooth(edge/19),rise=smooth((edge-19)/42);
+ const span=mode===3 ? .20 : .425+(.87-.425)*(.48*spread+.52*rise);
+ const width=mode===3 ? .84 : .435+(mode===2 ? .495 : .745)*spread;
+ const scale=Math.min(2*h/span,2*w/width)*zoom;
+ const z=mode===3 ? .023 : .1747+rise*(key==="4060" ? .0973 : .0723);
+ g.uniform3f(uniform("cam"),scale/w,scale/h,z);
+ g.uniform1i(uniform("mode"),mode);g.uniform1i(uniform("tick"),step);
+ g.drawElements(g.TRIANGLES,count,g.UNSIGNED_INT,0);
+ $("clock").textContent="F "+frame.toFixed(2)+" / 205";
+ $("label").textContent="72TS"+key+"　"+(frame===1||frame===205?"収納":frame<20?"開殻":frame<88?"展開":frame<=118?"通常":frame<=186?"格納":"閉殻");
+ group("f",frame);
+}
+function play(){
+ if(anim){pause();return}
+ if(!count)return;
+ if(+bar.value===816){bar.value=0;draw()}
+ let last=performance.now(),t=+bar.value;$("go").textContent="停止";
+ function next(now){
+    t+=Math.max(0,now-last)*.096*Number($("speed").value);last=now;
+    let frame=Math.min(816,Math.floor(t));
+    if(+bar.value!==frame){bar.value=frame;draw()}
+    if(frame>=816)pause();else anim=requestAnimationFrame(next);
+ }
+ anim=requestAnimationFrame(next)
+}
+for(const b of all("[data-k]"))b.onclick=()=>{if(b.dataset.k!==key||!count)choose(b.dataset.k).catch(fail)};
+for(const b of all("[data-f]"))b.onclick=()=>{pause();bar.value=(Number(b.dataset.f)-1)*4;draw()};
+for(const b of all("[data-v]"))b.onclick=()=>{mode=Number(b.dataset.v);group("v",mode);zoom=1;draw()};
+for(const b of all("[data-a]"))b.onclick=()=>angle(Number(b.dataset.a));
+$("go").onclick=play;bar.oninput=()=>{pause();draw()};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){az-=e.movementX*.009;el=Math.max(-1.571,Math.min(1.571,el+e.movementY*.009));group("a",-1);draw()}};
+canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.5,Math.min(10,zoom*Math.exp(-e.deltaY*.001)));draw()},{passive:false});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+new ResizeObserver(draw).observe(canvas);
+try{setup();choose(key).catch(fail)}catch(e){fail(e)}
+</script></html>

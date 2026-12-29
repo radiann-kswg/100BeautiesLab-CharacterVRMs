@@ -1,0 +1,74 @@
+{
+  "key": "4052",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+  "blender": "5.3.1",
+  "sources": {
+    "motion.py": "c5b86e19ee5e39b2eae1dd99bfbed66ee1cca8924257d71a163bf7d7458b45fa",
+    "support.py": "bae30fb8687069b170fd65834445a7c64d8df29a9ab6c60222a02536700b329c",
+    "geometry.py": "726ded2ac96871058f3634c53eb34c69fb730f9b0e80cfdf8fa3d890dcc43616",
+    "4052-mesh.npz": "b20ef012c7d1e75ffd794d39d60c4b080669e6efa9b28d80d46258758e155ab1",
+    "proposal.py": "7189a80e7037565bfb1bb70291926d35650859982d8f6fb7003142a3f4cdecf5",
+    "shell.py": "c4bbb96272e325611f708b126c664733592bb3c2baabdb0ce84d551b00074903",
+    "audit.py": "524e1bb26c96960362a448262c24585e0f90a4bd1b240ce174c83445fb7d1818",
+    "4052-report.json": "10eae1c4cb8bebe3a00780a2388f4eb904363dc755e4e936f68e1ed1aedb8ec2"
+  },
+  "body_count": 197,
+  "actual_head_parts": 21,
+  "tracks": 0,
+  "new_shell_halves": 2,
+  "guide_count": 38,
+  "unit": "mm",
+  "plane_angle": -23.0,
+  "stroke": 272.0,
+  "shell": {
+    "half_triangles": 24712,
+    "solid": true,
+    "skin_mm": 0.6800000000000068,
+    "inner_plane_min": 173.92426926453737,
+    "conservative_inner": 173.89647003402902,
+    "lower_port_gap": 0.4971387776139409,
+    "outside": 174.68000000000006,
+    "floor": 0.27852081810564755,
+    "guide_r_upper": 173.34211836711813,
+    "seat_xy_gap": 2.1000114325146555,
+    "boss_max_R": 174.0
+  },
+  "outer_radius": 174.93167237524483,
+  "diameter_bound": 349.86334475048966,
+  "radial_margin": 0.06832762475517029,
+  "largest_internal_except_pad": [
+    172.53238403935467,
+    "Wheel3/tyre"
+  ],
+  "closure_clearance": 1.3640859946743547,
+  "minimum_open_plane_gap": [
+    21.078102111816406,
+    118.0,
+    "Wheel0/tyre"
+  ],
+  "minimum_guide_channel_gap": [
+    0.44999998807907104,
+    118.0,
+    "Landing/post"
+  ],
+  "bearing_lap": 7.43888888888889,
+  "post_clearance": 0.4500000000000002,
+  "min_floor": [
+    0.0,
+    118.0,
+    "Landing/pad"
+  ],
+  "distinct_inner_samples": 273,
+  "quarter_frame_samples": 817,
+  "pose_pairs": 5213208,
+  "internal_hits": [],
+  "missing_support": [],
+  "screening_tolerance": 0.0003,
+  "rigid_head_internal_pairs_unchanged": 210,
+  "guide_contacts": [
+    "Landing/pad against fixed first stage",
+    "adjacent guide bearing faces",
+    "last stage on integrated seat",
+    "closed meridian seam"
+  ]
+}

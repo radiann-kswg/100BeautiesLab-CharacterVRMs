@@ -1,0 +1,24 @@
+#pragma kernel Compare
+Texture2D<float4> Capture;
+Texture2D<float4> Art;
+RWStructuredBuffer<uint> Totals;
+int N;
+float Side;
+float Aspect;
+[numthreads(8,8,1)]
+void Compare(uint3 id:SV_DispatchThreadID) {
+    if(id.x>=N||id.y>=N)return;
+    float2 uv=(float2(id.xy)+.5-N*.5)/float2(Side*Aspect,Side)+.5;
+    if(any(uv<0.)||any(uv>=1.))return;
+    uint w,h;
+    Art.GetDimensions(w,h);
+    int2 dims=int2(w,h);
+    float L=dot(Capture[id.xy].rgb,float3(.2126,.7152,.0722));
+    bool ink=L<.235;
+    int2 pos=min(int2(uv*dims),dims-1);
+    bool target=Art[pos].a>.5;
+    InterlockedAdd(Totals[(target?2:0)+(ink?1:0)],1);
+    InterlockedAdd(Totals[target?5:4],(uint)round(saturate(L)*4096));
+    if(ink&&Art[int2((int)w-1-pos.x,pos.y)].a>.5)InterlockedAdd(Totals[6],1);
+    if(ink&&Art[int2(pos.x,(int)h-1-pos.y)].a>.5)InterlockedAdd(Totals[7],1);
+}

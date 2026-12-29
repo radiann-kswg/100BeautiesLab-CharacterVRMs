@@ -1,0 +1,10 @@
+# Stable byte-level inputs for the r01 motion and collision reports.
+*.py text eol=lf
+shell.py -text !eol whitespace=cr-at-eol
+audit.py -text !eol whitespace=cr-at-eol
+*.json text eol=crlf
+*-audit.json -text !eol whitespace=cr-at-eol
+*.md text eol=lf
+*.template text eol=lf
+*.cjs text eol=lf
+index.html lfs

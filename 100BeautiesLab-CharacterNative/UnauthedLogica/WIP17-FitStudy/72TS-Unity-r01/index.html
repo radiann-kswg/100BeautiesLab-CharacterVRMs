@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>72TS　刻印の比較と可動確認</title>
+<style>
+*{box-sizing:border-box}body{background:#eef1f3;color:#1b222c;font:15px/1.65 system-ui,"Yu Gothic UI",sans-serif;margin:0 auto;padding:30px 4vw;max-width:1560px}
+header,section,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #a9b4bf;padding-bottom:20px}h1,h2,p{margin:0}h1{font-size:clamp(22px,3.4vw,38px);font-weight:750}h2{font-size:18px}p,footer,small{color:#4a5563}small{font:600 12px/2 ui-monospace,monospace;letter-spacing:.1em}nav{margin:20px 0 12px}section{margin:8px 0}button,select{font:inherit;border:1px solid #a9b4bf;border-radius:6px;padding:6px 12px;background:white;color:inherit;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#303237;border-color:#303237}button:disabled{opacity:.5;cursor:default}button:hover{border-color:#cb1d27}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #2e707c;outline-offset:3px}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:15px 0}
+article{background:white;border:1px solid #c4cdd6;overflow:hidden;border-radius:14px}article>div{padding:12px 16px 13px}article>div:first-child{border-top:5px solid #efc0c7}article:nth-child(3)>div:first-child{border-color:#e7b659}a{color:#245e71;text-underline-offset:3px}img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#c2d1dd}.mini{width:100%;display:grid;grid-template-columns:100px 1fr;align-items:center;gap:12px}footer{border-top:1px solid #a9b4bf;margin-top:20px;padding:12px 0}span{font-variant-numeric:tabular-nums}#summary{max-width:76em}details{margin-top:10px}summary{cursor:pointer;font-weight:bold}
+@media(max-width:820px){main{grid-template-columns:1fr}body{padding:18px 4vw}.mini{grid-template-columns:85px 1fr}}
+</style>
+<header><div><small>UNAUTHED LOGICA　 /　 72TS 　 R01</small><h1>通常姿・コア・武装姿の刻印</h1><p>Unity Play Mode のキャプチャ　／　検討用 VRM</p></div><div role="group" aria-label="機体" id="units"></div></header>
+<section><label>通常姿　<select id="normal"><option value="-A">画面下 A 案</option><option value="">頭頂</option></select></label>
+<label>武装姿　<select id="armed"><option value="-F">正面＋左側 F 案</option><option value="-C">胴正面 C 案</option><option value="">側面</option><option value="-B2">4030 固定枠 B2 案</option></select></label></section>
+<nav aria-label="表示" id="modes"></nav>
+<p id="summary" aria-live="polite"></p>
+<main></main>
+<p>画像を選ぶと原寸で開きます。コアは武装 VRM 内の同じ部品を取り出した状態です。画面下・胴正面・固定枠・正面＋左側は配置の比較案です。</p>
+<details><summary>4052 の取り出し位置を比べる</summary>
+<section><div><p>450 mm　取り外す位置では上の葉で隠れる</p><a href="Unity/72TS4052-Core-release.png"><img style="max-width:355px" src="Unity/72TS4052-Core-release.png" alt="4052 取り外し位置"></a></div><div><p>さらに 465 mm　取り外して上から見る</p><a href="Unity/72TS4052-Core-locator.png"><img style="max-width:355px" src="Unity/72TS4052-Core-locator.png" alt="4052 点検位置"></a></div></section>
+<p>後半は取り外したコアの展示移動です。ガイドの延長や支持構造は未検証です。</p></details>
+<footer>Unity 6000.7.0f1　·　RTX 5060 Ti　·　Direct3D 11　·　24 fps　
+<a href="Unity/unity.json">測定記録</a>　<a href="units37.csv">37機一覧</a>　<a href="architecture.csv">構造比較</a>　<a href="README.md">検証範囲</a></footer>
+<script>
+const $=s=>document.querySelector(s),norm=$('#normal'),arm=$('#armed');
+let unit="4052",mode="front";
+const units=["4030","4052","4060"],views={front:"正面",full:"斜め",side:"左側面",right:"F 右側面",left:"F 左の刻印",back:"背面",locator:"刻印の位置",detail:"拡大",angle:"斜めから",24:"24 px",48:"48 px",96:"96 px",128:"128 px"};
+const info={"4030":"胴正面は通気口を残した配置。斜めでは手前の砲がロゴの一部を隠します。固定枠の配置とも比較できます。","4052":"操作輪の下が胴正面の候補です。コアは取り外し位置で上の葉に隠れるため、取り出した状態も撮影しました。","4060":"側面では履帯より上に配置。胴正面では、見る角度によって頭の下端がロゴに重なります。"};
+function buttons(id,data,change){for(let [v,t] of Object.entries(data)){const b=document.createElement("button");b.textContent=t;b.dataset.id=v;b.onclick=()=>{change(v);show()};$(id).append(b)}}
+buttons("#units",Object.fromEntries(units.map(u=>[u,u])),v=>unit=v);
+let entries=['front','full','side','right','left','back','locator','detail','angle','24','48','96','128'];
+for(let v of entries){const b=document.createElement("button");b.textContent=views[v];b.dataset.id=v;b.onclick=()=>{mode=v;show()};$('#modes').append(b)}
+function show(){
+
+arm.options[3].disabled=unit!='4030';if(unit!='4030'&&arm.value=='-B2')arm.value='-F';
+if(arm.value!="-F"&&['right','left'].includes(mode))mode='front';
+document.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String([unit,mode].includes(b.dataset.id)));b.disabled=['right','left'].includes(b.dataset.id)&&arm.value!="-F";});
+$('#summary').textContent=arm.value==="-F"?({"4030":"左の固定枠に高さ100 mmの印。正面は通気口を残し、122 mmの印を配置。","4052":"正面の印は操作輪の下に68 mm、左側は108 mm。コアは取り外してから上面を確認。","4060":"正面の印を頭から離して56 mmに。車体の左側に76 mmの印、右側に番号を配置。"})[unit]:info[unit];let prefix="72TS"+unit+"-";
+$('main').innerHTML=["Normal","Core","Armored"].map((k,i)=>{
+let suffix=i===0?norm.value:arm.value,code=prefix+k+suffix,model=code.replace("Core","Armored");
+let view=i===1?({front:"locator",side:"full",back:"service"}[mode]||mode):mode;
+if(mode==="right")view=i===2?"right":i===1?"locator":"front";if(mode==="left")view=i===2?"left-detail":"detail";
+let path="Unity/"+code+"-",name=["通常姿","コアモード","武装姿"][i];
+let caption=i===2?"シンフォニー.XVI":"照梅テクノロジー",h=i===0?(suffix?38:28):i===1?54:suffix=="-F"?(["left","side"].includes(mode)?{4030:100,4052:108,4060:76}[unit]:{4030:122,4052:68,4060:56}[unit]):suffix=="-B2"?100:suffix=="-C"?{4030:122,4052:84,4060:110}[unit]:unit=="4030"?42:72;
+let shot=path+view+".png",src="Models/"+model+"/"+model+"-WIP.";
+return '<article><div><small>'+unit+'　/　'+["NORMAL","CORE","ARMORED"][i]+'</small><h2>'+name+'</h2><p>'+caption+'　'+h+' mm</p></div><a href="'+shot+'"><img src="'+shot+'" alt="'+unit+' '+name+' '+view+'"></a><div class="mini"><a href="'+path+'detail.png"><img src="'+path+'detail.png" alt="刻印の拡大"></a><div><p>'+ (view==="left-detail"?"左の刻印":view==="service"?"取り出し時の全景":view==="locator"?"刻印の位置":views[view])+'</p><a href="'+src+'vrm">VRM</a>　<a href="'+src+'blend">Blender</a></div></div></article>'
+}).join('')}
+arm.onchange=norm.onchange=show;show();
+</script></html>

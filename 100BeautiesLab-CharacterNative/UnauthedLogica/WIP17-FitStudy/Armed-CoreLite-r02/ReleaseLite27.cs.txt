@@ -1,0 +1,49 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using Object=UnityEngine.Object;
+public static class ReleaseLite27 {
+  [Serializable] class Desc {public string path; public string guid; public int triangles;}
+  [Serializable] class Manifest {public Desc[] list;}
+  public static void Begin() {
+    if(!Application.isBatchMode || !Application.dataPath.Replace('\\','/').EndsWith("/.cache/pr8-core35/Project/Assets"))
+      throw new Exception("Only run in test project");
+    EditorApplication.delayCall+=Check;
+  }
+  static void Check(){
+    if(EditorApplication.isCompiling||EditorApplication.isUpdating){EditorApplication.delayCall+=Check;return;}
+    try{
+      Debug.Log("LITE27 device "+SystemInfo.graphicsDeviceName+" "+SystemInfo.graphicsDeviceType+" "+Application.unityVersion);
+      if(!SystemInfo.supportsComputeShaders)throw new Exception("GPU required");
+      var list=JsonUtility.FromJson<Manifest>(File.ReadAllText("ReleaseLite27.json")).list;
+      if(list.Length!=27)throw new Exception("count");
+      var bad=0;
+      foreach(var e in list) {
+        GameObject go=null;
+        try{
+          if(AssetDatabase.AssetPathToGUID(e.path)!=e.guid || AssetDatabase.GUIDToAssetPath(e.guid)!=e.path)throw new Exception("GUID");
+          var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(e.path);
+          if(!prefab)throw new Exception("import");
+          go=Object.Instantiate(prefab);
+          var animator=go.GetComponentInChildren<Animator>(true);
+          if(!animator||!animator.avatar||!animator.avatar.isValid||!animator.avatar.isHuman) throw new Exception("avatar");
+          var ss=go.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+          if(ss.Length==0 || ss.Any(s=>!s.sharedMesh||s.bones.Length==0||s.bones.Any(b=>!b)))throw new Exception("bones/mesh");
+          var mats=ss.SelectMany(s=>s.sharedMaterials).Distinct().ToArray();
+          if(mats.Length==0 || mats.Any(m=>!m||!m.shader||m.shader.name.Contains("InternalError"))) throw new Exception("materials");
+          var tris=ss.Sum(s=>Enumerable.Range(0,s.sharedMesh.subMeshCount).Sum(i=>(int)s.sharedMesh.GetIndexCount(i)/3));
+          if(tris!=e.triangles)throw new Exception("tris "+tris+" expected "+e.triangles);
+          Debug.Log("LITE27 ok "+Path.GetFileName(e.path)+" "+e.guid+" "+tris+" "+ss.Length+" "+mats.Length);
+        }catch(Exception ex){Debug.LogError("LITE27 fail "+e.path+" "+ex);bad++;}
+        finally{if(go)Object.DestroyImmediate(go);}
+      }
+      Debug.Log("LITE27 done "+(list.Length-bad)+"/"+list.Length);
+      if(bad>0){EditorApplication.Exit(2);return;}
+      ArmedHProbe.Begin();
+    }catch(Exception ex){Debug.LogException(ex);EditorApplication.Exit(3);}
+  }
+}
+#endif
