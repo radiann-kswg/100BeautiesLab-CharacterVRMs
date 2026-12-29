@@ -72,8 +72,9 @@ FIN = {"Armor": (0, .40), "Plate": (0, .45), "Frame": (0, .45), "Rubber": (0, .7
 def mat(k):
     lampy = re.match(r"(Out|Heat)(\d|Idle)", k)
     if k.startswith("TS") or TS and lampy:               # 72TS の色。元の材質の型を写し、色と金属感だけ入れ替える
-        q = next(x for x in bpy.data.materials if x.name.split(".")[0] == k).node_tree.nodes["Principled BSDF"].inputs; c = list(q["Base Color"].default_value)[:3]; m = json.loads(json.dumps(RM["Output" if lampy or "Lamp" in k else "Armor"])); m["name"] = "IS " + k; pb = m["pbrMetallicRoughness"]; pb["baseColorFactor"] = [*c, 1]; pb["metallicFactor"], pb["roughnessFactor"] = float(q["Metallic"].default_value), float(q["Roughness"].default_value)
+        sel = k.startswith("TS selection"); q = next(x for x in bpy.data.materials if x.name.split(".")[0] == k).node_tree.nodes["Principled BSDF"].inputs; c = list(q["Base Color"].default_value)[:3]; m = json.loads(json.dumps(RM["Output" if lampy or sel or "Lamp" in k else "Armor"])); m["name"] = "IS " + k; pb = m["pbrMetallicRoughness"]; pb["baseColorFactor"] = [*c, 1]; pb["metallicFactor"], pb["roughnessFactor"] = float(q["Metallic"].default_value), float(q["Roughness"].default_value)
         if "emissiveFactor" in m and (lampy or "Lamp" in k): m["emissiveFactor"] = [v * (.18 if lampy else .8) for v in c]
+        if sel: m["emissiveFactor"] = [0, 0, 0]          # 色の合図は MToon でだけ Unity に効く
         t = m.get("extensions", {}).get("VRMC_materials_mtoon", {})
         if "shadeColorFactor" in t: t["shadeColorFactor"] = [v * .55 for v in c]
         return m
@@ -103,7 +104,12 @@ for u in units:                                      # 機ごとに一枚。材�
 def pu(c, f, w): x = max(0, 1 - abs((((f / 96) - c + .5) % 1) - .5) / w); return x * x * (3 - 2 * x)
 ex = {}; NO = INFO["outs"]
 for k in sorted((k for k in mid if re.match(r"(Out|Heat)\d", k)), key=lambda k: int(re.sub(r"\D", "", k))): i_ = int(re.sub(r"\D", "", k)); c = INFO["peak"][i_] if INFO.get("peak") else .16 + .68 * i_ / max(NO - 1, 1); ex[k.lower()] = (k, [1, .03, .04] if TS else RM["Output" if k[0] == "O" else "Heat"]["emissiveFactor"], [round(pu(c - .012, f, min(.05, .4 / max(NO - 1, 1))), 4) for f in range(96)])   # 砲口が先に点き、撃って下がる
-custom = {k: dict(isBinary=False, materialColorBinds=[dict(material=mid[m], type="emissionColor", targetValue=[*c, 1])]) for k, (m, c, _) in ex.items()}
+for k in sorted(k for k in mid if k.startswith("TS selection")):      # 4052: 選ばれた刃だけ金から赤へ。Blender のドライバーの式を全コマで解く
+    ds = [d.driver for d in bpy.data.materials[k].node_tree.animation_data.drivers if d.data_path.endswith("inputs[0].default_value")]; m_ = re.match(r'pose\.bones\["(.+)"\]\.location\[(\d)\]', ds[0].variables[0].targets[0].data_path); arm.animation_data.action = bpy.data.actions["Arms"]; w_ = []
+    v_ = [d.expression.split(" if ")[0] for d in ds]; mats[mid[k]]["pbrMetallicRoughness"]["baseColorFactor"] = [*(.62 * float(d.expression.split(" else ")[1]) for d in ds), 1]   # MToon は金属の暗さが出ないため、ほかの金に明るさを寄せる; mats[mid[k]]["extensions"]["VRMC_materials_mtoon"]["shadeColorFactor"] = [x * .55 for x in mats[mid[k]]["pbrMetallicRoughness"]["baseColorFactor"][:3]]
+    for f in range(1, 97): sc.frame_set(f); w_.append(float(eval(ds[0].expression.split(" if ")[1].split(" else ")[0], dict(x=arm.pose.bones[m_[1]].location[int(m_[2])]))))
+    ex["select" + k[-1]] = (k, [float(x) for x in v_], w_)
+custom = {k: dict(isBinary=False, materialColorBinds=[dict(material=mid[m], type="color" if m.startswith("TS selection") else "emissionColor", targetValue=[*c, 1])] + ([dict(material=mid[m], type="shadeColor", targetValue=[*(x * .55 for x in c), 1])] if m.startswith("TS selection") else [])) for k, (m, c, _) in ex.items()}
 (OUT / f"{MODEL}-lights.json").write_text(json.dumps(dict(model=MODEL, frames=96, fps=24, expressions=list(ex), weights=[[e[2][f] for e in ex.values()] for f in range(96)]), separators=(",", ":")) + "\n", encoding="utf8")
 vrm = dict(specVersion="1.0", meta=dict(ref["extensions"]["VRMC_vrm"]["meta"], name=MODEL, version="WIP18-2"), humanoid=dict(humanBones={k: dict(node=J[k]) for k in order}), expressions=dict(custom=custom))
 raw.extend(bytes(-len(raw) % 4)); used = sorted({e for m in mats for e in m.get("extensions", {})})
