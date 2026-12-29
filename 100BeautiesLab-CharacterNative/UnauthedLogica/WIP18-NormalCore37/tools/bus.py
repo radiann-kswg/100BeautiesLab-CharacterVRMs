@@ -46,16 +46,21 @@ def build(n):
             tm = j * (t0 + 11.25); ex = V((cos(rad(tm)), 0, -sin(rad(tm))))
             for k, ang in ((1, END[S["end"]]), (-1, END["lip"])):          # k=1 前、-1 後ろ
                 q = b
-                for g_, (p0, p1) in enumerate(((PHI, MID), (MID, TIP))):
+                for g_, (p0, p1) in enumerate(((PHI, MID), (MID, TIP))[:1 if S.get("port") else 2]):
                     c = bd(tm, k * p0) * (R - 5); q2 = un.bone(f"{'Front' if k > 0 else 'Rear'}{g_}{nm}", q, fold(c, ex, k, ang[g_], (-42, 45)[g_], g_) if k > 0 and S["end"] != "lip" else spin(c, ex, k * ang[g_], .40 + .08 * g_, .64 + .08 * g_), c); LK(q, q2); q = q2
                     add(f"{'Front' if k > 0 else 'Rear'} {g_}{nm}", patch(strip(t0, t1, *sorted((k * p0, k * p1)), j, m=8), 5), "violet" if g_ and k > 0 and S["end"] == "curl" else "ivory", q); wd = 17 * cos(rad(p0)); add(f"{'Front' if k > 0 else 'Rear'} pin {g_}{nm}", rod(c - ex * wd, c + ex * wd, 2.2), "brass", q)
+                if S.get("port"):                      # 下の段の口：帯の裏の腕が縦に下り、先の板が水平に開く
+                    e = f"{'F' if k > 0 else 'B'}{nm}"; c0, c1 = bd(tm, k * PHI) * (R - 10), bd(tm, k * (MID + 1.7)) * (R - 7); A_ = un.bone("DeckArm" + e, b, fold(c0, ex, k, 34, -26, 0), c0); D_ = un.bone("Deck" + e, A_, fold(c1, ex, k, -96, -12, 1), c1); LK(b, A_); LK(A_, D_); LK(q, A_)
+                    add("Deck arm " + e, patch(strip(t0, t1, *sorted((k * (PHI - 1), k * (MID + 3))), j, g=4, m=8), 4, r=R - 8), "joint", A_); add("Deck " + e, patch(strip(t0, t1, *sorted((k * MID, k * TIP)), j, m=8), 5), "ivory", D_)
+                    for nm_, c_, ph, bn in (("Deck pin 0", c0, PHI, A_), ("Deck pin 1", c1, MID, D_)): wd = 15 * cos(rad(ph)); add(nm_ + e, rod(c_ - ex * wd, c_ + ex * wd, 2.6), "brass", bn)
             T = M.Rotation(rad(j * (t0 + 11.25)), 4, "Y"); w0 = 2 * 134 * math.tan(rad(11.25)) - 3
             for y0, y1 in (((-104, -89), (89, 104)) if i < 3 else ((-66, 66),) if S.get("port") else ((-104, 104),)): add(f"Lane rib {nm}{y0}", box((0, (y0 + y1) / 2, 130), (w0, y1 - y0, 10), 2), "dark", b, tf=T)
             if i > 1: add(f"Lane hinge {nm}", rod((j * rp * sin(rad(t0)), -14, rp * cos(rad(t0))), (j * rp * sin(rad(t0)), 14, rp * cos(rad(t0))), 2), "brass", b)
-            if S.get("port"):                         # 下の段の口。帯の裏から下りて前後へ出る
-                for k in (-1, 1): yc, rc = (93, 117) if i < 2 else (54, 113); dn_, ou = T.to_3x3() @ V((0, 0, -30)), V((0, k * (140 - yc), 0)); u_ = un.bone(f"Port{'F' if k < 0 else 'B'}{nm}", b, lambda u, a=dn_, o=ou: M.Translation(a * ease(u, .74, .86) + o * ease(u, .84, .98)), T @ V((0, k * yc, 120))); LK(b, u_); add(f"Port {nm}{k}", box((0, k * yc, rc), (26, 18, 12), 2), "ivory", u_, tf=T); add(f"Port end {nm}{k}", rod((0, k * (yc + 6), rc), (0, k * (yc + 11), rc), 5, .8), "cyan" if k < 0 else "gold", u_, tf=T)
             on = lambda x0, y0, T=T: (lambda x, y: (lambda d: (d * R, d))((T @ V((x + x0, y + y0, math.sqrt(R * R - (x + x0) ** 2 - (y + y0) ** 2)))).normalized()))
-            add(f"Input {nm}", decal(ribbon([(0, y) for y in (np.linspace(-108, -88, 5) if i < 2 else np.linspace(-108, -34, 12))], 6), on(0, 0), .5), "gold", b)
+            if S.get("port"):
+                add(f"Output {nm}", decal(ribbon([(0, y) for y in np.linspace(88, 108, 5)], 6), on(0, 0), .5), "cyan", b)
+                for k, m_ in ((1, "cyan"), (-1, "gold")): add(f"Deck line {nm}{k}", decal(ribbon([(0, -k * R * sin(rad(p))) for p in np.linspace(65, 77, 6)], 6), on(0, 0), .5), m_, f"Deck{'F' if k > 0 else 'B'}{nm}")
+            add(f"Input {nm}", decal(ribbon([(0, y) for y in (np.linspace(-108, -88, 5) if i < 2 or i == 2 and S.get("port") else np.linspace(-108, -34, 12))], 6), on(0, 0), .5), "gold", b)
             if i == 3 and j > 0: add("Type A", decal(text("AM-LG", 8), on(0, 8)), "ink", b); add("Type B", decal(text("7274IS" + n, 8, 52), on(0, -6)), "ink", b)
         # 許可の爪：車輪の間の板が床の端で起き上がる
         if S.get("port"): T = M.Rotation(rad(j * 56.25), 4, "Y"); add("Arrow " + s, decal(poly([(-5, -84), (5, -84), (5, -58), (13, -58), (0, -36), (-13, -58), (-5, -58)][::-1], 0, .01, 0), (lambda T: lambda x, y: (lambda d: (d * R, d))((T @ V((x, y, math.sqrt(R * R - x * x - y * y)))).normalized()))(T)), "violet", f"Lane{s}2")
