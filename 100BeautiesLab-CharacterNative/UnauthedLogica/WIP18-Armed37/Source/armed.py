@@ -915,7 +915,7 @@ def u4030(kind):                                     # 二本の管が交わる�
                 dz0 = 55 if h > 200 else 32
                 if DT:                               # 昇降台の左右の伸縮筒。上げ切ると首の金具が掛かり、ばねを介さず支える
                     for t in sides: [cyl("Lift tube", (X0 + t * 51, y + q * 146, 812 + h * .3), 21, h * .6, W, Z, 4) for q in sides]; [(up(-dz, lambda: cyl("Lift rod", (X0 + t * 51, y + q * 146, 812 + (h + dz0) / 2), 12, h - dz0, S, Z, 2)), cyl("Lift collar", (X0 + t * 51, y + q * 146, 812 + h * .6), 26, 16, GO, Z, 3)) for q in sides]
-                up(-dz / 2, lambda: cyl("TS pivot", (X0, y, 812 + h / 2), 34, 206, RD, X, 6)); up(-dz, lambda: (pill("TS rail", (X0, y, z - 96), (208, 330, 40), S, 60, 12), pill("TS breech", (X0, y + 20, z), (190, 360, 160), W, 60, 30), pill("TS breech band", (X0, y + 20, z - 52), (196, 366, 34), K, 62, 10), fire(N_, 4, lambda: gun(X0, z, y - 150, y - 480, 54)), [line("Input", [(X0 + t * 98, y + 180, z - 27 if DT else z + 10), (X0 + t * 98, y - 120, z - 27 if DT else z + 10)], 9, GO) for t in sides]))
+                up(-dz / 2, lambda: cyl("TS pivot", (X0, y, 812 + h / 2), 34, 206, RD, X, 6)); up(-dz, lambda: (pill("TS rail", (X0, y, z - 96), (208, 330, 40), S, 60, 12), pill("TS breech", (X0, y + 20, z), (190, 360, 160), W, 60, 30), pill("TS breech band", (X0, y + 20, z - 52), (196, 366, 34), K, 62, 10), fire(N_, 4, lambda: gun(X0, z, y - 150, y - 480, 54)), [line("Input", [(X0 + t * 98, y + 180, z - 52 if DT else z + 10), (X0 + t * 98, y - 120, z - 52 if DT else z + 10)], 9, GO) for t in sides]))
     tsdone()
 def u4030P(): u4030("shear")
 def u4030Q(): u4030("gun")
