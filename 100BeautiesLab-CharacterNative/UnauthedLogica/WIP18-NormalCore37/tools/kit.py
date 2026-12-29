@@ -175,8 +175,10 @@ def decal(bm, place, lift=.3):
     return bm
 
 # ---- 骨・コマ・検査
-def pose(u, un, verts):                                           # 接地: いちばん低い点を床に置く
-    D = un.D(u); z = min(float((verts[o] @ np.array(D[o["bone"]])[2, :3]).min() + D[o["bone"]][2][3]) for o in un.parts); return {k: M.Translation((0, 0, -z)) @ m for k, m in D.items()}
+def low(D, un, verts): return min(float((verts[o] @ np.array(D[o["bone"]])[2, :3]).min() + D[o["bone"]][2][3]) for o in un.parts)
+def pose(u, un, verts):                                           # 接地: いちばん低い点を床に置く。球の中心だけは 174.7mm に合わせ、その差は開き始めの1割で消す
+    D = un.D(u); z = low(D, un, verts) - (174.7 + low(un.D(0), un, verts)) * max(0., 1 - u / .1) if u < .1 else low(D, un, verts)
+    return {k: M.Translation((0, 0, -z)) @ m for k, m in D.items()}
 def finish(un, path_):
     s = bpy.context.scene; s.unit_settings.system = "METRIC"; s.render.fps = 24; s.frame_start, s.frame_end = 1, 205
     ver = {o: np.array([v.co[:] for v in o.data.vertices]) for o in un.parts}
