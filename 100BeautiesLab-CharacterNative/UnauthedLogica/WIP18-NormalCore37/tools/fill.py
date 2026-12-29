@@ -35,7 +35,7 @@ def occupied(un, bones, pts):                          # pts=測り終えた部�
         sh.uniform_float("org", LO); sh.uniform_float("cell", c_); gpu.compute.dispatch(sh, (len(A) + 63) // 64, 88, 1)
         out[b] = np.array(g.read(), np.uint8).ravel().view(np.uint32).reshape(n_, n_, n_) > 0
     return out
-def deepen(un, pts, cap=46., skip=("Head", "Ear")):
+def deepen(un, pts, cap=46., skip=("Head", "Ear", "Lamp")):
     """装甲の板を箱にする。縁の内側から球の中心へ向けて側面を立てる。深さは、誰も通らない所まで"""
     import detail; log = {}
     for o in [o for o in un.parts if "patch" in o and "tf" not in o and o["patch_t"] >= 6.5 and not o.name.startswith(skip)]:
@@ -123,5 +123,5 @@ def fill(un, most=5, least=3):
         for a, b in hit:
             L = [by[n] for n in (a, b) if n in by and by[n] in new]
             if L: o = min(L, key=lambda o: np.prod(new[o])); un.parts.remove(o); del new[o]
-    for o in [o for o in bpy.data.objects if o.name.startswith("Frame ") and o not in new]: bpy.data.objects.remove(o)
+    for o in [o for o in bpy.data.objects if o.name.startswith("Frame ") and o not in un.parts]: bpy.data.objects.remove(o)
     print("frame", {o.name[6:]: [round(q) for q in d] for o, d in new.items()}); return un
