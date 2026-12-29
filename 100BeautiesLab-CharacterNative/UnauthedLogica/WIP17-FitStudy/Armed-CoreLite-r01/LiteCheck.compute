@@ -1,0 +1,11 @@
+#pragma kernel Compare
+Texture2D<float4> Full,Lite;
+RWStructuredBuffer<uint> Counters;
+[numthreads(16,16,1)]
+void Compare(uint3 q:SV_DispatchThreadID){
+ float4 a=Full[q.xy],b=Lite[q.xy];
+ float4 d=abs(a-b);
+ float m=max(max(d.r,d.g),max(d.b,d.a));
+ if(m>0){InterlockedAdd(Counters[0],1);InterlockedMax(Counters[1],(uint)round(65535*m));}
+ if(a.a>.005)InterlockedAdd(Counters[2],1);
+}
