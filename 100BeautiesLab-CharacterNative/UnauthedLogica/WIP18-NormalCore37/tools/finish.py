@@ -31,5 +31,5 @@ def apply(src, n, obs, rest):
             c = R @ f.center
             for li in f.loop_indices:
                 w = V(W[me.loops[li].vertex_index]).lerp(c, .03); h, _, t, d = bvh.find_nearest(w); far = max(far, d); i, j, k = map(int, F[t]); u = barycentric_transform(h, pv[i], pv[j], pv[k], *[V((*U[x], 0)) for x in (i, j, k)]); L.data[li].uv = (u.x, 1 - u.y)
-        me.materials.clear(); me.materials.append(material(J["materials"][q["material"]])); done += 1
+        o["plain"] = me.materials[0].name; me.materials.clear(); me.materials.append(material(J["materials"][q["material"]])); done += 1
     print("DERIVE finish", src, done, "parts, farthest", round(far, 3), "mm")
