@@ -5,7 +5,7 @@ from pathlib import Path
 import kit, detail, gclash
 from kit import *
 HERE = Path(__file__).resolve().parent; NORMAL = HERE.parents[1] / "7274Automatons" / "Normal"
-n = sys.argv[sys.argv.index("--") + 1]; SRC_ = {"393": "93", "374": "273", "573": "273", "574": "273", "283": "82", "521": "82", "284": "82", "285": "82", "221": "82", "74": "225", "10": "11", "109": "112", **dict.fromkeys(("132", "138", "139", "154", "156", "238", "240", "32"), "182")}[n]; UP = {"374": 10, "573": 10, "574": 10}.get(n, 0)      # UP=首で足す身長 (mm)
+n = sys.argv[sys.argv.index("--") + 1]; SRC_ = {"393": "93", "374": "273", "573": "273", "574": "273", "283": "82", "521": "82", "284": "82", "285": "82", "221": "82", "74": "225", "10": "11", "109": "112", "04": "05", **dict.fromkeys(("132", "138", "139", "154", "156", "238", "240", "32"), "182")}[n]; UP = {"374": 10, "573": 10, "574": 10}.get(n, 0)      # UP=首で足す身長 (mm)
 LIFT = {"521": [("hips", -20), ("leftLowerLeg", 20), ("rightLowerLeg", 20)]}.get(n, [("head", UP)] if UP else [])      # 立ち姿だけ、その骨から先を上下へ動かす (mm)
 bpy.ops.preferences.addon_enable(module="bl_ext.blender_org.vrm"); bpy.ops.wm.open_mainfile(filepath=str(NORMAL / f"7274IS{SRC_}" / f"7274IS{SRC_}-jointed.blend"))
 sc = bpy.context.scene; arm = next(o for o in bpy.data.objects if o.type == "ARMATURE"); obs = lambda: [o for o in bpy.data.objects if o.type == "MESH" and o.vertex_groups and o.data.vertices]
@@ -453,6 +453,7 @@ if SRC_ == "182":
     o = bpy.data.objects["LTI_V2_brow"]; T = S88[bone(o)] @ rest(o); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[f for f in bm.faces if (T @ f.calc_center_median()).x > -8], context="FACES"); bm.to_mesh(o.data); bm.free()      # ロゴだけ残す
     plate("V2_brow", -5, 46, -81, -48, text(n, 23, 47), "Guide001"); relabel("Flank L part code", "Flank L cheek", f"AM-LG 7274IS{n}", 0, deep=.9)
     drop("V2_no 182", "Seat no 182", "V2_number window", "V2_temple no1", "V2_temple no-1", "Flank L serial", "Flank R serial", *[o.name for o in obs() if o.name.split(" | ")[-1].startswith(("V2_C0", "V2_C1", "V2_C2", "V2_term"))])
+if n == "04": exec(compile((HERE / "unit04.py").read_text("utf8"), "unit04.py", "exec"))
 arm.name = arm.data.name = f"7274IS{n}"
 import finish; finish.apply(SRC_, n, set(obs()) - set(new), rest)      # 配布済みの版にある表面の仕上げを移す
 # ---- 検査：足した部品だけを、ほかの全部品と全88コマで比べる
