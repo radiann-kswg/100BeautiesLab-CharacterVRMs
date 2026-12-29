@@ -99,7 +99,8 @@ def patch(dirs, t=4., b=1.2, r=None, floor=None, step=7.):
     for i in range(n):
         j = (i + 1) % n; a, b_ = rim[i], rim[j]
         bm.faces.new((top[j], top[i], a[0], b_[0])); bm.faces.new((b_[0], a[0], a[1], b_[1])); bm.faces.new((b_[1], a[1], bot[i], bot[j]))
-    META[id(bm)] = ("patch", (P, c, x, y), t); return bm
+    META[id(bm)] = ("patch", (P, c, x, y), t, bm)      # bm も持つ：捨てると id が使い回され、別の部品に型紙が付く
+    return bm
 def gore(a0, a1, p0, p1, g0=GAP / 2, g1=GAP / 2, n=10):          # 経線2本と緯線2本に囲まれた板の輪郭。g=縁からの隙間
     def edge(a, g, s): return [sph(a + s * math.degrees(g / (R * sin(rad(p)))), p) for p in np.linspace(p0, p1, n)]
     A, B_ = edge(a0, g0, 1), edge(a1, g1, -1); arc = lambda p, u, w: [sph(x, p) for x in np.linspace(u, w, n)[1:-1]]
@@ -170,7 +171,7 @@ def decal(bm, place, lift=.3):
     for f in bm.faces:
         if f.normal.z < 0: f.normal_flip()
     for v, (p, n) in q.items(): v.co = p + n * lift
-    if LP: META[id(bm)] = ("flat", (LP, place, lift), 0)
+    if LP: META[id(bm)] = ("flat", (LP, place, lift), 0, bm)
     return bm
 
 # ---- 骨・コマ・検査
