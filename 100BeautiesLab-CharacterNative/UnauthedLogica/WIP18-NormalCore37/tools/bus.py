@@ -21,7 +21,7 @@ def frm(a, b): a = V(a).normalized(); b = V(b); return a, (b - a * b.dot(a)).nor
 def fold(c, ax, k, end, hold, g):                      # 車輪が下を通る間は上げておき、最後に決まった角度へ下ろす
     K = [(0, (0,)), (.40 + .08 * g, (0,)), (.62 + .06 * g, (hold,)), (.90 - .04 * g, (hold,)), (1 - .05 * g, (end,))]; return lambda u: about(c, ax, rad(k * path(K, u)[0]))
 def build(n):
-    S = SPEC[n]; un = Unit(n); un.trunk((0, 0, 0), (0, 0, 40)); add = un.add; H = headline(GAP); LK = lambda *q: un.links.add(frozenset(q)); s_ = 20 if S.get("split") else 9; up_ = S.get("tall", 0); PX = S.get("P", (94, 66) if S.get("split") else (88, 66)); WX = 144 if S.get("split") else 133
+    S = SPEC[n]; un = Unit(n); wheels = []; un.trunk((0, 0, 0), (0, 0, 40)); add = un.add; H = headline(GAP); LK = lambda *q: un.links.add(frozenset(q)); s_ = 20 if S.get("split") else 9; up_ = S.get("tall", 0); PX = S.get("P", (94, 66) if S.get("split") else (88, 66)); WX = 144 if S.get("split") else 133
     headset(un, (112 + up_, .0, .26), -60, 3.4); add("Neck sleeve", tube((0, 0, 27), (0, 0, 66), 17.6, 23), "joint", "chest")
     for a in (45, 135, 225, 315): add(f"Frame arm {a}", box((61 + up_ / 2, 0, 47), (82 + up_, 26, 24), 2), "dark", "chest", tf=Z(a))
     for k in (-1, 1):                                  # 床の付け根を支える前後の柱と灯
@@ -42,7 +42,7 @@ def build(n):
                 w = lambda ph: math.degrees(GAP / 2 / (R * cos(rad(ph)))); e = math.degrees(GAP / 2 / R); y0 = 81 + GAP; pc = math.degrees(math.asin(y0 / R)); cor = sorted((up(p.x, p.y).normalized() for p in Hx(j) if abs(math.degrees(math.asin(p.x / math.sqrt(R * R - p.y ** 2)))) > t0 + .8), key=lambda d: d.y)
                 outs = [[bd(j * (t0 + w(p)), p) for p in np.linspace(PHI - e, pc, 4)] + cor + [bd(j * (t0 + w(p)), p) for p in np.linspace(-pc, -PHI + e, 4)] + [bd(j * (t1 - w(p)), p) for p in np.linspace(-PHI + e, PHI - e, 20)]]
             else: outs = [strip(t0, t1, -PHI, PHI, j, m=20)]
-            for k, o in enumerate(outs): add(f"Lane {nm}{k}", patch(o, 6, floor=roof_thin if i < 2 else None), "ivory", b)
+            for k, o in enumerate(outs): add(f"Lane {nm}{k}", patch(o, 7, floor=roof_thin if i < 2 else None), "ivory", b)
             tm = j * (t0 + 11.25); ex = V((cos(rad(tm)), 0, -sin(rad(tm))))
             for k, ang in ((1, END[S["end"]]), (-1, END["lip"])):          # k=1 前、-1 後ろ
                 q = b
@@ -54,7 +54,7 @@ def build(n):
             if i > 1: add(f"Lane hinge {nm}", rod((j * rp * sin(rad(t0)), -14, rp * cos(rad(t0))), (j * rp * sin(rad(t0)), 14, rp * cos(rad(t0))), 2), "brass", b)
             if S.get("port"):                         # 下の段の口。帯の裏から下りて前後へ出る
                 for k in (-1, 1): yc, rc = (93, 117) if i < 2 else (54, 113); dn_, ou = T.to_3x3() @ V((0, 0, -30)), V((0, k * (140 - yc), 0)); u_ = un.bone(f"Port{'F' if k < 0 else 'B'}{nm}", b, lambda u, a=dn_, o=ou: M.Translation(a * ease(u, .74, .86) + o * ease(u, .84, .98)), T @ V((0, k * yc, 120))); LK(b, u_); add(f"Port {nm}{k}", box((0, k * yc, rc), (26, 18, 12), 2), "ivory", u_, tf=T); add(f"Port end {nm}{k}", rod((0, k * (yc + 6), rc), (0, k * (yc + 11), rc), 5, .8), "cyan" if k < 0 else "gold", u_, tf=T)
-            on = lambda x0, y0: (lambda x, y: (lambda d: (d * R, d))((T @ V((x + x0, y + y0, math.sqrt(R * R - (x + x0) ** 2 - (y + y0) ** 2)))).normalized()))
+            on = lambda x0, y0, T=T: (lambda x, y: (lambda d: (d * R, d))((T @ V((x + x0, y + y0, math.sqrt(R * R - (x + x0) ** 2 - (y + y0) ** 2)))).normalized()))
             add(f"Input {nm}", decal(ribbon([(0, y) for y in (np.linspace(-108, -88, 5) if i < 2 else np.linspace(-108, -34, 12))], 6), on(0, 0), .5), "gold", b)
             if i == 3 and j > 0: add("Type A", decal(text("AM-LG", 8), on(0, 8)), "ink", b); add("Type B", decal(text("7274IS" + n, 8, 52), on(0, -6)), "ink", b)
         # 許可の爪：車輪の間の板が床の端で起き上がる
@@ -73,10 +73,10 @@ def build(n):
             add("Arm " + nm, join(rod(Pv, I0, 10, 1), rod(Pv - xa * 14, Pv + xa * 14, 13, 1)), "steel", A); add("Knuckle " + nm, rod(I0 - ax * 12, I0 + ax * 14, 17, 1.5), "joint", N); print(nm, "arm", [round(q) for q in Pv], round(math.degrees(an)), "hub", round(math.degrees(ak)))
             F = V((0, 0, 1)).rotation_difference(ax).to_matrix().to_4x4(); zs = lambda r: math.sqrt(R * R - r * r)
             add("Tyre " + nm, lathe([(16, 96), (64, 96), (84.6, 122), (87, 125), (87, zs(87) - .3)] + [(r, zs(r)) for r in np.linspace(86, 47, 7)] + [(47, zs(47) - 5), (16, zs(47) - 5)]), "dark", N, tf=F)
-            add("Hub cap " + nm, lathe([(0, zs(47) - 4), (45.5, zs(47) - 4)] + [(r, zs(r)) for r in np.linspace(45.5, 0, 7)]), "ivory", N, tf=F)
+            wheels.append((nm, ax, Pv.copy(), I0, F)); add("Hub cap " + nm, lathe([(0, zs(47) - 4), (45.5, zs(47) - 4)] + [(r, zs(r)) for r in np.linspace(45.5, 0, 7)]), "ivory", N, tf=F)
             a0, a1 = sorted((k * 90, k * 90 - j * k * 51.5)); lamp = rod((0, 0, 0), (0, k * 200, 0), 20.5, 0, 48); add("Fender " + nm, cut(patch(gore(a0, a1, 90, 135, n=18), 7), cyl(j, k), lamp), "ivory", N)
     # ---- 腹の板：二段の筒で床下まで上がる
     m = un.bone("LiftMid", "chest", slide((0, 0, 88), .82, 1.), (0, 0, -40)); b = un.bone("Belly", m, slide((0, 0, 88), .82, 1.), (0, 0, -168)); LK("chest", m); LK(m, b)
     add("Belly", cut(patch([sph(a, 135.3) for a in np.arange(0, 360, 6)], 7), *[cyl(x, y) for x in (-1, 1) for y in (-1, 1)]), "ivory", b)
     for x in (-36, 36): add(f"Lift rod {x}", rod((x, 0, -166), (x, 0, -62), 4), "steel", b); add(f"Lift tube {x}", tube((x, 0, -76), (x, 0, 44), 4.4, 7), "joint", m); add(f"Lift sleeve {x}", tube((x, 0, 34), (x, 0, 62), 7.4, 11), "joint", "chest")
-    return un
+    import dress; return dress.dress(un, wheels)

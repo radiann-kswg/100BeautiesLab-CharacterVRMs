@@ -114,7 +114,7 @@ def apply(un, line=7., bolts=True, skip=()):
         if w > 34:
             a, b = safe(P, line), safe(P, line + 1.5)
             if a and b and all(clear(q, 2.5) for q in a[::3]): cutters[o].append(slab([a, b], place, -1.4, 4, step=5))
-        if bolts and w > 52:
+        if bolts and w > 52 and "plainface" not in o:
             for i in corners(P):
                 q = safe_in(P, i, 15.5)
                 if q is None or not clear(q, 8): continue

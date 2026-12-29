@@ -7,7 +7,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 import importlib
 mod = next(m for m in map(importlib.import_module, ("deco", "twin", "bus", "sel", "ctr", "reg", "bip")) if n in m.SPEC)
 t = time.time(); un = mod.build(n)
-if "raw" not in a: import detail, fill; fill.fill(un); detail.apply(un)
+if "raw" not in a: import detail, fill; fill.fill(un, 1 if mod.__name__ == "bus" else 5); detail.apply(un)
+if hasattr(un, "opt"): import dress; dress.prune(un)
 print("parts", len(un.parts), "bones", len(un.bones), round(time.time() - t, 1), "s")
 out = HERE.parent / "out" / ("7274IS" + n); ver = {o: np.array([v.co[:] for v in o.data.vertices]) for o in un.parts}
 W = lambda f, o, P: ver[o] @ np.array(P[f][o["bone"]])[:3, :3].T + np.array(P[f][o["bone"]])[:3, 3]
