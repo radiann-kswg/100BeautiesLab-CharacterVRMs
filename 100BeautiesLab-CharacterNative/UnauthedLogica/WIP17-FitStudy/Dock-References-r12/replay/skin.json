@@ -1,0 +1,76 @@
+{
+  "4030": {
+    "ball": "216346a9ddaa1bb488dc1af7f91b408568268d9e41f01e96ed5fb2aef10718e9",
+    "normal": "027da75ccbba02987fa304ad26aff347699c7dac2cfcdb92cd8aa9ad6e7898b7",
+    "panels": 33,
+    "arms": 511,
+    "prior_glb_difference": 80,
+    "prior_collapsed": {
+      "by_node": {
+        "Head__TS vent": 16,
+        "Head__TS vent.001": 16,
+        "Head__TS vent.002": 16,
+        "Head__TS vent.003": 16,
+        "Head__TS vent.004": 16
+      },
+      "max_area_before_mm2": 4.740811773014202e-09
+    },
+    "removed_vrm": {},
+    "arm_triangles": 29704,
+    "checks": {
+      "glb": {
+        "sha": "12290fa33084f752f57f2954783f72a4482cdb2c70bdf200668fa60cf77971df",
+        "previous_tracks_identical": 238,
+        "old_faces": 190138,
+        "core_faces": 219842,
+        "max_arm_vertex_error_mm": 8.258418538933701e-06,
+        "max_switch_vertex_error_mm": 4.772764323697271e-05,
+        "radius_mm": 174.19142353875128
+      },
+      "vrm": {
+        "sha": "e4a4a923d24f7c270db9db58b3086ee925f10ef207db56bbec1764101d5e0e98",
+        "previous_tracks_identical": 238,
+        "old_faces": 190138,
+        "core_faces": 219842,
+        "max_arm_vertex_error_mm": 5.267587157699789e-05,
+        "max_switch_vertex_error_mm": 8.646110024202457e-05,
+        "radius_mm": 174.1914318186053
+      }
+    }
+  },
+  "4052": {
+    "ball": "34bff9b4a1e657017a0f785f216b364c7ffa5a070c6f908b768e145192f1853d",
+    "normal": "972a6507ec414bade60ba71675bcbc1a75d2845d7b1b407afca000486e7b3394",
+    "panels": 37,
+    "arms": 534,
+    "prior_glb_difference": 0,
+    "prior_collapsed": {
+      "by_node": {},
+      "max_area_before_mm2": 0.0
+    },
+    "removed_vrm": {
+      "screen": 4
+    },
+    "arm_triangles": 25528,
+    "checks": {
+      "glb": {
+        "sha": "b1ca52e8a15732eea57a4218900172dbb4c662604f0c3cddfcf7245d0ab9214f",
+        "previous_tracks_identical": 44,
+        "old_faces": 243002,
+        "core_faces": 268530,
+        "max_arm_vertex_error_mm": 8.36349382519665e-06,
+        "max_switch_vertex_error_mm": 5.435193480468454e-05,
+        "radius_mm": 173.6728828658901
+      },
+      "vrm": {
+        "sha": "c23555dc44263cf54ac7c3a7e402b8661c39ecc8adc2095b99e53676b96ac5f4",
+        "previous_tracks_identical": 45,
+        "old_faces": 242998,
+        "core_faces": 268526,
+        "max_arm_vertex_error_mm": 3.7396007654934994e-05,
+        "max_switch_vertex_error_mm": 6.414797525017477e-05,
+        "radius_mm": 173.67288034555293
+      }
+    }
+  }
+}

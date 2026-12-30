@@ -1,0 +1,220 @@
+{
+  "4030": {
+    "glb": "12290fa33084f752f57f2954783f72a4482cdb2c70bdf200668fa60cf77971df",
+    "vrm": "e4a4a923d24f7c270db9db58b3086ee925f10ef207db56bbec1764101d5e0e98",
+    "independent": "0c4b5986a44e50ab5899a28f98850b7a2dccef7f31ff7105dde1de008d95c731",
+    "world_diff_mm": 5.0514936447143555e-05,
+    "transfer": {
+      "locked": [
+        [
+          92,
+          222
+        ],
+        [
+          378,
+          508
+        ]
+      ],
+      "grounded_and_locked": [
+        [
+          191,
+          222
+        ],
+        [
+          378,
+          409
+        ]
+      ],
+      "offset_frames": [
+        [
+          267,
+          333
+        ]
+      ],
+      "shoe_clearance_min_during_offset": 25.20382226109507,
+      "stopped_center": [
+        1098.3149738311758,
+        40.000036358833164,
+        174.69998449087132
+      ],
+      "turn_deg": 360.0,
+      "displacement": 1098.314996534,
+      "bounds": {
+        "clearance_lower_bound_R175": 5.62158998630818,
+        "limiting_part": "XLink__149",
+        "max_relative": 585.8500003814697,
+        "axis": "X",
+        "subkey_input_error_max": 5.957766757092031e-05,
+        "lateral_and_height_change_max": 0.23162364959716797,
+        "rolling_lower_bound_R175": 5.389966336711012
+      },
+      "composed_frames": 805,
+      "controller_samples": 809
+    },
+    "geometry": {
+      "-1": {
+        "rock_z_separation": 2.8000001117587203,
+        "spindle_upper_bound_mm": [
+          0.0026622846633435897,
+          0.002662284663348026
+        ]
+      },
+      "1": {
+        "rock_z_separation": 2.8000001117587203,
+        "spindle_upper_bound_mm": [
+          0.0026622846633435897,
+          0.002662284663348026
+        ]
+      },
+      "belly": {
+        "0": {
+          "guide_overlap_min": 163.0,
+          "stage_overlap_min": 19.174974411725998,
+          "lower_end_in_ring_band_z": 1.9999993741512299
+        },
+        "1": {
+          "guide_overlap_min": 163.0,
+          "stage_overlap_min": 19.174974411725998,
+          "lower_end_in_ring_band_z": 1.9999993741512299
+        },
+        "2": {
+          "guide_overlap_min": 163.0,
+          "stage_overlap_min": 19.174974411725998,
+          "lower_end_in_ring_band_z": 1.9999993741512299
+        },
+        "3": {
+          "guide_overlap_min": 163.0,
+          "stage_overlap_min": 19.174974411725998,
+          "lower_end_in_ring_band_z": 1.9999993741512299
+        }
+      }
+    },
+    "rollers": {
+      "-1": {
+        "count": 23554,
+        "max_mm": 0.0003376080560324457
+      },
+      "1": {
+        "count": 23554,
+        "max_mm": 0.0003376080560324457
+      }
+    },
+    "min_arm_dock_mm": 0.3054678105723383,
+    "roll_H_mm": 5.690201562839775,
+    "floor_bound_mm": 0.00040578786395055444,
+    "normal_arm_floor_mm": 1.0704563819773019,
+    "normal_H_mm": 198.29770956311256,
+    "normal_arm_H_mm": 222.4111258983611
+  },
+  "4052": {
+    "glb": "b1ca52e8a15732eea57a4218900172dbb4c662604f0c3cddfcf7245d0ab9214f",
+    "vrm": "c23555dc44263cf54ac7c3a7e402b8661c39ecc8adc2095b99e53676b96ac5f4",
+    "independent": "dc12ea4b698b3d9ccd2dd394350dc65416785316bf4dc943365f145bb29e060f",
+    "world_diff_mm": 1.7881393432617188e-06,
+    "transfer": {
+      "locked": [
+        [
+          92,
+          222
+        ],
+        [
+          378,
+          508
+        ]
+      ],
+      "grounded_and_locked": [
+        [
+          217,
+          222
+        ],
+        [
+          378,
+          383
+        ]
+      ],
+      "offset_frames": [
+        [
+          267,
+          333
+        ]
+      ],
+      "shoe_clearance_min_during_offset": 25.30328006148352,
+      "stopped_center": [
+        -2.6702881683604573e-05,
+        1738.7299090623858,
+        174.70002174377396
+      ],
+      "turn_deg": 360.0,
+      "displacement": 1098.729925603,
+      "bounds": {
+        "clearance_lower_bound_R175": 6.033434671108267,
+        "limiting_part": "4052_Wishbone_2",
+        "max_relative": 178.90000343322754,
+        "axis": "Y",
+        "subkey_input_error_max": 5.959114696452161e-05,
+        "lateral_and_height_change_max": 0.23162364959716797,
+        "rolling_lower_bound_R175": 5.801811021511099
+      },
+      "composed_frames": 805,
+      "controller_samples": 809
+    },
+    "geometry": {
+      "-1": {
+        "rock_z_separation": 2.8000001117587203,
+        "spindle_upper_bound_mm": [
+          0.0026622846633435897,
+          0.002662284663348026
+        ],
+        "guard_clearance_x": {
+          "UpperKeeper__-1": 30.849996022880077,
+          "Ceiling__-1": 28.849997222423553
+        },
+        "head_contact_y_gap": [
+          0.0,
+          0.0
+        ],
+        "head_x_offset_max": 0.0,
+        "head_above_rod_center_min": 3.9999932050704956,
+        "vertical_overlap_min": 35.55096313357353,
+        "horizontal_overlap_min": 36.9999660179019,
+        "pin_to_R175": 3.399994969367981
+      },
+      "1": {
+        "rock_z_separation": 2.8000001117587203,
+        "spindle_upper_bound_mm": [
+          0.0026622846633435897,
+          0.002662284663348026
+        ],
+        "guard_clearance_x": {
+          "UpperKeeper__1": 30.849996022880077,
+          "Ceiling__1": 28.849997222423553
+        },
+        "head_contact_y_gap": [
+          0.0,
+          0.0
+        ],
+        "head_x_offset_max": 0.0,
+        "head_above_rod_center_min": 3.9999932050704956,
+        "vertical_overlap_min": 35.55096313357353,
+        "horizontal_overlap_min": 36.9999660179019,
+        "pin_to_R175": 3.399994969367981
+      }
+    },
+    "rollers": {
+      "-1": {
+        "count": 23554,
+        "max_mm": 0.0003434022123289804
+      },
+      "1": {
+        "count": 23554,
+        "max_mm": 0.00031489952351415607
+      }
+    },
+    "min_arm_dock_mm": 0.7596286862065256,
+    "roll_H_mm": 25.18306633707192,
+    "floor_bound_mm": 0.0003728754937214028,
+    "normal_arm_floor_mm": 21.09886272549585,
+    "normal_H_mm": 523.4247357273347,
+    "normal_arm_H_mm": 570.4225003719332
+  }
+}
