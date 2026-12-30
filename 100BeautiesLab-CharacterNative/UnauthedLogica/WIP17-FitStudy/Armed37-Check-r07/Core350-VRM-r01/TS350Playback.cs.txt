@@ -1,0 +1,67 @@
+// Optional Unity scene driver. Use alongside TS350Player.cs and UniVRM 0.131.5.
+// Put this on an empty object; specify a local WIP .vrm path in the Inspector.
+using System;
+using System.IO;
+using UniGLTF;
+using UniVRM10;
+using UnityEngine;
+
+[DisallowMultipleComponent]
+[DefaultExecutionOrder(5000)]
+public sealed class TS350Playback : MonoBehaviour
+{
+    public string vrmPath;
+    public bool playOnLoad=true;
+    public bool repeat;
+    [Range(0,25)] public float seconds;
+    TS350Player player;
+    bool playing;
+    public bool IsLoaded => player!=null;
+    public bool IsPlaying => playing;
+    async void Start() {
+        if(string.IsNullOrWhiteSpace(vrmPath)) return;
+        try {
+            byte[] bytes=File.ReadAllBytes(vrmPath);
+            var model=await Vrm10.LoadBytesAsync(bytes,canLoadVrm0X:false);
+            if (!this) { if(model) Destroy(model.gameObject);return; }
+            if(!model)throw new InvalidDataException("VRM 1.0 required");
+            model.transform.SetParent(transform,false);
+            using(var data=new GlbBinaryParser(bytes,Path.GetFileName(vrmPath)).Parse())
+                Bind(data,model.gameObject);
+        } catch(Exception e) {
+            playing=false;Debug.LogException(e,this);
+        }
+    }
+    // Alternatively call Bind immediately after loading a fresh VRM at rest. Leave vrmPath empty.
+    public void Bind(GltfData data, GameObject root) {
+        if(player!=null) throw new InvalidOperationException("Already bound");
+        player=new TS350Player(data,root);
+        // The initial folded bounds do not cover the platform 1.35 m behind the vehicle.
+        foreach(var skin in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            skin.updateWhenOffscreen=true;
+        Seek(seconds);playing=playOnLoad;
+    }
+    public void Play() {
+        if(player==null)return;
+        if(seconds>=player.Duration)seconds=0;
+        playing=true;
+    }
+    public void Pause() {playing=false;}
+    public void Seek(float time) {
+        if(player==null)return;
+        seconds=Mathf.Clamp(time,0,player.Duration);
+        player.Sample(seconds);
+    }
+    public void Rewind() {playing=false;Seek(0);}
+    void LateUpdate() {
+        if(player==null)return;
+        if(playing) {
+            seconds+=Time.deltaTime;
+            if(seconds>=player.Duration) {
+                if(repeat)seconds%=player.Duration;
+                else {seconds=player.Duration;playing=false;}
+            }
+        }
+        player.Sample(seconds);
+    }
+}
