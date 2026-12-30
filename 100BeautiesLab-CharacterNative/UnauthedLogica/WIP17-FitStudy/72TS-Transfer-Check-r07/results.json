@@ -1,0 +1,891 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+  "blender": "5.3.1",
+  "tolerance_mm": 0.001,
+  "units": {
+    "4030": {
+      "comparison": {
+        "unit": "4030",
+        "source": "e26561995bcf07ed10d7fcecb1a606b73ec7c3627d9a94f927ca8ccd19943b27",
+        "target": "c8445a65d2a95127ae2b07fccc328ebbbcfc8b5ead0030e09a6300e9120c603a",
+        "hardware_parts": 56,
+        "hardware_triangles_equal": 126817,
+        "linear_tracks_equal": 10,
+        "old_core_triangles": 95474,
+        "core_triangles": 105274,
+        "old_parts": 446,
+        "parts": 491,
+        "same_local_triangles_parts": 400,
+        "same_local_triangles_and_initial_TR_parts": 392,
+        "added_names": 81,
+        "missing_names": 36,
+        "yaw_deg": 0.0,
+        "legacy_R175_min_mm": 2.0,
+        "legacy_door_mm": 17.67572021484375
+      },
+      "payload": {
+        "step_times": 359,
+        "distinct_runs": 327,
+        "radius_mm": 174.93167249229253,
+        "shell_radius_mm": 174.68001457865395,
+        "except_pad_radius_mm": 174.68001457865395
+      },
+      "transfer": {
+        "closed_intervals": 208,
+        "gaps": {
+          "tray_stack": {
+            "name": "Study__Plate",
+            "centre_mm": 177.49998474121094,
+            "R175_mm": 2.4999847412109375,
+            "closed_bound_mm": 2.568312248918403,
+            "knot_seconds": [
+              0.0,
+              0.0416666679084301
+            ],
+            "chord_error_mm": 0.0
+          },
+          "bridge_stand": {
+            "name": "Study__Stand",
+            "centre_mm": 177.0,
+            "R175_mm": 2.0,
+            "closed_bound_mm": 2.0683275077074654,
+            "knot_seconds": [
+              4.25,
+              6.25
+            ],
+            "chord_error_mm": 0.0
+          },
+          "lift_guides": {
+            "name": "Study__GuideL",
+            "centre_mm": 300.0,
+            "R175_mm": 125.0,
+            "closed_bound_mm": 125.06832750770747,
+            "knot_seconds": [
+              0.0,
+              0.0416666679084301
+            ],
+            "chord_error_mm": 0.0
+          },
+          "exterior": {
+            "name": "4030_TS_deck_1",
+            "centre_mm": 182.99996948242188,
+            "R175_mm": 7.999969482421875,
+            "closed_bound_mm": 8.06829699012934,
+            "knot_seconds": [
+              0.0,
+              0.0416666679084301
+            ],
+            "chord_error_mm": 0.0
+          },
+          "pocket": {
+            "name": "Pocket__Lower",
+            "centre_mm": 198.99998474121094,
+            "R175_mm": 23.999984741210938,
+            "closed_bound_mm": 24.068312248918403,
+            "knot_seconds": [
+              1.375,
+              1.4166666269302368
+            ],
+            "chord_error_mm": 0.0
+          },
+          "door": {
+            "name": "4030_Door_1",
+            "centre_mm": 192.67572021484375,
+            "R175_mm": 17.67572021484375,
+            "closed_bound_mm": 17.744047722551215,
+            "knot_seconds": [
+              2.3333332538604736,
+              2.375
+            ],
+            "chord_error_mm": 0.0
+          }
+        },
+        "horizontal_face_pairs": 0,
+        "horizontal_range_mm": [
+          600.0000238418579,
+          1350.000023841858
+        ],
+        "drop_mm": 675.3000169992447
+      },
+      "support": {
+        "pad_inradius_mm": 8.972255945711984,
+        "seam_mm": [
+          -4.470348358154297e-05,
+          0.9999871253967285
+        ],
+        "simultaneous_span_mm": 16.94452476602724,
+        "pad_top_mismatch_mm": 1.4996156096458435e-05,
+        "other_above_support_mm": 0.2785058091394603,
+        "shell_above_support_mm": 0.2785058091394603,
+        "descending_bridge_Y_mm": 345.32715380191803
+      },
+      "station": {
+        "edge_Xmin_Ymin_Xmax_Ymax_mm": [
+          41.67677462100983,
+          249.92630630731583,
+          41.67677462100983,
+          250.92623382806778
+        ],
+        "min_Y_to_hardware_mm": {
+          "tray_stack": 302.9262498021126,
+          "Study__Contact": 333.9262530207634,
+          "Study__Bridge": 250.92629343271255,
+          "bridge_stand": 261.9262710213661,
+          "lift_guides": 249.92630630731583,
+          "exterior": 519.4750800728798,
+          "pocket": 880.9262737631798,
+          "door": 620.6209857526726
+        },
+        "bounds": [
+          {
+            "part": "Shell__-1",
+            "seconds": 8.747395515441895,
+            "coordinate_mm": -408.3232134580612
+          },
+          {
+            "part": "Shell__-1",
+            "seconds": 8.747395515441895,
+            "coordinate_mm": -269.0737470984459
+          },
+          {
+            "part": "Landing__pad",
+            "seconds": 8.25,
+            "coordinate_mm": -9.499490261077881e-08
+          },
+          {
+            "part": "Shell__1",
+            "seconds": 8.747395515441895,
+            "coordinate_mm": 408.3232134580612
+          },
+          {
+            "part": "Shell__1",
+            "seconds": 8.747395515441895,
+            "coordinate_mm": 269.0737470984459
+          },
+          {
+            "part": "Head__TS handle",
+            "seconds": 10.622395515441895,
+            "coordinate_mm": 664.9734862148762
+          }
+        ],
+        "shell_min_Z_mm": 0.27854955196380615,
+        "contact_times_s": {
+          "Landing__pad": [
+            [
+              8.25,
+              16.75
+            ]
+          ],
+          "Landing__0__foot": [
+            [
+              9.4140625,
+              12.122395515441895
+            ],
+            [
+              12.877603530883789,
+              15.5859375
+            ]
+          ],
+          "Landing__1__foot": [
+            [
+              9.4140625,
+              12.122395515441895
+            ],
+            [
+              12.877603530883789,
+              15.5859375
+            ]
+          ],
+          "Landing__2__foot": [
+            [
+              9.4140625,
+              12.122395515441895
+            ],
+            [
+              12.877603530883789,
+              15.5859375
+            ]
+          ],
+          "Landing__3__foot": [
+            [
+              9.4140625,
+              12.122395515441895
+            ],
+            [
+              12.877603530883789,
+              15.5859375
+            ]
+          ],
+          "X0__toe-1-0": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "X0__toe1-0": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "X1__toe-1-0": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "X1__toe1-0": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "X2__toe-1-0": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "X2__toe1-0": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "X3__toe-1-0": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "X3__toe1-0": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ]
+        },
+        "closest_noncontact_mm": 0.11228978633880615,
+        "min_lift_gap_mm": -1.4996156096458435e-05
+      }
+    },
+    "4052": {
+      "comparison": {
+        "unit": "4052",
+        "source": "f791aca8220f9f7ef2958fbb1867182c1a0f06ebd6bdc9e238943015e9c9b351",
+        "target": "8aafbda83c1ae295e6e672df208420fde8a680779b692fe8d1a66f8e53c5bb8d",
+        "hardware_parts": 35,
+        "hardware_triangles_equal": 108386,
+        "linear_tracks_equal": 10,
+        "old_core_triangles": 96534,
+        "core_triangles": 138730,
+        "old_parts": 235,
+        "parts": 991,
+        "same_local_triangles_parts": 193,
+        "same_local_triangles_and_initial_TR_parts": 181,
+        "added_names": 756,
+        "missing_names": 0,
+        "yaw_deg": 0.0,
+        "legacy_R175_min_mm": 2.0,
+        "legacy_door_mm": 17.67572021484375
+      },
+      "payload": {
+        "step_times": 359,
+        "distinct_runs": 327,
+        "radius_mm": 174.93167249229253,
+        "shell_radius_mm": 174.68001457865395,
+        "except_pad_radius_mm": 174.68001457865395
+      },
+      "transfer": {
+        "closed_intervals": 208,
+        "gaps": {
+          "tray_stack": {
+            "name": "Study__Plate",
+            "centre_mm": 177.49998474121094,
+            "R175_mm": 2.4999847412109375,
+            "closed_bound_mm": 2.568312248918403,
+            "knot_seconds": [
+              0.0,
+              0.0416666679084301
+            ],
+            "chord_error_mm": 0.0
+          },
+          "bridge_stand": {
+            "name": "Study__Stand",
+            "centre_mm": 177.0,
+            "R175_mm": 2.0,
+            "closed_bound_mm": 2.0683275077074654,
+            "knot_seconds": [
+              4.25,
+              6.25
+            ],
+            "chord_error_mm": 0.0
+          },
+          "lift_guides": {
+            "name": "Study__GuideL",
+            "centre_mm": 300.0,
+            "R175_mm": 125.0,
+            "closed_bound_mm": 125.06832750770747,
+            "knot_seconds": [
+              0.0,
+              0.0416666679084301
+            ],
+            "chord_error_mm": 0.0
+          },
+          "pocket": {
+            "name": "Pocket__Lower",
+            "centre_mm": 199.0,
+            "R175_mm": 24.0,
+            "closed_bound_mm": 24.068327507707465,
+            "knot_seconds": [
+              0.0,
+              0.0416666679084301
+            ],
+            "chord_error_mm": 0.0
+          },
+          "exterior": {
+            "name": "4052_TS_deck_1",
+            "centre_mm": 183.00003051757812,
+            "R175_mm": 8.000030517578125,
+            "closed_bound_mm": 8.06835802528559,
+            "knot_seconds": [
+              0.0,
+              0.0416666679084301
+            ],
+            "chord_error_mm": 0.0
+          },
+          "door": {
+            "name": "4052_Door_1",
+            "centre_mm": 192.67572021484375,
+            "R175_mm": 17.67572021484375,
+            "closed_bound_mm": 17.744047722551215,
+            "knot_seconds": [
+              2.3333332538604736,
+              2.375
+            ],
+            "chord_error_mm": 0.0
+          }
+        },
+        "horizontal_face_pairs": 0,
+        "horizontal_range_mm": [
+          600.0000238418579,
+          1350.000023841858
+        ],
+        "drop_mm": 585.7961922883987
+      },
+      "support": {
+        "pad_inradius_mm": 8.972255945711984,
+        "seam_mm": [
+          -4.470348358154297e-05,
+          0.9999871253967285
+        ],
+        "simultaneous_span_mm": 16.94452476602724,
+        "pad_top_mismatch_mm": 1.4996156096458435e-05,
+        "other_above_support_mm": 0.2785058091394603,
+        "shell_above_support_mm": 0.2785058091394603,
+        "descending_bridge_Y_mm": 345.32715380191803
+      },
+      "station": {
+        "edge_Xmin_Ymin_Xmax_Ymax_mm": [
+          24.949774146080017,
+          238.0300661898218,
+          24.949774146080017,
+          239.02999371057376
+        ],
+        "min_Y_to_hardware_mm": {
+          "tray_stack": 291.03000968461856,
+          "Study__Contact": 322.0300129032694,
+          "Study__Bridge": 239.03005331521854,
+          "bridge_stand": 250.0300309038721,
+          "lift_guides": 238.0300661898218,
+          "pocket": 869.0300336456858,
+          "exterior": 359.0300580835901,
+          "door": 608.7247456351786
+        },
+        "bounds": [
+          {
+            "part": "Shell__-1",
+            "seconds": 8.747395515441895,
+            "coordinate_mm": -425.050213932991
+          },
+          {
+            "part": "Wheel3__sole4__3",
+            "seconds": 12.080729484558105,
+            "coordinate_mm": -280.9699872159399
+          },
+          {
+            "part": "Landing__pad",
+            "seconds": 8.25,
+            "coordinate_mm": -9.499490261077881e-08
+          },
+          {
+            "part": "Shell__1",
+            "seconds": 8.747395515441895,
+            "coordinate_mm": 425.050213932991
+          },
+          {
+            "part": "Wheel1__sole4__3",
+            "seconds": 12.080729484558105,
+            "coordinate_mm": 280.9699872159399
+          },
+          {
+            "part": "Head__TS handle",
+            "seconds": 10.622395515441895,
+            "coordinate_mm": 665.7237876206636
+          }
+        ],
+        "shell_min_Z_mm": 0.27854955196380615,
+        "contact_times_s": {
+          "Landing__pad": [
+            [
+              8.25,
+              16.75
+            ]
+          ],
+          "Landing__0__foot": [
+            [
+              9.4140625,
+              12.122395515441895
+            ],
+            [
+              12.877603530883789,
+              15.5859375
+            ]
+          ],
+          "Landing__1__foot": [
+            [
+              9.4140625,
+              12.122395515441895
+            ],
+            [
+              12.877603530883789,
+              15.5859375
+            ]
+          ],
+          "Landing__2__foot": [
+            [
+              9.4140625,
+              12.122395515441895
+            ],
+            [
+              12.877603530883789,
+              15.5859375
+            ]
+          ],
+          "Landing__3__foot": [
+            [
+              9.4140625,
+              12.122395515441895
+            ],
+            [
+              12.877603530883789,
+              15.5859375
+            ]
+          ]
+        },
+        "closest_noncontact_mm": 0.030014395713806152,
+        "min_lift_gap_mm": -1.4996156096458435e-05
+      }
+    },
+    "4060": {
+      "comparison": {
+        "unit": "4060",
+        "source": "affdc0fc7ccc08d2170da55b0baa2fe4ed20eec36f8b528ead94d4b94df19e79",
+        "target": "519b574d67a86c2d732539783028a47d2cbe3910a7a0e2178f2a9ac2e86df17f",
+        "hardware_parts": 32,
+        "hardware_triangles_equal": 113679,
+        "linear_tracks_equal": 10,
+        "old_core_triangles": 92474,
+        "core_triangles": 104342,
+        "old_parts": 860,
+        "parts": 1162,
+        "same_local_triangles_parts": 764,
+        "same_local_triangles_and_initial_TR_parts": 702,
+        "added_names": 328,
+        "missing_names": 26,
+        "yaw_deg": -15.500000000000005,
+        "legacy_R175_min_mm": 2.0,
+        "legacy_door_mm": 17.67572021484375
+      },
+      "payload": {
+        "step_times": 359,
+        "distinct_runs": 327,
+        "radius_mm": 174.93167249229253,
+        "shell_radius_mm": 174.68001404646347,
+        "except_pad_radius_mm": 174.68001404646347,
+        "front_stroke_mm": 412.00001234291585,
+        "front_turn_deg": 45.000002349000475
+      },
+      "transfer": {
+        "closed_intervals": 208,
+        "gaps": {
+          "tray_stack": {
+            "name": "Study__Plate",
+            "centre_mm": 177.49998474121094,
+            "R175_mm": 2.4999847412109375,
+            "closed_bound_mm": 2.568312248918403,
+            "knot_seconds": [
+              0.0,
+              0.0416666679084301
+            ],
+            "chord_error_mm": 0.0
+          },
+          "bridge_stand": {
+            "name": "Study__Stand",
+            "centre_mm": 177.0,
+            "R175_mm": 2.0,
+            "closed_bound_mm": 2.0683275077074654,
+            "knot_seconds": [
+              4.25,
+              6.25
+            ],
+            "chord_error_mm": 0.0
+          },
+          "lift_guides": {
+            "name": "Study__GuideL",
+            "centre_mm": 300.0,
+            "R175_mm": 125.0,
+            "closed_bound_mm": 125.06832750770747,
+            "knot_seconds": [
+              0.0,
+              0.0416666679084301
+            ],
+            "chord_error_mm": 0.0
+          },
+          "exterior": {
+            "name": "4060_TS_deck_1",
+            "centre_mm": 183.0,
+            "R175_mm": 8.0,
+            "closed_bound_mm": 8.068327507707465,
+            "knot_seconds": [
+              0.0,
+              0.0416666679084301
+            ],
+            "chord_error_mm": 0.0
+          },
+          "door": {
+            "name": "4060_Door_1",
+            "centre_mm": 192.67572021484375,
+            "R175_mm": 17.67572021484375,
+            "closed_bound_mm": 17.744047722551215,
+            "knot_seconds": [
+              2.3333332538604736,
+              2.375
+            ],
+            "chord_error_mm": 0.0
+          },
+          "pocket": {
+            "name": "Pocket__Lower",
+            "centre_mm": 198.99998474121094,
+            "R175_mm": 23.999984741210938,
+            "closed_bound_mm": 24.068312248918403,
+            "knot_seconds": [
+              1.4166666269302368,
+              1.4583333730697632
+            ],
+            "chord_error_mm": 0.0
+          }
+        },
+        "horizontal_face_pairs": 0,
+        "horizontal_range_mm": [
+          600.0000238418579,
+          1350.000023841858
+        ],
+        "drop_mm": 220.30000388622284
+      },
+      "support": {
+        "pad_inradius_mm": 8.972255945711984,
+        "seam_mm": [
+          -4.470348358154297e-05,
+          0.9999871253967285
+        ],
+        "simultaneous_span_mm": 16.94452476602724,
+        "pad_top_mismatch_mm": 9.499490261077881e-08,
+        "other_above_support_mm": 0.2785207103006542,
+        "shell_above_support_mm": 0.2785207103006542,
+        "descending_bridge_Y_mm": 345.35801885214437
+      },
+      "station": {
+        "edge_Xmin_Ymin_Xmax_Ymax_mm": [
+          5.061644160219771,
+          3.9647045367665896,
+          65.41908050126455,
+          103.85088317033865
+        ],
+        "min_Y_to_hardware_mm": {
+          "tray_stack": 56.96464803156334,
+          "Study__Contact": 87.96465125021416,
+          "Study__Bridge": 4.964691662163318,
+          "bridge_stand": 15.964669250816883,
+          "lift_guides": 3.9647045367665896,
+          "exterior": 266.46469261583763,
+          "door": 374.65938398212336,
+          "pocket": 634.9646719926305
+        },
+        "bounds": [
+          {
+            "part": "Shell__-1",
+            "seconds": 8.6015625,
+            "coordinate_mm": -444.9383439188513
+          },
+          {
+            "part": "Shell__-1",
+            "seconds": 8.747395515441895,
+            "coordinate_mm": -515.0353488689951
+          },
+          {
+            "part": "Landing__pad",
+            "seconds": 8.25,
+            "coordinate_mm": -9.499490261077881e-08
+          },
+          {
+            "part": "Shell__1",
+            "seconds": 8.6015625,
+            "coordinate_mm": 384.5809075778065
+          },
+          {
+            "part": "Shell__1",
+            "seconds": 8.6015625,
+            "coordinate_mm": 416.149097756175
+          },
+          {
+            "part": "Coil__13__panel1-3",
+            "seconds": 12.080729484558105,
+            "coordinate_mm": 599.9999921053218
+          }
+        ],
+        "shell_min_Z_mm": 0.278564453125,
+        "contact_times_s": {
+          "Landing__pad": [
+            [
+              8.25,
+              16.75
+            ]
+          ],
+          "Landing__0__foot": [
+            [
+              9.4140625,
+              12.122395515441895
+            ],
+            [
+              12.877603530883789,
+              15.5859375
+            ]
+          ],
+          "Landing__1__foot": [
+            [
+              9.4140625,
+              12.122395515441895
+            ],
+            [
+              12.877603530883789,
+              15.5859375
+            ]
+          ],
+          "Landing__2__foot": [
+            [
+              9.4140625,
+              12.122395515441895
+            ],
+            [
+              12.877603530883789,
+              15.5859375
+            ]
+          ],
+          "Landing__3__foot": [
+            [
+              9.4140625,
+              12.122395515441895
+            ],
+            [
+              12.877603530883789,
+              15.5859375
+            ]
+          ],
+          "Original__Shoe.007": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.006": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.005": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.004": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.003": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.002": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.001": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.011": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.012": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.014": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.013": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.010": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.009": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.008": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.022": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.021": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.020": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.019": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.018": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.017": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.016": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.015": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.026": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.027": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.029": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.028": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.025": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.024": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ],
+          "Original__Shoe.023": [
+            [
+              12.080729484558105,
+              12.919271469116211
+            ]
+          ]
+        },
+        "closest_noncontact_mm": 0.0850830078125,
+        "min_lift_gap_mm": -9.499490261077881e-08
+      }
+    }
+  }
+}
