@@ -1,4 +1,4 @@
-﻿"""72IUS Normal r02 / Armed r01. Blender mm -> glTF metres, Unity sidecars mirror X."""
+"""72IUS Normal r02 / Armed r02. Blender mm -> glTF metres, Unity sidecars mirror X."""
 import bpy, json, struct, hashlib, sys
 import numpy as np
 from pathlib import Path
@@ -6,9 +6,8 @@ from mathutils import Matrix, Quaternion
 
 ROOT=Path(__file__).resolve().parent
 REPO=ROOT.parents[2]
-TS=REPO/'Assets/100BeautiesLab-CharacterVRM/UnauthedLogica/72TSAutomatons/Armed/72TS4030/72TS4030-Armored-WIP.vrm'
 TN=ROOT/'Normal/r02/humanoid.json'
-def version(armed):return 'WIP-IUS350-r01' if armed else 'WIP-IUS350-r02'
+def version(armed):return 'WIP-IUS350-r02'
 AX=np.array([[1.,0,0],[0,0,1],[0,-1,0]])
 HEIGHT={'8214':(610,2060),'8216':(560,1390),'6264':(590,1400),'62256':(590,1440)}
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -16,7 +15,7 @@ def js(p):return json.loads(p.read_text(encoding='utf-8'))
 def dump(p,x,pretty=False):p.write_text(json.dumps(x,ensure_ascii=False,allow_nan=False,indent=2 if pretty else None,separators=None if pretty else (',',':'))+'\n',encoding='utf8')
 def info(num,armed):
     unit='72IUS'+num
-    folder=ROOT/('Armed' if armed else 'Normal')/unit
+    folder=ROOT/('Armed/r02' if armed else 'Normal')/unit
     model=unit+('-Armored' if armed else '-Normal')
     return folder,model,folder/(model+'-WIP.vrm'),(folder if armed else ROOT/'Normal/r02'/unit)/(unit+'.blend')
 def load(path):
@@ -55,7 +54,9 @@ def world(nodes,pose):
             mats[child]=mats[i]@mats[child]
     return np.array(mats)
 def samples(num,armed):
-    if armed:return {'tray':[1]*205,'cycle':list(range(1,97))}
+    if armed:
+        if num.startswith('6'):return {'tray':list(range(1,206)),'cycle':list(range(206,302))}
+        return {'tray':list(range(97,302)),'cycle':list(range(1,97))}
     if num.startswith('6'):
         return {'motion':list(range(1,89))+[88]*29+list(range(184,272)), 'steer-motion':list(range(88,185))+[184]*108}
     return {'motion':list(range(1,206))}
@@ -65,14 +66,13 @@ def export(num,armed):
     bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False)
     sc=bpy.context.scene
     sc.frame_set(1 if armed else 88)
-    ref=TS if armed else TN
+    ref=ROOT/'Armed'/('72IUS'+num)/(model+'-WIP.vrm') if armed else TN
     base=load(ref)[0] if armed else js(ref)
     ext=base['extensions']['VRMC_vrm']
     meta=dict(ext['meta'],name=model,version=version(armed))
     vr=dict(specVersion=ext['specVersion'],meta=meta,humanoid=ext['humanoid'],expressions={'preset':{},'custom':{}})
     nodes=base['nodes'][:19]
-    scale=HEIGHT[num][armed]/(1390 if armed else 610)
-    if armed and num=='8214':scale=1520/1390
+    scale=1 if armed else HEIGHT[num][armed]/610
     for n in nodes:
         n['translation']=(np.array(n['translation'])*scale).tolist()
         if 'children' in n:

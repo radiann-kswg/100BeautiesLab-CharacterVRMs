@@ -11,9 +11,10 @@ const staging = path.join(project, 'Assets/IUS72Check');
 const [scope = 'All', option] = process.argv.slice(2);
 assert(!option || option === '--stage');
 const raw = fs.readFileSync(path.join(base, 'models.json'));
-assert.equal(sha(raw),'5ad8d2ab5d5d767f5d4b197aafd809c401c053064df05a817bb28c9bef45c866');
+const release = JSON.parse(fs.readFileSync(path.join(__dirname,'armed-r02.json')));
+assert.equal(sha(raw),release.modelsSHA256);
 const manifest = JSON.parse(raw);
-const versions = {Normal:'WIP-IUS350-r02', Armed:'WIP-IUS350-r01'};
+const versions = {Normal:'WIP-IUS350-r02', Armed:'WIP-IUS350-r02'};
 assert.deepEqual(manifest.versions,versions);
 assert.equal(manifest.version,versions.Normal);
 // Triangles, joints, weighted joints, materials. Independently pinned to the verified release.
@@ -26,10 +27,10 @@ function read(entry, asset=true) {
     const b = fs.readFileSync(path.join(base,entry.file));
     assert.equal(sha(b),entry.sha256,entry.file);
     if (asset) {
-        const original = path.join(assets,'72IUSAutomatons',entry.file);
+        const original = path.join(assets,'72IUSAutomatons',entry.file.replace(/^Armed\/r02\//,'Armed/'));
         assert.equal(sha(fs.readFileSync(original)),entry.sha256,original);
         const name=path.basename(entry.file);
-        files.set(name.endsWith('-Normal-WIP.vrm')?'r02/'+name:name,[original,entry.sha256]);
+        files.set(name.includes('-Armored-')?'armed-r02/'+name:name.endsWith('-Normal-WIP.vrm')?'r02/'+name:name,[original,entry.sha256]);
     }
     return b;
 }
@@ -42,6 +43,15 @@ function inspect(id, armed) {
     assert.equal(ref.files[path.basename(m.vrm.file)],m.vrm.sha256);
     assert.equal(ref.source,m.source.sha256);
     read(m.source,false);
+    if(armed){
+        assert.equal(ref.movingPairs,0);assert.equal(ref.frames,301);
+        assert.equal(ref.fit.fullReturnExact,true);
+        assert.equal(ref.fit.ringContactSites,72);
+        assert(ref.fit.supportSpanMm.every(x=>x>71 && x<72));
+        assert(ref.fit.supportingPlaneMarginsMm.every(x=>x>0 && x<.001));
+        assert(ref.fit.clearanceLowerMm>0 && ref.fit.ringCrossings===0);
+        assert.equal(ref.fit.normalSHA256,manifest.models.find(x=>x.unit===m.unit && x.form==='Normal').vrm.sha256);
+    }
     if (!armed) {
         const mark=JSON.parse(read(m.stamp,false));
         assert.equal(mark.blend,ref.source);
@@ -90,6 +100,24 @@ function inspect(id, armed) {
         }
         const name=({motion:'CoreDeploy','steer-motion':'Steering'})[role]||role;
         const anim=g.animations.find(a=>a.name===name);
+        if(role==='tray'){
+            const up=id.startsWith('6'), span=({8214:432,8216:540,6264:288,62256:288})[id];
+            const track=(bone,r=false)=>c.tracks.find(t=>t.bone===bone && t.rotation===r).data;
+            const z=track(up?'Dock.Tray':'DockTray');
+            const open=up?track('Dock.Hatch',true):track('DockLeaf.L');
+            assert(bones.includes('DockSocket'));
+            for(let f=0;f<205;f++){
+                const key=Math.min(f+1,205-f);
+                function ease(a,b){const t=Math.min(1,Math.max(0,(key-a)/(b-a)));return t*t*(3-2*t);}
+                const travel=span*(up?ease(44,91):ease(37,88));
+                assert(Math.abs(1000*(z[2]-z[3*f+2])-travel)<.001);
+                if(up)assert(Math.abs(Math.abs(open[4*f])-Math.sin(Math.PI/4*ease(5,40)))<.000002);
+                else for(const side of ['L','R']){
+                    const x=track('DockLeaf.'+side);
+                    assert(Math.abs(1000*(x[3*f]-x[0])-(side==='L'?-190:190)*ease(4,33))<.001);
+                }
+            }
+        }
         assert.equal(c.tracks.length,2*(bones.length-19));assert.equal(anim.channels.length,c.tracks.length);
         const used=new Set();
         for(const ch of anim.channels) {
@@ -107,14 +135,15 @@ function inspect(id, armed) {
                     const k=f*n+i, v=a[k];
                     assert(Number.isFinite(v) && v===Math.fround(tr.data[k])*sign[i],model+' '+name+' '+tr.bone);
                     if(role==='motion' && f>=88)assert(v===a[(f<118?87:204-f)*n+i]);
-                    if(role==='tray' || (role==='steer-motion' && f>=96))assert(v===a[i]);
+                    if(role==='tray')assert(v===a[(204-f)*n+i]);
+                    if(role==='steer-motion' && f>=96)assert(v===a[i]);
                     norm+=v*v;values++;
                 }
                 if(r)assert(Math.abs(norm-1)<2e-6);
             }
         }
         const source=Array.from({length:c.frames},(_,i)=>{
-            if(role==='tray')return 1;
+            if(armed)return i+1+(role==='tray'?(id.startsWith('6')?0:96):(id.startsWith('6')?205:0));
             if(role==='steer-motion')return 88+Math.min(i,96);
             if(role==='motion' && id.startsWith('6'))return i<88?i+1:i<117?88:i+67;
             return i+1;
@@ -124,7 +153,11 @@ function inspect(id, armed) {
     }
     const materials=g.materials.map(mat=>({name:mat.name,
         rgb:mat.emissiveFactor.map(x=>x*(mat.extensions?.KHR_materials_emissive_strength?.emissiveStrength??1))}));
-    if (!armed) {
+    if (armed) {
+        assert.deepEqual([triangles,bones.length,weighted.size,materials.length],release.counts[id]);
+        assert.equal(ref.materials,materials.length);
+        assert.equal(release.vrm[id],m.vrm.sha256);
+    } else if(!armed) {
         assert.deepEqual([triangles,bones.length,weighted.size,materials.length],normalCounts[id]);
         assert.equal(materials.length,ref.materials);
         assert.deepEqual(g.materials.map(x=>x.name),['Indigo enamel','Input','Midnight glass','Polished edge','Porcelain','Selection','Silver','Tempered steel','Through']);
@@ -151,7 +184,8 @@ if(option==='--stage'){
     const definition=path.join(__dirname,'IUS72Check.asmdef.txt');
     files.set('IUS72Check.asmdef',[definition,sha(fs.readFileSync(definition))]);
     const source=path.join(__dirname,'IUS72Probe.cs.txt');
-    files.set('IUS72ProbeR02.cs',[source,sha(fs.readFileSync(source))]);
+    files.set('IUS72DockR02.cs',[source,sha(fs.readFileSync(source))]);
+    fs.mkdirSync(path.join(staging,'armed-r02'),{recursive:true});
     fs.mkdirSync(path.join(staging,'r02'),{recursive:true});
     const hashes=Object.fromEntries([...files].map(([name,[,hash]])=>[name,hash]));
     for(const [name,[file,hash]] of files) {

@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from read_rig import *
 from mathutils import Vector
 
-tmp=REPO/'.cache/72ius-vrm-r02'
+tmp=REPO/'.cache/72ius-dock-r02'
 tmp.mkdir(exist_ok=True)
 ff=REPO/'.cache/72ius-vrm-r01/ffmpeg.exe'
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -69,6 +69,8 @@ def rotation(yaw,pitch):
 class View:
     def __init__(self,num,armed,col):
         rig=Rig(num,armed)
+        self.num=num
+        self.rig=rig
         mats=[material(m) for m in rig.g['materials']]
         pieces=defaultdict(list)
         for name,parts in rig.geom.items():pieces[rig.joints[name]].extend(parts)
@@ -77,6 +79,10 @@ class View:
         self.box=np.concatenate([np.array(box),np.ones((len(box),8,1))],axis=2)
         ax=np.eye(4);ax[:3,:3]=AX
         self.pose=ax.T@rig.skin[:,self.bones]@ax
+        if armed:
+            self.pose=ax.T@(rig.clips['cycle']@rig.ibm)[:,self.bones]@ax
+            self.tray=ax.T@(rig.clips['tray']@rig.ibm)[:,self.bones]@ax
+            self.socket=ax.T@rig.clips['tray'][:,rig.names.index('DockSocket')]@ax
         self.x=col-1.5;self.z=-.5 if armed else .5
         self.armed=armed
         self.label=caption(num,self.x,self.z-.428,.062,ink)
@@ -130,30 +136,113 @@ def sheets():
         for ob in (*view.objects,view.label):
             bpy.data.objects.remove(ob,do_unlink=True)
 
-if 'movie-only' not in sys.argv:sheets()
+if 'normal-sheets' in sys.argv:sheets()
 views=[View(num,a,i) for a in (False,True) for i,num in enumerate(HEIGHT)]
 def render(path,f,width,samples):
     for v in views:v.set(f)
     r.resolution_x=width;r.resolution_y=width//2;s.cycles.samples=samples
     r.filepath=str(path);bpy.ops.render.render(write_still=True)
-for name,frame in ([] if 'movie-only' in sys.argv else [('core',1),('open',88),('guard',138)]):
+for name,frame in ([] if 'movie-only' in sys.argv or 'dock' in sys.argv else [('core',1),('open',88),('guard',138)]):
     if name=='core':
         for v in views[:4]:v.fit(0,78)
     elif name=='open':
         for v in views[:4]:v.fit(31,14)
     render(ROOT/('vrm-'+name+'.png'),frame,2400,20)
 for v in views:v.fit(197,10)
-if 'movie-only' not in sys.argv:render(ROOT/'vrm-rear.png',88,2400,20)
+if 'movie-only' not in sys.argv and 'dock' not in sys.argv:render(ROOT/'vrm-rear.png',88,2400,20)
 for v in views:v.fit(24 if v.armed else 31,9 if v.armed else 14)
-if 'still' in sys.argv:sys.exit(0)
+def crop(view,row):
+    # Clip the close-up to its cell without altering the mesh or its shadows.
+    mats={}
+    for ob in view.objects:
+        for slot in ob.material_slots:
+            original=slot.material
+            if original not in mats:
+                mt=mats[original]=original.copy()
+                nt=mt.node_tree
+                def node(t):return nt.nodes.new('ShaderNode'+t)
+                def mathnode(op,a,b):
+                    n=node('Math');n.operation=op
+                    for i,x in enumerate([a,b]):
+                        if isinstance(x,float):n.inputs[i].default_value=x
+                        else:nt.links.new(x,n.inputs[i])
+                    return n.outputs[0]
+                pos=node('SeparateXYZ')
+                nt.links.new(node('NewGeometry').outputs['Position'],pos.inputs[0])
+                def outside(p,c,w):
+                    return mathnode('GREATER_THAN',mathnode('ABSOLUTE',mathnode('SUBTRACT',p,c),0.),w)
+                mask=mathnode('MAXIMUM',outside(pos.outputs[0],view.x,.482),outside(pos.outputs[2],row+.045,.415))
+                mix=node('MixShader')
+                nt.links.new(mask,mix.inputs[0])
+                nt.links.new(nt.nodes.get('Principled BSDF').outputs[0],mix.inputs[1])
+                nt.links.new(node('BsdfTransparent').outputs[0],mix.inputs[2])
+                nt.links.new(mix.outputs[0],nt.nodes.get('Material Output').inputs[0])
+            slot.link='OBJECT';slot.material=mats[original]
+
+def place(normal,armed,f,row,detail=True,caption_text=''):
+    k=f-1
+    # Apply one camera transform to both models, with the F1 passenger at its socket.
+    focus=(armed.socket[0,:3,3]+armed.socket[102,:3,3])/2+[0,0,.20]
+    if detail:
+        scale=.89
+        yaw,pitch=(214,24) if armed.num.startswith('6') else (211,22)
+    else:
+        scale={'8214':.355,'8216':.49,'6264':.47,'62256':.47}[armed.num]
+        focus=np.array([0.,.10,HEIGHT[armed.num][1]/2000])
+        yaw,pitch=201,12
+    m=np.diag([scale,scale,scale,1.])@rotation(yaw,pitch)
+    m[:3,3]=[armed.x,0,row+.047]-m[:3,:3]@focus
+    for v,matrices in [(armed,m@armed.tray[k]),(normal,m@armed.socket[k]@normal.pose[0])]:
+        for ob,mat in zip(v.objects,matrices):ob.matrix_world=Matrix(mat.tolist())
+    normal.label.hide_render=True
+    armed.label.data.body=armed.num+'   /   '+caption_text
+    armed.label.location=(armed.x,-3,row-.44);armed.label.data.size=.041
+
+def dock_views():
+    # Separate view layers spatially by rendering the single row at each time.
+    original=[[(slot.link,slot.material) for slot in ob.material_slots] for v in views for ob in v.objects]
+    for v in views:crop(v,0.)
+    s.cycles.transparent_max_bounces=64
+    for name in ('opening','out'):
+        for n,a in zip(views[:4],views[4:]):
+            f=103 if name=='out' else 23 if a.num.startswith('6') else 19
+            place(n,a,f,0,True,name.upper()+'   /   F%03d'%f)
+        r.resolution_x=3200;r.resolution_y=800;s.cycles.samples=32
+        r.filepath=str(tmp/(name+'.png'));bpy.ops.render.render(write_still=True)
+    for ob,slots in zip((ob for v in views for ob in v.objects),original):
+        for slot,(link,material) in zip(ob.material_slots,slots):slot.link=link;slot.material=material
+    for n,a in zip(views[:4],views[4:]):
+        n.label.hide_render=False
+        a.label.data.body=a.num;a.label.location=(a.x,-2,a.z-.428);a.label.data.size=.062
+if 'movie-only' not in sys.argv:dock_views()
+if 'still' in sys.argv or 'dock' in sys.argv:sys.exit(0)
 def png(f):return tmp/('vrm%03d.png'%f)
 for f in range(1,185):
     render(png(f),f,1600,5)
     if f%10==0:print('MOVIE',f,flush=True)
 for f in range(185,272):png(f).write_bytes(png(272-f).read_bytes())
+copies=[]
+for v in views:
+    import copy
+    other=copy.copy(v)
+    def duplicate(o):
+        ob=o.copy();s.collection.objects.link(ob);return ob
+    other.objects=[duplicate(ob) for ob in v.objects]
+    other.label=duplicate(v.label);other.label.data=v.label.data.copy()
+    copies.append(other)
+s.cycles.transparent_max_bounces=64
+for v in copies:crop(v,-.5)
+for f in range(1,104):
+    for i in range(4):
+        place(views[i],views[i+4],f,.5,False,'REAR')
+        place(copies[i],copies[i+4],f,-.5,True,'TRAY')
+    r.resolution_x=1600;r.resolution_y=800;s.cycles.samples=6
+    r.filepath=str(png(271+f));bpy.ops.render.render(write_still=True)
+    if f%10==0:print('TRAY',f,flush=True)
+for f in range(104,206):png(271+f).write_bytes(png(271+206-f).read_bytes())
 video=ROOT/'vrm-cycle.mp4'
-subprocess.run([str(ff),'-nostdin','-hide_banner','-loglevel','error','-y','-threads','2','-filter_threads','1','-framerate','24','-start_number','1','-i',str(tmp/'vrm%03d.png'),'-frames:v','271','-an','-c:v','h264_nvenc','-preset','p5','-rc','vbr','-cq','15','-b:v','0','-pix_fmt','yuv420p','-movflags','+faststart',str(video)],check=True,creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS|subprocess.CREATE_NO_WINDOW)
+subprocess.run([str(ff),'-nostdin','-hide_banner','-loglevel','error','-y','-threads','2','-filter_threads','1','-framerate','24','-start_number','1','-i',str(tmp/'vrm%03d.png'),'-frames:v','476','-an','-c:v','h264_nvenc','-preset','p5','-rc','vbr','-cq','15','-b:v','0','-pix_fmt','yuv420p','-movflags','+faststart',str(video)],check=True,creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS|subprocess.CREATE_NO_WINDOW)
 clip=bpy.data.movieclips.load(str(video))
-assert clip.frame_duration==271 and abs(clip.fps-24)<.001 and tuple(clip.size)==(1600,800)
+assert clip.frame_duration==476 and abs(clip.fps-24)<.001 and tuple(clip.size)==(1600,800)
 print('NVENC verified',clip.frame_duration,clip.fps,tuple(clip.size),sha(video),flush=True)
 

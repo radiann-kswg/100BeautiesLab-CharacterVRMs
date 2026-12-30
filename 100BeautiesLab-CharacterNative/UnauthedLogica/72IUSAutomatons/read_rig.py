@@ -7,7 +7,7 @@ class Rig:
         d,model,path,_=info(num,armed)
         g,get=load(path); self.g=g
         ext=g['extensions']['VRMC_vrm']
-        ref=(load(info('8214',True)[2])[0] if armed else js(TN))['extensions']['VRMC_vrm']
+        ref=(load(ROOT/'Armed'/('72IUS'+num)/path.name)[0] if armed else js(TN))['extensions']['VRMC_vrm']
         assert ext['specVersion']=='1.0' and ext['humanoid']==ref['humanoid']
         assert ext['meta']==dict(ref['meta'],name=model,version=version(armed))
         nodes=g['nodes']; names=[n['name'] for n in nodes]
@@ -55,8 +55,15 @@ class Rig:
         if armed:
             lights=d/(model+'-lights.json');self.files.append(lights)
             assert js(lights)==dict(model=model,frames=96,fps=24,expressions=[],weights=[[] for _ in range(96)])
-            assert np.all(self.clips['tray']==self.clips['cycle'][0])
-            self.poses=self.clips['cycle']
+            tray,cycle=self.clips['tray'],self.clips['cycle']
+            assert np.array_equal(tray,tray[::-1]) and np.array_equal(tray[0],cycle[0]) and np.array_equal(cycle[-1],cycle[0])
+            hold=90 if num.startswith('6') else 87
+            assert (tray[hold:205-hold]==tray[hold]).all()
+            socket=self.names.index('DockSocket')
+            delta=tray[:,socket,:3,3]-tray[0,socket,:3,3]
+            assert np.max(abs(delta[:,0:2]))<1e-6
+            assert abs(delta[hold,2]+{'8214':.432,'8216':.54}.get(num,.288))<1e-6
+            self.poses=np.concatenate([tray,cycle] if num.startswith('6') else [cycle,tray])
         else:
             m=self.clips['motion']
             assert np.array_equal(m[:88],m[:-89:-1]) and np.all(m[87:118]==m[87])

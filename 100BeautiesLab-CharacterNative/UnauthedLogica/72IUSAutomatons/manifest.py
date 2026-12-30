@@ -8,13 +8,13 @@ def read(path):return json.loads(path.read_text(encoding='utf-8'))
 def entry(path):
     return dict(file=path.relative_to(ROOT).as_posix(),sha256=sha(path))
 stamp=datetime.now(timezone(timedelta(hours=9))).isoformat(timespec='seconds')
-versions={'Normal':'WIP-IUS350-r02','Armed':'WIP-IUS350-r01'}
+versions={'Normal':'WIP-IUS350-r02','Armed':'WIP-IUS350-r02'}
 index=dict(version=versions['Normal'],versions=versions,vrmSpecVersion='1.0',createdJST=stamp,branch='codex-training',models=[],media=[])
 validation=read(ROOT/'gltf-check.json')
 for id in ('8214','8216','6264','62256'):
     for form in ('Normal','Armed'):
         unit='72IUS'+id
-        folder=ROOT/form/unit
+        folder=ROOT/('Armed/r02' if form=='Armed' else form)/unit
         check=folder/'vrm-check.json'
         r=read(check)
         assert r['version']==versions[form] and r['movingPairs']==0
@@ -42,7 +42,7 @@ for id in ('8214','8216','6264','62256'):
             doc['stamp']=entry(source.parent/'stamp.json')
         index['models'].append(doc)
         print(model,doc['measurements'])
-for name in ['vrm-top.png','vrm-normal.png','vrm-core.png','vrm-open.png','vrm-guard.png','vrm-rear.png','vrm-cycle.mp4']:
+for name in ['vrm-top.png','vrm-normal.png','vrm-core.png','vrm-open.png','vrm-guard.png','vrm-rear.png','vrm-dock.png','vrm-sheet.png','vrm-cycle.mp4']:
     index['media'].append(entry(ROOT/name))
 index['gltfValidation']=entry(ROOT/'gltf-check.json')
 index['fixedContacts']=entry(ROOT/'fixed-contacts.json')

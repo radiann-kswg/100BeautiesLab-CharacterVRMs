@@ -50,15 +50,22 @@ def check(num,armed):
             move[k,l]=bool(np.max(abs(rel[:,:3,3]-rel[0,:3,3]))>1e-6 or np.max(abs(rel[:,:3,:3]-rel[0,:3,:3]))>1e-6)
         return move[k,l]
     if armed:
-        center=np.array(sc['core_mm']);fit=dict(designCenterMm=center.tolist(),nearestNonSeatMm=1e8)
+        sys.path.insert(0,str(ROOT/'Armed/r02'))
+        from dock_check import audit, Read, collisions, mm
+        fit=audit(num,rig,sc)
+        pairs=collisions(Read(path),mm(rig.skin))
+        fixed=pairs['fixed'];hits=pairs['moving']
+        assert not hits,hits
+        fit['cudaBroadPhaseBvhTests']=pairs['tests']
     for frame,skin in enumerate(rig.skin,1):
         sc.frame_set(frame)
         xf={k:np.array(sc.objects[rig.names[k]].matrix_world) for k in set(keys)}
         token=(skin.tobytes(),np.array(list(xf.values())).tobytes())
         if token in seen:
             old=seen[token];rows.append(dict(rows[old-1],frame=frame,identicalTo=old))
-            for events in hits.values():
-                if old in events:events.append(frame)
+            if not armed:
+                for events in hits.values():
+                    if old in events:events.append(frame)
             continue
         seen[token]=frame
         xyz=[];err=0
@@ -84,22 +91,9 @@ def check(num,armed):
             if i not in trees:trees[i]=tree(xyz[i],faces[i])
             return trees[i]
         if armed:
-            dist=np.linalg.norm(np.maximum(0,np.maximum(lo-center,center-hi)),axis=1)
-            for i in np.argsort(dist):
-                if dist[i]>=fit['nearestNonSeatMm']+.001:break
-                if 'Seat' in names[i]:continue
-                r=get(i).find_nearest(center)[3]
-                if r<fit['nearestNonSeatMm']:fit.update(nearestNonSeatMm=r,part=names[i],frame=frame)
-            if frame==1:
-                parts=[(names[i],get(i)) for i in np.where(dist<176)[0]]
-                contact=Counter()
-                for v,f in closed:
-                    other=tree(v+center-[0,0,.3],f)
-                    for label,tr in parts:
-                        c=len(tr.overlap(other))
-                        if c:contact[label]+=c
-                fit['surfacePairsByPart']=dict(contact)
-                assert all('Seat' in name for name in contact)
+            row['socketMm']=(rig.poses[frame-1,rig.names.index('DockSocket'),:3,3]@AX*1000).tolist()
+            rows.append(row)
+            continue
         # Sweep on X. Only fixed pairs at F1 need a BVH test.
         order=np.argsort(lo[:,0]);low=lo[order];high=hi[order]
         end=np.searchsorted(low[:,0],high[:,0],side='right')
@@ -135,7 +129,7 @@ def check(num,armed):
     if armed:assert fit['nearestNonSeatMm']>=175
     else:assert rows[-1]['diameterMm']==rows[0]['diameterMm']
     result=dict(model=model,version=version(armed),materials=len(rig.g['materials']),files={p.name:sha(p) for p in rig.files},source=sha(src),
-        reference=sha(TS if armed else TN),triangles=count,bones=len(rig.names),humanoid=19,weightedBones=len(set(keys)),
+        reference=sha(ROOT/'Armed'/('72IUS'+num)/path.name if armed else TN),triangles=count,bones=len(rig.names),humanoid=19,weightedBones=len(set(keys)),
         groups=len(rig.names)-19,meshes=len(names),frames=len(rows),uniquePoses=len(seen),heightMm=standing['heightMm'],
         bodyMm=standing.get('bodyMm'),diameterMm=rows[0].get('diameterMm'),floorRangeMm=[min(x['floorMm'] for x in rows),max(x['floorMm'] for x in rows)],
         maxVertexErrorMm=max(x['maxVertexErrorMm'] for x in rows),movingPairs=len(hits),fixedPairs=len(fixed),fit=fit,
