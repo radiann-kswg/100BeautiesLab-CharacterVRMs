@@ -1,0 +1,377 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEditor;
+
+using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
+
+// Editor-only harness. Copy to the top level of Assets in the disposable project.
+[DefaultExecutionOrder(30000)]
+public sealed class TSJoin14Probe : MonoBehaviour
+{
+    const string Flag="TSJoin14Probe.Play";
+    static string root => Path.GetFullPath(Path.Combine(Application.dataPath,"../../TSJoin14"));
+    static string[] runs;
+    static int pass;
+    static string dir => Path.Combine(root,runs[pass]);
+    public static void Begin(){
+        if(!Application.isBatchMode || !Application.dataPath.Replace('\\','/').EndsWith("/.cache/pr8-core35/Project/Assets"))
+            throw new Exception("Use the isolated .cache/pr8-core35/Project batch project only.");
+        // UniGLTF expects Linear. Set it in the disposable copy before any VRM starts.
+        if(PlayerSettings.colorSpace!=ColorSpace.Linear)PlayerSettings.colorSpace=ColorSpace.Linear;
+        EditorApplication.delayCall+=()=>EditorApplication.delayCall+=Launch;
+    }
+    static void Launch(){
+        if(EditorApplication.isUpdating || EditorApplication.isCompiling){EditorApplication.delayCall+=Launch;return;}
+        SessionState.SetBool(Flag,true);
+        Resume();
+        EditorApplication.EnterPlaymode();
+    }
+    [InitializeOnLoadMethod] static void Resume(){
+        EditorApplication.update-=StartCheck;
+        if(SessionState.GetBool(Flag,false))EditorApplication.update+=StartCheck;
+    }
+    static void StartCheck(){
+        if(!Application.isPlaying || EditorApplication.isCompiling)return;
+        EditorApplication.update-=StartCheck;
+        SessionState.EraseBool(Flag);
+        Time.captureFramerate=24;
+        Time.timeScale=1;
+        QualitySettings.vSyncCount=0;
+        new GameObject("72TS Play Mode inspection").AddComponent<TSJoin14Probe>();
+    }
+    [Serializable] class Item {public string id,sha,file;public int hidden,nodes,tri,extra,skins,channels,grid;public string[] marks;}
+    [Serializable] class Batch {public Item[] items;}
+    Batch batch;
+    Camera cam; Light key; RenderTexture target;
+    TS14Handover join;
+    Rig dock, normal;
+    int index=-1, frame, first;
+    TextWriter log;
+    static void Need(bool ok,string why){if(!ok)throw new InvalidDataException(why);}
+    void Fail(Exception e){log?.Dispose();enabled=false;Debug.LogException(e);EditorApplication.Exit(2);}
+
+    sealed class Rig {
+        public Item item;
+        public GameObject body;
+        public TSJoin12Player player;
+        public Transform[] nodes,marks;
+        public SkinnedMeshRenderer[] skins;
+        public float[] times,data;
+
+        public Rig(Item source) {
+            item=source;
+            string dataDir=runs[pass]=="join"?Path.Combine(root,item.id=="4060N"?"support":"feed"):dir;
+            string file=File.ReadAllText(Path.Combine(dataDir,item.id+".path")).Trim();
+            using(var h=System.Security.Cryptography.SHA256.Create())
+                Need(BitConverter.ToString(h.ComputeHash(File.ReadAllBytes(file))).Replace("-","").ToLowerInvariant()==item.sha,"Changed input");
+            var task=UniVRM10.Vrm10.LoadPathAsync(file,canLoadVrm0X:false,
+                controlRigGenerationOption:UniVRM10.ControlRigGenerationOption.None,showMeshes:true,
+                awaitCaller:new UniGLTF.ImmediateCaller());
+            Need(task.IsCompleted,"Load must finish on current thread");
+            var instance=task.GetAwaiter().GetResult();
+            Need(instance && instance.Vrm,"VRM 1.0");
+            body=instance.gameObject;
+            var animator=body.GetComponent<Animator>();
+            Need(animator && animator.avatar && animator.avatar.isValid && animator.avatar.isHuman,"Invalid humanoid");
+            Need(body.GetComponentsInChildren<Animation>(true).Length==0,"Conflicting playback");
+            using(var gltf=new UniGLTF.AutoGltfFileParser(file).Parse())
+                player=new TSJoin12Player(gltf,body);
+            Need(player.Count==item.channels && player.Duration==(item.grid-1)/24f,"Clip mismatch");
+            var map=body.GetComponentsInChildren<Transform>(true).ToDictionary(t=>t.name);
+            foreach(var t in map.Values)t.gameObject.layer=6;
+            skins=body.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            var tri=skins.Sum(x=>{
+                Mesh m=x.sharedMesh;return Enumerable.Range(0,m.subMeshCount).Sum(i=>(int)m.GetIndexCount(i)/3);});
+            Need(skins.Length==item.skins,"Skin count "+skins.Length);
+            foreach(var m in skins){
+                Need(m.sharedMesh.bindposeCount==m.bones.Length && m.bones.All(b=>b),"Bone bindings "+m.name);
+                m.updateWhenOffscreen=true;
+            }
+            Debug.Log($"TSJoin12 {item.id} bones {skins.Sum(m=>m.bones.Length)} channels {player.Count} STEP rotations {player.StepRotations}");
+            Need(tri==item.tri,"Triangles "+tri+" vs "+item.tri);
+            Need(skins.All(m=>m.enabled && m.gameObject.activeInHierarchy && m.sharedMaterials.All(x=>x && x.shader.isSupported && !x.shader.name.Contains("Error"))),"Renderers or materials");
+            using(var r=new BinaryReader(File.OpenRead(Path.Combine(dataDir,item.id+".bin")))){
+                int count=r.ReadInt32(),nt=r.ReadInt32();Need(count==item.nodes && nt==item.grid+item.extra,"Size");
+                nodes=new Transform[count];int[] parent=new int[count];
+                for(int i=0;i<count;i++){
+                    parent[i]=r.ReadInt32();var name=System.Text.Encoding.UTF8.GetString(r.ReadBytes(r.ReadInt32()));
+                    Need(map.TryGetValue(name,out nodes[i]),"Missing node "+name);
+                }
+                for(int i=0;i<count;i++)Need(nodes[i].parent==(parent[i]<0?body.transform:nodes[parent[i]]),"Hierarchy "+nodes[i].name);
+                times=new float[nt];for(int i=0;i<nt;i++)times[i]=r.ReadSingle();
+                data=new float[nt*count*7];var bytes=r.ReadBytes(data.Length*4);
+                Need(bytes.Length==data.Length*4,"Truncated");Buffer.BlockCopy(bytes,0,data,0,bytes.Length);
+            }
+            marks=item.marks.Select(v=>map[v]).ToArray();
+        }
+        public int Triangles() => skins.Sum(s=>Enumerable.Range(0,s.sharedMesh.subMeshCount).Sum(i=>(int)s.sharedMesh.GetIndexCount(i)/3));
+        public (float mm,float deg) Check(int sample) {
+            int k=sample*nodes.Length*7;
+            float dp=0,dq=0;
+            foreach(var t in nodes){
+                var p=t.localPosition;var q=t.localRotation;
+                var delta=p-new Vector3(data[k++],data[k++],data[k++]);
+                var b=new Quaternion(data[k++],data[k++],data[k++],data[k++]);
+                float sign=Quaternion.Dot(q,b)<0?-1:1;
+                var d=new Vector4(q.x-sign*b.x,q.y-sign*b.y,q.z-sign*b.z,q.w-sign*b.w);
+                dp=Mathf.Max(dp,delta.sqrMagnitude);dq=Mathf.Max(dq,d.sqrMagnitude);
+                if(!(dp<=1e-10f && dq<=7.61544e-9f))throw new Exception(item.id+" "+sample+" "+t.name+" "+dp+" "+dq);
+            }
+            return (Mathf.Sqrt(dp)*1000,Mathf.Asin(Mathf.Sqrt(dq)*.5f)*4*Mathf.Rad2Deg);
+        }
+    }
+
+    void Start(){
+        try{
+            System.Threading.Thread.CurrentThread.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
+            Need(Application.isPlaying && SystemInfo.supportsComputeShaders && SystemInfo.graphicsDeviceName.Contains("NVIDIA"),"GPU Play Mode required");
+            foreach(var c in Camera.allCameras)c.enabled=false;
+            foreach(var l in Object.FindObjectsByType<Light>())l.enabled=false;
+            RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.64f,.66f,.69f);
+            key=new GameObject("Key").AddComponent<Light>();key.type=LightType.Directional;key.intensity=1.36f;
+            cam=new GameObject("Study").AddComponent<Camera>();cam.enabled=false;cam.orthographic=true;cam.cullingMask=1<<6;
+            cam.nearClipPlane=.01f;cam.farClipPlane=16;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.73f,.79f,.85f);
+            target=new RenderTexture(1680,1260,24);target.antiAliasing=2;cam.targetTexture=target;
+            runs=File.ReadAllLines(Path.Combine(root,"runs.txt"));
+            Need(runs.Length>0 && runs.Distinct().Count()==runs.Length && runs.All(v=>v=="join" || v=="feed" || v=="view" || v=="support"),"Run list");
+            pass=0;
+            batch=JsonUtility.FromJson<Batch>(File.ReadAllText(Path.Combine(dir,"inputs.json")));
+            Debug.Log("TSJoin12 "+Application.unityVersion+" "+SystemInfo.graphicsDeviceName+" "+SystemInfo.graphicsDeviceType);
+            Next();
+        }catch(Exception e){Fail(e);}
+    }
+    void Next(){
+        if(++index==1){
+            Debug.Log("TSJoin14 COMPLETE "+runs[pass]);
+            if(pass+1==runs.Length){enabled=false;Debug.Log("TSJoin14 DONE");EditorApplication.Exit(0);return;}
+            pass++;
+            index=0;
+            batch=JsonUtility.FromJson<Batch>(File.ReadAllText(Path.Combine(dir,"inputs.json")));
+        }
+        Debug.Log("TSJoin14 BEGIN "+runs[pass]+" "+index);
+        var item=batch.items[0];
+        dock=new Rig(item);
+        if (runs[pass]=="join"){
+            normal=new Rig(batch.items[1]);
+            join=new TS14Handover(dock.body,normal.body,dock.player,normal.player,item.hidden);
+            frame=0;first=-1;
+            log=new StreamWriter(Path.Combine(dir,"4060.csv"));
+            log.WriteLine("frame,dock,body,normal,triDock,dockMM,dockDeg,normalMM,normalDeg,hx,hy,hz,cx,cy,cz,driftMM,proxyX,proxyY,proxyZ,padX,padY,padZ,serialX,serialY,serialZ,elbowX,elbowY,elbowZ");
+            return;
+        }
+        if (item.id=="4060N"){
+            frame=0;first=-1;
+            log=new StreamWriter(Path.Combine(dir,item.id+".csv"));
+            log.WriteLine("sample,seconds,maxMM,maxDeg,"+string.Join(",",item.marks.SelectMany(n=>new[]{n+"_x",n+"_y",n+"_z"})));
+            return;
+        }
+        if (item.id=="4060"){
+            frame=0;first=-1;
+            for(int j=0;j<2;j++){
+                Need(dock.marks[j+4].parent==dock.marks[j+6],"Feed parent changed");
+                Need(dock.marks[j+2].parent==dock.marks[1],"Ramp parent changed");
+            }
+            log=new StreamWriter(Path.Combine(dir,"4060.csv"));
+            if(runs[pass]=="view"){log.WriteLine("frame,ball,maxMM,maxDeg");return;}
+            log.WriteLine("sample,seconds,maxMM,maxDeg,feedL,feedR,skidL,skidR,x,y,z");
+            return;
+        }
+        throw new InvalidDataException("Unit");
+    }
+
+    // Diagnostic views of the feed. Preserve vertices, pose and materials, hide occluding faces on a temporary copy.
+    int viewIndex;
+    void FeedSection(){
+        var original=dock.skins.Select(s=>s.sharedMesh).ToArray();
+        var visible=new List<Mesh>();
+        try{
+            var frames=sectionFrames;
+            bool ball=viewIndex<frames.Length;
+            {
+                for(int i=0;i<dock.skins.Length;i++){
+                    var skin=dock.skins[i];
+                    var source=original[i];
+                    var bones=skin.bones;
+                    var copy=Instantiate(source);
+                    visible.Add(copy);
+                    var allow=bones.Select(b=>b.name.StartsWith("Feed__") || b.name.StartsWith("Cradle__")
+                        || b.name.StartsWith("Follower__") || b.name.StartsWith("Support__") || b.name.StartsWith("Ramp__")
+                        || (ball && b.name=="Transfer__Core")).ToArray();
+                    var skip=source.boneWeights.Select(w=>!allow[w.boneIndex0]).ToArray();
+                    for (int j=0;j<source.subMeshCount;j++){
+                        int offset=checked((int)source.GetBaseVertex(j));
+                        var indices=source.GetTriangles(j,false);
+                        int count=TS12Timeline.RemoveCore(indices,offset,skip);
+                        copy.SetTriangles(indices,0,count,j,false,offset);
+                    }
+                    copy.bounds=source.bounds;
+                    skin.sharedMesh=copy;
+                }
+                int tick=frames[viewIndex%frames.Length];
+                {
+                    frame=tick;
+                    dock.player.Sample(dock.times[tick]);
+                    var err=dock.Check(tick);
+                    var c=dock.marks[0].position;
+                    var at=c+Vector3.down*.137f;
+                    var aim=(dock.marks[4].position+dock.marks[5].position)*.5f;
+                    if(ball) Shot(at,new Vector3(1,.045f,-.075f).normalized,.265f,"-section");
+                    else Shot(aim,new Vector3(.84f,1,-.76f).normalized,.28f,"-roller");
+                    log.WriteLine($"{tick},{(ball?1:0)},{err.mm:R},{err.deg:R}");
+                }
+            }
+        }finally{
+            for(int i=0;i<original.Length;i++)dock.skins[i].sharedMesh=original[i];
+            foreach(var m in visible) Destroy(m);
+        }
+        if(++viewIndex<20)return;
+        log.Dispose();log=null;
+        dock.body.SetActive(false);Destroy(dock.body);Next();
+    }
+    void Normal4060(){
+        int stop=frame<205?frame+1:Math.Min(frame+12,dock.times.Length);
+        for(;frame<stop;++frame){
+            if(frame<205)Need(Time.frameCount==first+frame,"Lost frame");
+            float t=dock.times[frame];
+            dock.player.Sample(t);
+            var error=dock.Check(frame);
+            log.Write($"{frame},{t:R},{error.mm:R},{error.deg:R}");
+            foreach(var m in dock.marks)Position(m);
+            log.WriteLine();
+            if(Array.IndexOf(bodyPhotos,frame)>=0){
+                var center=new Vector3(0,.30f,0);
+                Shot(center,new Vector3(.75f,.22f,1).normalized,.50f,"-body");
+                if(frame==102){
+                    Shot(center,Vector3.right,.50f,"-side");
+                    Shot(center,Vector3.forward,.50f,"-front");
+                    Shot(center,Vector3.back,.50f,"-back");
+                }
+                if((frame>=8 && frame<=12)||(frame>=192 && frame<=196)){
+                    var center3=dock.marks[6].position;
+                    Shot(center3,new Vector3(.82f,-.45f,-.78f).normalized,.19f,"-deck3");
+                }
+                if((frame>=8 && frame<=10)||(frame>=194 && frame<=196)){
+                    var centerLink=(dock.marks[2].position+dock.marks[3].position)*.5f;
+                    Shot(centerLink,new Vector3(.88f,-.3f,.7f).normalized,.13f,"-joint");
+                }
+            }
+        }
+        if(frame==dock.times.Length){
+            log.Dispose();log=null;dock.body.SetActive(false);Destroy(dock.body);
+            Next();
+        }
+    }
+    void Feed(){
+        var marks=dock.marks;
+        int limit=frame<601?frame+1:Math.Min(frame+32,dock.times.Length);
+        for(;frame<limit;frame++){
+            float t=dock.times[frame];
+            dock.player.Sample(t);
+            var err=dock.Check(frame);
+            var c=marks[0].position;
+            log.Write($"{frame},{t:R},{err.mm:R},{err.deg:R}");
+            for(int j=4;j<6;j++)log.Write($",{1000*marks[j].localPosition.z:R}");
+            for(int j=2;j<4;j++)log.Write($",{-1000*marks[j].localPosition.y:R}");
+            log.WriteLine($",{c.x*1000:R},{c.y*1000:R},{c.z*1000:R}");
+            if(frame==0 || frame==84 || frame==120 || frame==150 || frame==151 || frame==152 ||
+               frame==202 || frame==265 || frame==300 || frame==335 || frame==449 || frame==450 || frame==600){
+                var eye=new Vector3(1,.22f,-.52f).normalized;
+                Shot(new Vector3(0,.71f,-.46f),eye,1.28f,"");
+                Shot(c+Vector3.down*.12f,new Vector3(1,-.28f,-.2f).normalized,.26f,"-feed");
+            }
+        }
+        if(frame==dock.times.Length){
+            log.Dispose();log=null;
+            dock.body.SetActive(false);Destroy(dock.body);
+            Next();
+        }
+    }
+    // Render the same pose in a preceding engine update so GPU skinning has caught up.
+    bool warmed;
+    readonly int[] feedPhotos={0,84,120,150,151,152,202,265,300,335,449,450,600};
+    readonly int[] sectionFrames={0,120,150,151,152,202,300,449,450,600};
+    readonly int[] bodyPhotos={0,8,9,10,11,12,16,17,18,28,52,84,102,120,152,176,186,187,188,192,193,194,195,196,204};
+    bool Prime(){
+        if(warmed){warmed=false;return false;}
+        if(join!=null){
+            if(Array.IndexOf(route,frame)<0)return false;
+            join.Sample(frame);
+        }else if(dock.item.id=="4060N"){
+            if(Array.IndexOf(bodyPhotos,frame)<0)return false;
+            dock.player.Sample(dock.times[frame]);
+        }else if(dock.item.id=="4060"){
+            if(runs[pass]=="view")dock.player.Sample(dock.times[sectionFrames[viewIndex%sectionFrames.Length]]);
+            else {
+                if(Array.IndexOf(feedPhotos,frame)<0)return false;
+                dock.player.Sample(dock.times[frame]);
+            }
+        }
+        cam.Render();
+        warmed=true;
+        first++;
+        return true;
+    }
+    void LateUpdate(){
+        try{
+            if(first<0)first=Time.frameCount;
+            if(Prime())return;
+            if(join!=null){Both();return;}
+            if(dock.item.id=="4060N"){Normal4060();return;}
+            if(dock.item.id=="4060"){if(runs[pass]=="view"){FeedSection();return;}if(frame<601)Need(Time.frameCount==first+frame,"Feed skipped tick");Feed();return;}
+        }catch(Exception e){Fail(e);}
+    }
+    readonly int[] route={0,151,265,299,300,324,348,358,359,382,397,450,503,518,541,542,552,576,600,601,635,749,900};
+    void Both(){
+        Need(Time.frameCount==first+frame,"Handover lost frame");
+        join.Sample(frame);
+        var da=dock.Check(join.DockFrame);
+        var nb=normal.Check(join.BodyFrame);
+        var core=dock.marks[0].position;
+        var center=normal.body.transform.TransformPoint(Vector3.up*.1747f);
+        var shift=dock.body.transform.position;
+        float drift=1000*(core-shift-center).magnitude;
+        if(join.ShowNormal) Need(drift<.002f,"Core shifted");
+        Need(normal.skins.All(s=>s.forceRenderingOff!=join.ShowNormal),"Body visibility");
+        int count=dock.Triangles();
+        Need(count==dock.item.tri-(join.ShowNormal?dock.item.hidden:0),"Core visibility");
+        log.Write($"{frame},{join.DockFrame},{join.BodyFrame},{(join.ShowNormal?1:0)},{count},{da.mm:R},{da.deg:R},{nb.mm:R},{nb.deg:R}");
+        log.Write($",{shift.x*1000:R},{shift.y*1000:R},{shift.z*1000:R},{center.x*1000:R},{center.y*1000:R},{center.z*1000:R}");
+        log.Write($",{(join.ShowNormal?drift:0):R}");
+        Position(dock.marks[0]);Position(normal.marks[0]);Position(normal.marks[5]);Position(normal.marks[6]);
+        log.WriteLine();
+        if(Array.IndexOf(route,frame)>=0){
+            Shot(new Vector3(0,.74f,-.38f),new Vector3(.95f,.24f,-.43f).normalized,1.20f,"-route");
+            if(frame>=299 && frame<=601){
+                Shot(new Vector3(0,.30f,-.72f),new Vector3(1,.10f,0).normalized,.57f,"-ramp");
+                if(frame==299 || frame==300 || frame==600 || frame==601)
+                    Shot(center,Vector3.up,.20f,"-number");
+            }
+            if(frame==0)Shot(new Vector3(0,.70f,0),new Vector3(.55f,.22f,1).normalized,1.12f,"-armed");
+        }
+        if(++frame<=TS14Handover.Last)return;
+        join.Dispose();join=null;
+        log.Dispose();log=null;
+        foreach(var r in new[]{dock,normal}){r.body.SetActive(false);Destroy(r.body);}
+        Next();
+    }
+    void Position(Transform t){
+        var v=t.position*1000;log.Write($",{v.x:R},{v.y:R},{v.z:R}");
+    }
+    void Shot(Vector3 at,Vector3 dirToCam,float half,string suffix){
+        cam.orthographicSize=half;cam.transform.position=at+dirToCam*6;
+        cam.transform.rotation=Quaternion.LookRotation(-dirToCam,Mathf.Abs(dirToCam.y)>.99f?Vector3.back:Vector3.up);
+        key.transform.rotation=cam.transform.rotation*Quaternion.Euler(30,28,0);
+        var old=RenderTexture.active;cam.Render();RenderTexture.active=target;
+        var tex=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
+        tex.ReadPixels(new Rect(0,0,target.width,target.height),0,0);tex.Apply();
+        RenderTexture.active=old;
+        File.WriteAllBytes(Path.Combine(dir,dock.item.id+"-"+frame.ToString("000")+suffix+".png"),tex.EncodeToPNG());
+        Destroy(tex);
+    }
+}
+#endif

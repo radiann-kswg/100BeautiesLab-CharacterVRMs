@@ -1,0 +1,91 @@
+{
+  "vrm": "33fbebc4b1f1ab7a6dfa3122c6d543f1ef4172a84df2898fbbe50e38d5965282",
+  "glb": "9e0d2938ca5d2b8447fe6c31fd3227378b9aba7838765532428908ed18d43737",
+  "frames": 601,
+  "meshNodes": 52,
+  "worldMatrixMax": 2.1605630673438014e-08,
+  "bindMax": 5.340576181289691e-08,
+  "groundMm": [
+    220.223069190979,
+    -8.326672684688674e-14,
+    220.223069190979
+  ],
+  "cycleSamplers": 40,
+  "footOrRampMm": [
+    206.00001141428945,
+    2.386681673281127,
+    206.00001141428945
+  ],
+  "feedLeafSeparationMm": 9.458885727783663,
+  "supportKeys": 3525,
+  "feedKeys": 1667,
+  "vrmComparison": {
+    "unchangedTracks": 42,
+    "coreFaces": 103518,
+    "oldFaces": 209260
+  },
+  "closedPayload": {
+    "unchangedTracks": 42,
+    "retainedParts": 1525,
+    "groups": {
+      "Arm": {
+        "parts": 272,
+        "triangles": 1545
+      },
+      "Link": {
+        "parts": 261,
+        "triangles": 1072
+      },
+      "Landing": {
+        "parts": 14,
+        "triangles": 456
+      }
+    },
+    "band": {
+      "faces": 63256,
+      "thresholdMm": 174.6,
+      "maxDeviationMm": 0.0
+    },
+    "limits": {
+      "Support__-1": {
+        "interval": [
+          151,
+          265
+        ],
+        "keys": 1574,
+        "lowerMm": 174.66089997131138
+      },
+      "Follower__-1": {
+        "interval": [
+          0,
+          151
+        ],
+        "keys": 679,
+        "lowerMm": 174.66628753684827
+      },
+      "Support__1": {
+        "interval": [
+          151,
+          265
+        ],
+        "keys": 1574,
+        "lowerMm": 174.66089997131138
+      },
+      "Follower__1": {
+        "interval": [
+          0,
+          151
+        ],
+        "keys": 679,
+        "lowerMm": 174.6702263484214
+      }
+    },
+    "hullVertices": 19646,
+    "hullDeviationMm": 0.0,
+    "serialUVFaces": 440,
+    "dropped": {},
+    "transferTriangles": 103518,
+    "glbTriangles": 249500,
+    "vrmTriangles": 249500
+  }
+}
