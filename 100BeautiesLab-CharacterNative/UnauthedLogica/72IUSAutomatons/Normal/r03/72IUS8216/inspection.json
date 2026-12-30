@@ -1,0 +1,3980 @@
+{
+ "blend_sha256": "aff8889090a909359e7e7dc5057113aa10326a752ffc8f3c3dcbdca9751bdc0c",
+ "blender": "5.3.1",
+ "units": "mm",
+ "triangles": 270284,
+ "vertices": 135628,
+ "meshes": 368,
+ "groups": 116,
+ "edge_or_volume_issues": {},
+ "rolling": {
+  "min_support_bound_mm": 172.32311006264416,
+  "grid_step_deg": 0.5,
+  "max_angle_bound_deg": 6.2395357709409245,
+  "protected_radii": {
+   "Canopy • 416": 171.91000448135816,
+   "DB0 • 8216": 171.91001855822793,
+   "DB0 • Selection bar": 171.840003853161,
+   "DB0 • Signal": 171.98078718151154,
+   "DB0 • Signal rim": 172.05988901615342,
+   "DB1 • 8216": 171.91002223390254,
+   "DB1 • Selection bar": 171.840003853161,
+   "DB1 • Signal": 171.98078718151154,
+   "DB1 • Signal rim": 172.05988901615342,
+   "DB2 • 8216": 171.9100157435588,
+   "DB2 • Selection bar": 171.840003853161,
+   "DB2 • Signal": 171.98078718151154,
+   "DB2 • Signal rim": 172.05988901615342,
+   "DB3 • 8216": 171.91001936530918,
+   "DB3 • Selection bar": 171.840003853161,
+   "DB3 • Signal": 171.98078718151154,
+   "DB3 • Signal rim": 172.05988901615342,
+   "Drum • Direction": 104.97350106742127,
+   "Helm • 416": 66.31616173913469,
+   "Helm • Finial": 135.0500014809331,
+   "Helm • Visor": 84.63908073182651,
+   "Helm • Visor.001": 82.43686720135489,
+   "Helm • Visor.002": 78.88740556751928,
+   "IO0 • Twin light": 171.8403156434465,
+   "IO0 • Twin light.001": 171.8403022169323,
+   "IO1 • Twin light": 171.84030687580474,
+   "IO1 • Twin light.001": 171.8403156434465,
+   "IO2 • Twin light": 171.8403156434465,
+   "IO2 • Twin light.001": 171.8403022169323,
+   "IO3 • Twin light": 171.84030687580474,
+   "IO3 • Twin light.001": 171.8403156434465,
+   "Wheel135 • Nave cap": 123.19327709562326,
+   "Wheel225 • Nave cap": 123.19327709562326,
+   "Wheel315 • Nave cap": 123.19327709562326,
+   "Wheel45 • Nave cap": 123.19327709562326
+  },
+  "clearance_lower_mm": 0.26322104649074163
+ },
+ "plain_shell": {
+  "samples": 32000,
+  "first_hit": {
+   "416": 85,
+   "Crown disc": 753,
+   "Retainer": 34,
+   "Octagram": 827,
+   "Cartouche": 70,
+   "seam": 929,
+   "Vault": 6519,
+   "Reveal": 2425,
+   "Rebate": 272,
+   "Pane": 1227,
+   "Twin light": 2356,
+   "Signal rim": 68,
+   "Signal": 213,
+   "Selection bar": 180,
+   "8216": 125,
+   "Sill": 345,
+   "Skirting": 979,
+   "Buttress": 8831,
+   "Niche": 1068,
+   "Inlay": 2636,
+   "Belly": 2058
+  },
+  "plain": [
+   "Vault",
+   "Buttress",
+   "Belly",
+   "Octagram",
+   "Crown disc"
+  ],
+  "percent": 59.3375
+ },
+ "static_mounts": {
+  "Drum • Floor / Lift0 • Neck sleeve": 168,
+  "Drum • Post foot / Post-1.-1.0 • Guide": 100,
+  "Drum • Post foot.001 / Post-1.1.0 • Guide": 100,
+  "Drum • Post foot.002 / Post1.-1.0 • Guide": 100,
+  "Drum • Post foot.003 / Post1.1.0 • Guide": 100
+ },
+ "moving_hits": {},
+ "containment_tests": 7826,
+ "possible_containment": {},
+ "internal_fixed_containment": {},
+ "core": {
+  "1": {
+   "max_mm": 174.82086606393818,
+   "outermost": "Base135 • Inlay",
+   "outside": {}
+  },
+  "205": {
+   "max_mm": 174.82086606393818,
+   "outermost": "Base135 • Inlay",
+   "outside": {}
+  }
+ },
+ "opening": [
+  {
+   "frame": 1,
+   "zmin": 0.0,
+   "height": 348.4499969482422,
+   "width": [
+    349.4025573730469,
+    349.4025573730469,
+    348.4499969482422
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 2,
+   "zmin": 0.0,
+   "height": 348.57806396484375,
+   "width": [
+    349.98399353027344,
+    349.98399353027344,
+    348.57806396484375
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 3,
+   "zmin": 0.0,
+   "height": 348.95680236816406,
+   "width": [
+    351.6645812988281,
+    351.6645812988281,
+    348.95680236816406
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 4,
+   "zmin": 0.0,
+   "height": 349.5779724121094,
+   "width": [
+    354.3487243652344,
+    354.3487243652344,
+    349.5779724121094
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 5,
+   "zmin": 0.0,
+   "height": 350.4333801269531,
+   "width": [
+    357.9408721923828,
+    357.9408721923828,
+    350.4333801269531
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 6,
+   "zmin": 0.0,
+   "height": 351.5148010253906,
+   "width": [
+    362.34544372558594,
+    362.34544372558594,
+    351.5148010253906
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 7,
+   "zmin": 0.0,
+   "height": 352.8139953613281,
+   "width": [
+    367.4668426513672,
+    367.4668426513672,
+    352.8139953613281
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 8,
+   "zmin": 0.0,
+   "height": 354.32276916503906,
+   "width": [
+    373.20948791503906,
+    373.20948791503906,
+    354.32276916503906
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 9,
+   "zmin": 0.0,
+   "height": 356.03289794921875,
+   "width": [
+    379.4778289794922,
+    379.4778289794922,
+    356.03289794921875
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 10,
+   "zmin": 0.0,
+   "height": 357.93614196777344,
+   "width": [
+    386.17626953125,
+    386.17626953125,
+    357.93614196777344
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 11,
+   "zmin": 0.0,
+   "height": 360.0243225097656,
+   "width": [
+    393.20924377441406,
+    393.20924377441406,
+    360.0243225097656
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 12,
+   "zmin": 0.0,
+   "height": 362.2891845703125,
+   "width": [
+    400.4811553955078,
+    400.4811553955078,
+    362.2891845703125
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 13,
+   "zmin": 0.0,
+   "height": 364.7225341796875,
+   "width": [
+    407.8964080810547,
+    407.8964080810547,
+    364.7225341796875
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 14,
+   "zmin": 0.0,
+   "height": 367.31614685058594,
+   "width": [
+    415.35948181152344,
+    415.35948181152344,
+    367.31614685058594
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 15,
+   "zmin": 0.0,
+   "height": 370.0617980957031,
+   "width": [
+    422.77476501464844,
+    422.77476501464844,
+    370.0617980957031
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 16,
+   "zmin": 0.0,
+   "height": 372.9512634277344,
+   "width": [
+    430.0466766357422,
+    430.0466766357422,
+    372.9512634277344
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 17,
+   "zmin": 0.0,
+   "height": 375.9763488769531,
+   "width": [
+    437.0796356201172,
+    437.0796356201172,
+    375.9763488769531
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 18,
+   "zmin": 0.0,
+   "height": 379.12879943847656,
+   "width": [
+    443.77806091308594,
+    443.77806091308594,
+    379.12879943847656
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 19,
+   "zmin": 0.0,
+   "height": 382.4004364013672,
+   "width": [
+    450.04640197753906,
+    450.04640197753906,
+    382.4004364013672
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 20,
+   "zmin": 0.0,
+   "height": 385.78302001953125,
+   "width": [
+    455.78907775878906,
+    455.78907775878906,
+    385.78302001953125
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 21,
+   "zmin": 0.0,
+   "height": 389.26832580566406,
+   "width": [
+    460.9104766845703,
+    460.9104766845703,
+    389.26832580566406
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 22,
+   "zmin": 0.0,
+   "height": 392.84814453125,
+   "width": [
+    465.3150177001953,
+    465.3150177001953,
+    392.84814453125
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 23,
+   "zmin": 0.0,
+   "height": 396.5142517089844,
+   "width": [
+    468.9071807861328,
+    468.9071807861328,
+    396.5142517089844
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 24,
+   "zmin": 0.0,
+   "height": 400.2584533691406,
+   "width": [
+    471.59132385253906,
+    471.59132385253906,
+    400.2584533691406
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 25,
+   "zmin": 0.0,
+   "height": 404.07249450683594,
+   "width": [
+    473.2719268798828,
+    473.2719268798828,
+    404.07249450683594
+   ],
+   "floor": [
+    "Drum • Belly"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 26,
+   "zmin": 1.52587890625e-05,
+   "height": 410.07647705078125,
+   "width": [
+    473.8533477783203,
+    473.8533477783203,
+    410.07647705078125
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 27,
+   "zmin": 1.52587890625e-05,
+   "height": 416.8858337402344,
+   "width": [
+    473.8533477783203,
+    473.8533477783203,
+    416.8858337402344
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 28,
+   "zmin": 0.0,
+   "height": 423.555908203125,
+   "width": [
+    473.8533477783203,
+    473.8533477783203,
+    423.555908203125
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 29,
+   "zmin": -2.614877644191438e-06,
+   "height": 430.435396901987,
+   "width": [
+    474.4911980496589,
+    474.4911980496589,
+    430.435396901987
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 30,
+   "zmin": -1.402236665626333e-05,
+   "height": 437.8208453211948,
+   "width": [
+    476.3123887690936,
+    476.3123887690936,
+    437.8208453211948
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 31,
+   "zmin": 1.2862538881108776e-05,
+   "height": 445.53554011597674,
+   "width": [
+    479.11780791542037,
+    479.11780791542037,
+    445.53554011597674
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 32,
+   "zmin": 5.947918424453746e-06,
+   "height": 453.3685548430972,
+   "width": [
+    482.63795159761776,
+    482.63795159761776,
+    453.3685548430972
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 33,
+   "zmin": 3.84304235012678e-06,
+   "height": 461.07921978977015,
+   "width": [
+    486.54432224684615,
+    486.54432224684615,
+    461.07921978977015
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 34,
+   "zmin": 2.8204501916206937e-06,
+   "height": 468.4032564568936,
+   "width": [
+    490.4606790937948,
+    490.4606790937948,
+    468.4032564568936
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 35,
+   "zmin": 1.635116888110133e-06,
+   "height": 475.38159016175814,
+   "width": [
+    493.9758937720504,
+    493.9758937720504,
+    475.38159016175814
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 36,
+   "zmin": 4.506724110342475e-06,
+   "height": 482.062281870229,
+   "width": [
+    496.75553148399854,
+    496.75553148399854,
+    482.062281870229
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 37,
+   "zmin": -9.285443724138531e-06,
+   "height": 488.19977735185,
+   "width": [
+    498.44639725092196,
+    498.44639725092196,
+    488.19977735185
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 38,
+   "zmin": 7.416475312993498e-06,
+   "height": 493.5538561089153,
+   "width": [
+    498.6997598732258,
+    498.6997598732258,
+    493.5538561089153
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 39,
+   "zmin": -5.404522568142056e-06,
+   "height": 497.9085137053038,
+   "width": [
+    497.386909989134,
+    497.386909989134,
+    497.9085137053038
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 40,
+   "zmin": -5.436467631625419e-08,
+   "height": 501.29168706608345,
+   "width": [
+    494.5254941224928,
+    494.5254941224928,
+    501.29168706608345
+   ],
+   "floor": [
+    "Base135 • Skirting.001",
+    "Base225 • Skirting.001",
+    "Base315 • Skirting.001",
+    "Base45 • Skirting.001"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 41,
+   "zmin": 1.594764316337205e-05,
+   "height": 504.4322350289193,
+   "width": [
+    490.25104952765406,
+    490.25104952765406,
+    504.4322350289193
+   ],
+   "floor": [
+    "Base135 • Buttress",
+    "Base225 • Buttress",
+    "Base315 • Buttress",
+    "Base45 • Buttress"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 42,
+   "zmin": -6.147098901010395e-06,
+   "height": 508.75089115686455,
+   "width": [
+    484.8697058923271,
+    484.8697058923271,
+    508.75089115686455
+   ],
+   "floor": [
+    "Base135 • Buttress",
+    "Base225 • Buttress",
+    "Base315 • Buttress",
+    "Base45 • Buttress"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 43,
+   "zmin": 1.4645170494986814e-05,
+   "height": 514.0231176790483,
+   "width": [
+    479.4564556596028,
+    479.0746171908015,
+    514.0231176790483
+   ],
+   "floor": [
+    "Base135 • Buttress",
+    "Base225 • Buttress",
+    "Base315 • Buttress",
+    "Base45 • Buttress"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 44,
+   "zmin": 1.127943031065115e-05,
+   "height": 520.5200082518197,
+   "width": [
+    483.59205422651655,
+    473.638847960504,
+    520.5200082518197
+   ],
+   "floor": [
+    "Base135 • Buttress",
+    "Base225 • Buttress",
+    "Base315 • Buttress",
+    "Base45 • Buttress"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 45,
+   "zmin": 9.076551577891223e-06,
+   "height": 528.7109284234484,
+   "width": [
+    487.6104468239805,
+    469.32947245576975,
+    528.7109284234484
+   ],
+   "floor": [
+    "Base135 • Buttress",
+    "Base225 • Buttress",
+    "Base315 • Buttress",
+    "Base45 • Buttress"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 46,
+   "zmin": 1.0617832231218927e-05,
+   "height": 539.2499893821678,
+   "width": [
+    491.49212935285533,
+    466.94311549063764,
+    539.2499893821678
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 47,
+   "zmin": -4.0224933854915434e-06,
+   "height": 550.7714578799153,
+   "width": [
+    495.21990102093,
+    466.943113306199,
+    550.7714578799153
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 48,
+   "zmin": -3.6858126009065018e-06,
+   "height": 560.4033850334688,
+   "width": [
+    498.7788412867757,
+    469.3294700277628,
+    560.4033850334688
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 49,
+   "zmin": -4.64402774014161e-08,
+   "height": 567.743347214409,
+   "width": [
+    502.1565389895785,
+    473.6388436370237,
+    567.743347214409
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 50,
+   "zmin": 9.390355302230091e-06,
+   "height": 572.7831326994884,
+   "width": [
+    505.3428274076781,
+    479.074632083112,
+    572.7831326994884
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 51,
+   "zmin": 8.279989259563081e-06,
+   "height": 575.5610268762607,
+   "width": [
+    508.32996045912785,
+    484.8696704236523,
+    575.5610268762607
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 52,
+   "zmin": -1.047512375862425e-05,
+   "height": 576.2183942641863,
+   "width": [
+    511.2644423044612,
+    490.25103883202286,
+    576.2183942641863
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 53,
+   "zmin": 5.075051490166516e-07,
+   "height": 574.9673456839012,
+   "width": [
+    514.0479606355561,
+    494.5254533387698,
+    574.9673456839012
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 54,
+   "zmin": -2.28155479931047e-06,
+   "height": 572.0773338245235,
+   "width": [
+    516.6106112640557,
+    497.3868324837822,
+    572.0773338245235
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 55,
+   "zmin": -3.946429274037655e-06,
+   "height": 567.8588906651793,
+   "width": [
+    518.9504784671631,
+    498.69971010667723,
+    567.8588906651793
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 56,
+   "zmin": -1.3600939780644694e-05,
+   "height": 562.6516249290648,
+   "width": [
+    521.0671015594666,
+    498.4464058386047,
+    562.6516249290648
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 57,
+   "zmin": -6.9885959135262965e-06,
+   "height": 556.8194039612522,
+   "width": [
+    522.9609667452753,
+    496.75555417392025,
+    556.8194039612522
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 58,
+   "zmin": -1.9559577140171314e-06,
+   "height": 550.674623537989,
+   "width": [
+    524.6332063875957,
+    493.9759140598802,
+    550.674623537989
+   ],
+   "floor": [
+    "Base135 • Skirting",
+    "Base225 • Skirting",
+    "Base315 • Skirting",
+    "Base45 • Skirting"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 59,
+   "zmin": -7.62939453125e-06,
+   "height": 553.5744094848633,
+   "width": [
+    526.0851185260399,
+    490.46064828122184,
+    553.5744094848633
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 60,
+   "zmin": 0.0,
+   "height": 556.4830932617188,
+   "width": [
+    527.3179102030664,
+    486.5442917431802,
+    556.4830932617188
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 61,
+   "zmin": -7.62939453125e-06,
+   "height": 558.4787063598633,
+   "width": [
+    528.3828968424612,
+    482.63800193652486,
+    558.4787063598633
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 62,
+   "zmin": 0.0,
+   "height": 559.4931945800781,
+   "width": [
+    529.2715832766079,
+    479.11774802726467,
+    559.4931945800781
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 63,
+   "zmin": 0.0,
+   "height": 559.8719482421875,
+   "width": [
+    529.9145022274903,
+    476.31237591605634,
+    559.8719482421875
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 64,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.3062474279409,
+    474.4912020794822,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 65,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    473.8533429633789,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 66,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    473.8533429633789,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 67,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    473.6391095649414,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 68,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    473.0244550239258,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 69,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    472.0515546333008,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 70,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    470.76258368603516,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 71,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    469.1996259223633,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 72,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    467.4048566352539,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 73,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    465.4204511176758,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 74,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    463.2885236274414,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 75,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    461.0512189399414,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 76,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    458.7506818305664,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 77,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    456.42908759228516,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 78,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    454.12855048291016,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 79,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    451.8912763129883,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 80,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    449.7593488227539,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 81,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    447.77491278759766,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 82,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    445.9801740180664,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 83,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    444.41721625439453,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 84,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    443.1282147895508,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 85,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    442.1553143989258,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 86,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    441.5406903754883,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 87,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    441.32642645947266,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  },
+  {
+   "frame": 88,
+   "zmin": 0.0,
+   "height": 560.0,
+   "width": [
+    530.4391190489114,
+    441.32642645947266,
+    560.0
+   ],
+   "floor": [
+    "Wheel135 • Tyre",
+    "Wheel225 • Tyre",
+    "Wheel315 • Tyre",
+    "Wheel45 • Tyre"
+   ],
+   "cross_group_pairs": 5,
+   "moving_pairs": 0
+  }
+ ],
+ "internal_fixed_overlaps": {
+  "Base135 • Axle / Base135 • Bearing": 34,
+  "Base135 • Axle / Base135 • Bearing seat": 34,
+  "Base135 • Bearing / Base135 • Bearing seat": 84,
+  "Base135 • Bearing / Base135 • Buttress": 42,
+  "Base135 • Bearing seat / Base135 • Buttress": 49,
+  "Base135 • Buttress / Base135 • Inlay": 228,
+  "Base135 • Buttress / Base135 • Inlay.001": 228,
+  "Base135 • Buttress / Base135 • Niche": 194,
+  "Base135 • Buttress / Base135 • Niche.001": 194,
+  "Base135 • Buttress / Base135 • Skirting": 534,
+  "Base135 • Buttress / Base135 • Skirting.001": 475,
+  "Base135 • Inlay / Base135 • Niche": 308,
+  "Base135 • Inlay.001 / Base135 • Niche.001": 308,
+  "Base225 • Axle / Base225 • Bearing": 34,
+  "Base225 • Axle / Base225 • Bearing seat": 34,
+  "Base225 • Bearing / Base225 • Bearing seat": 84,
+  "Base225 • Bearing / Base225 • Buttress": 41,
+  "Base225 • Bearing seat / Base225 • Buttress": 50,
+  "Base225 • Buttress / Base225 • Inlay": 228,
+  "Base225 • Buttress / Base225 • Inlay.001": 228,
+  "Base225 • Buttress / Base225 • Niche": 194,
+  "Base225 • Buttress / Base225 • Niche.001": 194,
+  "Base225 • Buttress / Base225 • Skirting": 534,
+  "Base225 • Buttress / Base225 • Skirting.001": 475,
+  "Base225 • Inlay / Base225 • Niche": 308,
+  "Base225 • Inlay.001 / Base225 • Niche.001": 308,
+  "Base315 • Axle / Base315 • Bearing": 34,
+  "Base315 • Axle / Base315 • Bearing seat": 34,
+  "Base315 • Bearing / Base315 • Bearing seat": 84,
+  "Base315 • Bearing / Base315 • Buttress": 42,
+  "Base315 • Bearing seat / Base315 • Buttress": 49,
+  "Base315 • Buttress / Base315 • Inlay": 228,
+  "Base315 • Buttress / Base315 • Inlay.001": 228,
+  "Base315 • Buttress / Base315 • Niche": 194,
+  "Base315 • Buttress / Base315 • Niche.001": 194,
+  "Base315 • Buttress / Base315 • Skirting": 534,
+  "Base315 • Buttress / Base315 • Skirting.001": 475,
+  "Base315 • Inlay / Base315 • Niche": 308,
+  "Base315 • Inlay.001 / Base315 • Niche.001": 308,
+  "Base45 • Axle / Base45 • Bearing": 34,
+  "Base45 • Axle / Base45 • Bearing seat": 34,
+  "Base45 • Bearing / Base45 • Bearing seat": 84,
+  "Base45 • Bearing / Base45 • Buttress": 41,
+  "Base45 • Bearing seat / Base45 • Buttress": 50,
+  "Base45 • Buttress / Base45 • Inlay": 228,
+  "Base45 • Buttress / Base45 • Inlay.001": 228,
+  "Base45 • Buttress / Base45 • Niche": 194,
+  "Base45 • Buttress / Base45 • Niche.001": 194,
+  "Base45 • Buttress / Base45 • Skirting": 534,
+  "Base45 • Buttress / Base45 • Skirting.001": 475,
+  "Base45 • Inlay / Base45 • Niche": 308,
+  "Base45 • Inlay.001 / Base45 • Niche.001": 308,
+  "Canopy • 416 / Canopy • Crown disc": 96,
+  "Canopy • Capital / Canopy • Octagram": 60,
+  "Canopy • Capital.001 / Canopy • Octagram": 75,
+  "Canopy • Capital.002 / Canopy • Octagram": 75,
+  "Canopy • Capital.003 / Canopy • Octagram": 60,
+  "Canopy • Cartouche / Canopy • Octagram": 1120,
+  "DB0 • 8216 / DB0 • Vault": 383,
+  "DB0 • Heel / DB0 • Pivot": 112,
+  "DB0 • Heel / DB0 • Vault": 38,
+  "DB0 • Pane / DB0 • Rebate": 671,
+  "DB0 • Pane / DB0 • Reveal": 634,
+  "DB0 • Pane / DB0 • Vault": 504,
+  "DB0 • Rebate / DB0 • Reveal": 641,
+  "DB0 • Rebate / DB0 • Vault": 511,
+  "DB0 • Reveal / DB0 • Vault": 519,
+  "DB0 • Selection bar / DB0 • Vault": 322,
+  "DB0 • Signal / DB0 • Signal rim": 94,
+  "DB0 • Signal rim / DB0 • Vault": 114,
+  "DB0 • Sill / DB0 • Vault": 167,
+  "DB1 • 8216 / DB1 • Vault": 370,
+  "DB1 • Heel / DB1 • Pivot": 112,
+  "DB1 • Heel / DB1 • Vault": 38,
+  "DB1 • Pane / DB1 • Rebate": 691,
+  "DB1 • Pane / DB1 • Reveal": 588,
+  "DB1 • Pane / DB1 • Vault": 518,
+  "DB1 • Rebate / DB1 • Reveal": 602,
+  "DB1 • Rebate / DB1 • Vault": 506,
+  "DB1 • Reveal / DB1 • Vault": 524,
+  "DB1 • Selection bar / DB1 • Vault": 322,
+  "DB1 • Signal / DB1 • Signal rim": 94,
+  "DB1 • Signal rim / DB1 • Vault": 114,
+  "DB1 • Sill / DB1 • Vault": 167,
+  "DB2 • 8216 / DB2 • Vault": 184,
+  "DB2 • Heel / DB2 • Pivot": 110,
+  "DB2 • Heel / DB2 • Vault": 38,
+  "DB2 • Pane / DB2 • Rebate": 678,
+  "DB2 • Pane / DB2 • Reveal": 622,
+  "DB2 • Pane / DB2 • Vault": 514,
+  "DB2 • Rebate / DB2 • Reveal": 627,
+  "DB2 • Rebate / DB2 • Vault": 523,
+  "DB2 • Reveal / DB2 • Vault": 530,
+  "DB2 • Selection bar / DB2 • Vault": 322,
+  "DB2 • Signal / DB2 • Signal rim": 94,
+  "DB2 • Signal rim / DB2 • Vault": 114,
+  "DB2 • Sill / DB2 • Vault": 167,
+  "DB3 • 8216 / DB3 • Vault": 309,
+  "DB3 • Heel / DB3 • Pivot": 112,
+  "DB3 • Heel / DB3 • Vault": 38,
+  "DB3 • Pane / DB3 • Rebate": 683,
+  "DB3 • Pane / DB3 • Reveal": 598,
+  "DB3 • Pane / DB3 • Vault": 529,
+  "DB3 • Rebate / DB3 • Reveal": 597,
+  "DB3 • Rebate / DB3 • Vault": 481,
+  "DB3 • Reveal / DB3 • Vault": 531,
+  "DB3 • Selection bar / DB3 • Vault": 322,
+  "DB3 • Signal / DB3 • Signal rim": 94,
+  "DB3 • Signal rim / DB3 • Vault": 114,
+  "DB3 • Sill / DB3 • Vault": 167,
+  "Drum • Band / Drum • Band.001": 32,
+  "Drum • Band / Drum • Band.005": 36,
+  "Drum • Band / Drum • Cabin": 61,
+  "Drum • Band / Drum • Wall": 32,
+  "Drum • Band / Drum • Wall.001": 32,
+  "Drum • Band.001 / Drum • Band.004": 33,
+  "Drum • Band.001 / Drum • Cabin": 37,
+  "Drum • Band.001 / Drum • Cabin.001": 36,
+  "Drum • Band.001 / Drum • Post foot": 45,
+  "Drum • Band.001 / Drum • Post foot.002": 45,
+  "Drum • Band.001 / Drum • Wall": 52,
+  "Drum • Band.002 / Drum • Band.003": 32,
+  "Drum • Band.002 / Drum • Band.007": 37,
+  "Drum • Band.002 / Drum • Cabin": 61,
+  "Drum • Band.002 / Drum • Floor": 60,
+  "Drum • Band.002 / Drum • Wall": 32,
+  "Drum • Band.002 / Drum • Wall.001": 32,
+  "Drum • Band.003 / Drum • Band.006": 31,
+  "Drum • Band.003 / Drum • Cabin": 36,
+  "Drum • Band.003 / Drum • Cabin.001": 38,
+  "Drum • Band.003 / Drum • Floor": 30,
+  "Drum • Band.003 / Drum • Wall": 56,
+  "Drum • Band.004 / Drum • Band.005": 35,
+  "Drum • Band.004 / Drum • Cabin.001": 61,
+  "Drum • Band.004 / Drum • Wall": 32,
+  "Drum • Band.004 / Drum • Wall.001": 32,
+  "Drum • Band.005 / Drum • Cabin": 36,
+  "Drum • Band.005 / Drum • Cabin.001": 37,
+  "Drum • Band.005 / Drum • Post foot.001": 45,
+  "Drum • Band.005 / Drum • Post foot.003": 45,
+  "Drum • Band.005 / Drum • Wall.001": 56,
+  "Drum • Band.006 / Drum • Band.007": 34,
+  "Drum • Band.006 / Drum • Cabin.001": 61,
+  "Drum • Band.006 / Drum • Floor": 70,
+  "Drum • Band.006 / Drum • Wall": 32,
+  "Drum • Band.006 / Drum • Wall.001": 32,
+  "Drum • Band.007 / Drum • Cabin": 38,
+  "Drum • Band.007 / Drum • Cabin.001": 36,
+  "Drum • Band.007 / Drum • Floor": 30,
+  "Drum • Band.007 / Drum • Wall.001": 60,
+  "Drum • Belly / Drum • Foot ring": 528,
+  "Drum • Cabin / Drum • Floor": 55,
+  "Drum • Cabin / Drum • Post foot": 14,
+  "Drum • Cabin / Drum • Post foot.001": 12,
+  "Drum • Cabin / Drum • Tracery": 60,
+  "Drum • Cabin / Drum • Tracery.001": 52,
+  "Drum • Cabin / Drum • Tracery.003": 60,
+  "Drum • Cabin / Drum • Tracery.004": 52,
+  "Drum • Cabin / Drum • Tracery.006": 60,
+  "Drum • Cabin / Drum • Tracery.007": 52,
+  "Drum • Cabin / Drum • Wall": 45,
+  "Drum • Cabin / Drum • Wall.001": 45,
+  "Drum • Cabin.001 / Drum • Floor": 65,
+  "Drum • Cabin.001 / Drum • Post foot.002": 12,
+  "Drum • Cabin.001 / Drum • Post foot.003": 14,
+  "Drum • Cabin.001 / Drum • Tracery.009": 60,
+  "Drum • Cabin.001 / Drum • Tracery.010": 52,
+  "Drum • Cabin.001 / Drum • Tracery.012": 60,
+  "Drum • Cabin.001 / Drum • Tracery.013": 52,
+  "Drum • Cabin.001 / Drum • Tracery.015": 60,
+  "Drum • Cabin.001 / Drum • Tracery.016": 52,
+  "Drum • Cabin.001 / Drum • Wall": 45,
+  "Drum • Cabin.001 / Drum • Wall.001": 45,
+  "Drum • Chassis / Drum • Collar": 208,
+  "Drum • Chassis / Drum • Collar.001": 212,
+  "Drum • Chassis / Drum • Floor": 232,
+  "Drum • Direction / Drum • Head socket": 500,
+  "Drum • Direction / Drum • Piping": 472,
+  "Drum • Floor / Drum • Suspension foot": 54,
+  "Drum • Floor / Drum • Suspension foot.001": 64,
+  "Drum • Floor / Drum • Suspension foot.002": 64,
+  "Drum • Floor / Drum • Suspension foot.003": 56,
+  "Drum • Floor / Drum • Wall": 46,
+  "Drum • Floor / Drum • Wall.001": 48,
+  "Drum • Gate foot / Drum • Tracery.001": 30,
+  "Drum • Gate foot / Drum • Tracery.002": 50,
+  "Drum • Gate foot.003 / Drum • Tracery.010": 30,
+  "Drum • Gate foot.003 / Drum • Tracery.011": 54,
+  "Drum • Gate foot.004 / Drum • Tracery.016": 34,
+  "Drum • Gate foot.004 / Drum • Tracery.017": 54,
+  "Drum • Gate foot.007 / Drum • Tracery.007": 32,
+  "Drum • Gate foot.007 / Drum • Tracery.008": 52,
+  "Drum • Head socket / Drum • Piping": 130,
+  "Drum • Head socket / Drum • Wall": 108,
+  "Drum • Head socket / Drum • Wall.001": 108,
+  "Drum • Outrigger / Drum • Strut": 88,
+  "Drum • Outrigger / Drum • Wall.001": 59,
+  "Drum • Outrigger.001 / Drum • Strut.001": 88,
+  "Drum • Outrigger.001 / Drum • Wall.001": 59,
+  "Drum • Outrigger.002 / Drum • Strut.002": 88,
+  "Drum • Outrigger.002 / Drum • Wall": 59,
+  "Drum • Outrigger.003 / Drum • Strut.003": 88,
+  "Drum • Outrigger.003 / Drum • Wall": 59,
+  "Drum • Post foot / Drum • Wall": 65,
+  "Drum • Post foot.001 / Drum • Wall.001": 65,
+  "Drum • Post foot.002 / Drum • Wall": 65,
+  "Drum • Post foot.003 / Drum • Wall.001": 65,
+  "Drum • Tracery / Drum • Tracery.001": 75,
+  "Drum • Tracery / Drum • Tracery.002": 71,
+  "Drum • Tracery.001 / Drum • Tracery.002": 75,
+  "Drum • Tracery.003 / Drum • Tracery.004": 76,
+  "Drum • Tracery.003 / Drum • Tracery.005": 71,
+  "Drum • Tracery.004 / Drum • Tracery.005": 75,
+  "Drum • Tracery.006 / Drum • Tracery.007": 75,
+  "Drum • Tracery.006 / Drum • Tracery.008": 72,
+  "Drum • Tracery.007 / Drum • Tracery.008": 75,
+  "Drum • Tracery.009 / Drum • Tracery.010": 73,
+  "Drum • Tracery.009 / Drum • Tracery.011": 71,
+  "Drum • Tracery.010 / Drum • Tracery.011": 73,
+  "Drum • Tracery.012 / Drum • Tracery.013": 74,
+  "Drum • Tracery.012 / Drum • Tracery.014": 71,
+  "Drum • Tracery.013 / Drum • Tracery.014": 73,
+  "Drum • Tracery.015 / Drum • Tracery.016": 73,
+  "Drum • Tracery.015 / Drum • Tracery.017": 71,
+  "Drum • Tracery.016 / Drum • Tracery.017": 73,
+  "Helm • Boss / Helm • Ear pivot": 38,
+  "Helm • Boss.001 / Helm • Ear pivot.001": 38,
+  "Helm • Crest / Helm • Helmet": 228,
+  "Helm • Crest / Helm • Pin": 44,
+  "Helm • Ear pivot / Helm • Helmet": 74,
+  "Helm • Ear pivot / Helm • Visor": 70,
+  "Helm • Ear pivot.001 / Helm • Helmet": 74,
+  "Helm • Ear pivot.001 / Helm • Visor": 74,
+  "Helm • Finial / Helm • Pin": 88,
+  "Helm • Gorget / Helm • Gorget piping": 372,
+  "Helm • Gorget / Helm • Helmet": 212,
+  "Helm • Helmet / Helm • Visor": 294,
+  "Helm • Helmet / Helm • Visor.001": 236,
+  "Helm • Helmet / Helm • Visor.002": 255,
+  "Helm • Visor / Helm • Visor.001": 298,
+  "Helm • Visor / Helm • Visor.002": 272,
+  "Helm • Visor.001 / Helm • Visor.002": 306,
+  "IO0 • Heel / IO0 • Pivot": 112,
+  "IO0 • Heel / IO0 • Reveal": 24,
+  "IO0 • Heel / IO0 • Vault": 38,
+  "IO0 • Reveal / IO0 • Vault": 1282,
+  "IO0 • Sill / IO0 • Vault": 167,
+  "IO0 • Twin light / IO0 • Vault": 239,
+  "IO0 • Twin light.001 / IO0 • Vault": 239,
+  "IO1 • Heel / IO1 • Pivot": 112,
+  "IO1 • Heel / IO1 • Reveal": 14,
+  "IO1 • Heel / IO1 • Vault": 38,
+  "IO1 • Reveal / IO1 • Vault": 1314,
+  "IO1 • Sill / IO1 • Vault": 167,
+  "IO1 • Twin light / IO1 • Vault": 238,
+  "IO1 • Twin light.001 / IO1 • Vault": 239,
+  "IO2 • Heel / IO2 • Pivot": 110,
+  "IO2 • Heel / IO2 • Reveal": 12,
+  "IO2 • Heel / IO2 • Vault": 38,
+  "IO2 • Reveal / IO2 • Vault": 1295,
+  "IO2 • Sill / IO2 • Vault": 167,
+  "IO2 • Twin light / IO2 • Vault": 239,
+  "IO2 • Twin light.001 / IO2 • Vault": 238,
+  "IO3 • Heel / IO3 • Pivot": 112,
+  "IO3 • Heel / IO3 • Reveal": 15,
+  "IO3 • Heel / IO3 • Vault": 38,
+  "IO3 • Reveal / IO3 • Vault": 1298,
+  "IO3 • Sill / IO3 • Vault": 167,
+  "IO3 • Twin light / IO3 • Vault": 237,
+  "IO3 • Twin light.001 / IO3 • Vault": 237,
+  "Lift4 • Collar / Lift4 • Neck sleeve": 50,
+  "Wheel135 • Axle / Wheel135 • Knuckle": 78,
+  "Wheel135 • Axle / Wheel135 • Nave": 34,
+  "Wheel135 • Felloe / Wheel135 • Rim": 683,
+  "Wheel135 • Felloe / Wheel135 • Spoke": 24,
+  "Wheel135 • Felloe / Wheel135 • Spoke.001": 28,
+  "Wheel135 • Felloe / Wheel135 • Spoke.002": 28,
+  "Wheel135 • Felloe / Wheel135 • Spoke.003": 28,
+  "Wheel135 • Felloe / Wheel135 • Spoke.004": 28,
+  "Wheel135 • Felloe / Wheel135 • Spoke.005": 24,
+  "Wheel135 • Felloe / Wheel135 • Spoke.006": 28,
+  "Wheel135 • Felloe / Wheel135 • Spoke.007": 28,
+  "Wheel135 • Felloe / Wheel135 • Spoke.008": 28,
+  "Wheel135 • Felloe / Wheel135 • Spoke.009": 28,
+  "Wheel135 • Felloe / Wheel135 • Tyre": 45,
+  "Wheel135 • Knuckle / Wheel135 • Nave": 24,
+  "Wheel135 • Nave / Wheel135 • Nave cap": 48,
+  "Wheel135 • Nave / Wheel135 • Spoke": 30,
+  "Wheel135 • Nave / Wheel135 • Spoke.001": 34,
+  "Wheel135 • Nave / Wheel135 • Spoke.002": 34,
+  "Wheel135 • Nave / Wheel135 • Spoke.003": 34,
+  "Wheel135 • Nave / Wheel135 • Spoke.004": 34,
+  "Wheel135 • Nave / Wheel135 • Spoke.005": 30,
+  "Wheel135 • Nave / Wheel135 • Spoke.006": 34,
+  "Wheel135 • Nave / Wheel135 • Spoke.007": 34,
+  "Wheel135 • Nave / Wheel135 • Spoke.008": 34,
+  "Wheel135 • Nave / Wheel135 • Spoke.009": 34,
+  "Wheel225 • Axle / Wheel225 • Knuckle": 79,
+  "Wheel225 • Axle / Wheel225 • Nave": 34,
+  "Wheel225 • Felloe / Wheel225 • Rim": 682,
+  "Wheel225 • Felloe / Wheel225 • Spoke": 24,
+  "Wheel225 • Felloe / Wheel225 • Spoke.001": 28,
+  "Wheel225 • Felloe / Wheel225 • Spoke.002": 28,
+  "Wheel225 • Felloe / Wheel225 • Spoke.003": 28,
+  "Wheel225 • Felloe / Wheel225 • Spoke.004": 28,
+  "Wheel225 • Felloe / Wheel225 • Spoke.005": 24,
+  "Wheel225 • Felloe / Wheel225 • Spoke.006": 28,
+  "Wheel225 • Felloe / Wheel225 • Spoke.007": 28,
+  "Wheel225 • Felloe / Wheel225 • Spoke.008": 28,
+  "Wheel225 • Felloe / Wheel225 • Spoke.009": 28,
+  "Wheel225 • Felloe / Wheel225 • Tyre": 47,
+  "Wheel225 • Knuckle / Wheel225 • Nave": 24,
+  "Wheel225 • Nave / Wheel225 • Nave cap": 49,
+  "Wheel225 • Nave / Wheel225 • Spoke": 30,
+  "Wheel225 • Nave / Wheel225 • Spoke.001": 34,
+  "Wheel225 • Nave / Wheel225 • Spoke.002": 34,
+  "Wheel225 • Nave / Wheel225 • Spoke.003": 34,
+  "Wheel225 • Nave / Wheel225 • Spoke.004": 34,
+  "Wheel225 • Nave / Wheel225 • Spoke.005": 30,
+  "Wheel225 • Nave / Wheel225 • Spoke.006": 34,
+  "Wheel225 • Nave / Wheel225 • Spoke.007": 34,
+  "Wheel225 • Nave / Wheel225 • Spoke.008": 34,
+  "Wheel225 • Nave / Wheel225 • Spoke.009": 34,
+  "Wheel315 • Axle / Wheel315 • Knuckle": 78,
+  "Wheel315 • Axle / Wheel315 • Nave": 34,
+  "Wheel315 • Felloe / Wheel315 • Rim": 682,
+  "Wheel315 • Felloe / Wheel315 • Spoke": 24,
+  "Wheel315 • Felloe / Wheel315 • Spoke.001": 28,
+  "Wheel315 • Felloe / Wheel315 • Spoke.002": 28,
+  "Wheel315 • Felloe / Wheel315 • Spoke.003": 28,
+  "Wheel315 • Felloe / Wheel315 • Spoke.004": 28,
+  "Wheel315 • Felloe / Wheel315 • Spoke.005": 24,
+  "Wheel315 • Felloe / Wheel315 • Spoke.006": 28,
+  "Wheel315 • Felloe / Wheel315 • Spoke.007": 28,
+  "Wheel315 • Felloe / Wheel315 • Spoke.008": 28,
+  "Wheel315 • Felloe / Wheel315 • Spoke.009": 28,
+  "Wheel315 • Felloe / Wheel315 • Tyre": 44,
+  "Wheel315 • Knuckle / Wheel315 • Nave": 24,
+  "Wheel315 • Nave / Wheel315 • Nave cap": 48,
+  "Wheel315 • Nave / Wheel315 • Spoke": 30,
+  "Wheel315 • Nave / Wheel315 • Spoke.001": 34,
+  "Wheel315 • Nave / Wheel315 • Spoke.002": 34,
+  "Wheel315 • Nave / Wheel315 • Spoke.003": 34,
+  "Wheel315 • Nave / Wheel315 • Spoke.004": 34,
+  "Wheel315 • Nave / Wheel315 • Spoke.005": 30,
+  "Wheel315 • Nave / Wheel315 • Spoke.006": 34,
+  "Wheel315 • Nave / Wheel315 • Spoke.007": 34,
+  "Wheel315 • Nave / Wheel315 • Spoke.008": 34,
+  "Wheel315 • Nave / Wheel315 • Spoke.009": 34,
+  "Wheel45 • Axle / Wheel45 • Knuckle": 79,
+  "Wheel45 • Axle / Wheel45 • Nave": 34,
+  "Wheel45 • Felloe / Wheel45 • Rim": 684,
+  "Wheel45 • Felloe / Wheel45 • Spoke": 24,
+  "Wheel45 • Felloe / Wheel45 • Spoke.001": 28,
+  "Wheel45 • Felloe / Wheel45 • Spoke.002": 28,
+  "Wheel45 • Felloe / Wheel45 • Spoke.003": 28,
+  "Wheel45 • Felloe / Wheel45 • Spoke.004": 28,
+  "Wheel45 • Felloe / Wheel45 • Spoke.005": 24,
+  "Wheel45 • Felloe / Wheel45 • Spoke.006": 28,
+  "Wheel45 • Felloe / Wheel45 • Spoke.007": 28,
+  "Wheel45 • Felloe / Wheel45 • Spoke.008": 28,
+  "Wheel45 • Felloe / Wheel45 • Spoke.009": 28,
+  "Wheel45 • Felloe / Wheel45 • Tyre": 44,
+  "Wheel45 • Knuckle / Wheel45 • Nave": 24,
+  "Wheel45 • Nave / Wheel45 • Nave cap": 49,
+  "Wheel45 • Nave / Wheel45 • Spoke": 30,
+  "Wheel45 • Nave / Wheel45 • Spoke.001": 34,
+  "Wheel45 • Nave / Wheel45 • Spoke.002": 34,
+  "Wheel45 • Nave / Wheel45 • Spoke.003": 34,
+  "Wheel45 • Nave / Wheel45 • Spoke.004": 34,
+  "Wheel45 • Nave / Wheel45 • Spoke.005": 30,
+  "Wheel45 • Nave / Wheel45 • Spoke.006": 34,
+  "Wheel45 • Nave / Wheel45 • Spoke.007": 34,
+  "Wheel45 • Nave / Wheel45 • Spoke.008": 34,
+  "Wheel45 • Nave / Wheel45 • Spoke.009": 34
+ },
+ "cross_group_intersections": {
+  "Drum • Floor / Lift0 • Neck sleeve": [
+   [
+    1,
+    168
+   ],
+   [
+    2,
+    168
+   ],
+   [
+    3,
+    168
+   ],
+   [
+    4,
+    168
+   ],
+   [
+    5,
+    168
+   ],
+   [
+    6,
+    168
+   ],
+   [
+    7,
+    168
+   ],
+   [
+    8,
+    168
+   ],
+   [
+    9,
+    168
+   ],
+   [
+    10,
+    168
+   ],
+   [
+    11,
+    168
+   ],
+   [
+    12,
+    168
+   ],
+   [
+    13,
+    168
+   ],
+   [
+    14,
+    168
+   ],
+   [
+    15,
+    168
+   ],
+   [
+    16,
+    168
+   ],
+   [
+    17,
+    168
+   ],
+   [
+    18,
+    168
+   ],
+   [
+    19,
+    168
+   ],
+   [
+    20,
+    168
+   ],
+   [
+    21,
+    168
+   ],
+   [
+    22,
+    168
+   ],
+   [
+    23,
+    168
+   ],
+   [
+    24,
+    168
+   ],
+   [
+    25,
+    168
+   ],
+   [
+    26,
+    168
+   ],
+   [
+    27,
+    168
+   ],
+   [
+    28,
+    168
+   ],
+   [
+    29,
+    168
+   ],
+   [
+    30,
+    168
+   ],
+   [
+    31,
+    168
+   ],
+   [
+    32,
+    168
+   ],
+   [
+    33,
+    168
+   ],
+   [
+    34,
+    168
+   ],
+   [
+    35,
+    168
+   ],
+   [
+    36,
+    168
+   ],
+   [
+    37,
+    168
+   ],
+   [
+    38,
+    168
+   ],
+   [
+    39,
+    168
+   ],
+   [
+    40,
+    168
+   ],
+   [
+    41,
+    168
+   ],
+   [
+    42,
+    168
+   ],
+   [
+    43,
+    168
+   ],
+   [
+    44,
+    168
+   ],
+   [
+    45,
+    168
+   ],
+   [
+    46,
+    168
+   ],
+   [
+    47,
+    168
+   ],
+   [
+    48,
+    168
+   ],
+   [
+    49,
+    168
+   ],
+   [
+    50,
+    168
+   ],
+   [
+    51,
+    168
+   ],
+   [
+    52,
+    168
+   ],
+   [
+    53,
+    168
+   ],
+   [
+    54,
+    168
+   ],
+   [
+    55,
+    168
+   ],
+   [
+    56,
+    168
+   ],
+   [
+    57,
+    168
+   ],
+   [
+    58,
+    168
+   ],
+   [
+    59,
+    168
+   ],
+   [
+    60,
+    168
+   ],
+   [
+    61,
+    168
+   ],
+   [
+    62,
+    168
+   ],
+   [
+    63,
+    168
+   ],
+   [
+    64,
+    168
+   ],
+   [
+    65,
+    168
+   ],
+   [
+    66,
+    168
+   ],
+   [
+    67,
+    168
+   ],
+   [
+    68,
+    168
+   ],
+   [
+    69,
+    168
+   ],
+   [
+    70,
+    168
+   ],
+   [
+    71,
+    168
+   ],
+   [
+    72,
+    168
+   ],
+   [
+    73,
+    168
+   ],
+   [
+    74,
+    168
+   ],
+   [
+    75,
+    168
+   ],
+   [
+    76,
+    168
+   ],
+   [
+    77,
+    168
+   ],
+   [
+    78,
+    168
+   ],
+   [
+    79,
+    168
+   ],
+   [
+    80,
+    168
+   ],
+   [
+    81,
+    168
+   ],
+   [
+    82,
+    168
+   ],
+   [
+    83,
+    168
+   ],
+   [
+    84,
+    168
+   ],
+   [
+    85,
+    168
+   ],
+   [
+    86,
+    168
+   ],
+   [
+    87,
+    168
+   ],
+   [
+    88,
+    168
+   ]
+  ],
+  "Drum • Post foot / Post-1.-1.0 • Guide": [
+   [
+    1,
+    100
+   ],
+   [
+    2,
+    100
+   ],
+   [
+    3,
+    100
+   ],
+   [
+    4,
+    100
+   ],
+   [
+    5,
+    100
+   ],
+   [
+    6,
+    100
+   ],
+   [
+    7,
+    100
+   ],
+   [
+    8,
+    100
+   ],
+   [
+    9,
+    100
+   ],
+   [
+    10,
+    100
+   ],
+   [
+    11,
+    100
+   ],
+   [
+    12,
+    100
+   ],
+   [
+    13,
+    100
+   ],
+   [
+    14,
+    100
+   ],
+   [
+    15,
+    100
+   ],
+   [
+    16,
+    100
+   ],
+   [
+    17,
+    100
+   ],
+   [
+    18,
+    100
+   ],
+   [
+    19,
+    100
+   ],
+   [
+    20,
+    100
+   ],
+   [
+    21,
+    100
+   ],
+   [
+    22,
+    100
+   ],
+   [
+    23,
+    100
+   ],
+   [
+    24,
+    100
+   ],
+   [
+    25,
+    100
+   ],
+   [
+    26,
+    100
+   ],
+   [
+    27,
+    100
+   ],
+   [
+    28,
+    100
+   ],
+   [
+    29,
+    100
+   ],
+   [
+    30,
+    100
+   ],
+   [
+    31,
+    100
+   ],
+   [
+    32,
+    100
+   ],
+   [
+    33,
+    100
+   ],
+   [
+    34,
+    100
+   ],
+   [
+    35,
+    100
+   ],
+   [
+    36,
+    100
+   ],
+   [
+    37,
+    100
+   ],
+   [
+    38,
+    100
+   ],
+   [
+    39,
+    100
+   ],
+   [
+    40,
+    100
+   ],
+   [
+    41,
+    100
+   ],
+   [
+    42,
+    100
+   ],
+   [
+    43,
+    100
+   ],
+   [
+    44,
+    100
+   ],
+   [
+    45,
+    100
+   ],
+   [
+    46,
+    100
+   ],
+   [
+    47,
+    100
+   ],
+   [
+    48,
+    100
+   ],
+   [
+    49,
+    100
+   ],
+   [
+    50,
+    100
+   ],
+   [
+    51,
+    100
+   ],
+   [
+    52,
+    100
+   ],
+   [
+    53,
+    100
+   ],
+   [
+    54,
+    100
+   ],
+   [
+    55,
+    100
+   ],
+   [
+    56,
+    100
+   ],
+   [
+    57,
+    100
+   ],
+   [
+    58,
+    100
+   ],
+   [
+    59,
+    100
+   ],
+   [
+    60,
+    100
+   ],
+   [
+    61,
+    100
+   ],
+   [
+    62,
+    100
+   ],
+   [
+    63,
+    100
+   ],
+   [
+    64,
+    100
+   ],
+   [
+    65,
+    100
+   ],
+   [
+    66,
+    100
+   ],
+   [
+    67,
+    100
+   ],
+   [
+    68,
+    100
+   ],
+   [
+    69,
+    100
+   ],
+   [
+    70,
+    100
+   ],
+   [
+    71,
+    100
+   ],
+   [
+    72,
+    100
+   ],
+   [
+    73,
+    100
+   ],
+   [
+    74,
+    100
+   ],
+   [
+    75,
+    100
+   ],
+   [
+    76,
+    100
+   ],
+   [
+    77,
+    100
+   ],
+   [
+    78,
+    100
+   ],
+   [
+    79,
+    100
+   ],
+   [
+    80,
+    100
+   ],
+   [
+    81,
+    100
+   ],
+   [
+    82,
+    100
+   ],
+   [
+    83,
+    100
+   ],
+   [
+    84,
+    100
+   ],
+   [
+    85,
+    100
+   ],
+   [
+    86,
+    100
+   ],
+   [
+    87,
+    100
+   ],
+   [
+    88,
+    100
+   ]
+  ],
+  "Drum • Post foot.001 / Post-1.1.0 • Guide": [
+   [
+    1,
+    100
+   ],
+   [
+    2,
+    100
+   ],
+   [
+    3,
+    100
+   ],
+   [
+    4,
+    100
+   ],
+   [
+    5,
+    100
+   ],
+   [
+    6,
+    100
+   ],
+   [
+    7,
+    100
+   ],
+   [
+    8,
+    100
+   ],
+   [
+    9,
+    100
+   ],
+   [
+    10,
+    100
+   ],
+   [
+    11,
+    100
+   ],
+   [
+    12,
+    100
+   ],
+   [
+    13,
+    100
+   ],
+   [
+    14,
+    100
+   ],
+   [
+    15,
+    100
+   ],
+   [
+    16,
+    100
+   ],
+   [
+    17,
+    100
+   ],
+   [
+    18,
+    100
+   ],
+   [
+    19,
+    100
+   ],
+   [
+    20,
+    100
+   ],
+   [
+    21,
+    100
+   ],
+   [
+    22,
+    100
+   ],
+   [
+    23,
+    100
+   ],
+   [
+    24,
+    100
+   ],
+   [
+    25,
+    100
+   ],
+   [
+    26,
+    100
+   ],
+   [
+    27,
+    100
+   ],
+   [
+    28,
+    100
+   ],
+   [
+    29,
+    100
+   ],
+   [
+    30,
+    100
+   ],
+   [
+    31,
+    100
+   ],
+   [
+    32,
+    100
+   ],
+   [
+    33,
+    100
+   ],
+   [
+    34,
+    100
+   ],
+   [
+    35,
+    100
+   ],
+   [
+    36,
+    100
+   ],
+   [
+    37,
+    100
+   ],
+   [
+    38,
+    100
+   ],
+   [
+    39,
+    100
+   ],
+   [
+    40,
+    100
+   ],
+   [
+    41,
+    100
+   ],
+   [
+    42,
+    100
+   ],
+   [
+    43,
+    100
+   ],
+   [
+    44,
+    100
+   ],
+   [
+    45,
+    100
+   ],
+   [
+    46,
+    100
+   ],
+   [
+    47,
+    100
+   ],
+   [
+    48,
+    100
+   ],
+   [
+    49,
+    100
+   ],
+   [
+    50,
+    100
+   ],
+   [
+    51,
+    100
+   ],
+   [
+    52,
+    100
+   ],
+   [
+    53,
+    100
+   ],
+   [
+    54,
+    100
+   ],
+   [
+    55,
+    100
+   ],
+   [
+    56,
+    100
+   ],
+   [
+    57,
+    100
+   ],
+   [
+    58,
+    100
+   ],
+   [
+    59,
+    100
+   ],
+   [
+    60,
+    100
+   ],
+   [
+    61,
+    100
+   ],
+   [
+    62,
+    100
+   ],
+   [
+    63,
+    100
+   ],
+   [
+    64,
+    100
+   ],
+   [
+    65,
+    100
+   ],
+   [
+    66,
+    100
+   ],
+   [
+    67,
+    100
+   ],
+   [
+    68,
+    100
+   ],
+   [
+    69,
+    100
+   ],
+   [
+    70,
+    100
+   ],
+   [
+    71,
+    100
+   ],
+   [
+    72,
+    100
+   ],
+   [
+    73,
+    100
+   ],
+   [
+    74,
+    100
+   ],
+   [
+    75,
+    100
+   ],
+   [
+    76,
+    100
+   ],
+   [
+    77,
+    100
+   ],
+   [
+    78,
+    100
+   ],
+   [
+    79,
+    100
+   ],
+   [
+    80,
+    100
+   ],
+   [
+    81,
+    100
+   ],
+   [
+    82,
+    100
+   ],
+   [
+    83,
+    100
+   ],
+   [
+    84,
+    100
+   ],
+   [
+    85,
+    100
+   ],
+   [
+    86,
+    100
+   ],
+   [
+    87,
+    100
+   ],
+   [
+    88,
+    100
+   ]
+  ],
+  "Drum • Post foot.002 / Post1.-1.0 • Guide": [
+   [
+    1,
+    100
+   ],
+   [
+    2,
+    100
+   ],
+   [
+    3,
+    100
+   ],
+   [
+    4,
+    100
+   ],
+   [
+    5,
+    100
+   ],
+   [
+    6,
+    100
+   ],
+   [
+    7,
+    100
+   ],
+   [
+    8,
+    100
+   ],
+   [
+    9,
+    100
+   ],
+   [
+    10,
+    100
+   ],
+   [
+    11,
+    100
+   ],
+   [
+    12,
+    100
+   ],
+   [
+    13,
+    100
+   ],
+   [
+    14,
+    100
+   ],
+   [
+    15,
+    100
+   ],
+   [
+    16,
+    100
+   ],
+   [
+    17,
+    100
+   ],
+   [
+    18,
+    100
+   ],
+   [
+    19,
+    100
+   ],
+   [
+    20,
+    100
+   ],
+   [
+    21,
+    100
+   ],
+   [
+    22,
+    100
+   ],
+   [
+    23,
+    100
+   ],
+   [
+    24,
+    100
+   ],
+   [
+    25,
+    100
+   ],
+   [
+    26,
+    100
+   ],
+   [
+    27,
+    100
+   ],
+   [
+    28,
+    100
+   ],
+   [
+    29,
+    100
+   ],
+   [
+    30,
+    100
+   ],
+   [
+    31,
+    100
+   ],
+   [
+    32,
+    100
+   ],
+   [
+    33,
+    100
+   ],
+   [
+    34,
+    100
+   ],
+   [
+    35,
+    100
+   ],
+   [
+    36,
+    100
+   ],
+   [
+    37,
+    100
+   ],
+   [
+    38,
+    100
+   ],
+   [
+    39,
+    100
+   ],
+   [
+    40,
+    100
+   ],
+   [
+    41,
+    100
+   ],
+   [
+    42,
+    100
+   ],
+   [
+    43,
+    100
+   ],
+   [
+    44,
+    100
+   ],
+   [
+    45,
+    100
+   ],
+   [
+    46,
+    100
+   ],
+   [
+    47,
+    100
+   ],
+   [
+    48,
+    100
+   ],
+   [
+    49,
+    100
+   ],
+   [
+    50,
+    100
+   ],
+   [
+    51,
+    100
+   ],
+   [
+    52,
+    100
+   ],
+   [
+    53,
+    100
+   ],
+   [
+    54,
+    100
+   ],
+   [
+    55,
+    100
+   ],
+   [
+    56,
+    100
+   ],
+   [
+    57,
+    100
+   ],
+   [
+    58,
+    100
+   ],
+   [
+    59,
+    100
+   ],
+   [
+    60,
+    100
+   ],
+   [
+    61,
+    100
+   ],
+   [
+    62,
+    100
+   ],
+   [
+    63,
+    100
+   ],
+   [
+    64,
+    100
+   ],
+   [
+    65,
+    100
+   ],
+   [
+    66,
+    100
+   ],
+   [
+    67,
+    100
+   ],
+   [
+    68,
+    100
+   ],
+   [
+    69,
+    100
+   ],
+   [
+    70,
+    100
+   ],
+   [
+    71,
+    100
+   ],
+   [
+    72,
+    100
+   ],
+   [
+    73,
+    100
+   ],
+   [
+    74,
+    100
+   ],
+   [
+    75,
+    100
+   ],
+   [
+    76,
+    100
+   ],
+   [
+    77,
+    100
+   ],
+   [
+    78,
+    100
+   ],
+   [
+    79,
+    100
+   ],
+   [
+    80,
+    100
+   ],
+   [
+    81,
+    100
+   ],
+   [
+    82,
+    100
+   ],
+   [
+    83,
+    100
+   ],
+   [
+    84,
+    100
+   ],
+   [
+    85,
+    100
+   ],
+   [
+    86,
+    100
+   ],
+   [
+    87,
+    100
+   ],
+   [
+    88,
+    100
+   ]
+  ],
+  "Drum • Post foot.003 / Post1.1.0 • Guide": [
+   [
+    1,
+    100
+   ],
+   [
+    2,
+    100
+   ],
+   [
+    3,
+    100
+   ],
+   [
+    4,
+    100
+   ],
+   [
+    5,
+    100
+   ],
+   [
+    6,
+    100
+   ],
+   [
+    7,
+    100
+   ],
+   [
+    8,
+    100
+   ],
+   [
+    9,
+    100
+   ],
+   [
+    10,
+    100
+   ],
+   [
+    11,
+    100
+   ],
+   [
+    12,
+    100
+   ],
+   [
+    13,
+    100
+   ],
+   [
+    14,
+    100
+   ],
+   [
+    15,
+    100
+   ],
+   [
+    16,
+    100
+   ],
+   [
+    17,
+    100
+   ],
+   [
+    18,
+    100
+   ],
+   [
+    19,
+    100
+   ],
+   [
+    20,
+    100
+   ],
+   [
+    21,
+    100
+   ],
+   [
+    22,
+    100
+   ],
+   [
+    23,
+    100
+   ],
+   [
+    24,
+    100
+   ],
+   [
+    25,
+    100
+   ],
+   [
+    26,
+    100
+   ],
+   [
+    27,
+    100
+   ],
+   [
+    28,
+    100
+   ],
+   [
+    29,
+    100
+   ],
+   [
+    30,
+    100
+   ],
+   [
+    31,
+    100
+   ],
+   [
+    32,
+    100
+   ],
+   [
+    33,
+    100
+   ],
+   [
+    34,
+    100
+   ],
+   [
+    35,
+    100
+   ],
+   [
+    36,
+    100
+   ],
+   [
+    37,
+    100
+   ],
+   [
+    38,
+    100
+   ],
+   [
+    39,
+    100
+   ],
+   [
+    40,
+    100
+   ],
+   [
+    41,
+    100
+   ],
+   [
+    42,
+    100
+   ],
+   [
+    43,
+    100
+   ],
+   [
+    44,
+    100
+   ],
+   [
+    45,
+    100
+   ],
+   [
+    46,
+    100
+   ],
+   [
+    47,
+    100
+   ],
+   [
+    48,
+    100
+   ],
+   [
+    49,
+    100
+   ],
+   [
+    50,
+    100
+   ],
+   [
+    51,
+    100
+   ],
+   [
+    52,
+    100
+   ],
+   [
+    53,
+    100
+   ],
+   [
+    54,
+    100
+   ],
+   [
+    55,
+    100
+   ],
+   [
+    56,
+    100
+   ],
+   [
+    57,
+    100
+   ],
+   [
+    58,
+    100
+   ],
+   [
+    59,
+    100
+   ],
+   [
+    60,
+    100
+   ],
+   [
+    61,
+    100
+   ],
+   [
+    62,
+    100
+   ],
+   [
+    63,
+    100
+   ],
+   [
+    64,
+    100
+   ],
+   [
+    65,
+    100
+   ],
+   [
+    66,
+    100
+   ],
+   [
+    67,
+    100
+   ],
+   [
+    68,
+    100
+   ],
+   [
+    69,
+    100
+   ],
+   [
+    70,
+    100
+   ],
+   [
+    71,
+    100
+   ],
+   [
+    72,
+    100
+   ],
+   [
+    73,
+    100
+   ],
+   [
+    74,
+    100
+   ],
+   [
+    75,
+    100
+   ],
+   [
+    76,
+    100
+   ],
+   [
+    77,
+    100
+   ],
+   [
+    78,
+    100
+   ],
+   [
+    79,
+    100
+   ],
+   [
+    80,
+    100
+   ],
+   [
+    81,
+    100
+   ],
+   [
+    82,
+    100
+   ],
+   [
+    83,
+    100
+   ],
+   [
+    84,
+    100
+   ],
+   [
+    85,
+    100
+   ],
+   [
+    86,
+    100
+   ],
+   [
+    87,
+    100
+   ],
+   [
+    88,
+    100
+   ]
+  ]
+ },
+ "identical_reverse_and_hold": true,
+ "max_orthogonality_error": 8.344650268554688e-07,
+ "tested_frames": 205,
+ "moving_pair_counts": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

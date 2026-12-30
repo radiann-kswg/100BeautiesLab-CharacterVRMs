@@ -185,7 +185,7 @@ try {
     Wait-FreeGpu
     if(Test-Path -LiteralPath $lock){$handle=[IO.File]::Open($lock,'Open','Read','None');$handle.Dispose()}
     $argsUnity=@('-batchmode','-force-d3d11','-job-worker-count','1','-projectPath',('"'+$project+'"'),
-                 '-executeMethod','IUS72DockR02.Begin','-logFile',('"'+$log+'"'))
+                 '-executeMethod','IUS72DockR03.Begin','-logFile',('"'+$log+'"'))
     $editor=Start-Process -FilePath $exe -ArgumentList $argsUnity -WorkingDirectory $project -WindowStyle Hidden -PassThru
     Set-LowLoad $editor
     Write-Host "72IUS PID $($editor.Id)"

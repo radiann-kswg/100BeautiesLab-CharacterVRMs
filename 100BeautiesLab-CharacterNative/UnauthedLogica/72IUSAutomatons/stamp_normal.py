@@ -98,9 +98,10 @@ def build(num):
     assert not json.loads((dest/'supports.json').read_bytes())['above_3']
     sys.path.pop(0)
 
-assert sha(proof)=='a1abe3441647faa225c2431ba0d002aedd3d6508cb66fb0dafeaec26b2d28459'
 assert sha(tri)==spec['triangles']
-for n,r in spec['plates'].items():
-    assert sha(root/f'Normal/72IUS{n}/72IUS{n}.blend')==r['source']
-for n in sys.argv[sys.argv.index('--')+1:]:
-    build(n)
+if __name__=='__main__':
+    assert sha(proof)=='a1abe3441647faa225c2431ba0d002aedd3d6508cb66fb0dafeaec26b2d28459'
+    for n,r in spec['plates'].items():
+        assert sha(root/f'Normal/72IUS{n}/72IUS{n}.blend')==r['source']
+    for n in sys.argv[sys.argv.index('--')+1:]:
+        build(n)

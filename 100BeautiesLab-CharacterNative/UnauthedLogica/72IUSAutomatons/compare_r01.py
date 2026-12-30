@@ -29,9 +29,10 @@ def read(p):
         assert offset==len(indices)
     tracks=[sha(data(s['output'])) for a in g['animations'] for s in a['samplers']]
     return g,parts,tracks,sha(b)
-old=json.loads((cache/'models-r01.json').read_bytes())
+compat='--r02' in sys.argv[2:]
+old=json.loads((cache/('models-r02.json' if compat else 'models-r01.json')).read_bytes())
 for m in old['models']:
-    if m['form']=='Armed':
+    if m['form']=='Armed' or (compat and m['unit'] not in ('72IUS8214','72IUS8216')):
         for x in [m['vrm'],*m['motions'],m['source'],m['inspection']]:
             assert sha((root/x['file']).read_bytes())==x['sha256']
         continue
@@ -42,13 +43,23 @@ for m in old['models']:
     assert oldt==tracks and oldg['nodes']==g['nodes'] and oldg['materials']==g['materials']
     for motion in m['motions']:assert sha((root/motion['file']).read_bytes())==motion['sha256']
     different=sorted({k[0] for k in oldp.keys()|parts.keys() if oldp.get(k)!=parts.get(k)})
-    assert len(different)==1 and different[0].endswith('Crown disc'),different
+    dest=root/'Normal'/('r03' if compat else 'r02')/m['unit']
+    if compat:
+        mark=json.loads((dest/'stamp.json').read_bytes())
+        before=json.loads((root/m['stamp']['file']).read_bytes())
+        assert set(different)=={mark['plate'],mark['frontLabel'],before['label'],mark['label']},different
+    else:
+        assert len(different)==1 and different[0].endswith('Crown disc'),different
     r=json.loads((p.parent/'vrm-check.json').read_bytes())
     prior=json.loads((cache/(m['model']+'.json')).read_bytes())
-    assert set(prior['fixed'])==set(r['fixed'])
+    pairs=set(prior['fixed'])
+    if compat:pairs={key.replace(before['label'],mark['label']) for key in pairs}
+    assert pairs==set(r['fixed'])
     assert r['movingPairs']==0 and abs(r['heightMm']-prior['heightMm'])<.0001 and abs(r['diameterMm']-prior['diameterMm'])<.0001
     result=dict(model=m['model'],previous=h,current=h2,changed=different,
-                unchangedMeshes=r['meshes']-1,identicalNodes=len(g['nodes']),identicalMaterials=len(g['materials']),
-                identicalTracks=len(tracks),identicalFixedPairs=len(r['fixed']),triangleDelta=r['triangles']-prior['triangles'])
+                unchangedMeshes=r['meshes']-(3 if compat else 1),identicalNodes=len(g['nodes']),identicalMaterials=len(g['materials']),
+                identicalTracks=len(tracks))
+    result['identicalFixedPairsAfterLabelRename' if compat else 'identicalFixedPairs']=len(r['fixed'])
+    result['triangleDelta']=r['triangles']-prior['triangles']
     print(result)
-    (root/'Normal/r02'/m['unit']/'delta.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    (dest/'delta.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

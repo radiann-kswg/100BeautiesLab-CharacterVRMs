@@ -14,11 +14,11 @@ const raw = fs.readFileSync(path.join(base, 'models.json'));
 const release = JSON.parse(fs.readFileSync(path.join(__dirname,'armed-r02.json')));
 assert.equal(sha(raw),release.modelsSHA256);
 const manifest = JSON.parse(raw);
-const versions = {Normal:'WIP-IUS350-r02', Armed:'WIP-IUS350-r02'};
+const versions = {Normal:{8214:'WIP-IUS350-r03',8216:'WIP-IUS350-r03',6264:'WIP-IUS350-r02',62256:'WIP-IUS350-r02'}, Armed:'WIP-IUS350-r02'};
 assert.deepEqual(manifest.versions,versions);
-assert.equal(manifest.version,versions.Normal);
+assert.equal(manifest.version,'WIP-IUS350-r03');
 // Triangles, joints, weighted joints, materials. Independently pinned to the verified release.
-const normalCounts = {"8214": [235858, 81, 62, 9], "8216": [270470, 135, 116, 9], "6264": [261698, 148, 129, 9], "62256": [284068, 151, 132, 9]};
+const normalCounts = {"8214": [235634, 81, 62, 9], "8216": [270284, 135, 116, 9], "6264": [261698, 148, 129, 9], "62256": [284068, 151, 132, 9]};
 const heights = {8214:[610,2060],8216:[560,1390],6264:[590,1400],62256:[590,1440]};
 const units = scope === 'All' ? ['8214','8216','6264','62256'] : [scope];
 const files = new Map();
@@ -30,7 +30,8 @@ function read(entry, asset=true) {
         const original = path.join(assets,'72IUSAutomatons',entry.file.replace(/^Armed\/r02\//,'Armed/'));
         assert.equal(sha(fs.readFileSync(original)),entry.sha256,original);
         const name=path.basename(entry.file);
-        files.set(name.includes('-Armored-')?'armed-r02/'+name:name.endsWith('-Normal-WIP.vrm')?'r02/'+name:name,[original,entry.sha256]);
+        const rev=versions.Normal[name.slice(5, name.indexOf('-'))]?.slice(-3);
+        files.set(name.includes('-Armored-')?'armed-r02/'+name:name.endsWith('-Normal-WIP.vrm')?rev+'/'+name:name,[original,entry.sha256]);
     }
     return b;
 }
@@ -38,12 +39,19 @@ function inspect(id, armed) {
     const model='72IUS'+id+(armed?'-Armored':'-Normal');
     const m=manifest.models.find(x=>x.model===model), ref=JSON.parse(read(m.inspection,false));
     assert.equal(ref.model,model);
-    assert.equal(m.version,armed?versions.Armed:versions.Normal);
+    assert.equal(m.version,armed?versions.Armed:versions.Normal[id]);
     assert.equal(ref.version,m.version);
     assert.equal(ref.files[path.basename(m.vrm.file)],m.vrm.sha256);
     assert.equal(ref.source,m.source.sha256);
     read(m.source,false);
     if(armed){
+        const normal=manifest.models.find(x=>x.unit===m.unit && x.form==='Normal');
+        if(versions.Normal[id].endsWith('r03')){
+            const fit=JSON.parse(read(normal.dock,false));
+            assert.equal(fit.candidateSHA256,ref.fit.candidateSHA256);
+            assert.equal(fit.radiusMm<175,true);
+            ref.fit=fit;
+        }
         assert.equal(ref.movingPairs,0);assert.equal(ref.frames,301);
         assert.equal(ref.fit.fullReturnExact,true);
         assert.equal(ref.fit.ringContactSites,72);
@@ -184,9 +192,10 @@ if(option==='--stage'){
     const definition=path.join(__dirname,'IUS72Check.asmdef.txt');
     files.set('IUS72Check.asmdef',[definition,sha(fs.readFileSync(definition))]);
     const source=path.join(__dirname,'IUS72Probe.cs.txt');
-    files.set('IUS72DockR02.cs',[source,sha(fs.readFileSync(source))]);
+    files.set('IUS72DockR03.cs',[source,sha(fs.readFileSync(source))]);
     fs.mkdirSync(path.join(staging,'armed-r02'),{recursive:true});
     fs.mkdirSync(path.join(staging,'r02'),{recursive:true});
+    fs.mkdirSync(path.join(staging,'r03'),{recursive:true});
     const hashes=Object.fromEntries([...files].map(([name,[,hash]])=>[name,hash]));
     for(const [name,[file,hash]] of files) {
         const dst=path.join(staging,name);

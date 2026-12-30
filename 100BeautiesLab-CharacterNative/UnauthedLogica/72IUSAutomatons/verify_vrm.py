@@ -128,7 +128,7 @@ def check(num,armed):
     assert abs(standing['heightMm']-HEIGHT[num][armed])<.002
     if armed:assert fit['nearestNonSeatMm']>=175
     else:assert rows[-1]['diameterMm']==rows[0]['diameterMm']
-    result=dict(model=model,version=version(armed),materials=len(rig.g['materials']),files={p.name:sha(p) for p in rig.files},source=sha(src),
+    result=dict(model=model,version=version(armed,num),materials=len(rig.g['materials']),files={p.name:sha(p) for p in rig.files},source=sha(src),
         reference=sha(ROOT/'Armed'/('72IUS'+num)/path.name if armed else TN),triangles=count,bones=len(rig.names),humanoid=19,weightedBones=len(set(keys)),
         groups=len(rig.names)-19,meshes=len(names),frames=len(rows),uniquePoses=len(seen),heightMm=standing['heightMm'],
         bodyMm=standing.get('bodyMm'),diameterMm=rows[0].get('diameterMm'),floorRangeMm=[min(x['floorMm'] for x in rows),max(x['floorMm'] for x in rows)],

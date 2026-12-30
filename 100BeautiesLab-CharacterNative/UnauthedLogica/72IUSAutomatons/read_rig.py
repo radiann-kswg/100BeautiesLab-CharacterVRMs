@@ -9,7 +9,7 @@ class Rig:
         ext=g['extensions']['VRMC_vrm']
         ref=(load(ROOT/'Armed'/('72IUS'+num)/path.name)[0] if armed else js(TN))['extensions']['VRMC_vrm']
         assert ext['specVersion']=='1.0' and ext['humanoid']==ref['humanoid']
-        assert ext['meta']==dict(ref['meta'],name=model,version=version(armed))
+        assert ext['meta']==dict(ref['meta'],name=model,version=version(armed,num))
         nodes=g['nodes']; names=[n['name'] for n in nodes]
         skin=g['skins'][0];self.names=names[:-1]
         assert skin['joints']==list(range(len(nodes)-1)) and len(set(names))==len(nodes)

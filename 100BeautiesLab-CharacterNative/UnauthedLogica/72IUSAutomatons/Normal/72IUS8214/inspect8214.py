@@ -42,7 +42,7 @@ def check(D,quick=False):
             # grid are at most 0.5 degree away via a meridian and a parallel.
             from mathutils.kdtree import KDTree
             labels=[o.data.name.split('.')[0] for o in obs]
-            protected={'8214','Register','Register bezel','Request','Visor','INT','Selection bar','Twin light','Signal','Signal rim','Direction','Nave cap','Finial'}
+            protected={'8214','414','Register','Register bezel','Request','Visor','INT','Selection bar','Twin light','Signal','Signal rim','Direction','Nave cap','Finial'}
             points=np.vstack([a for a,l in zip(xyz,labels) if l not in protected])
             dist=np.linalg.norm(points,axis=1); keep=dist>=173.35
             kd=KDTree(int(keep.sum()))
