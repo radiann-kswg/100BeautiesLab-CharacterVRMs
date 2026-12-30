@@ -1,0 +1,124 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+
+// Imported bind poses and evaluated Unity bones, independent of the reference BIN.
+sealed class Ground4052 : IDisposable
+{
+    const int Parts=10;
+    const string Header="sample,seconds,w0,w1,w2,w3,foot0,foot1,foot2,foot3,pad,liftY";
+    readonly List<Transform> bones=new List<Transform>();
+    readonly List<Matrix4x4> bind=new List<Matrix4x4>();
+    readonly List<SkinnedMeshRenderer> skins=new List<SkinnedMeshRenderer>();
+    readonly List<int[]> tags=new List<int[]>();
+    readonly ComputeShader shader;
+    readonly ComputeBuffer positions,rows,categories,result;
+    readonly int kernel,count;
+    readonly float[] times;
+    readonly Vector4[] yrow;
+    readonly string dir;
+    readonly List<string> baked=new List<string>{Header};
+    static int Part(string name){
+        for(int i=0;i<4;i++){
+            if(name.StartsWith("Wheel"+i+"__",StringComparison.Ordinal))return i;
+            if(name=="Landing__"+i+"__foot")return 4+i;
+        }
+        if(name=="Landing__pad")return 8;
+        return name=="Study__Lift"?9:-1;
+    }
+
+    public Ground4052(SkinnedMeshRenderer[] meshes,float[] times,string dir){
+        this.times=times;this.dir=dir;
+        shader=AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/TS4052Contact/Height.compute");
+        if(!shader || !shader.HasKernel("MinimumY"))throw new Exception("Height shader");
+        kernel=shader.FindKernel("MinimumY");
+        var pos=new List<Vector4>();var cat=new List<uint>();
+        int[] sizes=new int[Parts];
+        foreach(var skin in meshes){
+            var bb=skin.bones;var m=skin.sharedMesh;
+            if(!bb.Any(b=>Part(b.name)>=0))continue;
+            var ib=m.bindposes;
+            int[] indices=new int[bb.Length];
+            for(int j=0;j<bb.Length;j++){
+                int part=Part(bb[j].name);
+                indices[j]=-1;
+                if(part<0)continue;
+                indices[j]=bones.Count;bones.Add(bb[j]);bind.Add(ib[j]);cat.Add((uint)part);
+            }
+            var v=m.vertices;var weights=m.boneWeights;
+            int[] tag=Enumerable.Repeat(-1,v.Length).ToArray();
+            foreach(int j in m.triangles.Distinct()){
+                var w=weights[j];
+                if(w.weight0!=1)throw new Exception("Expected rigid joints");
+                int joint=indices[w.boneIndex0];if(joint<0)continue;
+                tag[j]=(int)cat[joint];sizes[tag[j]]++;
+                pos.Add(new Vector4(v[j].x,v[j].y,v[j].z,joint));
+            }
+            tags.Add(tag);skins.Add(skin);
+        }
+        if(sizes.Any(n=>n==0))throw new Exception("Missing contact group");
+        Debug.Log("H4052 ground vertices "+string.Join(",",sizes));
+        count=pos.Count;yrow=new Vector4[bind.Count];
+        positions=new ComputeBuffer(count,16);positions.SetData(pos.ToArray());
+        categories=new ComputeBuffer(cat.Count,4);categories.SetData(cat.ToArray());
+        rows=new ComputeBuffer(yrow.Length,16);
+        result=new ComputeBuffer(times.Length*Parts,4);
+        result.SetData(Enumerable.Repeat(uint.MaxValue,times.Length*Parts).ToArray());
+        shader.SetBuffer(kernel,"positions",positions);shader.SetBuffer(kernel,"categories",categories);
+        shader.SetBuffer(kernel,"rows",rows);shader.SetBuffer(kernel,"result",result);
+        shader.SetInt("count",count);
+    }
+    public void Record(int frame){
+        if(frame>=times.Length)return;
+        for(int j=0;j<bones.Count;j++)yrow[j]=(bones[j].localToWorldMatrix*bind[j]).GetRow(1);
+        rows.SetData(yrow);shader.SetInt("first",frame*Parts);
+        shader.Dispatch(kernel,(count+127)/128,1,1);
+        if(frame==198 || frame==285 || frame==289 || frame==290 || frame==291 || frame==292 ||
+           frame==300 || frame==308 || frame==309 || frame==310 || frame==311 || frame==315 || frame==402){
+            var bakedMesh=new Mesh();
+            var y=Enumerable.Repeat(float.PositiveInfinity,Parts).ToArray();
+            for(int s=0;s<skins.Count;s++){
+                var skin=skins[s];skin.BakeMesh(bakedMesh);
+                var vertices=bakedMesh.vertices;var tag=tags[s];
+                if(vertices.Length!=tag.Length)throw new Exception("Bake count");
+                var matrix=skin.transform.localToWorldMatrix;
+                for(int j=0;j<tag.Length;j++){
+                    int group=tag[j];if(group<0)continue;
+                    float value=matrix.MultiplyPoint3x4(vertices[j]).y;
+                    y[group]=Math.Min(y[group],group==9?-value:value);
+                }
+            }
+            UnityEngine.Object.Destroy(bakedMesh);
+            baked.Add(Line(frame,y));
+        }
+    }
+    string Line(int i,float[] values){
+        var gaps=values.Take(9).Select(v=>((v+values[9])*1000).ToString("R"));
+        return $"{i},{times[i]:R},"+string.Join(",",gaps)+","+(-values[9]*1000).ToString("R");
+    }
+    public void Finish(){
+        var raw=new uint[result.count];result.GetData(raw);
+        using(var output=new StreamWriter(Path.Combine(dir,"ground.csv"))){
+            output.WriteLine(Header);
+            for(int i=0;i<times.Length;i++){
+                var y=new float[Parts];
+                for(int j=0;j<Parts;j++){
+                    uint a=raw[i*Parts+j];
+                    uint bits=a^((a&0x80000000u)!=0?0x80000000u:0xffffffffu);
+                    y[j]=BitConverter.ToSingle(BitConverter.GetBytes(bits),0);
+                    if(!float.IsFinite(y[j]))throw new Exception("Nonfinite height");
+                }
+                output.WriteLine(Line(i,y));
+            }
+        }
+        File.WriteAllLines(Path.Combine(dir,"bake.csv"),baked);
+    }
+    public void Dispose(){
+        rows.Dispose();positions.Dispose();categories.Dispose();result.Dispose();
+    }
+}
+#endif

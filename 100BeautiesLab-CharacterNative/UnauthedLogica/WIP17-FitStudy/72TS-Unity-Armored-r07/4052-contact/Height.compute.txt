@@ -1,0 +1,19 @@
+#pragma kernel MinimumY
+StructuredBuffer<float4> positions;
+StructuredBuffer<float4> rows;
+StructuredBuffer<uint> categories;
+RWStructuredBuffer<uint> result;
+int count;
+int first;
+[numthreads(128,1,1)]
+void MinimumY(uint3 tid : SV_DispatchThreadID) {
+    if (tid.x >= (uint)count) return;
+    float4 vtx = positions[tid.x];
+    uint bone = (uint)vtx.w;
+    uint part = categories[bone];
+    float y = dot(rows[bone], float4(vtx.xyz, 1.0));
+    // For the lift (last group), reduce -Y so we get the top instead.
+    uint bits = asuint(part == 9 ? -y : y);
+    uint ordered = bits ^ ((bits & 0x80000000u) != 0 ? 0xffffffffu : 0x80000000u);
+    InterlockedMin(result[first + part], ordered);
+}
