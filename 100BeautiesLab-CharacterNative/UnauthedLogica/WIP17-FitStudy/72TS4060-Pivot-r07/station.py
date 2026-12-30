@@ -14,8 +14,8 @@ H_FILE = HERE.parent/"Armed37-Check-r07/Core350-H-r02/72TS4060-H-r05c.glb"
 SHA = "affdc0fc7ccc08d2170da55b0baa2fe4ed20eec36f8b528ead94d4b94df19e79"
 
 
-def station(source):
-    check(source.sha == SHA, "H r05c")
+def station(source, expected=SHA, landing_z=-395.):
+    check(source.sha == expected, "H r05c")
     a, = source.g["animations"]
     tf = [p.copy() for p in source.nodes]
     root = tf[0]["children"]
@@ -55,7 +55,7 @@ def station(source):
         w = 1000*(rot.apply(pts)+node.get("translation", [0., 0., 0.]))
         bounds[name] = np.stack([w.min(axis=0), w.max(axis=0)])
     platform = bounds.pop("Study__Lift")
-    check(abs(base-[0., 1350., -395.]).max() < .001, "position")
+    check(abs(base-[0., 1350., landing_z]).max() < .001, "position")
     check(abs(platform[1, 2]-base[2]) < .001, "lift level")
     return platform[:, :2]-base[:2], base[1]-max(b[1, 1] for b in bounds.values())
 

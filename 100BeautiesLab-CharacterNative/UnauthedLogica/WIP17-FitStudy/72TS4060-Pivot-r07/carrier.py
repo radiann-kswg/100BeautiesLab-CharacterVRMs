@@ -15,13 +15,16 @@ from station import H_FILE, SHA
 OUTPUT = "72TS4060-H-Pivot-r07.glb"
 
 
-def combine(out):
+def combine(out, *, number="4060", carrier=H_FILE, expected=SHA,
+            core=None, info=None, output=OUTPUT):
+    if core is None:
+        core = out/GLB
     s = json.loads((out/"station.json").read_bytes())
-    r = json.loads((out/"readback.json").read_bytes())["4060"]
-    raw = (out/GLB).read_bytes()
-    old = H_FILE.read_bytes()
+    r = info if info is not None else json.loads((out/"readback.json").read_bytes())[number]
+    raw = core.read_bytes()
+    old = carrier.read_bytes()
     check(digest(raw) == r["shell"] and s["normal"] == r["vrm"], "input version")
-    check(digest(old) == SHA == s["h"] and s["candidate"]["minimum_mm"] > 0, "H version")
+    check(digest(old) == expected == s["h"] and s["candidate"]["minimum_mm"] > 0, "H version")
     g, b = unpack(raw)
     h, src = unpack(old)
     # The 205 normal frames align exactly with H frames 198 through 402.
@@ -57,8 +60,9 @@ def combine(out):
         return mapped[i]
     yaw = s["candidate"]["yaw_deg"]
     original = g["nodes"][0]["children"]
-    g["nodes"][0] = dict(h["nodes"][0], name="72TS4060_H_Pivot_r07", children=[],
-                         extras=dict(normal=r["shell"], carrier=SHA, yaw=yaw, fps=24, end=600))
+    tag = "Pivot" if number == "4060" else "Detail"
+    g["nodes"][0] = dict(h["nodes"][0], name=f"72TS{number}_H_{tag}_r07", children=[],
+                         extras=dict(normal=r["shell"], carrier=expected, yaw=yaw, fps=24, end=600))
     nodes = {}
     for index in h["nodes"][0]["children"]:
         p = deepcopy(h["nodes"][index])
@@ -86,14 +90,14 @@ def combine(out):
         a["channels"].append(dict(sampler=len(a["samplers"]), target=dict(ch["target"], node=nodes[i])))
         a["samplers"].append(dict(sm, input=acc(sm["input"]), output=acc(sm["output"])))
     g["buffers"][0]["byteLength"] = len(b)
-    g["asset"]["generator"] = "72TS4060-H / r07 deployment study"
-    store(out/OUTPUT, pack(g, b))
+    g["asset"]["generator"] = f"72TS{number}-H / r07 deployment study"
+    store(out/output, pack(g, b))
 
 
-def audit(out):
-    h = File(H_FILE)
-    d = File(out/GLB)
-    g = File(out/OUTPUT)
+def audit(out, *, carrier=H_FILE, core=None, output=OUTPUT):
+    h = File(carrier)
+    d = File(core if core is not None else out/GLB)
+    g = File(out/output)
     yaw = json.loads((out/"station.json").read_bytes())["candidate"]["yaw_deg"]
     names = [p["name"] for p in g.nodes]
     check(len(set(names)) == len(names), "duplicated node")
