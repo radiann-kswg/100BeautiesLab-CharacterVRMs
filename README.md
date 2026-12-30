@@ -31,6 +31,15 @@ For usage permissions and derivative-work rules, see the canonical guideline fil
 
 ---
 
+## Unity Editor でのプレビュー
+
+Unity上部の **Tools → 100BtysLabVRM → Review** でウィンドウを開きます。Play モードに入らず、編集中のシーンから独立したプレビューで操作できます。
+
+- **アンオースドロジカ**では機番を選び、収録されている通常・武装・合体の各形態を表示します。合体は組み合わせの機番を選択します。下のリストから VRM 内の動作を選び、再生、停止、コマ送りができます。
+- **ナンバーテールズ**ではコアフォルダの番号を選び、表情と強さ、自動回転を操作できます。同名の VRM と Prefab があるモデルが対象です。
+
+ドラッグで回転、ホイールで拡大・縮小し、**PNG** で現在の角度の画像を 1440 × 1440 px で保存できます。
+
 ## 収録モデル
 
 `Assets/100BeautiesLab-CharacterVRM/` 配下に作品シリーズ別で格納しています。
