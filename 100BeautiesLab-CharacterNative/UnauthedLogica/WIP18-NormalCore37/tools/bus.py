@@ -31,6 +31,8 @@ def build(n):
         c = V((0, k, 0)); x, z = V((1, 0, 0)), V((0, 0, 1)); add(f"Lamp {k}", patch([c * cos(rad(6.4)) + (x * cos(t) + z * sin(t)) * sin(rad(6.4)) for t in np.linspace(0, 2 * math.pi, 24, endpoint=False)], 16), "cyan" if k < 0 else "gold", lb)
     # ---- 床：片側4枚。内側から順に蝶番でつながり、22.5°ずつ起きて平らになる
     Hx = lambda j: [V((j * abs(p[0]), p[1])) for p in H if p[0] >= 0]
+    if s_ == 20 and not S.get("port"):                 # 左右へ開いても、床の棒が柱の受けに入ったまま残る
+        for y in (-98, 98): add(f"Wing guide {y}", box((0, y, 112), (2 * s_ + 12, 12, 12), 1), "joint", "chest"); [add(f"Wing rest {k}{y}", box((k * 11, y, 120.5), (12, 8, 14), 1), "steel", "Wing" + ("R" if k < 0 else "L")) for k in (-1, 1)]
     for j in (-1, 1):
         s = "R" if j < 0 else "L"; W = un.bone("Wing" + s, "chest", slide((j * s_, 0, 0), .10, .30), (0, 0, 120)); LK("chest", W); pa = W
         for y in (-98, 98): add(f"Wing rail {s}{y}", box((j * 24, y, 74 if S.get("port") else 112), (44, 8, 8), 1), "steel", W)

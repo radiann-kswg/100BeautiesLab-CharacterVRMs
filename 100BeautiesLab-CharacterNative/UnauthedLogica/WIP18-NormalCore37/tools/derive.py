@@ -320,6 +320,8 @@ if n == "10":                                          # 三入力 NAND が三�
     drop("V2_no 11", "V2_no 11 2", "Seat no 11")
 if n == "109":                                         # JとK (反転) の顎が二組。大きな上顎と、輪で折り返す小さな下顎が、立ち上がりで噛む
     put("Panel back", box(0, 353, 204, 110, 6), -.8, "v2_black", lo=-1.8, st=12)
+    for j in (-1, 1):                                  # 肩の後ろの羽を肩の球へ留める棒。閉じる間は羽の中へしまう
+        d_ = V((0, -18.8, -6.7)); bm = rod(V((j * 184.5, 53, 457)) - d_, V((j * 182, 77.5, 465)) - d_, 2.5); bm.transform(joint(f"Wing stay {j}", "Guide038" if j > 0 else "Guide022", V((j * 181, 74, 464)), d_, slide=d_, a=.25, b=.5)); add(f"109 Wing stay {j}", bm, "v2_steel", f"Wing stay {j}")
     for j in (-1, 1):
         a = lambda pts: [(j * x, z) for x, z in (pts if j > 0 else pts[::-1])]
         put(f"Jaw J {j}", a([(8, 384), (8, 404), (62, 408), (98, 396), (98, 378), (90, 372), (12, 372)]), 2.6, "v2_ivory"); put(f"Jaw J line {j}", a([(14, 397), (14, 401), (60, 404), (92, 394), (92, 390), (60, 399)]), 3.6, "v2_brass", lo=1.5)

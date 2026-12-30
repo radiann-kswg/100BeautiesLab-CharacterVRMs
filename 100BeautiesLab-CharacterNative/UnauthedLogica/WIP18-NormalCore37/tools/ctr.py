@@ -2,10 +2,10 @@
 from sel import *; import sel
 SPEC = {"161": dict(), "191": dict(dial=1), "193": dict()}
 def build(n): return b161(n) if n == "161" else boat(n)
-def lift(un, d, x0=(-36, 36)):                         # 腹の板：二段の筒で上がる
+def lift(un, d, x0=(-36, 36), top=-62, low=34):                         # 腹の板：二段の筒で上がる
     add = un.add; go = lambda u: M.Translation((0, 0, d * ease(u, .80, 1.) + 25 * (ease(u, .70, .81) - ease(u, .32, .44)))); m = un.bone("LiftMid", "chest", go, (0, 0, -40)); b = un.bone("Belly", m, go, (0, 0, -168)); un.links.add(frozenset(("chest", m))); un.links.add(frozenset((m, b)))
     add("Belly", cut(patch([sph(a, 135.3) for a in np.arange(0, 360, 6)], 7), *[cyl(x, y) for x in (-1, 1) for y in (-1, 1)]), "ivory", b)
-    for x in x0: add(f"Lift rod {x}", rod((x, 0, -166), (x, 0, -62), 4), "steel", b); add(f"Lift tube {x}", tube((x, 0, -76), (x, 0, 44), 4.4, 7), "joint", m); add(f"Lift sleeve {x}", tube((x, 0, 34), (x, 0, 62), 7.4, 11), "joint", "chest")
+    for x in x0: add(f"Lift rod {x}", rod((x, 0, -166), (x, 0, top), 4), "steel", b); add(f"Lift tube {x}", tube((x, 0, -76), (x, 0, 44), 4.4, 7), "joint", m); add(f"Lift sleeve {x}", tube((x, 0, low), (x, 0, 62), 7.4, 11), "joint", "chest")
 def b161(n):
     un = Unit(n); wheels = []; un.trunk((0, 0, 0), (0, 0, 40)); add = un.add; H = headline(GAP); LK = lambda *q: un.links.add(frozenset(q)); s_ = 9; B = (0, 45, 90)
     headset(un, (100, .0, .26), -48, 3.4); add("Neck sleeve", tube((0, 0, 27), (0, 0, 66), 17.6, 23), "joint", "chest")
@@ -49,8 +49,9 @@ def boat(n):
     S = SPEC[n]; un = Unit(n); wheels = []; un.trunk((0, 0, 0), (0, 0, 40)); add = un.add; H = headline(GAP); LK = lambda *q: un.links.add(frozenset(q)); G = -23; T0, PT0 = 39.5, 28.5
     headset(un, (360 + G - 87 - 174, .0, .30), -30, 3.4); add("Neck sleeve", tube((0, 0, 20), (0, 0, 58), 17.6, 23), "joint", "chest")
     for y in (-70, 70): add(f"Cross beam {y}", box((0, y, 24), (150, 16, 14), 2), "dark", "chest")
+    if S.get("dial"): [add(f"Arm seat {k}{y}", box((k * 79, y, 18), (10, 8, 11), 1), "dark", "chest") for k in (-1, 1) for y in (-66, 66)]      # 車輪の腕の付け根を受ける
     add("Keel beam", join(box((0, -50, 24), (24, 52, 14), 2), box((0, 50, 24), (24, 52, 14), 2), box((55, 0, 24), (16, 156, 12), 2), box((-55, 0, 24), (16, 156, 12), 2)), "dark", "chest")
-    lift(un, 52)
+    lift(un, 52, **(dict(top=-36, low=10) if S.get("dial") else {}))      # 途中でいちど下がる間も、棒が筒から抜けない長さ
     for j in (-1, 1):
         s = "R" if j < 0 else "L"; az = 0 if j > 0 else 180; tc = (T0 + 90) / 2; tm = j * tc; ex = V((cos(rad(tm)), 0, -sin(rad(tm)))); nr = bd(tm, 0); T = M.Rotation(rad(tm), 4, "Y"); pp = V((j * 163, 0, 0))
         tr = un.bone("Slide" + s, "chest", slide((0, 0, 62), .42, .56), (j * 70, 0, 24)); LK("chest", tr)
@@ -91,7 +92,7 @@ def dial(un):                                           # 背の計数盤：十�
     add("Mast 0", join(tube((0, pv.y, Z0), (0, pv.y, Z1 - 12), 10.6, 12.6), box((0, 80, 24), (16, 12, 10), 1)), "joint", "chest")
     for i in range(4):
         q = un.bone(f"Mast{i + 1}", b, slide((0, 0, 47), .66, .88), pv); LK(b, q); b = q; r1 = 10.2 - 2.4 * i
-        add(f"Mast {i + 1}", tube((0, pv.y, Z0), (0, pv.y, Z1 - 9 + 3 * i), r1 - 2, r1) if i < 3 else rod((0, pv.y, Z0), (0, pv.y, Z1), 3), "steel" if i % 2 else "joint", b)
+        add(f"Mast {i + 1}", tube((0, pv.y, Z0 - 16), (0, pv.y, Z1 - 9 + 3 * i), r1 - 2, r1) if i < 3 else rod((0, pv.y, Z0 - 16), (0, pv.y, Z1), 3), "steel" if i % 2 else "joint", b)
     d = un.bone("Dial", b, spin(pv, (1, 0, 0), -24, .72, .86), pv); LK(b, d); add("Dial pin", rod(pv - ex * 14, pv + ex * 14, 4), "brass", b); add("Dial yoke", join(rod(pv - ex * 9, pv + ex * 9, 7), rod(pv, n_ * 110, 6)), "joint", d)
     P = lambda r, q, h: n_ * h + (ex * cos(q) + up_ * sin(q)) * r
     add("Dial core", rod(n_ * 118, n_ * 124, 50, 1, 64), "dark", d); add("Dial hub", join(rod(n_ * 108, n_ * 119, 14, 1, 32), rod(n_ * 118, n_ * 138, 7, 1, 32)), "steel", d); T = M(((1, 0, 0, 0), (0, up_.y, n_.y, 0), (0, up_.z, n_.z, 0), (0, 0, 0, 1)))
