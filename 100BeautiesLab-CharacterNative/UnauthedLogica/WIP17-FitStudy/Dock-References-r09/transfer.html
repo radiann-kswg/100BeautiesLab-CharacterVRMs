@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>72TS ｜ 接地板の受け渡し</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1080px;padding:clamp(15px,4vw,50px);font-family:system-ui,"Yu Gothic",sans-serif;color:#172e41;background:#f4f6f7;line-height:1.65}
+h1{margin:.2em 0;font-size:clamp(23px,4vw,34px)}p{margin:.4em 0 1em}small,footer{color:#456174}
+main{background:white;padding:clamp(12px,3vw,30px);border:1px solid #ccd8de;border-radius:14px}
+nav,section{display:flex;gap:8px;flex-wrap:wrap;align-items:center}section{justify-content:space-between;font-variant-numeric:tabular-nums}
+button{background:white;padding:.5em .85em;border:1px solid #829bab;border-radius:6px;cursor:pointer;color:#16384a;font:inherit}
+button:hover,button:focus-visible{background:#e0eff8}input{width:100%;accent-color:#1a675e;cursor:ew-resize}
+svg{display:block;width:100%;margin:.8em 0;background:#13283b;border-radius:9px}
+text{font:16px system-ui,sans-serif;fill:#fff}output{color:#1c5f5b;font-size:1.12em;font-weight:650}
+footer{margin-top:1em;font-size:.91em}strong{font-variant-numeric:tabular-nums}
+</style>
+<header><small>72TS　／　4030・4052・4060　　r09　　2026-12-30</small>
+<h1>接地板はどこで橋から台に渡る？</h1>
+<p>上から見た支持面の寸法図だよ。右が背面（＋Y）。白い円は直径18の接地板の内接円、金色は中央の靴。単位はmm。</p></header>
+<main>
+<section><label for="pos">球中心の位置　<output id="center" for="pos"></output></label><span id="time"></span></section>
+<input id="pos" type="range" min="600" max="1350" step=".01" value="831">
+<nav><button data-y="600">送り開始</button><button data-y="747.2">橋の入口</button><button data-y="831">橋の出口</button><button data-y="843.25">靴が追従</button><button data-y="1350">台の中心</button></nav>
+<svg viewBox="0 0 900 304" role="img" aria-label="水平移載の全長と、接地板を中心に拡大した平面図">
+<text x="22" y="29">全長 750</text><text x="201" y="29" text-anchor="middle">橋</text><text x="564" y="29" text-anchor="middle">昇降台</text>
+<g transform="translate(37 42) scale(1.1 1)">
+<path fill="#6ba7df" d="M-12 0H147V15H-12Z"/><path fill="#4cbaa9" d="M147.45 0H230.55V15H147.45Z"/>
+<path fill="#9caec0" d="M231 0H770V15H231Z"/><rect id="cursor" y="-6" width="3" height="27" fill="white"/>
+</g>
+<text x="22" y="85">600</text><text x="883" y="85" text-anchor="end">1350</text>
+<path stroke="#4a6172" d="M20 101H880"/>
+<text x="22" y="132">拡大　中心の前後75 mm</text><text id="shoe" x="878" y="132" text-anchor="end"></text>
+<svg x="30" y="144" width="840" height="134.4" viewBox="-75 -12 150 24" overflow="hidden">
+<g id="ground">
+<rect x="588" y="-12" width="159" height="24" fill="#457daa"/>
+<rect x="747.45" y="-12" width="83.1" height="24" fill="#278477"/>
+<rect x="831" y="-12" width="1039" height="4.5" fill="#869cac"/>
+<rect x="831" y="7.5" width="1039" height="4.5" fill="#869cac"/>
+<rect x="1363" y="-7.5" width="507" height="15" fill="#869cac"/>
+<rect id="foot" x="831.25" y="-7.25" width="24" height="14.5" rx="1" fill="#e6ab4b"/>
+</g>
+<circle r="8.972" fill="#ffffff22" stroke="white" stroke-width=".45"/>
+<path d="M0 -12V12M-75 0H75" fill="none" stroke="#fff" stroke-width=".15" stroke-dasharray="1 1"/>
+</svg>
+</svg>
+<section><span>内接円が掛かる面</span><output id="support" aria-live="polite"></output></section>
+<p><small>青は当て板、緑は橋、灰は固定走路。面取りと溝は支持面から外したよ。色が重なる部分は平面での投影だよ。</small></p>
+<section><strong>橋と中央靴に掛かる時間　45.98 ms</strong><span>Y822.278 〜 839.522</span></section>
+<section><strong>橋と左右走路に掛かる時間　35.86 ms</strong><span>Y826.076 〜 839.522</span></section>
+</main>
+<footer>24 fps、0始まり。実GLBの等速区間に16:28時点の中央靴案を合わせた図だよ。靴はY843.25から追従する。支持面の幅と順序を示す図で、押さえ、摩擦、荷重、中心のずれ、変形を含む衝突判定は行っていないよ。</footer>
+<script>
+const el=id=>document.getElementById(id);
+function draw(y){
+ const r=8.972,shoe=Math.max(843.25,y),f=102+(y-600)/15.625;
+ const over=(a,b,q=r)=>y+q>a && y-q<b;
+ let surfaces=[];
+ if(over(588,747))surfaces.push('当て板');
+ if(over(747.45,830.55))surfaces.push('橋');
+ if(over(831,1870,Math.sqrt(r*r-7.5*7.5))||over(1363,1870))surfaces.push('固定走路');
+ if(over(shoe-12,shoe+12))surfaces.push('中央靴');
+ el('cursor').setAttribute('x',y-601.5);
+ el('ground').setAttribute('transform','translate('+(-y)+' 0)');
+ el('foot').setAttribute('x',shoe-12);
+ el('center').textContent='Y '+y.toFixed(2);
+ el('time').textContent='往路 '+f.toFixed(3)+'　／　復路 '+(600-f).toFixed(3)+' コマ';
+ el('support').textContent=surfaces.join(' ＋ ')||'なし';
+ el('shoe').textContent='中央靴 Y '+shoe.toFixed(2)+(y>=843.25?'　追従区間':'　待機区間');
+}
+const input=el('pos');
+input.oninput=()=>draw(+input.value);
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{input.value=b.dataset.y;input.oninput()});
+input.oninput();
+</script></html>

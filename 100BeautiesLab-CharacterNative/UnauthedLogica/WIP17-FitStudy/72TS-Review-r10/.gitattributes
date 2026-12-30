@@ -1,0 +1,8 @@
+*.png filter=lfs diff=lfs merge=lfs -text
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.py text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.html.in text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf

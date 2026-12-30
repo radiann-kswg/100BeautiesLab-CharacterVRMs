@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>72TS　接地と受け輪の回収</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2ef;color:#172534;font:15px/1.6 "Yu Gothic",Meiryo,sans-serif}main{max-width:1250px;padding:26px 4%;margin:auto}header,.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header{justify-content:space-between;margin-bottom:18px}small{color:#8f374a;font:bold 12px Arial;letter-spacing:.16em}h1{font-size:clamp(23px,3vw,33px);margin:.15em 0 0;letter-spacing:-.04em}button{cursor:pointer;border:1px solid #c8cdd1;border-radius:9px;color:inherit;font:inherit;font-weight:bold;padding:8px 17px;background:#fff;min-height:44px;transition:transform .14s ease,background-color .14s}button[aria-pressed=true],#play{background:#233647;color:white;border-color:#233647}button:active{transform:scale(.97)}button:focus-visible,canvas:focus-visible{outline:3px solid #be435b;outline-offset:3px}
+@media(hover:hover){button:hover{background:#e3e9ef}}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:24px}
+section{background:#fff;border:1px solid #dfe1e2;border-radius:18px;overflow:hidden}
+.stage{position:relative;background:radial-gradient(ellipse at 50% 48%,#fff 15%,#d7dce0 100%)}canvas{display:block;width:100%;height:clamp(370px,56vh,665px);cursor:grab;touch-action:none}canvas:active{cursor:grabbing}.tag{position:absolute;left:18px;top:15px;font-weight:bold;font-size:14px;pointer-events:none}.help{position:absolute;bottom:9px;left:16px;font-size:12px;color:#445361;pointer-events:none}
+.controls{padding:16px 20px}input{flex:1;min-width:80px;accent-color:#a3374f;height:34px;cursor:pointer}output{font:600 15px Consolas,monospace;font-variant-numeric:tabular-nums}
+aside{padding-top:8px}h2{font-size:21px;margin:7px 0}aside p{margin:8px 0 18px;color:#40505e}.list{display:grid;gap:6px}.list button{display:flex;gap:16px;text-align:left;font-size:14px}.list b{font:14px/24px Consolas,monospace;opacity:.78}.data{display:flex;justify-content:space-between;margin:12px 0;padding:10px 0;border-block:1px solid #cdd1d2}
+#detail{background-color:#f3f2ef;color:#8d3743;border-color:#d4b7bd}#detail[aria-pressed=true]{background:#893246;color:#fff}.bar{margin-top:10px;gap:6px}.bar button{font-size:13px;padding:6px 12px}
+footer{margin:18px 0;color:#566471;font-size:13px}
+@media(max-width:810px){main{padding:14px}.grid{grid-template-columns:1fr;gap:8px}.controls{padding:12px}.list{grid-template-columns:repeat(2,1fr)}.list button{padding:8px;gap:8px}aside{padding:10px 3px}canvas{height:45vh}header{gap:8px}}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}button:active{transform:none}}
+</style>
+<main>
+<header><div><small>72TS　 /　 DOCK STUDY　 10</small><h1>コアを降ろして、受け輪を抜く</h1></div>
+<div class="row"><button id="m0" aria-pressed="true">4030</button><button id="m1" aria-pressed="false">4052</button></div></header>
+<div class="grid"><section>
+<div class="stage"><canvas id="scene" tabindex="0" aria-label="装甲球と受け輪。ドラッグまたは矢印キーで回転"></canvas><div class="tag" id="name">読み込み中</div><div class="help">ドラッグで回転　／　ホイールで拡大</div></div>
+<div class="controls">
+<div class="row"><button id="play">再生</button><input id="time" type="range" min="0" max="9" step=".005" value=".35" aria-label="動作時刻"><output id="clock"></output></div>
+<div class="row bar"><button id="detail" aria-pressed="false">爪の拡大</button><button id="iso">全体</button><button id="top">真上</button><button id="bottom">下から</button><button id="solo" aria-pressed="false">金具だけ</button></div></div></section>
+<aside><small>SEAT RELEASE　 /　 09 s</small><h2 id="stage">コアを接地</h2>
+<div class="list" id="list"></div><div class="data"><span>爪の角度　<output id="angle"></output></span><span>回収　<output id="rise"></output></span></div>
+<p id="notes"></p><p>接地を確認してから、4本の爪先を下へ畳む。爪が完全に開いた後に受け輪を上へ抜く。回収時は逆順に動く。</p>
+</aside></div>
+<footer>形状検討用の実寸モデル。ここで示すのは最後の降下60 mmから先。武装本体、保持力、上側の固定、荷重下のたわみは検証対象外。再生速度は動きを確認するための仮設定。</footer>
+</main>
+<script id="model0" type="application/octet-stream">__4030__</script>
+<script id="model1" type="application/octet-stream">__4052__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),canvas=$("scene"),gl=canvas.getContext("webgl2",{alpha:true,antialias:true,preserveDrawingBuffer:true});
+if(!gl){$("name").textContent="表示にはWebGL 2が必要です";throw Error('WebGL 2 unavailable')}
+const shader=(type,code)=>{let s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
+let program=gl.createProgram();
+gl.attachShader(program,shader(gl.VERTEX_SHADER,`#version 300 es
+precision highp float;
+layout(location=0)in vec3 pt;layout(location=1)in vec3 col;layout(location=2)in vec2 uv;layout(location=3)in vec3 part;
+uniform vec4 cam;uniform vec4 motion;uniform vec3 center;
+out vec3 P;out vec3 C;out vec2 T;out float group;
+void main(){
+vec3 v=pt;group=part.z;
+if(group>1.5){
+float a=motion.z;
+float x=177.+v.x*cos(a)-v.z*sin(a);
+v=vec3(x*part.x-v.y*part.y,x*part.y+v.y*part.x,-91.4+v.x*sin(a)+v.z*cos(a));
+}
+v.z+=group<.5?motion.x:motion.y;
+v-=center;
+float x=cos(cam.x)*v.x+sin(cam.x)*v.y;
+float y=-sin(cam.x)*v.x+cos(cam.x)*v.y;
+P=vec3(x,cos(cam.y)*v.z+sin(cam.y)*y,cos(cam.y)*y-sin(cam.y)*v.z);
+gl_Position=vec4(P.x*cam.z,P.y*cam.w,P.z*.001,1.);
+C=col;T=uv;
+}`));
+gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;
+in vec3 P;in vec3 C;in vec2 T;in float group;uniform sampler2D plate;uniform bool bare;
+out vec4 result;
+void main(){
+if(bare&&group<.5)discard;
+vec3 n=normalize(cross(dFdx(P),dFdy(P)));
+if(n.z<0.)n=-n;
+vec3 base=T.x<0.?C:pow(texture(plate,T).rgb,vec3(2.2))*C;
+float key=max(dot(n,normalize(vec3(-.62,.87,.64))),0.);
+float rim=max(dot(n,normalize(vec3(.8,.38,-.4))),0.);
+float spec=pow(max(dot(n,normalize(vec3(-.4,.6,1.))),0.),28.);
+vec3 color=base*(.37+.62*key+.32*rim+.09*n.y)+vec3(.13*spec+.025*pow(1.-n.z,3.));
+result=vec4(pow(max(color,vec3(.0)),vec3(1./2.2)),1.);
+}`));
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+const U=n=>gl.getUniformLocation(program,n),cache=[],rad=Math.PI/180;
+function load(i){
+ let bin=Uint8Array.from(atob($("model"+i).textContent.trim()),x=>x.charCodeAt(0)),view=new DataView(bin.buffer),size=view.getUint32(12,true),g=JSON.parse(new TextDecoder().decode(bin.subarray(20,20+size))),start=size+28;
+ function arr(index){let a=g.accessors[index],v=g.bufferViews[a.bufferView];return new ({5126:Float32Array,5125:Uint32Array,5123:Uint16Array}[a.componentType])(bin.buffer,start+(v.byteOffset||0)+(a.byteOffset||0),a.count*({SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type]))}
+ const names=Object.fromEntries(g.nodes.map((n,j)=>[n.name,j])),indices=[],attrs=[];
+ function append(n,kind,dir){
+    let [x,y,z,w]=n.rotation||[0,0,0,1],[dx,dy,dz]=n.translation||[0,0,0];
+    if(n.name==='Ring')dz=0;
+    if(kind===2){x=y=z=dx=dy=dz=0;w=1}
+    for(const p of g.meshes[n.mesh].primitives){
+     let a=arr(p.attributes.POSITION),f=arr(p.indices),uv=p.attributes.TEXCOORD_0!=null?arr(p.attributes.TEXCOORD_0):null;
+     const color=g.materials[p.material].pbrMetallicRoughness.baseColorFactor,id=attrs.length/11;
+     for(let j=0;j<a.length;j+=3){
+      let u=a[j],v=a[j+1],r=a[j+2],l=2*(y*r-z*v),m=2*(z*u-x*r),s=2*(x*v-y*u);
+      attrs.push(1000*(u+w*l+y*s-z*m+dx),1000*(v+w*m+z*l-x*s+dy),1000*(r+w*s+x*m-y*l+dz),
+        color[0],color[1],color[2],uv?uv[j/3*2]:-10,uv?uv[j/3*2+1]:0,Math.cos(dir),Math.sin(dir),kind);
+     }
+     for(let j of f)indices.push(id+j)
+    }
+ }
+ for(const j of g.nodes[names.Payload].children)append(g.nodes[j],0,0);
+ append(g.nodes[names.Ring],1,0);
+ for(let j=0;j<4;j++){append(g.nodes[names['Yoke_'+j]],1,0);append(g.nodes[names['Shoe_'+j]],2,j*Math.PI/2)}
+ let vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(attrs),gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices),gl.STATIC_DRAW);
+ [3,3,2,3].forEach((s,i)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,s,gl.FLOAT,false,44,[0,12,24,32][i])});
+ let tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ let im=g.bufferViews[g.images[0].bufferView],url=URL.createObjectURL(new Blob([bin.slice(start+(im.byteOffset||0),start+(im.byteOffset||0)+im.byteLength)],{type:'image/png'}));
+ let pic=new Image();pic.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pic);URL.revokeObjectURL(url);draw()};pic.src=url;
+ const tracks={};
+ for(const ch of g.animations[0].channels){let s=g.animations[0].samplers[ch.sampler],t=arr(s.input),v=arr(s.output),k=g.nodes[ch.target.node].name;
+ tracks[k]=Array.from(t,(x,j)=>[x,ch.target.path==="rotation"?-2*Math.atan2(v[4*j+1],v[4*j+3]):1000*v[3*j+2]])}
+ return {vao,tex,count:indices.length,tracks};
+}
+let id=0,yaw=.55,tilt=.41,zoom=1,focus=false,bare=false,dirty=0,playing=false,at=0;
+function value(list,t){for(let i=1;i<list.length;i++){let [a,x]=list[i-1],[b,y]=list[i];if(t<=b)return x+(y-x)*(t-a)/(b-a)}return list.at(-1)[1]}
+const steps=[[0,'降下'],[1,'接地'],[1.5,'爪を下へ'],[2,'解放'],[4,'受け輪を回収'],[7,'爪を戻す'],[8,'持ち上げ'],[9,'復帰']];
+function draw(){
+ const h=cache[id]??(cache[id]=load(id)),t=+$('time').value,tr=h.tracks;
+ let z=value(tr.Payload,t),r=value(tr.Ring,t),a=value(tr.Shoe_0,t),rise=r-z-174.7;
+ const px=Math.min(devicePixelRatio,1.7),W=Math.round(canvas.clientWidth*px),H=Math.round(canvas.clientHeight*px);
+ if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+ gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.bindVertexArray(h.vao);gl.bindTexture(gl.TEXTURE_2D,h.tex);
+ let k=Math.min(W,H)*zoom/(focus?61:256+rise*.17);
+ gl.uniform4f(U("cam"),yaw,tilt,k/W,k/H);
+ gl.uniform4f(U("motion"),z,r,a,0);
+ gl.uniform3f(U("center"),focus?171:0,0,focus?r-97:z+174.7+rise*.33);
+ gl.uniform1i(U("bare"),bare);
+ gl.drawElements(gl.TRIANGLES,h.count,gl.UNSIGNED_INT,0);
+ $('clock').textContent=t.toFixed(2)+' s';$('angle').textContent=Math.round(a/rad)+'°';$('rise').textContent=Math.max(0,Math.round(rise))+' mm';
+ let j=steps.findLastIndex(q=>q[0]<=t);$('stage').textContent=steps[j][1];
+ for(let [n,b] of Array.from($('list').children).entries())b.setAttribute('aria-pressed',n===j);
+ $('name').textContent='72TS'+(id?'4052':'4030')+'   /   '+(focus?'爪の拡大':bare?'受け輪':'コアと受け輪');
+}
+function redraw(){if(!dirty)dirty=requestAnimationFrame(()=>{dirty=0;draw()})}
+function halt(){playing=false;$("play").textContent='再生'}
+function go(t){halt();$('time').value=t;redraw()}
+function select(i){id=i;$("m0").setAttribute('aria-pressed',!i);$("m1").setAttribute('aria-pressed',!!i);
+ $('notes').textContent=i?'4052は泥よけが球面になる。各爪の左右の当て材は約0.18 mm内側まで伸ばした。':'4030は交差脚の外板を使う。左右の当て材を約0.28 mm伸ばし、板の継ぎ目をまたいで支える。';redraw()}
+function pose(x,y,f=false){yaw=x;tilt=y;focus=f;zoom=1;$('detail').setAttribute('aria-pressed',focus);redraw()}
+steps.forEach(([t,label])=>{let b=document.createElement('button');b.innerHTML='<b>'+t.toFixed(1)+'</b>'+label;b.onclick=()=>go(t);$('list').append(b)});
+$('m0').onclick=()=>select(0);$('m1').onclick=()=>select(1);$('iso').onclick=()=>pose(.55,.41);$('top').onclick=()=>pose(0,1.5707);$('bottom').onclick=()=>pose(.55,-1.15);
+$('detail').onclick=()=>{if(focus)pose(.55,.41);else{if(+$('time').value<1)go(1.55);pose(.64,-.35,true)}};
+$('solo').onclick=()=>{$('solo').setAttribute('aria-pressed',bare=!bare);redraw()};
+$('time').oninput=()=>go($('time').value);
+$('play').onclick=()=>{if(playing){halt();return}if(+$('time').value>=9)$('time').value=0;playing=true;at=performance.now()-1000*+$('time').value;$('play').textContent='停止';requestAnimationFrame(run)};
+function run(t){if(!playing)return;$('time').value=Math.min(9,(t-at)/1000);draw();if(t-at>=9000)halt();else requestAnimationFrame(run)}
+let pt;canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pt=[e.clientX,e.clientY]};
+function turn(x,y){yaw+=x;tilt=Math.max(-1.57,Math.min(1.57,tilt+y));redraw()}
+canvas.onpointermove=e=>{if(pt){turn((pt[0]-e.clientX)*.009,(e.clientY-pt[1])*.009);pt=[e.clientX,e.clientY]}};
+canvas.onlostpointercapture=()=>pt=null;canvas.onwheel=e=>{e.preventDefault();zoom=Math.min(4,Math.max(.55,zoom*Math.exp(-e.deltaY*.001)));redraw()};
+canvas.onkeydown=e=>{const a={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,.13],ArrowDown:[0,-.13]}[e.key];if(a){e.preventDefault();turn(...a)}};
+window.onresize=redraw;document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});select(0);
+</script></html>
