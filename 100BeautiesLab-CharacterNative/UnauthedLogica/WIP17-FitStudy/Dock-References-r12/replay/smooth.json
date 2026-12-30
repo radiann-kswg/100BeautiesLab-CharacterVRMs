@@ -1,0 +1,206 @@
+{
+  "4030": {
+    "glb": "49c7c7c66b452e3f6165e96e345f454ca036f671a5e5e12d49711332fdbf39a3",
+    "vrm": "3f41f405d970e8ac28333f00bdfa42450a2c22f13e4382e0c449a66349652f9a",
+    "ball": "216346a9ddaa1bb488dc1af7f91b408568268d9e41f01e96ed5fb2aef10718e9",
+    "source": "645624682430cc8a71c7c3d474dafd9ccc01a0ee45f6d1a5a1d2bddeb298ba2d",
+    "arms": 511,
+    "previous_contacts": {
+      "route_sha": "4a2b6f7e6cf9f7e2a411660d27ce41fe070a7cc66a857218120f557c0c623605",
+      "elbows": {
+        "Instep0_2": {
+          "part": "X1__boot",
+          "first_three": [
+            0.41927463533603504,
+            1.0493531092323731,
+            2.212944274207099
+          ],
+          "radius": 1.24,
+          "minimum": 0.41927463533603504,
+          "frame": 0
+        },
+        "Instep2_2": {
+          "part": "X3__toe-1-0",
+          "first_three": [
+            0.4917526562810992,
+            1.64322226065872,
+            3.391411690753592
+          ],
+          "radius": 1.24,
+          "minimum": 0.4917526562810992,
+          "frame": 0
+        },
+        "Scissor0_0": {
+          "part": "Head__TS head",
+          "first_three": [
+            0.09173379564866435,
+            0.9157567894660399,
+            3.320305801513584
+          ],
+          "radius": 1.24,
+          "minimum": 0.09173379564866435,
+          "frame": 0
+        }
+      }
+    },
+    "changed_tracks": 614,
+    "changed_plates": 18,
+    "prior_deg": 40.0029979664506,
+    "peak_deg": 24.738828096340466,
+    "worst": [
+      "Arm__Instep3_1__0__SocketA",
+      4
+    ],
+    "endpoint_error_mm": 2.9919834506430544e-05,
+    "join_vertices_mm": 8.646110024202457e-05,
+    "arm_h_margin_mm": 143.11641793023728,
+    "arm_floor_bound_mm": 0.7852065566122235,
+    "min_overlap_mm": 1.0075639155922982
+  },
+  "4052": {
+    "glb": "ca73c2688e585a64f07cd3658468c4be56a0100da303b477b4dc2ebded2fd5cb",
+    "vrm": "cdb0cb94f4f120bd8ad02029f411312dda75fa22b2c2662b6aaf88880ab9a004",
+    "ball": "34bff9b4a1e657017a0f785f216b364c7ffa5a070c6f908b768e145192f1853d",
+    "source": "2e46c80b55590340dd0d51b374bbbee19f6afa846310b528993d214637fe1c21",
+    "arms": 534,
+    "previous_contacts": {
+      "route_sha": "3eba81a42b661c4d663419cc1b3e2fd6bc10d6279043a9ddeada5dc89313cf8b",
+      "frames": [
+        92,
+        112
+      ],
+      "segments": 62,
+      "wheels": {
+        "0": {
+          "tyre": {
+            "closest": {
+              "plate": "Armor__Fender0_0",
+              "segment": 1,
+              "frame": 92,
+              "bound_mm": 0.7560543379968618
+            },
+            "candidates": []
+          },
+          "caps": {
+            "closest": {
+              "plate": "Armor__Fender0_2",
+              "segment": 1,
+              "frame": 97,
+              "bound_mm": 0.6875283714498319
+            },
+            "candidates": []
+          },
+          "bearing": {
+            "closest": {
+              "plate": "Armor__Fender0_2",
+              "segment": 1,
+              "frame": 97,
+              "bound_mm": 2.183343385442596
+            },
+            "candidates": []
+          }
+        },
+        "1": {
+          "tyre": {
+            "closest": {
+              "plate": "Armor__Fender1_0",
+              "segment": 0,
+              "frame": 97,
+              "bound_mm": 2.114352464662111
+            },
+            "candidates": []
+          },
+          "caps": {
+            "closest": {
+              "plate": "Armor__Fender1_0",
+              "segment": 0,
+              "frame": 96,
+              "bound_mm": 3.3894212754247013
+            },
+            "candidates": []
+          },
+          "bearing": {
+            "closest": {
+              "plate": "Armor__Fender1_2",
+              "segment": 0,
+              "frame": 96,
+              "bound_mm": 10.955461806654565
+            },
+            "candidates": []
+          }
+        },
+        "2": {
+          "tyre": {
+            "closest": {
+              "plate": "Armor__Fender2_1",
+              "segment": 0,
+              "frame": 97,
+              "bound_mm": 7.162458320475679
+            },
+            "candidates": []
+          },
+          "caps": {
+            "closest": {
+              "plate": "Armor__Fender2_0",
+              "segment": 0,
+              "frame": 97,
+              "bound_mm": 1.8719193847450313
+            },
+            "candidates": []
+          },
+          "bearing": {
+            "closest": {
+              "plate": "Armor__Fender2_2",
+              "segment": 0,
+              "frame": 97,
+              "bound_mm": 17.775929530590844
+            },
+            "candidates": []
+          }
+        },
+        "3": {
+          "tyre": {
+            "closest": {
+              "plate": "Armor__Fender3_1",
+              "segment": 0,
+              "frame": 97,
+              "bound_mm": 8.90609029339098
+            },
+            "candidates": []
+          },
+          "caps": {
+            "closest": {
+              "plate": "Armor__Fender3_2",
+              "segment": 1,
+              "frame": 97,
+              "bound_mm": 0.4183442646479836
+            },
+            "candidates": []
+          },
+          "bearing": {
+            "closest": {
+              "plate": "Armor__Fender3_2",
+              "segment": 1,
+              "frame": 97,
+              "bound_mm": 2.18333950822237
+            },
+            "candidates": []
+          }
+        }
+      }
+    },
+    "changed_tracks": 548,
+    "changed_plates": 16,
+    "prior_deg": 20.534774056158437,
+    "peak_deg": 13.18062731159082,
+    "worst": [
+      "Arm__Contact0_1_1__0__SocketA",
+      3
+    ],
+    "endpoint_error_mm": 3.0308949214797477e-05,
+    "join_vertices_mm": 6.414797525017477e-05,
+    "arm_h_margin_mm": 476.40667349092644,
+    "arm_floor_bound_mm": 20.168167209231285,
+    "min_overlap_mm": 0.8771157690308725
+  }
+}

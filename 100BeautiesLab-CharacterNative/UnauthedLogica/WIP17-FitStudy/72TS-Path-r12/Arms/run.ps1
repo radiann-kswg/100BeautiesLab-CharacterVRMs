@@ -1,7 +1,7 @@
 ﻿# Run from the repository root in PowerShell 7.
 param(
     [ValidateSet("4030","4052","4060")][string[]]$Models = @("4030","4052"),
-    [string]$Entry = "arms.py",
+    [ValidateSet("arms.py","swept.py","../Feed/roller.py","../Lite/compact.py")][string]$Entry = "arms.py",
     [string]$BuildRoot = "",
     [string]$Blender = 'C:/Program Files (x86)/Steam/steamapps/common/Blender/blender.exe',
     [ValidateRange(0,1800)][int]$WaitSeconds = 180
@@ -23,6 +23,11 @@ foreach ($k in $Models) {
 }
 $until = (Get-Date).AddSeconds($WaitSeconds)
 while ($true) {
+    if (Test-Path "$memo/gpu-busy") {
+        if ((Get-Date) -ge $until) {throw 'Shared GPU occupied'}
+        Start-Sleep -Seconds 15
+        continue
+    }
     $cpu = (Get-CimInstance Win32_Processor).LoadPercentage
     $watch = @{}
     Get-Process -Name Unity -ErrorAction SilentlyContinue | ForEach-Object { $watch[$_.Id] = $_.CPU }
