@@ -1,0 +1,1493 @@
+{
+  "model": "72IUS8214-Armored-Dock",
+  "version": "WIP-IUS350-Dock-r01",
+  "reader": "96ac78d1a2908b1b77fb201ab31dfd943149e35cd4e3fb128639e79a20effbe0",
+  "triangles": 121762,
+  "meshes": 257,
+  "frames": {
+    "cycle": 96,
+    "tray": 205
+  },
+  "bones": 47,
+  "roundTrip": {
+    "bindMm": 0.0001561800619850319,
+    "maxMatrixComponentMmOrUnit": 0.00024880416083306045,
+    "invalidSolids": []
+  },
+  "fit": {
+    "radiusMm": 174.8208611121814,
+    "seatTrianglePairs": 72,
+    "seatGapMm": 0.0,
+    "bottomVertices": 1,
+    "maxContactDistanceMm": 3.814697265625e-06,
+    "nearestPart": "Apse • Apse lancet DockLeaf.L",
+    "nearestMm": 176.00120544433594,
+    "sampled": 4670,
+    "clearanceLowerMm": 0.9415089343745915,
+    "centerClosedMm": [
+      0.0,
+      361.99998934599137,
+      817.7000217415446
+    ],
+    "centerOutMm": [
+      0.0,
+      794.0000005516646,
+      817.7000217415446
+    ]
+  },
+  "files": {
+    "72IUS8214-Armored-Dock.blend": "60d6aabd9bd8860b8820936c19ce7b7f73ec8dfed2fd68535ade4d5cfec3d696",
+    "72IUS8214-Armored-Dock-WIP.vrm": "9b5f54fee91e31d79be5aa91ea9435f161cb4efa672e4afd5e81e9ec39ad28da",
+    "72IUS8214-Armored-Dock-tray.json": "7e833f1ab9b29cdee07a342f54a7acf0806fa4cf3f392fc8e5486150fbc2657e",
+    "72IUS8214-Armored-Dock-cycle.json": "113004f0cb4f7450476e830a0b42c90b45e68b4de5b7785e76164f1e094060e9",
+    "72IUS8214-Armored-Dock-lights.json": "3e3f03f4bb41e4e540ceeeebf33506243b5acb0c5b9a111cc25877f437cf6696"
+  },
+  "tests": 2760,
+  "fixed": {
+    "Ankle.L • Shoe / Knee.L • Boot": [
+      125,
+      false
+    ],
+    "Ankle.L • Shoe / Ankle.L • Sole": [
+      153,
+      false
+    ],
+    "Ankle.L • Shoe / Ankle.L • Spur": [
+      40,
+      false
+    ],
+    "Ankle.L • Shoe / Ankle.L • Toe": [
+      124,
+      false
+    ],
+    "Ankle.R • Shoe / Knee.R • Boot": [
+      125,
+      false
+    ],
+    "Ankle.R • Shoe / Ankle.R • Sole": [
+      156,
+      false
+    ],
+    "Ankle.R • Shoe / Ankle.R • Spur": [
+      40,
+      false
+    ],
+    "Ankle.R • Shoe / Ankle.R • Toe": [
+      124,
+      false
+    ],
+    "Apse • Apse lancet.001 DockLeaf.L / Apse • Equator DockLeaf.L": [
+      49,
+      false
+    ],
+    "Apse • Apse lancet.001 DockLeaf.L / Apse • Apse lancet.002 DockLeaf.L": [
+      42,
+      false
+    ],
+    "Apse • Apse lancet.001 DockLeaf.L / Apse • Porcelain apse DockLeaf.L": [
+      52,
+      false
+    ],
+    "Apse • Apse lancet.001 DockLeaf.L / Apse • Porcelain apse.001 DockLeaf.L": [
+      47,
+      false
+    ],
+    "Apse • Apse lancet.001 DockLeaf.L / Apse • Apse lancet DockLeaf.L": [
+      42,
+      false
+    ],
+    "Apse • Apse lancet.001 DockLeaf.R / Apse • Equator DockLeaf.R": [
+      56,
+      false
+    ],
+    "Apse • Apse lancet.001 DockLeaf.R / Apse • Apse lancet.002 DockLeaf.R": [
+      34,
+      false
+    ],
+    "Apse • Apse lancet.001 DockLeaf.R / Apse • Porcelain apse DockLeaf.R": [
+      47,
+      false
+    ],
+    "Apse • Apse lancet.001 DockLeaf.R / Apse • Porcelain apse.001 DockLeaf.R": [
+      56,
+      false
+    ],
+    "Apse • Apse lancet.001 DockLeaf.R / Apse • Apse lancet DockLeaf.R": [
+      36,
+      false
+    ],
+    "Apse • Equator DockLeaf.L / Apse • Apse lancet.002 DockLeaf.L": [
+      47,
+      false
+    ],
+    "Apse • Equator DockLeaf.L / Apse • Porcelain apse DockLeaf.L": [
+      171,
+      false
+    ],
+    "Apse • Equator DockLeaf.L / Apse • Porcelain apse.001 DockLeaf.L": [
+      166,
+      false
+    ],
+    "Apse • Equator DockLeaf.L / Apse • Apse hoop DockLeaf.L": [
+      72,
+      false
+    ],
+    "Apse • Equator DockLeaf.L / Apse • Apse lancet DockLeaf.L": [
+      70,
+      false
+    ],
+    "Apse • Equator DockLeaf.R / Apse • Apse lancet.002 DockLeaf.R": [
+      50,
+      false
+    ],
+    "Apse • Equator DockLeaf.R / Apse • Porcelain apse DockLeaf.R": [
+      170,
+      false
+    ],
+    "Apse • Equator DockLeaf.R / Apse • Porcelain apse.001 DockLeaf.R": [
+      175,
+      false
+    ],
+    "Apse • Equator DockLeaf.R / Apse • Apse hoop DockLeaf.R": [
+      73,
+      false
+    ],
+    "Apse • Equator DockLeaf.R / Apse • Apse lancet DockLeaf.R": [
+      70,
+      false
+    ],
+    "Apse • Equator front / Apse • Porcelain apse front": [
+      275,
+      false
+    ],
+    "Apse • Equator front / Apse • Porcelain apse.001 front": [
+      290,
+      false
+    ],
+    "Apse • Equator front / Apse • Saddle rail": [
+      38,
+      false
+    ],
+    "Apse • Equator front / Apse • Saddle rail.001": [
+      36,
+      false
+    ],
+    "Apse • Support / Organ • Wind chest": [
+      35,
+      false
+    ],
+    "Apse • Support / Apse • Brace": [
+      38,
+      false
+    ],
+    "Apse • Support.001 / Organ • Wind chest": [
+      33,
+      false
+    ],
+    "Apse • Support.001 / Apse • Brace.001": [
+      38,
+      false
+    ],
+    "Coattails • Split skirt / Clasp.L • Enable": [
+      25,
+      false
+    ],
+    "Coattails • Split skirt / Coattails • Edge cord": [
+      60,
+      false
+    ],
+    "Coattails • Split skirt / Coattails • Edge cord.001": [
+      59,
+      false
+    ],
+    "Coattails • Split skirt / Coattails • Ivory hem": [
+      615,
+      false
+    ],
+    "Coattails • Split skirt / Hip.L • Breeches": [
+      93,
+      false
+    ],
+    "Coattails • Split skirt / Hip.R • Breeches": [
+      90,
+      false
+    ],
+    "Coattails • Split skirt / Clasp.R • Enable": [
+      24,
+      false
+    ],
+    "Coattails • Split skirt / Clasp.L • Catch": [
+      123,
+      false
+    ],
+    "Coattails • Split skirt / Clasp.R • Catch": [
+      125,
+      false
+    ],
+    "Coattails • Split skirt / Waist • Belt": [
+      408,
+      false
+    ],
+    "Coattails • Split skirt / Apse • Saddle rail": [
+      77,
+      false
+    ],
+    "Coattails • Split skirt / Apse • Saddle rail.001": [
+      72,
+      false
+    ],
+    "Coattails • Split skirt / Waist • Belt enamel": [
+      455,
+      false
+    ],
+    "Elbow.L • Forearm / Elbow.L • Gauntlet": [
+      203,
+      false
+    ],
+    "Elbow.L • Forearm / Elbow.L • Cuff rim": [
+      68,
+      false
+    ],
+    "Elbow.R • Forearm / Elbow.R • Gauntlet": [
+      203,
+      false
+    ],
+    "Elbow.R • Forearm / Elbow.R • Cuff rim": [
+      68,
+      false
+    ],
+    "Header bracket / Organ • Wind chest": [
+      32,
+      false
+    ],
+    "Header bracket / End stop": [
+      46,
+      false
+    ],
+    "Header bracket / Dock header": [
+      33,
+      false
+    ],
+    "Header bracket / Organ • Cornice": [
+      9,
+      false
+    ],
+    "Header bracket.001 / Organ • Wind chest": [
+      32,
+      false
+    ],
+    "Header bracket.001 / End stop.001": [
+      46,
+      false
+    ],
+    "Header bracket.001 / Dock header": [
+      33,
+      false
+    ],
+    "Header bracket.001 / Organ • Cornice": [
+      11,
+      false
+    ],
+    "Keel / Apse • Porcelain apse front": [
+      31,
+      false
+    ],
+    "Keel / Cross foot": [
+      65,
+      false
+    ],
+    "Keel.001 / Apse • Porcelain apse front": [
+      31,
+      false
+    ],
+    "Keel.001 / Cross foot.001": [
+      61,
+      false
+    ],
+    "Knee.L • Boot / Hip.L • Knee": [
+      135,
+      false
+    ],
+    "Knee.L • Boot / Ankle.L • Spur": [
+      46,
+      false
+    ],
+    "Knee.L • Boot / Knee.L • Greave line": [
+      311,
+      false
+    ],
+    "Knee.R • Boot / Hip.R • Knee": [
+      135,
+      false
+    ],
+    "Knee.R • Boot / Ankle.R • Spur": [
+      46,
+      false
+    ],
+    "Knee.R • Boot / Knee.R • Greave line": [
+      311,
+      false
+    ],
+    "Neck • Boss / Neck • Ear pivot": [
+      67,
+      false
+    ],
+    "Neck • Boss.001 / Neck • Ear pivot.001": [
+      67,
+      false
+    ],
+    "Neck • Crest / Neck • Helmet": [
+      232,
+      false
+    ],
+    "Neck • Crest / Neck • Pin": [
+      44,
+      false
+    ],
+    "Neck • Visor / Neck • Helmet": [
+      290,
+      false
+    ],
+    "Neck • Visor / Neck • Ear pivot": [
+      72,
+      false
+    ],
+    "Neck • Visor / Neck • Ear pivot.001": [
+      78,
+      false
+    ],
+    "Neck • Visor / Neck • Visor.001": [
+      298,
+      false
+    ],
+    "Neck • Visor / Neck • Visor.002": [
+      276,
+      false
+    ],
+    "Organ • Archivolt / Organ • Archivolt.001": [
+      15,
+      false
+    ],
+    "Organ • Archivolt / Organ • Spire": [
+      60,
+      false
+    ],
+    "Organ • Archivolt / Organ • Wind chest": [
+      34,
+      false
+    ],
+    "Organ • Archivolt / Organ • Arch crown": [
+      46,
+      false
+    ],
+    "Organ • Archivolt / Organ • Cornice": [
+      48,
+      false
+    ],
+    "Organ • Archivolt / Organ • Pointed arch": [
+      164,
+      false
+    ],
+    "Organ • Archivolt / Organ • Pointed arch.001": [
+      28,
+      false
+    ],
+    "Organ • Archivolt / Organ • Springer": [
+      54,
+      false
+    ],
+    "Organ • Archivolt.001 / Organ • Spire.001": [
+      60,
+      false
+    ],
+    "Organ • Archivolt.001 / Organ • Wind chest": [
+      34,
+      false
+    ],
+    "Organ • Archivolt.001 / Organ • Arch crown": [
+      46,
+      false
+    ],
+    "Organ • Archivolt.001 / Organ • Cornice": [
+      48,
+      false
+    ],
+    "Organ • Archivolt.001 / Organ • Pointed arch": [
+      28,
+      false
+    ],
+    "Organ • Archivolt.001 / Organ • Pointed arch.001": [
+      164,
+      false
+    ],
+    "Organ • Archivolt.001 / Organ • Springer.001": [
+      54,
+      false
+    ],
+    "Organ • Spire / Organ • Spire end": [
+      128,
+      false
+    ],
+    "Organ • Spire / Organ • Pointed arch": [
+      112,
+      false
+    ],
+    "Organ • Spire / Organ • Springer": [
+      33,
+      false
+    ],
+    "Organ • Spire.001 / Organ • Spire end.001": [
+      128,
+      false
+    ],
+    "Organ • Spire.001 / Organ • Pointed arch.001": [
+      113,
+      false
+    ],
+    "Organ • Spire.001 / Organ • Springer.001": [
+      34,
+      false
+    ],
+    "Organ • Wind chest / Apse • Porcelain apse.001 front": [
+      152,
+      false
+    ],
+    "Organ • Wind chest / Organ • Cornice": [
+      18,
+      false
+    ],
+    "Organ • Wind chest / Organ • Springer": [
+      25,
+      false
+    ],
+    "Organ • Wind chest / Organ • Springer.001": [
+      25,
+      false
+    ],
+    "Shield • 8214 / Shield • Shield.002": [
+      138,
+      false
+    ],
+    "Shield • Shield.001 / Shield • Shield.002": [
+      46,
+      false
+    ],
+    "Shield • Shield.001 / Shield • Shield": [
+      46,
+      false
+    ],
+    "Shield • Symphony.X / Shield • Shield.002": [
+      1038,
+      false
+    ],
+    "Shoe bridge / Shoe cheek": [
+      23,
+      false
+    ],
+    "Shoe bridge / Shoe cheek.001": [
+      23,
+      false
+    ],
+    "Shoe bridge.001 / Shoe cheek.002": [
+      20,
+      false
+    ],
+    "Shoe bridge.001 / Shoe cheek.003": [
+      21,
+      false
+    ],
+    "Shoe foot / Leaf tenon": [
+      26,
+      false
+    ],
+    "Shoe foot / Shoe cheek": [
+      32,
+      false
+    ],
+    "Shoe foot / Shoe cheek.001": [
+      30,
+      false
+    ],
+    "Shoe foot.001 / Leaf tenon.001": [
+      26,
+      false
+    ],
+    "Shoe foot.001 / Shoe cheek.002": [
+      33,
+      false
+    ],
+    "Shoe foot.001 / Shoe cheek.003": [
+      33,
+      false
+    ],
+    "Shoulder.L • Sleeve / Shoulder.L • Elbow joint": [
+      128,
+      false
+    ],
+    "Shoulder.L • Sleeve / Shoulder.L • Shoulder pivot": [
+      66,
+      false
+    ],
+    "Shoulder.R • Sleeve / Shoulder.R • Elbow joint": [
+      128,
+      false
+    ],
+    "Shoulder.R • Sleeve / Shoulder.R • Shoulder pivot": [
+      66,
+      false
+    ],
+    "Slide wall.004 / Slide web.002": [
+      31,
+      false
+    ],
+    "Slide wall.005 / Slide web.002": [
+      37,
+      false
+    ],
+    "Slide wall.010 / Slide web.005": [
+      35,
+      false
+    ],
+    "Slide wall.011 / Slide web.005": [
+      36,
+      false
+    ],
+    "Staff • Staff / Wrist.R • Glove": [
+      216,
+      false
+    ],
+    "Staff • Staff / Staff • Ferrule": [
+      100,
+      false
+    ],
+    "Staff • Staff / Staff • Lamp cup": [
+      117,
+      false
+    ],
+    "Waist • Buckle.001 / Waist • Buckle.002": [
+      132,
+      false
+    ],
+    "Waist • Buckle.001 / Waist • Belt": [
+      84,
+      false
+    ],
+    "Waist • Buckle.001 / Waist • Buckle": [
+      130,
+      false
+    ],
+    "Waist • Buckle.001 / Waist • Belt enamel": [
+      116,
+      false
+    ],
+    "Waist • Gorget / Waist • Tailcoat": [
+      198,
+      false
+    ],
+    "Waist • Gorget / Waist • Piping": [
+      559,
+      false
+    ],
+    "Waist • Gorget / Waist • Bib": [
+      215,
+      false
+    ],
+    "Waist • Gorget / Waist • Neck bearing": [
+      86,
+      false
+    ],
+    "Waist • Spire / Waist • Spire end": [
+      96,
+      false
+    ],
+    "Waist • Spire / Waist • Epaulette": [
+      128,
+      false
+    ],
+    "Waist • Spire.001 / Waist • Spire end.001": [
+      96,
+      false
+    ],
+    "Waist • Spire.001 / Waist • Epaulette.001": [
+      128,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Piping": [
+      317,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Bib": [
+      717,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Epaulette": [
+      78,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Epaulette.001": [
+      79,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Belt": [
+      142,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Epaulette rim": [
+      78,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Epaulette rim.001": [
+      80,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Setting": [
+      59,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Setting.001": [
+      75,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Setting.002": [
+      65,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Setting.003": [
+      58,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Setting.004": [
+      75,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Setting.005": [
+      65,
+      false
+    ],
+    "Clasp.L • Enable / Clasp.L • Catch": [
+      57,
+      false
+    ],
+    "Waist • Signal.001 / Waist • Setting.001": [
+      62,
+      false
+    ],
+    "Waist • Signal.003 / Waist • Setting.003": [
+      66,
+      false
+    ],
+    "Waist • Signal.004 / Waist • Setting.004": [
+      62,
+      false
+    ],
+    "Ankle.L • Sole / Ankle.L • Toe": [
+      115,
+      false
+    ],
+    "Ankle.R • Sole / Ankle.R • Toe": [
+      115,
+      false
+    ],
+    "Apse • Apse lancet.002 DockLeaf.L / Apse • Porcelain apse DockLeaf.L": [
+      42,
+      false
+    ],
+    "Apse • Apse lancet.002 DockLeaf.L / Apse • Porcelain apse.001 DockLeaf.L": [
+      39,
+      false
+    ],
+    "Apse • Apse lancet.002 DockLeaf.L / Apse • Apse lancet DockLeaf.L": [
+      42,
+      false
+    ],
+    "Apse • Apse lancet.002 DockLeaf.R / Apse • Porcelain apse DockLeaf.R": [
+      39,
+      false
+    ],
+    "Apse • Apse lancet.002 DockLeaf.R / Apse • Porcelain apse.001 DockLeaf.R": [
+      44,
+      false
+    ],
+    "Apse • Apse lancet.002 DockLeaf.R / Apse • Apse lancet DockLeaf.R": [
+      36,
+      false
+    ],
+    "Organ • Bore / Organ • Pipe R7": [
+      412,
+      false
+    ],
+    "Organ • Bore.001 / Organ • Pipe R6": [
+      415,
+      false
+    ],
+    "Organ • Bore.002 / Organ • Pipe R5": [
+      412,
+      false
+    ],
+    "Organ • Bore.003 / Organ • Pipe R4": [
+      412,
+      false
+    ],
+    "Organ • Bore.004 / Organ • Pipe R3": [
+      412,
+      false
+    ],
+    "Organ • Bore.005 / Organ • Pipe R2": [
+      415,
+      false
+    ],
+    "Organ • Bore.006 / Organ • Pipe R1": [
+      413,
+      false
+    ],
+    "Organ • Bore.007 / Organ • Pipe R0": [
+      412,
+      false
+    ],
+    "Organ • Mouth / Organ • Pipe R7": [
+      37,
+      false
+    ],
+    "Organ • Mouth.001 / Organ • Pipe R6": [
+      37,
+      false
+    ],
+    "Organ • Mouth.002 / Organ • Pipe R5": [
+      37,
+      false
+    ],
+    "Organ • Mouth.003 / Organ • Pipe R4": [
+      37,
+      false
+    ],
+    "Organ • Mouth.004 / Organ • Pipe R3": [
+      37,
+      false
+    ],
+    "Organ • Mouth.005 / Organ • Pipe R2": [
+      38,
+      false
+    ],
+    "Organ • Mouth.006 / Organ • Pipe R1": [
+      37,
+      false
+    ],
+    "Organ • Mouth.007 / Organ • Pipe R0": [
+      38,
+      false
+    ],
+    "Coattails • Edge cord / Coattails • Ivory hem": [
+      30,
+      false
+    ],
+    "Coattails • Edge cord.001 / Coattails • Ivory hem": [
+      30,
+      false
+    ],
+    "End stop / Dock header": [
+      34,
+      false
+    ],
+    "End stop.001 / Dock header": [
+      34,
+      false
+    ],
+    "Organ • Lip / Organ • Pipe R7": [
+      257,
+      false
+    ],
+    "Organ • Lip.001 / Organ • Pipe R6": [
+      258,
+      false
+    ],
+    "Organ • Lip.002 / Organ • Pipe R5": [
+      266,
+      false
+    ],
+    "Organ • Lip.003 / Organ • Pipe R4": [
+      263,
+      false
+    ],
+    "Organ • Lip.004 / Organ • Pipe R3": [
+      264,
+      false
+    ],
+    "Organ • Lip.005 / Organ • Pipe R2": [
+      270,
+      false
+    ],
+    "Organ • Lip.006 / Organ • Pipe R1": [
+      268,
+      false
+    ],
+    "Organ • Lip.007 / Organ • Pipe R0": [
+      270,
+      false
+    ],
+    "Organ • Spire end / Organ • Pointed arch": [
+      0,
+      true
+    ],
+    "Organ • Spire end.001 / Organ • Pointed arch.001": [
+      0,
+      true
+    ],
+    "Staff • Cage / Staff • Lamp cup": [
+      33,
+      false
+    ],
+    "Staff • Cage / Staff • Lamp spire": [
+      45,
+      false
+    ],
+    "Staff • Cage.001 / Staff • Lamp cup": [
+      33,
+      false
+    ],
+    "Staff • Cage.001 / Staff • Lamp spire": [
+      43,
+      false
+    ],
+    "Staff • Cage.002 / Staff • Lamp cup": [
+      33,
+      false
+    ],
+    "Staff • Cage.002 / Staff • Lamp spire": [
+      43,
+      false
+    ],
+    "Staff • Cage.003 / Staff • Lamp cup": [
+      35,
+      false
+    ],
+    "Staff • Cage.003 / Staff • Lamp spire": [
+      45,
+      false
+    ],
+    "Tongue / Seat post": [
+      8,
+      false
+    ],
+    "Tongue.001 / Seat post.001": [
+      8,
+      false
+    ],
+    "Waist • Piping / Waist • Bib": [
+      248,
+      false
+    ],
+    "Apse • Porcelain apse DockLeaf.L / Apse • Apse hoop DockLeaf.L": [
+      354,
+      false
+    ],
+    "Apse • Porcelain apse DockLeaf.L / Apse • Apse lancet DockLeaf.L": [
+      82,
+      false
+    ],
+    "Apse • Porcelain apse DockLeaf.R / Apse • Apse hoop DockLeaf.R": [
+      360,
+      false
+    ],
+    "Apse • Porcelain apse DockLeaf.R / Apse • Apse lancet DockLeaf.R": [
+      79,
+      false
+    ],
+    "Apse • Porcelain apse front / Apse • Saddle rail": [
+      26,
+      false
+    ],
+    "Apse • Porcelain apse front / Apse • Saddle rail.001": [
+      24,
+      false
+    ],
+    "Apse • Porcelain apse.001 DockLeaf.L / Apse • Apse hoop DockLeaf.L": [
+      577,
+      false
+    ],
+    "Apse • Porcelain apse.001 DockLeaf.L / Apse • Apse lancet DockLeaf.L": [
+      79,
+      false
+    ],
+    "Apse • Porcelain apse.001 DockLeaf.L / Leaf tenon.001": [
+      59,
+      false
+    ],
+    "Apse • Porcelain apse.001 DockLeaf.R / Apse • Apse hoop DockLeaf.R": [
+      585,
+      false
+    ],
+    "Apse • Porcelain apse.001 DockLeaf.R / Apse • Apse lancet DockLeaf.R": [
+      86,
+      false
+    ],
+    "Apse • Porcelain apse.001 DockLeaf.R / Leaf tenon": [
+      61,
+      false
+    ],
+    "Apse • Porcelain apse.001 front / Apse • Saddle rail": [
+      24,
+      false
+    ],
+    "Apse • Porcelain apse.001 front / Apse • Saddle rail.001": [
+      24,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead": [
+      64,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.001": [
+      59,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.002": [
+      62,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.003": [
+      62,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.004": [
+      61,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.005": [
+      59,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.006": [
+      62,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.007": [
+      61,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.008": [
+      63,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.009": [
+      58,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.010": [
+      61,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.011": [
+      59,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.012": [
+      59,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.013": [
+      61,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.014": [
+      60,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.015": [
+      61,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.016": [
+      65,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.017": [
+      64,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.018": [
+      62,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.019": [
+      58,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.020": [
+      62,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.021": [
+      63,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.022": [
+      61,
+      false
+    ],
+    "Coattails • Ivory hem / Coattails • Lead.023": [
+      62,
+      false
+    ],
+    "Elbow.L • Gauntlet / Elbow.L • Cuff rim": [
+      132,
+      false
+    ],
+    "Elbow.R • Gauntlet / Elbow.R • Cuff rim": [
+      132,
+      false
+    ],
+    "Hip.L • Breeches / Hip.L • Knee": [
+      94,
+      false
+    ],
+    "Hip.L • Breeches / Clasp.L • Catch": [
+      53,
+      false
+    ],
+    "Hip.L • Breeches / Hip.L • Knee rim": [
+      84,
+      false
+    ],
+    "Hip.L • Knee / Hip.L • Knee rim": [
+      262,
+      false
+    ],
+    "Hip.R • Breeches / Hip.R • Knee": [
+      94,
+      false
+    ],
+    "Hip.R • Breeches / Clasp.R • Catch": [
+      50,
+      false
+    ],
+    "Hip.R • Breeches / Hip.R • Knee rim": [
+      84,
+      false
+    ],
+    "Hip.R • Knee / Hip.R • Knee rim": [
+      262,
+      false
+    ],
+    "Neck • Helmet / Neck • Ear pivot": [
+      69,
+      false
+    ],
+    "Neck • Helmet / Neck • Ear pivot.001": [
+      69,
+      false
+    ],
+    "Neck • Helmet / Neck • Visor.001": [
+      80,
+      false
+    ],
+    "Organ • Pipe R2 / Organ • Cornice": [
+      144,
+      false
+    ],
+    "Organ • Pipe R2 / Organ • Socket.005": [
+      156,
+      false
+    ],
+    "Organ • Pipe R3 / Organ • Cornice": [
+      144,
+      false
+    ],
+    "Organ • Pipe R3 / Organ • Socket.004": [
+      156,
+      false
+    ],
+    "Organ • Pipe R6 / Organ • Cornice": [
+      144,
+      false
+    ],
+    "Organ • Pipe R6 / Organ • Socket.001": [
+      156,
+      false
+    ],
+    "Organ • Pipe R7 / Organ • Cornice": [
+      144,
+      false
+    ],
+    "Organ • Pipe R7 / Organ • Socket": [
+      156,
+      false
+    ],
+    "Waist • Bib / Waist • Belt": [
+      170,
+      false
+    ],
+    "Waist • Bib / Waist • Setting": [
+      135,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.001": [
+      148,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.002": [
+      147,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.003": [
+      134,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.004": [
+      144,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.005": [
+      147,
+      false
+    ],
+    "Waist • Epaulette / Waist • Epaulette rim": [
+      156,
+      false
+    ],
+    "Waist • Epaulette.001 / Waist • Epaulette rim.001": [
+      156,
+      false
+    ],
+    "Wrist.L • Glove / Shield • Grip": [
+      52,
+      false
+    ],
+    "Clasp.R • Enable / Clasp.R • Catch": [
+      59,
+      false
+    ],
+    "Neck • Finial / Neck • Pin": [
+      72,
+      false
+    ],
+    "Organ • Arch crown / Organ • Pointed arch": [
+      68,
+      false
+    ],
+    "Organ • Arch crown / Organ • Pointed arch.001": [
+      68,
+      false
+    ],
+    "Organ • Pipe R5 / Organ • Cornice": [
+      146,
+      false
+    ],
+    "Organ • Pipe R5 / Organ • Socket.002": [
+      156,
+      false
+    ],
+    "Waist • Buckle.002 / Waist • Belt": [
+      68,
+      false
+    ],
+    "Waist • Buckle.002 / Waist • Buckle": [
+      129,
+      false
+    ],
+    "Waist • Buckle.002 / Waist • Belt enamel": [
+      136,
+      false
+    ],
+    "Waist • Signal / Waist • Setting": [
+      60,
+      false
+    ],
+    "Waist • Signal.002 / Waist • Setting.002": [
+      64,
+      false
+    ],
+    "Apse • Apse hoop DockLeaf.L / Leaf tenon.001": [
+      32,
+      false
+    ],
+    "Apse • Apse hoop DockLeaf.R / Leaf tenon": [
+      29,
+      false
+    ],
+    "Apse • Brace / Apse • Saddle rail": [
+      42,
+      false
+    ],
+    "Apse • Brace.001 / Apse • Saddle rail.001": [
+      46,
+      false
+    ],
+    "Clasp.L • Catch / Waist • Belt": [
+      50,
+      false
+    ],
+    "Clasp.L • Catch / Waist • Belt enamel": [
+      46,
+      false
+    ],
+    "Clasp.R • Catch / Waist • Belt": [
+      53,
+      false
+    ],
+    "Clasp.R • Catch / Waist • Belt enamel": [
+      48,
+      false
+    ],
+    "Organ • Cornice / Organ • Pipe R0": [
+      144,
+      false
+    ],
+    "Organ • Cornice / Organ • Pipe R1": [
+      144,
+      false
+    ],
+    "Organ • Cornice / Organ • Pipe R4": [
+      144,
+      false
+    ],
+    "Organ • Cornice / Organ • Pointed arch": [
+      50,
+      false
+    ],
+    "Organ • Cornice / Organ • Pointed arch.001": [
+      50,
+      false
+    ],
+    "Organ • Cornice / Organ • Socket": [
+      34,
+      false
+    ],
+    "Organ • Cornice / Organ • Socket.001": [
+      32,
+      false
+    ],
+    "Organ • Cornice / Organ • Socket.002": [
+      34,
+      false
+    ],
+    "Organ • Cornice / Organ • Socket.003": [
+      32,
+      false
+    ],
+    "Organ • Cornice / Organ • Socket.004": [
+      32,
+      false
+    ],
+    "Organ • Cornice / Organ • Socket.005": [
+      32,
+      false
+    ],
+    "Organ • Cornice / Organ • Socket.006": [
+      32,
+      false
+    ],
+    "Organ • Cornice / Organ • Socket.007": [
+      32,
+      false
+    ],
+    "Organ • Cornice / Organ • Springer": [
+      50,
+      false
+    ],
+    "Organ • Cornice / Organ • Springer.001": [
+      50,
+      false
+    ],
+    "Organ • Pipe R0 / Organ • Socket.007": [
+      156,
+      false
+    ],
+    "Organ • Pipe R1 / Organ • Socket.006": [
+      156,
+      false
+    ],
+    "Organ • Pipe R4 / Organ • Socket.003": [
+      156,
+      false
+    ],
+    "Organ • Pointed arch / Organ • Pointed arch.001": [
+      24,
+      false
+    ],
+    "Organ • Pointed arch / Organ • Springer": [
+      84,
+      false
+    ],
+    "Organ • Pointed arch.001 / Organ • Springer.001": [
+      84,
+      false
+    ],
+    "Seat post / Apse • Seat": [
+      26,
+      false
+    ],
+    "Seat post.001 / Apse • Seat": [
+      26,
+      false
+    ],
+    "Shield • Boss / Shield • Shield": [
+      26,
+      false
+    ],
+    "Shield • Boss / Shield • Grip": [
+      26,
+      false
+    ],
+    "Shield • Shield / Shield • Grip": [
+      24,
+      false
+    ],
+    "Slide wall.002 / Slide web.001": [
+      32,
+      false
+    ],
+    "Slide wall.003 / Slide web.001": [
+      40,
+      false
+    ],
+    "Slide wall.008 / Slide web.004": [
+      38,
+      false
+    ],
+    "Slide wall.009 / Slide web.004": [
+      33,
+      false
+    ],
+    "Waist • Belt / Waist • Buckle": [
+      102,
+      false
+    ],
+    "Waist • Belt / Apse • Saddle rail": [
+      60,
+      false
+    ],
+    "Waist • Belt / Apse • Saddle rail.001": [
+      60,
+      false
+    ],
+    "Waist • Belt / Waist • Belt enamel": [
+      520,
+      false
+    ],
+    "Waist • Buckle / Waist • Belt enamel": [
+      88,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe": [
+      45,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.001": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.002": [
+      40,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.003": [
+      42,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.004": [
+      35,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.005": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.006": [
+      44,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.007": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.008": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.009": [
+      42,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.010": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.011": [
+      42,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.012": [
+      40,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.013": [
+      35,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.014": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.015": [
+      46,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.016": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.017": [
+      38,
+      false
+    ],
+    "Waist • Setting.005 / Waist • Signal.005": [
+      64,
+      false
+    ],
+    "Apse • Saddle rail / Waist • Belt enamel": [
+      50,
+      false
+    ],
+    "Apse • Saddle rail.001 / Waist • Belt enamel": [
+      52,
+      false
+    ],
+    "Cross foot / Slide wall": [
+      28,
+      false
+    ],
+    "Cross foot / Slide web": [
+      32,
+      false
+    ],
+    "Cross foot.001 / Slide wall.007": [
+      28,
+      false
+    ],
+    "Cross foot.001 / Slide web.003": [
+      30,
+      false
+    ],
+    "Neck • Visor.001 / Neck • Visor.002": [
+      306,
+      false
+    ],
+    "Slide wall / Slide web": [
+      33,
+      false
+    ],
+    "Slide wall.001 / Slide web": [
+      45,
+      false
+    ],
+    "Slide wall.006 / Slide web.003": [
+      41,
+      false
+    ],
+    "Slide wall.007 / Slide web.003": [
+      33,
+      false
+    ]
+  },
+  "moving": {}
+}

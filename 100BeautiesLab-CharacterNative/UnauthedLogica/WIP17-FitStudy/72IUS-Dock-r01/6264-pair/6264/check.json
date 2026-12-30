@@ -1,0 +1,1594 @@
+{
+  "model": "72IUS6264-Armored-Dock-r01",
+  "version": "WIP-IUS350-Dock-r01",
+  "sources": {
+    "Normal/72IUS6264/72IUS6264-Normal-WIP.vrm": "d0317bd888360db44127c852116128d95876d9943bef88373b69512974a48496",
+    "Normal/72IUS6264/72IUS6264.blend": "e570433645d2cd584afc40f77251160cf88439bb9c0ce5dde3d2e08e2c9abeea",
+    "Normal/72IUS6264/72IUS6264-Normal-motion.json": "354affbfd944053cff4f18e457ce4bb9ba666c6ad97cf407d2d536b659738fec",
+    "Normal/72IUS6264/72IUS6264-Normal-steer-motion.json": "7d82b5cc7ef54edbe07a3269a4995790be43600ea62d387ea5eb4c520f61747b",
+    "Armed/72IUS6264/72IUS6264-Armored-WIP.vrm": "73d9a5df4f4aaa423f8b421450b6e17e63db9686ea6a1b7abb9aff734afa816c",
+    "Armed/72IUS6264/72IUS6264.blend": "4de112e73d5aa4340d9c704d31bd9b3e85fb75d21652a51360ef70c2a35ef906",
+    "Armed/72IUS6264/72IUS6264-Armored-tray.json": "36041b402c090207118d1a8fae691091f21826864b67c803b0257e7e61eba8cb",
+    "Armed/72IUS6264/72IUS6264-Armored-cycle.json": "1e4a82f814b1d2002e72f72275598296eba0a9076b9d459834d0832b9d8ea1b7",
+    "Armed/72IUS6264/72IUS6264-Armored-lights.json": "f0232f30845e058d1f07dbb9658f1038da2ec5fc7e963ebe76f690e14a83fd99",
+    "models-r01.json": "221aed39a26b8659d9375bbbacccdba81b8e3def6ad823e07d17b108a7cccc0f",
+    "reference/72TS4030-Armored-WIP.vrm": "b09ed301ccf7a3b937f7717f602b144715cba2c2d89b5a044677223c63b7865f",
+    "vrm_io.py": "96ac78d1a2908b1b77fb201ab31dfd943149e35cd4e3fb128639e79a20effbe0",
+    "vrm_gallery.py": "061b83c6295633d15f92f717829d95aa1a010e769ee4562cea629fdaba0316fd",
+    "Armed/common.py": "2946d12c786df197d08b9d32572eead95e8c5ec47c3c346acb3f6dffde8a54c7",
+    "Armed/studio.py": "568d3013594dc2a759623338558ce75eadf5382c7f587d2d332fc7bf9e0c5d30",
+    "72TS-Sweep-Normal-r06/gpu_check.py": "8b255f1a56145d544f6aad18a2ca5b173326bc803d670d550f4c1477b8acd6a6"
+  },
+  "idealCorePathLowerBoundMm": 176.86296138306867,
+  "limiting": "Apse • Equator rear",
+  "files": {
+    "72IUS6264-Armored-Dock-r01.blend": "10df541fc66c6c74aaaeb116237819efc1a082e74866e907ee9854f7a04a7556",
+    "72IUS6264-Armored-Dock-r01-WIP.vrm": "18235690d8025a1a9101bef60164d8cdee39527e6471c8dfbafe6ce4eee43f4d",
+    "72IUS6264-Armored-Dock-r01-tray.json": "a5c6eb16a0cb865d7c2f37498992329287e2081fcf29d6598413002945e0e785",
+    "72IUS6264-Armored-Dock-r01-cycle.json": "c6b0d591e4e830c0dd55ebc9693347a92003a20ea6710c43714e347fe3b0144e",
+    "72IUS6264-Armored-Dock-r01-lights.json": "f7d76db94d0b5c9631c0bf600bb41024817e7a838fdcd0257f8d54e1f90f9303"
+  },
+  "frames": [
+    205,
+    96
+  ],
+  "fps": 24,
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "boxes": 15171303,
+  "movingCandidates": 20666,
+  "movingHits": 0,
+  "nearestNonSeatMm": 177.7855682373047,
+  "at": [
+    1,
+    "Apse • Equator rear"
+  ],
+  "guide": [
+    {
+      "guide": "Apse • Guide 0",
+      "minOverlapMm": 32.999992370605526,
+      "minStopGapMm": 1.0000020265579792
+    },
+    {
+      "guide": "Dock.Outer • Guide 1",
+      "minOverlapMm": 33.00000727176666,
+      "minStopGapMm": 1.0000020265579224
+    },
+    {
+      "guide": "Dock.Inner • Guide 2",
+      "minOverlapMm": 33.000022172927856,
+      "minStopGapMm": 1.0000169277191162
+    },
+    {
+      "guide": "Apse • Guide 0.001",
+      "minOverlapMm": 32.999992370605526,
+      "minStopGapMm": 1.0000020265579792
+    },
+    {
+      "guide": "Dock.Outer • Guide 1.001",
+      "minOverlapMm": 33.00000727176666,
+      "minStopGapMm": 1.0000020265579224
+    },
+    {
+      "guide": "Dock.Inner • Guide 2.001",
+      "minOverlapMm": 33.000022172927856,
+      "minStopGapMm": 1.0000169277191162
+    }
+  ],
+  "seatedMm": [
+    0.0,
+    350.0,
+    721.1400000000001
+  ],
+  "outMm": [
+    0.0,
+    637.9999870555006,
+    721.1400252483561
+  ],
+  "radiusMm": 174.82085929584292,
+  "seatGapMm": 0.0,
+  "seatPairs": {
+    "Core.F1.00": 72
+  },
+  "vertexErrorMm": 6.09687925416596e-05,
+  "coreErrorMm": 4.818332001559939e-05,
+  "poseMaxComponent": 0.00014495190589514095,
+  "triangles": 398306,
+  "coreTriangles": 259906,
+  "bones": 46,
+  "rigidMeshes": 318,
+  "fixedPairs": 373,
+  "fixed": {
+    "Apse • Apse hoop / Apse • Clevis.001": [
+      36,
+      false
+    ],
+    "Apse • Apse hoop / Apse • Clevis": [
+      36,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Setting.004": [
+      75,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Setting.005": [
+      65,
+      false
+    ],
+    "Wheel.LB • Cap / Wheel.LB • Hub": [
+      136,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Setting": [
+      59,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Setting.001": [
+      75,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Setting.002": [
+      65,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Setting.003": [
+      58,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.016": [
+      62,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.017": [
+      66,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.018": [
+      62,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.019": [
+      66,
+      false
+    ],
+    "Tabard • Border.001 / Tabard • Hanger": [
+      32,
+      false
+    ],
+    "Tabard • Border.001 / Tabard • Hanger.001": [
+      33,
+      false
+    ],
+    "Waist • Buckle.001 / Waist • Belt enamel": [
+      116,
+      false
+    ],
+    "Waist • Gorget / Waist • Neck bearing": [
+      86,
+      false
+    ],
+    "Elbow.L • Gauntlet / Elbow.L • Cuff rim": [
+      126,
+      false
+    ],
+    "Elbow.R • Gauntlet / Elbow.R • Cuff rim": [
+      129,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.008": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.009": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.010": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.011": [
+      56,
+      false
+    ],
+    "Apse • Stay / Apse • Cross tie": [
+      24,
+      false
+    ],
+    "Apse • Stay.001 / Apse • Cross tie": [
+      24,
+      false
+    ],
+    "Door.Low.R • Spire / Door.Low.R • Spire end": [
+      93,
+      false
+    ],
+    "Shoulder.L • Sleeve / Shoulder.L • Shoulder pivot": [
+      68,
+      false
+    ],
+    "Shoulder.R • Sleeve / Shoulder.R • Elbow joint": [
+      130,
+      false
+    ],
+    "Shoulder.R • Sleeve / Shoulder.R • Shoulder pivot": [
+      68,
+      false
+    ],
+    "Bracket.Low.L • Socket / Bracket.Low.L • Mount": [
+      72,
+      false
+    ],
+    "Bracket.Low.R • Socket / Bracket.Low.R • Mount": [
+      73,
+      false
+    ],
+    "Apse • Porcelain apse.001 / Apse • Apse hoop": [
+      593,
+      false
+    ],
+    "Door.Low.R • Shelf back.001 / Door.Low.R • Books.015": [
+      18,
+      false
+    ],
+    "Door.Low.R • Shelf back.003 / Door.Low.R • Books.033": [
+      7,
+      false
+    ],
+    "Dock.Tray • Stop / Dock.Tray • Cradle": [
+      63,
+      false
+    ],
+    "Dock.Tray • Stop.001 / Dock.Tray • Cradle.001": [
+      63,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.014": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.015": [
+      46,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.016": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.017": [
+      38,
+      false
+    ],
+    "Door.Low.L • Shield / Door.Low.L • Frame": [
+      40,
+      false
+    ],
+    "Door.Low.L • Shield.001 / Door.Low.L • Frame": [
+      36,
+      false
+    ],
+    "Apse • Porcelain apse / Apse • Apse hoop": [
+      338,
+      false
+    ],
+    "Apse • Apse lancet.001 / Apse • Equator rear": [
+      59,
+      false
+    ],
+    "Carriage • Skirt / Waist • Belt": [
+      620,
+      false
+    ],
+    "Carriage • Skirt / Waist • Buckle": [
+      127,
+      false
+    ],
+    "Waist • Buckle.001 / Waist • Buckle.002": [
+      133,
+      false
+    ],
+    "Tabard • Border.001 / Tabard • Clasp": [
+      88,
+      false
+    ],
+    "Tabard • Border.001 / Tabard • Clasp.001": [
+      90,
+      false
+    ],
+    "Waist • Buckle.001 / Waist • Belt": [
+      84,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Belt": [
+      142,
+      false
+    ],
+    "Waist • Buckle.001 / Waist • Buckle": [
+      130,
+      false
+    ],
+    "Door.Low.R • Rosette / Door.Low.R • Frame": [
+      64,
+      false
+    ],
+    "Door.Low.R • Spire / Door.Low.R • Frame": [
+      54,
+      false
+    ],
+    "Door.Low.R • Rosette / Door.Low.R • Hinge": [
+      68,
+      false
+    ],
+    "Dock.Tray • Bridge / Dock.Tray • Cradle": [
+      67,
+      false
+    ],
+    "Dock.Tray • Guide 3 / Dock.Tray • Cradle": [
+      84,
+      false
+    ],
+    "Dock.Tray • Bridge / Dock.Tray • Cradle.001": [
+      67,
+      false
+    ],
+    "Dock.Tray • Guide 3.001 / Dock.Tray • Cradle.001": [
+      84,
+      false
+    ],
+    "Apse • Equator / Apse • Porcelain apse": [
+      275,
+      false
+    ],
+    "Apse • Stay / Apse • Porcelain apse": [
+      41,
+      false
+    ],
+    "Apse • Stay.001 / Apse • Porcelain apse": [
+      36,
+      false
+    ],
+    "Carriage • Fork.001 / Carriage • Axle.001": [
+      43,
+      false
+    ],
+    "Carriage • Fork.002 / Carriage • Axle.002": [
+      43,
+      false
+    ],
+    "Carriage • Fork.003 / Carriage • Axle.003": [
+      43,
+      false
+    ],
+    "Waist • Epaulette / Waist • Epaulette rim": [
+      156,
+      false
+    ],
+    "Waist • Epaulette.001 / Waist • Epaulette rim.001": [
+      156,
+      false
+    ],
+    "Apse • Saddle rail / Waist • Belt enamel": [
+      54,
+      false
+    ],
+    "Apse • Saddle rail.001 / Waist • Belt enamel": [
+      54,
+      false
+    ],
+    "Door.Low.R • Shelf back.001 / Door.Low.R • Books.019": [
+      16,
+      false
+    ],
+    "Door.Low.R • Shelf back.002 / Door.Low.R • Books.020": [
+      11,
+      false
+    ],
+    "Door.Low.R • Shelf back.002 / Door.Low.R • Books.022": [
+      13,
+      false
+    ],
+    "Door.Low.R • Shelf back.002 / Door.Low.R • Books.024": [
+      13,
+      false
+    ],
+    "Wheel.LF • Cap / Wheel.LF • Hub": [
+      136,
+      false
+    ],
+    "Waist • Bib / Waist • Setting": [
+      135,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.001": [
+      148,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.002": [
+      147,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.003": [
+      134,
+      false
+    ],
+    "Boom.Low.R • Bearing / Boom.Low.R • Beam": [
+      48,
+      false
+    ],
+    "Carriage • Fork / Carriage • Axle": [
+      43,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.010": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.011": [
+      42,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.012": [
+      40,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.013": [
+      35,
+      false
+    ],
+    "Tabard • Border / Tabard • Hanger": [
+      66,
+      false
+    ],
+    "Tabard • Border / Tabard • Hanger.001": [
+      70,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.012": [
+      58,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.013": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.014": [
+      58,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.015": [
+      60,
+      false
+    ],
+    "Apse • Clevis / Apse • Pivot": [
+      46,
+      false
+    ],
+    "Apse • Clevis.001 / Apse • Pivot": [
+      46,
+      false
+    ],
+    "Door.Low.R • Shelf back.001 / Door.Low.R • Books.011": [
+      18,
+      false
+    ],
+    "Door.Low.R • Shelf back.001 / Door.Low.R • Books.013": [
+      18,
+      false
+    ],
+    "Door.Low.R • Shelf back.001 / Door.Low.R • Books.017": [
+      18,
+      false
+    ],
+    "Tabard • Border / Tabard • Clasp": [
+      140,
+      false
+    ],
+    "Tabard • Border / Tabard • Clasp.001": [
+      140,
+      false
+    ],
+    "Neck • Visor / Neck • Visor.002": [
+      276,
+      false
+    ],
+    "Door.Low.L • Books.028 / Door.Low.L • Shelf back.003": [
+      11,
+      false
+    ],
+    "Door.Low.L • Books.030 / Door.Low.L • Shelf back.003": [
+      10,
+      false
+    ],
+    "Door.Low.L • Books.032 / Door.Low.L • Shelf back.003": [
+      8,
+      false
+    ],
+    "Apse • Equator / Apse • Saddle rail": [
+      38,
+      false
+    ],
+    "Apse • Equator / Apse • Saddle rail.001": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.002": [
+      40,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.003": [
+      42,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.004": [
+      35,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.005": [
+      38,
+      false
+    ],
+    "Door.Low.R • Shield / Door.Low.R • Frame": [
+      42,
+      false
+    ],
+    "Door.Low.R • Shield.001 / Door.Low.R • Frame": [
+      41,
+      false
+    ],
+    "Door.Low.L • Spire / Door.Low.L • Spire end": [
+      93,
+      false
+    ],
+    "Apse • Apse lancet.001 / Apse • Apse lancet.002": [
+      94,
+      false
+    ],
+    "Apse • Equator rear / Apse • Apse lancet.002": [
+      22,
+      false
+    ],
+    "Carriage • Fork / Carriage • Floor": [
+      26,
+      false
+    ],
+    "Carriage • Fork.001 / Carriage • Floor": [
+      26,
+      false
+    ],
+    "Carriage • Fork.002 / Carriage • Floor": [
+      26,
+      false
+    ],
+    "Carriage • Fork.003 / Carriage • Floor": [
+      26,
+      false
+    ],
+    "Tabard • Border.001 / Tabard • Banner": [
+      23,
+      false
+    ],
+    "Tabard • Symphony.X / Tabard • Banner": [
+      1038,
+      false
+    ],
+    "Waist • Gorget / Waist • Bib": [
+      226,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Bib": [
+      711,
+      false
+    ],
+    "Waist • Spire / Waist • Epaulette": [
+      128,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Epaulette": [
+      78,
+      false
+    ],
+    "Waist • Spire.001 / Waist • Epaulette.001": [
+      128,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Epaulette.001": [
+      79,
+      false
+    ],
+    "Dock.Hatch • Hinge leaf / Dock.Hatch • Spine": [
+      41,
+      false
+    ],
+    "Neck • Visor / Neck • Visor.001": [
+      298,
+      false
+    ],
+    "Door.Low.L • Books.010 / Door.Low.L • Shelf back.001": [
+      16,
+      false
+    ],
+    "Door.Low.L • Books.012 / Door.Low.L • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.L • Books.014 / Door.Low.L • Shelf back.001": [
+      20,
+      false
+    ],
+    "Door.Low.L • Books.016 / Door.Low.L • Shelf back.001": [
+      20,
+      false
+    ],
+    "Door.Low.L • Books.018 / Door.Low.L • Shelf back.001": [
+      20,
+      false
+    ],
+    "Door.Low.L • Books.021 / Door.Low.L • Shelf back.002": [
+      13,
+      false
+    ],
+    "Door.Low.L • Books.023 / Door.Low.L • Shelf back.002": [
+      15,
+      false
+    ],
+    "Door.Low.L • Books.027 / Door.Low.L • Shelf back.002": [
+      15,
+      false
+    ],
+    "Door.Low.L • Shelf back.003 / Door.Low.L • Books.029": [
+      8,
+      false
+    ],
+    "Door.Low.L • Shelf back.003 / Door.Low.L • Books.031": [
+      10,
+      false
+    ],
+    "Door.Low.L • Shelf back / Door.Low.L • Shield": [
+      15,
+      false
+    ],
+    "Door.Low.L • Shelf back.001 / Door.Low.L • Shield": [
+      15,
+      false
+    ],
+    "Door.Low.L • Shelf back.002 / Door.Low.L • Shield": [
+      17,
+      false
+    ],
+    "Door.Low.L • Shelf back.003 / Door.Low.L • Shield": [
+      25,
+      false
+    ],
+    "Tabard • Border.001 / Tabard • Border": [
+      19,
+      false
+    ],
+    "Apse • Guide 0.001 / Apse • Mouth 0.001": [
+      287,
+      false
+    ],
+    "Apse • Pivot cap / Apse • Journal": [
+      124,
+      false
+    ],
+    "Apse • Pivot cap.001 / Apse • Journal.001": [
+      123,
+      false
+    ],
+    "Waist • Signal.003 / Waist • Setting.003": [
+      62,
+      false
+    ],
+    "Waist • Gorget / Waist • Piping": [
+      560,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Piping": [
+      0,
+      true
+    ],
+    "Waist • Spire / Waist • Spire end": [
+      96,
+      false
+    ],
+    "Waist • Spire.001 / Waist • Spire end.001": [
+      96,
+      false
+    ],
+    "Waist • Buckle.002 / Waist • Belt": [
+      68,
+      false
+    ],
+    "Waist • Buckle.002 / Waist • Buckle": [
+      129,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.016": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.017": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.018": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.019": [
+      60,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.004": [
+      62,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.005": [
+      66,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.006": [
+      64,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.007": [
+      64,
+      false
+    ],
+    "Apse • Porcelain apse.001 / Apse • Saddle rail": [
+      38,
+      false
+    ],
+    "Apse • Porcelain apse.001 / Apse • Saddle rail.001": [
+      37,
+      false
+    ],
+    "Carriage • Skirt / Waist • Belt enamel": [
+      452,
+      false
+    ],
+    "Dock.Inner • Mouth 2 / Dock.Inner • Guide 2": [
+      291,
+      false
+    ],
+    "Dock.Inner • Mouth 2.001 / Dock.Inner • Guide 2.001": [
+      293,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.006": [
+      44,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.007": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.008": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.009": [
+      42,
+      false
+    ],
+    "Door.Low.L • Frame / Door.Low.L • Hinge": [
+      36,
+      false
+    ],
+    "Door.Low.L • Hinge / Door.Low.L • Post": [
+      66,
+      false
+    ],
+    "Door.Low.R • Frame / Door.Low.R • Hinge": [
+      32,
+      false
+    ],
+    "Boom.Low.R • Beam / Boom.Low.R • Shoulder pin": [
+      44,
+      false
+    ],
+    "Apse • Seat / Dock.Tray • Cradle": [
+      38,
+      false
+    ],
+    "Apse • Seat / Dock.Tray • Cradle.001": [
+      34,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.004": [
+      144,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.005": [
+      147,
+      false
+    ],
+    "Elbow.L • Forearm / Elbow.L • Cuff rim": [
+      68,
+      false
+    ],
+    "Elbow.R • Forearm / Elbow.R • Cuff rim": [
+      68,
+      false
+    ],
+    "Neck • Visor.001 / Neck • Visor.002": [
+      306,
+      false
+    ],
+    "Neck • Finial / Neck • Pin": [
+      72,
+      false
+    ],
+    "Waist • Signal.004 / Waist • Setting.004": [
+      62,
+      false
+    ],
+    "Door.Low.R • Shelf back.002 / Door.Low.R • Books.026": [
+      13,
+      false
+    ],
+    "Door.Low.R • Shelf back.003 / Door.Low.R • Books.029": [
+      9,
+      false
+    ],
+    "Door.Low.R • Shelf back.003 / Door.Low.R • Books.031": [
+      7,
+      false
+    ],
+    "Door.Low.R • Shelf back.001 / Door.Low.R • Shield": [
+      12,
+      false
+    ],
+    "Door.Low.R • Shelf back.002 / Door.Low.R • Shield": [
+      13,
+      false
+    ],
+    "Door.Low.R • Shelf back.003 / Door.Low.R • Shield": [
+      26,
+      false
+    ],
+    "Dock.Hatch • Eye / Dock.Hatch • Hinge leaf": [
+      37,
+      false
+    ],
+    "Apse • Porcelain apse.001 / Apse • Clevis.001": [
+      40,
+      false
+    ],
+    "Waist • Belt / Waist • Buckle": [
+      102,
+      false
+    ],
+    "Tabard • 6264 / Tabard • Banner": [
+      136,
+      false
+    ],
+    "Dock.Tray • Bridge / Apse • Seat": [
+      43,
+      false
+    ],
+    "Tabard • Hanger / Waist • Belt enamel": [
+      71,
+      false
+    ],
+    "Tabard • Hanger.001 / Waist • Belt enamel": [
+      74,
+      false
+    ],
+    "Door.Low.L • Shelf back.001 / Door.Low.L • Books.011": [
+      18,
+      false
+    ],
+    "Door.Low.L • Shelf back.001 / Door.Low.L • Books.013": [
+      20,
+      false
+    ],
+    "Door.Low.L • Shelf back.001 / Door.Low.L • Books.017": [
+      20,
+      false
+    ],
+    "Door.Low.L • Shelf back.001 / Door.Low.L • Books.019": [
+      18,
+      false
+    ],
+    "Waist • Signal / Waist • Setting": [
+      64,
+      false
+    ],
+    "Waist • Signal.002 / Waist • Setting.002": [
+      60,
+      false
+    ],
+    "Waist • Gorget / Waist • Tailcoat": [
+      224,
+      false
+    ],
+    "Door.Low.R • Books.010 / Door.Low.R • Shelf back.001": [
+      16,
+      false
+    ],
+    "Door.Low.R • Books.012 / Door.Low.R • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.R • Books.014 / Door.Low.R • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.R • Books.016 / Door.Low.R • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.R • Books.018 / Door.Low.R • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.R • Books.021 / Door.Low.R • Shelf back.002": [
+      13,
+      false
+    ],
+    "Door.Low.R • Books.023 / Door.Low.R • Shelf back.002": [
+      13,
+      false
+    ],
+    "Door.Low.R • Rosette / Door.Low.R • Shield.001": [
+      79,
+      false
+    ],
+    "Elbow.L • Forearm / Elbow.L • Gauntlet": [
+      144,
+      false
+    ],
+    "Elbow.R • Forearm / Elbow.R • Gauntlet": [
+      144,
+      false
+    ],
+    "Carriage • Skirt / Waist • Buckle.002": [
+      68,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Epaulette rim": [
+      78,
+      false
+    ],
+    "Waist • Tailcoat / Waist • Epaulette rim.001": [
+      80,
+      false
+    ],
+    "Boom.Low.L • Bearing / Boom.Low.L • Beam": [
+      48,
+      false
+    ],
+    "Tabard • Clasp / Tabard • Hanger": [
+      98,
+      false
+    ],
+    "Waist • Belt / Tabard • Hanger": [
+      35,
+      false
+    ],
+    "Tabard • Clasp.001 / Tabard • Hanger.001": [
+      96,
+      false
+    ],
+    "Waist • Belt / Tabard • Hanger.001": [
+      35,
+      false
+    ],
+    "Waist • Belt / Waist • Belt enamel": [
+      520,
+      false
+    ],
+    "Waist • Buckle / Waist • Belt enamel": [
+      88,
+      false
+    ],
+    "Carriage • Piping / Carriage • Hem": [
+      941,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.024": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.025": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.026": [
+      58,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.027": [
+      60,
+      false
+    ],
+    "Neck • Crest / Neck • Helmet": [
+      232,
+      false
+    ],
+    "Neck • Visor / Neck • Helmet": [
+      290,
+      false
+    ],
+    "Wheel.LB • Hub / Wheel.LB • Wheel disc": [
+      254,
+      false
+    ],
+    "Wheel.LF • Hub / Wheel.LF • Wheel disc": [
+      254,
+      false
+    ],
+    "Door.Low.L • Shelf back.002 / Door.Low.L • Books.020": [
+      11,
+      false
+    ],
+    "Door.Low.L • Shelf back.002 / Door.Low.L • Books.022": [
+      15,
+      false
+    ],
+    "Door.Low.L • Shelf back.002 / Door.Low.L • Books.024": [
+      15,
+      false
+    ],
+    "Door.Low.L • Shelf back.002 / Door.Low.L • Books.026": [
+      15,
+      false
+    ],
+    "Door.Low.L • Rosette / Door.Low.L • Shield.001": [
+      79,
+      false
+    ],
+    "Door.Low.L • Rosette / Door.Low.L • Hinge": [
+      68,
+      false
+    ],
+    "Carriage • Skirt / Apse • Saddle rail": [
+      75,
+      false
+    ],
+    "Carriage • Skirt / Apse • Saddle rail.001": [
+      77,
+      false
+    ],
+    "Door.Low.R • Shelf back / Door.Low.R • Shield": [
+      8,
+      false
+    ],
+    "Carriage • Skirt / Waist • Buckle.001": [
+      67,
+      false
+    ],
+    "Carriage • Skirt / Apse • Brace": [
+      94,
+      false
+    ],
+    "Carriage • Skirt / Apse • Brace.001": [
+      96,
+      false
+    ],
+    "Bracket.Low.R • Socket / Bracket.Low.R • Washer": [
+      40,
+      false
+    ],
+    "Bracket.Low.L • Washer / Bracket.Low.L • Mount": [
+      36,
+      false
+    ],
+    "Bracket.Low.R • Washer / Bracket.Low.R • Mount": [
+      32,
+      false
+    ],
+    "Wrist.L • Glove / Key • Shank": [
+      158,
+      false
+    ],
+    "Wrist.R • Glove / Key • Shank": [
+      158,
+      false
+    ],
+    "Apse • Apse lancet.001 / Apse • Porcelain apse rear": [
+      40,
+      false
+    ],
+    "Apse • Equator rear / Apse • Porcelain apse rear": [
+      277,
+      false
+    ],
+    "Apse • Equator / Apse • Porcelain apse.001": [
+      280,
+      false
+    ],
+    "Apse • Apse lancet.001 / Apse • Porcelain apse.001 rear": [
+      40,
+      false
+    ],
+    "Apse • Equator rear / Apse • Porcelain apse.001 rear": [
+      281,
+      false
+    ],
+    "Door.Low.R • Books.027 / Door.Low.R • Shelf back.002": [
+      13,
+      false
+    ],
+    "Door.Low.R • Books.028 / Door.Low.R • Shelf back.003": [
+      7,
+      false
+    ],
+    "Door.Low.R • Books.030 / Door.Low.R • Shelf back.003": [
+      9,
+      false
+    ],
+    "Door.Low.R • Books.032 / Door.Low.R • Shelf back.003": [
+      7,
+      false
+    ],
+    "Key • Collar / Key • Shank": [
+      10,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead": [
+      64,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.001": [
+      64,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.002": [
+      62,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.003": [
+      66,
+      false
+    ],
+    "Carriage • Skirt / Carriage • Piping": [
+      764,
+      false
+    ],
+    "Boom.Low.L • Beam / Boom.Low.L • Shoulder pin": [
+      44,
+      false
+    ],
+    "Door.Low.L • Shelf back.002 / Door.Low.L • Books.025": [
+      15,
+      false
+    ],
+    "Apse • Clevis / Apse • Journal": [
+      86,
+      false
+    ],
+    "Apse • Pivot / Apse • Journal": [
+      221,
+      false
+    ],
+    "Apse • Clevis.001 / Apse • Journal.001": [
+      86,
+      false
+    ],
+    "Apse • Pivot / Apse • Journal.001": [
+      223,
+      false
+    ],
+    "Wheel.RB • Hub / Wheel.RB • Wheel disc": [
+      254,
+      false
+    ],
+    "Wheel.RF • Hub / Wheel.RF • Wheel disc": [
+      254,
+      false
+    ],
+    "Door.Low.L • Books.015 / Door.Low.L • Shelf back.001": [
+      20,
+      false
+    ],
+    "Door.Low.L • Books.033 / Door.Low.L • Shelf back.003": [
+      8,
+      false
+    ],
+    "Dock.Tray • Stop / Dock.Tray • Guide 3": [
+      72,
+      false
+    ],
+    "Dock.Tray • Stop.001 / Dock.Tray • Guide 3.001": [
+      72,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.020": [
+      62,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.021": [
+      58,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.022": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.023": [
+      56,
+      false
+    ],
+    "Waist • Belt / Apse • Saddle rail": [
+      66,
+      false
+    ],
+    "Waist • Belt / Apse • Saddle rail.001": [
+      68,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.012": [
+      66,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.013": [
+      62,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.014": [
+      64,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.015": [
+      64,
+      false
+    ],
+    "Wheel.RB • Cap / Wheel.RB • Hub": [
+      136,
+      false
+    ],
+    "Wheel.RF • Cap / Wheel.RF • Hub": [
+      136,
+      false
+    ],
+    "Neck • Helmet / Neck • Visor.001": [
+      80,
+      false
+    ],
+    "Apse • Guide 0 / Apse • Cheek": [
+      38,
+      false
+    ],
+    "Apse • Stay / Apse • Cheek": [
+      26,
+      false
+    ],
+    "Apse • Guide 0.001 / Apse • Cheek.001": [
+      38,
+      false
+    ],
+    "Apse • Stay.001 / Apse • Cheek.001": [
+      26,
+      false
+    ],
+    "Door.Low.L • Rosette / Door.Low.L • Frame": [
+      68,
+      false
+    ],
+    "Door.Low.L • Spire / Door.Low.L • Frame": [
+      52,
+      false
+    ],
+    "Apse • Porcelain apse / Apse • Saddle rail": [
+      37,
+      false
+    ],
+    "Apse • Porcelain apse / Apse • Saddle rail.001": [
+      38,
+      false
+    ],
+    "Carriage • Skirt / Waist • Tailcoat": [
+      270,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.020": [
+      64,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.021": [
+      64,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.022": [
+      66,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.023": [
+      62,
+      false
+    ],
+    "Key • Gem / Key • Gem stem": [
+      74,
+      false
+    ],
+    "Dock.Inner • Guide 2 / Dock.Inner • Keeper 2": [
+      232,
+      false
+    ],
+    "Dock.Inner • Guide 2.001 / Dock.Inner • Keeper 2.001": [
+      232,
+      false
+    ],
+    "Carriage • Anchor / Carriage • Floor": [
+      62,
+      false
+    ],
+    "Carriage • Anchor.001 / Carriage • Floor": [
+      62,
+      false
+    ],
+    "Carriage • Anchor.002 / Carriage • Floor": [
+      62,
+      false
+    ],
+    "Carriage • Anchor.003 / Carriage • Floor": [
+      62,
+      false
+    ],
+    "Door.Low.R • Books.025 / Door.Low.R • Shelf back.002": [
+      13,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.004": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.005": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.006": [
+      62,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.007": [
+      58,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.024": [
+      66,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.025": [
+      62,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.026": [
+      66,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.027": [
+      62,
+      false
+    ],
+    "Apse • Porcelain apse.001 rear / Dock.Hatch • Spine": [
+      94,
+      false
+    ],
+    "Dock.Outer • Guide 1 / Dock.Outer • Keeper 1": [
+      239,
+      false
+    ],
+    "Dock.Outer • Guide 1.001 / Dock.Outer • Keeper 1.001": [
+      240,
+      false
+    ],
+    "Carriage • Skirt / Carriage • Hem": [
+      764,
+      false
+    ],
+    "Neck • Helmet / Neck • Ear pivot": [
+      69,
+      false
+    ],
+    "Neck • Helmet / Neck • Ear pivot.001": [
+      69,
+      false
+    ],
+    "Carriage • Skirt / Waist • Bib": [
+      120,
+      false
+    ],
+    "Waist • Bib / Waist • Belt": [
+      170,
+      false
+    ],
+    "Dock.Outer • Mouth 1 / Dock.Outer • Guide 1": [
+      297,
+      false
+    ],
+    "Dock.Outer • Mouth 1.001 / Dock.Outer • Guide 1.001": [
+      299,
+      false
+    ],
+    "Waist • Signal.001 / Waist • Setting.001": [
+      64,
+      false
+    ],
+    "Key • Bit / Key • Shank": [
+      52,
+      false
+    ],
+    "Key • Bit.001 / Key • Shank": [
+      2,
+      false
+    ],
+    "Key • Bit.002 / Key • Shank": [
+      52,
+      false
+    ],
+    "Key • Bow / Key • Shank": [
+      140,
+      false
+    ],
+    "Key • Bow / Key • Gem stem": [
+      15,
+      false
+    ],
+    "Key • Shank / Key • Gem stem": [
+      34,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe": [
+      45,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.001": [
+      38,
+      false
+    ],
+    "Carriage • Skirt / Bracket.Low.L • Mount": [
+      94,
+      false
+    ],
+    "Carriage • Skirt / Bracket.Low.R • Mount": [
+      96,
+      false
+    ],
+    "Door.Low.R • Hinge / Door.Low.R • Post": [
+      66,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead": [
+      58,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.001": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.002": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.003": [
+      60,
+      false
+    ],
+    "Dock.Tray • Guide 3 / Dock.Tray • Keeper 3": [
+      219,
+      false
+    ],
+    "Dock.Tray • Guide 3.001 / Dock.Tray • Keeper 3.001": [
+      222,
+      false
+    ],
+    "Apse • Porcelain apse rear / Apse • Apse lancet": [
+      64,
+      false
+    ],
+    "Apse • Porcelain apse.001 rear / Apse • Apse lancet": [
+      70,
+      false
+    ],
+    "Apse • Porcelain apse.001 / Apse • Clevis": [
+      38,
+      false
+    ],
+    "Neck • Boss / Neck • Ear pivot": [
+      63,
+      false
+    ],
+    "Neck • Visor / Neck • Ear pivot": [
+      72,
+      false
+    ],
+    "Neck • Boss.001 / Neck • Ear pivot.001": [
+      63,
+      false
+    ],
+    "Neck • Visor / Neck • Ear pivot.001": [
+      78,
+      false
+    ],
+    "Neck • Crest / Neck • Pin": [
+      44,
+      false
+    ],
+    "Shoulder.L • Sleeve / Shoulder.L • Elbow joint": [
+      119,
+      false
+    ],
+    "Apse • Porcelain apse / Apse • Brace": [
+      26,
+      false
+    ],
+    "Apse • Porcelain apse / Apse • Brace.001": [
+      29,
+      false
+    ],
+    "Apse • Equator / Apse • Apse hoop": [
+      82,
+      false
+    ],
+    "Apse • Apse lancet.002 / Apse • Apse lancet": [
+      92,
+      false
+    ],
+    "Apse • Guide 0 / Apse • Mouth 0": [
+      293,
+      false
+    ],
+    "Bracket.Low.L • Socket / Bracket.Low.L • Washer": [
+      40,
+      false
+    ],
+    "Apse • Apse lancet.001 / Apse • Apse lancet": [
+      94,
+      false
+    ],
+    "Apse • Equator rear / Apse • Apse lancet": [
+      81,
+      false
+    ],
+    "Waist • Setting.005 / Waist • Signal.005": [
+      64,
+      false
+    ],
+    "Apse • Pivot cap / Apse • Pivot": [
+      129,
+      false
+    ],
+    "Apse • Pivot cap.001 / Apse • Pivot": [
+      129,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.008": [
+      66,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.009": [
+      62,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.010": [
+      66,
+      false
+    ],
+    "Carriage • Piping / Carriage • Lead.011": [
+      62,
+      false
+    ],
+    "Waist • Buckle.002 / Waist • Belt enamel": [
+      136,
+      false
+    ],
+    "Wheel.LB • Tyre / Wheel.LB • Wheel disc": [
+      350,
+      false
+    ],
+    "Wheel.LF • Tyre / Wheel.LF • Wheel disc": [
+      348,
+      false
+    ],
+    "Wheel.RB • Tyre / Wheel.RB • Wheel disc": [
+      350,
+      false
+    ],
+    "Wheel.RF • Tyre / Wheel.RF • Wheel disc": [
+      349,
+      false
+    ]
+  }
+}

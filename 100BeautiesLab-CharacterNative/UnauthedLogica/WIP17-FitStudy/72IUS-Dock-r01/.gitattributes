@@ -1,0 +1,7 @@
+*.vrm filter=lfs diff=lfs merge=lfs -text
+# The readback records include SHA-256 of the motion files as exported.
+*.json -text
+*.py text eol=lf
+*.cjs text eol=lf
+*.md text eol=lf
+*.ps1 text eol=crlf
