@@ -1,0 +1,544 @@
+{
+  "version": "WIP-IUS350-r02",
+  "versions": {
+    "Normal": "WIP-IUS350-r02",
+    "Armed": "WIP-IUS350-r01"
+  },
+  "vrmSpecVersion": "1.0",
+  "createdJST": "2026-12-30T16:37:13+09:00",
+  "branch": "codex-training",
+  "models": [
+    {
+      "unit": "72IUS8214",
+      "form": "Normal",
+      "model": "72IUS8214-Normal",
+      "version": "WIP-IUS350-r02",
+      "vrm": {
+        "file": "Normal/72IUS8214/72IUS8214-Normal-WIP.vrm",
+        "sha256": "2d2ce9a3257c0b8503057df6de6f1bdb6dbcaa2280ea5db33981b6ed5c4bb4cc"
+      },
+      "motions": [
+        {
+          "file": "Normal/72IUS8214/72IUS8214-Normal-motion.json",
+          "sha256": "2284899fd67f12448920170f51401518dd126890dcc245d92b45d6bc570caa57",
+          "version": "WIP-IUS350-r02",
+          "role": "motion",
+          "frames": 205,
+          "fps": 24,
+          "model": "72IUS8214-Normal"
+        }
+      ],
+      "source": {
+        "file": "Normal/r02/72IUS8214/72IUS8214.blend",
+        "sha256": "a7d6b595675c586a753acd2416fcbadb337f444a322fda98e6d099416ad5cbd7"
+      },
+      "inspection": {
+        "file": "Normal/72IUS8214/vrm-check.json",
+        "sha256": "1046e1377f4a53bdeaaae8e01620618e09a4ae94e02f540ac7d12c3be511b225"
+      },
+      "measurements": {
+        "triangles": 235858,
+        "bones": 81,
+        "weightedBones": 62,
+        "heightMm": 609.9999893467326,
+        "bodyMm": null,
+        "diameterMm": 349.6417222243628,
+        "frames": 205,
+        "movingPairs": 0,
+        "fixedPairs": 564,
+        "maxVertexErrorMm": 6.85483817882829e-05,
+        "fit": {},
+        "materials": 9
+      },
+      "stamp": {
+        "file": "Normal/r02/72IUS8214/stamp.json",
+        "sha256": "30e548f2016d76ef4144f38a03032c2158663f3a7639f3bbe74cc28554a9e306"
+      }
+    },
+    {
+      "unit": "72IUS8214",
+      "form": "Armed",
+      "model": "72IUS8214-Armored",
+      "version": "WIP-IUS350-r01",
+      "vrm": {
+        "file": "Armed/72IUS8214/72IUS8214-Armored-WIP.vrm",
+        "sha256": "a1af89b24b8bf09f18df9155080c00697dcbe59545d70c8e717fc982b7c24ede"
+      },
+      "motions": [
+        {
+          "file": "Armed/72IUS8214/72IUS8214-Armored-tray.json",
+          "sha256": "9bfd54bb9b0d64ec680183da112196e945730496b9b7b34658526057c95b1fe8",
+          "version": "WIP-IUS350-r01",
+          "role": "tray",
+          "frames": 205,
+          "fps": 24,
+          "model": "72IUS8214-Armored"
+        },
+        {
+          "file": "Armed/72IUS8214/72IUS8214-Armored-cycle.json",
+          "sha256": "848c4c2f85c533fb5b1da2d0364de9a8df1de51bb924a9e28770db1f2e2f68fd",
+          "version": "WIP-IUS350-r01",
+          "role": "cycle",
+          "frames": 96,
+          "fps": 24,
+          "model": "72IUS8214-Armored"
+        },
+        {
+          "file": "Armed/72IUS8214/72IUS8214-Armored-lights.json",
+          "sha256": "50dd4e62fec86e970bca5dbcac9a947d6cfb6a507b2a2146e2edd8ef3d3403ff",
+          "version": "WIP-IUS350-r01",
+          "role": "lights",
+          "frames": 96,
+          "fps": 24,
+          "model": "72IUS8214-Armored"
+        }
+      ],
+      "source": {
+        "file": "Armed/72IUS8214/72IUS8214.blend",
+        "sha256": "fca9a87e29bea457d03899eab59cc6ae050e6cd06d1056fa323e0e85674ceb8c"
+      },
+      "inspection": {
+        "file": "Armed/72IUS8214/vrm-check.json",
+        "sha256": "6eae69bf403da9000a47c0af7f2418a7041085ac850d4bc982a9c5a33fee7219"
+      },
+      "measurements": {
+        "triangles": 119676,
+        "bones": 41,
+        "weightedBones": 21,
+        "heightMm": 2060.0000098347664,
+        "bodyMm": 1520.0000330805779,
+        "diameterMm": null,
+        "frames": 96,
+        "movingPairs": 0,
+        "fixedPairs": 296,
+        "maxVertexErrorMm": 0.0003148331934043261,
+        "fit": {
+          "designCenterMm": [
+            0.0,
+            362.0,
+            818.0
+          ],
+          "nearestNonSeatMm": 176.0,
+          "part": "Apse • Apse lancet",
+          "frame": 1,
+          "surfacePairsByPart": {
+            "Apse • Seat": 72
+          }
+        }
+      }
+    },
+    {
+      "unit": "72IUS8216",
+      "form": "Normal",
+      "model": "72IUS8216-Normal",
+      "version": "WIP-IUS350-r02",
+      "vrm": {
+        "file": "Normal/72IUS8216/72IUS8216-Normal-WIP.vrm",
+        "sha256": "ca182b930019e40e6dadff18d3d51df820dee488c2656de65a7dee710e45c827"
+      },
+      "motions": [
+        {
+          "file": "Normal/72IUS8216/72IUS8216-Normal-motion.json",
+          "sha256": "dc8fe96701272d10bd5116d96f6057e78f12259d65ee4f415d41e15e76f55562",
+          "version": "WIP-IUS350-r02",
+          "role": "motion",
+          "frames": 205,
+          "fps": 24,
+          "model": "72IUS8216-Normal"
+        }
+      ],
+      "source": {
+        "file": "Normal/r02/72IUS8216/72IUS8216.blend",
+        "sha256": "1f5225a8feca3dc1668114bd42d122b97612c8b02b28cc3eef1d432c371d6a26"
+      },
+      "inspection": {
+        "file": "Normal/72IUS8216/vrm-check.json",
+        "sha256": "598e55e7ed6ea93956eb873b1dcee9af5b95fa2a0b65111cba87ac6730e1b437"
+      },
+      "measurements": {
+        "triangles": 270470,
+        "bones": 135,
+        "weightedBones": 116,
+        "heightMm": 560.000017285347,
+        "bodyMm": null,
+        "diameterMm": 349.64172899512596,
+        "frames": 205,
+        "movingPairs": 0,
+        "fixedPairs": 380,
+        "maxVertexErrorMm": 7.552716417513017e-05,
+        "fit": {},
+        "materials": 9
+      },
+      "stamp": {
+        "file": "Normal/r02/72IUS8216/stamp.json",
+        "sha256": "f9f636c8451f3be4fc750d4702ad29b137e22f02cacec9084ec64ffe4c78e3b1"
+      }
+    },
+    {
+      "unit": "72IUS8216",
+      "form": "Armed",
+      "model": "72IUS8216-Armored",
+      "version": "WIP-IUS350-r01",
+      "vrm": {
+        "file": "Armed/72IUS8216/72IUS8216-Armored-WIP.vrm",
+        "sha256": "ef62bdd0ab17250e806bce5e721f9309edc17913fdaab9f4c48cf68b8f7ce42e"
+      },
+      "motions": [
+        {
+          "file": "Armed/72IUS8216/72IUS8216-Armored-tray.json",
+          "sha256": "82746aac3042477cc566daac9eae984cd0c518a9045d0cd8f3ed7f20fdd3007b",
+          "version": "WIP-IUS350-r01",
+          "role": "tray",
+          "frames": 205,
+          "fps": 24,
+          "model": "72IUS8216-Armored"
+        },
+        {
+          "file": "Armed/72IUS8216/72IUS8216-Armored-cycle.json",
+          "sha256": "8df75c00dc2b2a4f0d82bb7f0071f4a55675d2bc5ffa9de4e96407e4b06cd21a",
+          "version": "WIP-IUS350-r01",
+          "role": "cycle",
+          "frames": 96,
+          "fps": 24,
+          "model": "72IUS8216-Armored"
+        },
+        {
+          "file": "Armed/72IUS8216/72IUS8216-Armored-lights.json",
+          "sha256": "e9dbdfb6a9f5bcda445ca2172699976233f3777fee264305eabd30dc9e20da21",
+          "version": "WIP-IUS350-r01",
+          "role": "lights",
+          "frames": 96,
+          "fps": 24,
+          "model": "72IUS8216-Armored"
+        }
+      ],
+      "source": {
+        "file": "Armed/72IUS8216/72IUS8216.blend",
+        "sha256": "7aa35a4bed681e27f8f79fe84391c704d0f7c20d482b6f830d79079b55471b96"
+      },
+      "inspection": {
+        "file": "Armed/72IUS8216/vrm-check.json",
+        "sha256": "c7a85b54b19367cb19a09db9752586145e249bb819e1f8af01fcfba8887cb522"
+      },
+      "measurements": {
+        "triangles": 157352,
+        "bones": 35,
+        "weightedBones": 15,
+        "heightMm": 1389.9999558925629,
+        "bodyMm": 1389.9999558925629,
+        "diameterMm": null,
+        "frames": 96,
+        "movingPairs": 0,
+        "fixedPairs": 379,
+        "maxVertexErrorMm": 0.00017771004635469697,
+        "fit": {
+          "designCenterMm": [
+            0.0,
+            0.0,
+            406.0
+          ],
+          "nearestNonSeatMm": 186.00001525878906,
+          "part": "Carriage • Floor",
+          "frame": 1,
+          "surfacePairsByPart": {
+            "Carriage • Seat": 72
+          }
+        }
+      }
+    },
+    {
+      "unit": "72IUS6264",
+      "form": "Normal",
+      "model": "72IUS6264-Normal",
+      "version": "WIP-IUS350-r02",
+      "vrm": {
+        "file": "Normal/72IUS6264/72IUS6264-Normal-WIP.vrm",
+        "sha256": "bb38ef5e912395be7f7f19b5d3cfdea31a8e44fee906f5f4b4ed72c1f28eff74"
+      },
+      "motions": [
+        {
+          "file": "Normal/72IUS6264/72IUS6264-Normal-motion.json",
+          "sha256": "354affbfd944053cff4f18e457ce4bb9ba666c6ad97cf407d2d536b659738fec",
+          "version": "WIP-IUS350-r02",
+          "role": "motion",
+          "frames": 205,
+          "fps": 24,
+          "model": "72IUS6264-Normal"
+        },
+        {
+          "file": "Normal/72IUS6264/72IUS6264-Normal-steer-motion.json",
+          "sha256": "7d82b5cc7ef54edbe07a3269a4995790be43600ea62d387ea5eb4c520f61747b",
+          "version": "WIP-IUS350-r02",
+          "role": "steer-motion",
+          "frames": 205,
+          "fps": 24,
+          "model": "72IUS6264-Normal-steer"
+        }
+      ],
+      "source": {
+        "file": "Normal/r02/72IUS6264/72IUS6264.blend",
+        "sha256": "8f7ce50cf87e7066203f52d5c0601851d2b47530f454af7754c9c820505d182e"
+      },
+      "inspection": {
+        "file": "Normal/72IUS6264/vrm-check.json",
+        "sha256": "b9444d5290fd763a7afadde712f45aa14ece8c828398c13851c9b51ef5b5e91a"
+      },
+      "measurements": {
+        "triangles": 261698,
+        "bones": 148,
+        "weightedBones": 129,
+        "heightMm": 589.9999822378121,
+        "bodyMm": null,
+        "diameterMm": 349.6417330657381,
+        "frames": 271,
+        "movingPairs": 0,
+        "fixedPairs": 840,
+        "maxVertexErrorMm": 0.00011140767534156879,
+        "fit": {},
+        "materials": 9
+      },
+      "stamp": {
+        "file": "Normal/r02/72IUS6264/stamp.json",
+        "sha256": "2dfbd4fcc835043f743a4855fb8100745a580615ceb2053cdb2fe9e47ccc6c7d"
+      }
+    },
+    {
+      "unit": "72IUS6264",
+      "form": "Armed",
+      "model": "72IUS6264-Armored",
+      "version": "WIP-IUS350-r01",
+      "vrm": {
+        "file": "Armed/72IUS6264/72IUS6264-Armored-WIP.vrm",
+        "sha256": "73d9a5df4f4aaa423f8b421450b6e17e63db9686ea6a1b7abb9aff734afa816c"
+      },
+      "motions": [
+        {
+          "file": "Armed/72IUS6264/72IUS6264-Armored-tray.json",
+          "sha256": "36041b402c090207118d1a8fae691091f21826864b67c803b0257e7e61eba8cb",
+          "version": "WIP-IUS350-r01",
+          "role": "tray",
+          "frames": 205,
+          "fps": 24,
+          "model": "72IUS6264-Armored"
+        },
+        {
+          "file": "Armed/72IUS6264/72IUS6264-Armored-cycle.json",
+          "sha256": "1e4a82f814b1d2002e72f72275598296eba0a9076b9d459834d0832b9d8ea1b7",
+          "version": "WIP-IUS350-r01",
+          "role": "cycle",
+          "frames": 96,
+          "fps": 24,
+          "model": "72IUS6264-Armored"
+        },
+        {
+          "file": "Armed/72IUS6264/72IUS6264-Armored-lights.json",
+          "sha256": "f0232f30845e058d1f07dbb9658f1038da2ec5fc7e963ebe76f690e14a83fd99",
+          "version": "WIP-IUS350-r01",
+          "role": "lights",
+          "frames": 96,
+          "fps": 24,
+          "model": "72IUS6264-Armored"
+        }
+      ],
+      "source": {
+        "file": "Armed/72IUS6264/72IUS6264.blend",
+        "sha256": "4de112e73d5aa4340d9c704d31bd9b3e85fb75d21652a51360ef70c2a35ef906"
+      },
+      "inspection": {
+        "file": "Armed/72IUS6264/vrm-check.json",
+        "sha256": "f2982a3806dccc2c3b6e532e9f212c8e1fefc80ca0f5cfb51d645265704f3e12"
+      },
+      "measurements": {
+        "triangles": 120912,
+        "bones": 42,
+        "weightedBones": 22,
+        "heightMm": 1399.999991059303,
+        "bodyMm": 1399.999991059303,
+        "diameterMm": null,
+        "frames": 96,
+        "movingPairs": 0,
+        "fixedPairs": 308,
+        "maxVertexErrorMm": 0.00017869867837914174,
+        "fit": {
+          "designCenterMm": [
+            0.0,
+            350.0,
+            721.4400024414062
+          ],
+          "nearestNonSeatMm": 177.78555297851562,
+          "part": "Apse • Equator",
+          "frame": 1,
+          "surfacePairsByPart": {
+            "Apse • Seat": 72
+          }
+        }
+      }
+    },
+    {
+      "unit": "72IUS62256",
+      "form": "Normal",
+      "model": "72IUS62256-Normal",
+      "version": "WIP-IUS350-r02",
+      "vrm": {
+        "file": "Normal/72IUS62256/72IUS62256-Normal-WIP.vrm",
+        "sha256": "5ddf0f6e85dc87839e2eaf54c5fe3323198e82458c34b629a26156040ce770ff"
+      },
+      "motions": [
+        {
+          "file": "Normal/72IUS62256/72IUS62256-Normal-motion.json",
+          "sha256": "fa6e1ba2f70f143ab6270b89c3cef6d0c48784f0400d6726ec0250c7e23b2ce6",
+          "version": "WIP-IUS350-r02",
+          "role": "motion",
+          "frames": 205,
+          "fps": 24,
+          "model": "72IUS62256-Normal"
+        },
+        {
+          "file": "Normal/72IUS62256/72IUS62256-Normal-steer-motion.json",
+          "sha256": "bc29fe5669cd0e09fc03bab4716aff6461b5fa5dd6edc98c7bda5f429af7ba01",
+          "version": "WIP-IUS350-r02",
+          "role": "steer-motion",
+          "frames": 205,
+          "fps": 24,
+          "model": "72IUS62256-Normal-steer"
+        }
+      ],
+      "source": {
+        "file": "Normal/r02/72IUS62256/72IUS62256.blend",
+        "sha256": "c0939e0edb88c7872934334abad49ba3bb753a0e5071273108a02c63c6ed1ca2"
+      },
+      "inspection": {
+        "file": "Normal/72IUS62256/vrm-check.json",
+        "sha256": "844cbdf894c8d30d8e125a15944dbc021c5598d1cd8f5111160dc6ebb0a13a4b"
+      },
+      "measurements": {
+        "triangles": 284068,
+        "bones": 151,
+        "weightedBones": 132,
+        "heightMm": 589.9999822378121,
+        "bodyMm": null,
+        "diameterMm": 349.6417330657381,
+        "frames": 271,
+        "movingPairs": 0,
+        "fixedPairs": 885,
+        "maxVertexErrorMm": 0.00011048919317025699,
+        "fit": {},
+        "materials": 9
+      },
+      "stamp": {
+        "file": "Normal/r02/72IUS62256/stamp.json",
+        "sha256": "737ca041730255aceeaf3fb594c98428777669649d9da01db3efb247c42a6f19"
+      }
+    },
+    {
+      "unit": "72IUS62256",
+      "form": "Armed",
+      "model": "72IUS62256-Armored",
+      "version": "WIP-IUS350-r01",
+      "vrm": {
+        "file": "Armed/72IUS62256/72IUS62256-Armored-WIP.vrm",
+        "sha256": "16b2d0b3607aed391fdd202550a5eb8e2d53cefc1c4ef6bee19ab6d900778675"
+      },
+      "motions": [
+        {
+          "file": "Armed/72IUS62256/72IUS62256-Armored-tray.json",
+          "sha256": "19b8b797a87681d406021b1a8800a792aa03b99aef089ef443cbba9eab06a99c",
+          "version": "WIP-IUS350-r01",
+          "role": "tray",
+          "frames": 205,
+          "fps": 24,
+          "model": "72IUS62256-Armored"
+        },
+        {
+          "file": "Armed/72IUS62256/72IUS62256-Armored-cycle.json",
+          "sha256": "b1e40c134f126d8a6368960b1a967e8a30f11b62734661c09af679d82b14fdbd",
+          "version": "WIP-IUS350-r01",
+          "role": "cycle",
+          "frames": 96,
+          "fps": 24,
+          "model": "72IUS62256-Armored"
+        },
+        {
+          "file": "Armed/72IUS62256/72IUS62256-Armored-lights.json",
+          "sha256": "1c89d2c46de55d252a443776063566a8d658e56e9f659f773c4b33075cc566fa",
+          "version": "WIP-IUS350-r01",
+          "role": "lights",
+          "frames": 96,
+          "fps": 24,
+          "model": "72IUS62256-Armored"
+        }
+      ],
+      "source": {
+        "file": "Armed/72IUS62256/72IUS62256.blend",
+        "sha256": "398ce6e24f87997ab7b369d58b0c6d4af7cae6d1b91da2195846bc7bc8aeb597"
+      },
+      "inspection": {
+        "file": "Armed/72IUS62256/vrm-check.json",
+        "sha256": "01cb46a872cead6a6b552936d8aab5302b9e290f42157cfad2dde75bfac8ba8c"
+      },
+      "measurements": {
+        "triangles": 133260,
+        "bones": 48,
+        "weightedBones": 28,
+        "heightMm": 1440.0001317262647,
+        "bodyMm": 1440.0001317262647,
+        "diameterMm": null,
+        "frames": 96,
+        "movingPairs": 0,
+        "fixedPairs": 349,
+        "maxVertexErrorMm": 0.0002267402407689461,
+        "fit": {
+          "designCenterMm": [
+            0.0,
+            350.0,
+            761.4400024414062
+          ],
+          "nearestNonSeatMm": 177.63864135742188,
+          "part": "Bracket.High.R • Mount",
+          "frame": 1,
+          "surfacePairsByPart": {
+            "Apse • Seat": 72
+          }
+        }
+      }
+    }
+  ],
+  "media": [
+    {
+      "file": "vrm-top.png",
+      "sha256": "84a0a5819263205796b1946ac0140f0c838ec9d2bbd54a08eb336e0196754b08"
+    },
+    {
+      "file": "vrm-normal.png",
+      "sha256": "fe6fd715ec488bdd917b5cd7ea736b7c3a5730b839ca2c0b69aa500cfe48bede"
+    },
+    {
+      "file": "vrm-core.png",
+      "sha256": "746d79aaf869657fa11971fcc22bb5c7a70221efc2e38380c6eddff38a7e282d"
+    },
+    {
+      "file": "vrm-open.png",
+      "sha256": "c8cd2f59eb5975263a61924e69d21bc444f3cf94800456bd3768b0559ec7976c"
+    },
+    {
+      "file": "vrm-guard.png",
+      "sha256": "3c32cda5320710138a3509dd13b650b3db789853167c4b3cfcecc0196b9b0257"
+    },
+    {
+      "file": "vrm-rear.png",
+      "sha256": "14455aa1bebf479fe2696d95f612e62d1c3a571f59ce72364f05cee62be80421"
+    },
+    {
+      "file": "vrm-cycle.mp4",
+      "sha256": "0fea75957937375b64783e8f8e7d7c90fe216bb04da771c0deff7c488ff2bbb2"
+    }
+  ],
+  "gltfValidation": {
+    "file": "gltf-check.json",
+    "sha256": "bdd823fccdfef9ac93f1fff0b18e391868fe076d0473607e32584e9d0c98765f"
+  },
+  "fixedContacts": {
+    "file": "fixed-contacts.json",
+    "sha256": "d4875d8efc9569e3395d2277baeadb70ead8e77e1c6b4e5e22b3d10719b00db1"
+  }
+}

@@ -1,4 +1,4 @@
-# ティーポッドベリー・コンピューティング
+# ティーポットベリー・コンピューティング
 
 [原画](TeapotBerry-Computing-source.png)は作者支給。72IUSの通常姿とコアモードに使う。武装外装には[シンフォニー.X](../Symphony/Symphony-X-stamp.svg)を使う。
 

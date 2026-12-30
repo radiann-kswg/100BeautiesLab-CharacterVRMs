@@ -1,0 +1,2398 @@
+{
+  "blend": "4de112e73d5aa4340d9c704d31bd9b3e85fb75d21652a51360ef70c2a35ef906",
+  "unit": "mm",
+  "triangles": 120912,
+  "meshes": 266,
+  "joints": {
+    "Base": {
+      "parent": null,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Waist": {
+      "parent": "Base",
+      "pivot": [
+        0.0,
+        0.0,
+        717.44
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Neck": {
+      "parent": "Waist",
+      "pivot": [
+        0.0,
+        0.0,
+        1149.44
+      ],
+      "degrees": [
+        0,
+        0,
+        14
+      ]
+    },
+    "Carriage": {
+      "parent": "Base",
+      "pivot": [
+        0.0,
+        0.0,
+        717.44
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Wheel.RF": {
+      "parent": "Carriage",
+      "pivot": [
+        -164.0,
+        -125.0,
+        73.0
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Wheel.RB": {
+      "parent": "Carriage",
+      "pivot": [
+        -164.0,
+        125.0,
+        73.0
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Wheel.LF": {
+      "parent": "Carriage",
+      "pivot": [
+        164.0,
+        -125.0,
+        73.0
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Wheel.LB": {
+      "parent": "Carriage",
+      "pivot": [
+        164.0,
+        125.0,
+        73.0
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Apse": {
+      "parent": "Base",
+      "pivot": [
+        0.0,
+        350.0,
+        721.44
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Tabard": {
+      "parent": "Carriage",
+      "pivot": [
+        0.0,
+        -202.0,
+        665.44
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Shoulder.R": {
+      "parent": "Waist",
+      "pivot": [
+        -270.0,
+        0.0,
+        996.4400024414062
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Elbow.R": {
+      "parent": "Shoulder.R",
+      "pivot": [
+        -332.0,
+        -103.0,
+        841.4400024414062
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Wrist.R": {
+      "parent": "Elbow.R",
+      "pivot": [
+        -26.000003814697266,
+        -331.0,
+        939.4400024414062
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Shoulder.L": {
+      "parent": "Waist",
+      "pivot": [
+        270.0,
+        0.0,
+        996.4400024414062
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Elbow.L": {
+      "parent": "Shoulder.L",
+      "pivot": [
+        332.0,
+        -103.0,
+        841.4400024414062
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Wrist.L": {
+      "parent": "Elbow.L",
+      "pivot": [
+        25.999998092651367,
+        -331.0,
+        874.4400024414062
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Key": {
+      "parent": "Wrist.R",
+      "pivot": [
+        0.0,
+        -336.0,
+        939.44
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Bracket.Low.R": {
+      "parent": "Carriage",
+      "pivot": [
+        -260.0,
+        -64.0,
+        638.4400024414062
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Boom.Low.R": {
+      "parent": "Bracket.Low.R",
+      "pivot": [
+        -260.0,
+        -64.0,
+        638.4400024414062
+      ],
+      "degrees": [
+        0.0,
+        0.0,
+        111.0227355693953
+      ]
+    },
+    "Door.Low.R": {
+      "parent": "Boom.Low.R",
+      "pivot": [
+        -628.0,
+        86.0,
+        638.4400024414062
+      ],
+      "degrees": [
+        0.0,
+        0.0,
+        -93.0227355693953
+      ]
+    },
+    "Bracket.Low.L": {
+      "parent": "Carriage",
+      "pivot": [
+        260.0,
+        -64.0,
+        638.4400024414062
+      ],
+      "degrees": [
+        0,
+        0,
+        0
+      ]
+    },
+    "Boom.Low.L": {
+      "parent": "Bracket.Low.L",
+      "pivot": [
+        260.0,
+        -64.0,
+        638.4400024414062
+      ],
+      "degrees": [
+        0.0,
+        0.0,
+        -111.0227355693953
+      ]
+    },
+    "Door.Low.L": {
+      "parent": "Boom.Low.L",
+      "pivot": [
+        628.0,
+        86.0,
+        638.4400024414062
+      ],
+      "degrees": [
+        0.0,
+        0.0,
+        93.0227355693953
+      ]
+    }
+  },
+  "issues": {},
+  "frames": [
+    {
+      "frame": 1,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 2,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 3,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 4,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 5,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 6,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 7,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 8,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 9,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 10,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 11,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 12,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 13,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 14,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 15,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 16,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 17,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 18,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 19,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 20,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 21,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 22,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 23,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 24,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 25,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 26,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 27,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 28,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 29,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 30,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 31,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 32,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 33,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 34,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 35,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 36,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 37,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 38,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 39,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 40,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 41,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 42,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 43,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 44,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 45,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 46,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 47,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 48,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 49,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 50,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 51,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 52,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 53,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 54,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 55,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 56,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 57,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 58,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 59,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 60,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 61,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 62,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 63,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 64,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 65,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 66,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 67,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 68,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 69,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 70,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 71,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 72,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 73,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 74,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 75,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 76,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 77,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 78,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 79,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 80,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 81,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 82,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 83,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 84,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 85,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 86,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 87,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 88,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 89,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 90,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 91,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 92,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 93,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 94,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 95,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    },
+    {
+      "frame": 96,
+      "height": 1400.0,
+      "floor": 0.0,
+      "pairs": 0,
+      "tri_pairs": 0
+    }
+  ],
+  "core_center": [
+    0.0,
+    350.0,
+    721.4400024414062
+  ],
+  "orthogonality_error": 1.7881393432617188e-07,
+  "return_error": 0.0,
+  "body_top": 1400.0,
+  "plain": {
+    "percent": 65.96734442390634,
+    "fields": [
+      "Tailcoat",
+      "Bib",
+      "Helmet",
+      "Epaulette",
+      "Split skirt",
+      "Breeches",
+      "Boot",
+      "Shoe",
+      "Sleeve",
+      "Forearm",
+      "Gauntlet",
+      "Gorget",
+      "Porcelain apse",
+      "Shield",
+      "Skirt",
+      "Banner",
+      "Knee",
+      "Glove",
+      "Staff"
+    ],
+    "counts": {
+      "Tyre": 192,
+      "Lead": 1184,
+      "Hem": 1216,
+      "Piping": 284,
+      "Skirt": 26846,
+      "Frame": 8723,
+      "Shield": 11692,
+      "Shelf back": 4676,
+      "Books": 5560,
+      "Border": 1004,
+      "Banner": 1827,
+      "Symphony": 129,
+      "6264": 322,
+      "Socket": 270,
+      "Mount": 184,
+      "Washer": 40,
+      "Shoulder pin": 288,
+      "Beam": 750,
+      "Clasp": 12,
+      "Porcelain apse": 8385,
+      "Hanger": 212,
+      "Apse hoop": 430,
+      "Belt": 163,
+      "Buckle": 83,
+      "Equator": 344,
+      "Belt enamel": 216,
+      "Shank": 373,
+      "Bit": 100,
+      "Tailcoat": 4874,
+      "Bib": 2367,
+      "Elbow joint": 856,
+      "Forearm": 2212,
+      "Cuff rim": 492,
+      "Gauntlet": 467,
+      "Setting": 94,
+      "Glove": 425,
+      "Signal": 75,
+      "Sleeve": 1444,
+      "Collar": 108,
+      "Fringe": 248,
+      "Shoulder pivot": 58,
+      "Epaulette rim": 332,
+      "Epaulette": 848,
+      "Bow": 444,
+      "Spire": 672,
+      "Gem stem": 6,
+      "Gorget": 586,
+      "Gem": 48,
+      "Spire end": 22,
+      "Neck bearing": 48,
+      "Helmet": 2266,
+      "Ear pivot": 176,
+      "Visor": 372,
+      "Boss": 22,
+      "Crest": 352,
+      "Finial": 56,
+      "Brace": 168,
+      "Bearing": 211,
+      "Apse lancet": 966,
+      "Post": 106,
+      "Hinge": 26,
+      "Saddle rail": 354,
+      "Rosette": 74
+    }
+  },
+  "nearest": [
+    "Apse • Equator",
+    177.7855682373047,
+    1
+  ],
+  "fixed": {
+    "Apse • Apse hoop / Apse • Equator": [
+      144,
+      false
+    ],
+    "Apse • Apse hoop / Apse • Porcelain apse": [
+      1066,
+      false
+    ],
+    "Apse • Apse hoop / Apse • Porcelain apse.001": [
+      1066,
+      false
+    ],
+    "Apse • Apse hoop / Apse • Seat": [
+      144,
+      false
+    ],
+    "Apse • Apse lancet / Apse • Apse lancet.001": [
+      94,
+      false
+    ],
+    "Apse • Apse lancet / Apse • Apse lancet.002": [
+      92,
+      false
+    ],
+    "Apse • Apse lancet / Apse • Equator": [
+      81,
+      false
+    ],
+    "Apse • Apse lancet / Apse • Porcelain apse": [
+      64,
+      false
+    ],
+    "Apse • Apse lancet / Apse • Porcelain apse.001": [
+      70,
+      false
+    ],
+    "Apse • Apse lancet.001 / Apse • Apse lancet.002": [
+      94,
+      false
+    ],
+    "Apse • Apse lancet.001 / Apse • Equator": [
+      59,
+      false
+    ],
+    "Apse • Apse lancet.001 / Apse • Porcelain apse": [
+      40,
+      false
+    ],
+    "Apse • Apse lancet.001 / Apse • Porcelain apse.001": [
+      40,
+      false
+    ],
+    "Apse • Apse lancet.002 / Apse • Equator": [
+      22,
+      false
+    ],
+    "Apse • Brace / Apse • Porcelain apse": [
+      26,
+      false
+    ],
+    "Apse • Brace / Carriage • Skirt": [
+      94,
+      false
+    ],
+    "Apse • Brace.001 / Apse • Porcelain apse": [
+      29,
+      false
+    ],
+    "Apse • Brace.001 / Carriage • Skirt": [
+      96,
+      false
+    ],
+    "Apse • Equator / Apse • Porcelain apse": [
+      489,
+      false
+    ],
+    "Apse • Equator / Apse • Porcelain apse.001": [
+      491,
+      false
+    ],
+    "Apse • Equator / Apse • Saddle rail": [
+      38,
+      false
+    ],
+    "Apse • Equator / Apse • Saddle rail.001": [
+      38,
+      false
+    ],
+    "Apse • Porcelain apse / Apse • Saddle rail": [
+      37,
+      false
+    ],
+    "Apse • Porcelain apse / Apse • Saddle rail.001": [
+      38,
+      false
+    ],
+    "Apse • Porcelain apse / Apse • Seat": [
+      262,
+      false
+    ],
+    "Apse • Porcelain apse.001 / Apse • Saddle rail": [
+      38,
+      false
+    ],
+    "Apse • Porcelain apse.001 / Apse • Saddle rail.001": [
+      37,
+      false
+    ],
+    "Apse • Saddle rail / Carriage • Skirt": [
+      75,
+      false
+    ],
+    "Apse • Saddle rail / Waist • Belt": [
+      66,
+      false
+    ],
+    "Apse • Saddle rail / Waist • Belt enamel": [
+      54,
+      false
+    ],
+    "Apse • Saddle rail.001 / Carriage • Skirt": [
+      77,
+      false
+    ],
+    "Apse • Saddle rail.001 / Waist • Belt": [
+      68,
+      false
+    ],
+    "Apse • Saddle rail.001 / Waist • Belt enamel": [
+      54,
+      false
+    ],
+    "Boom.Low.L • Beam / Boom.Low.L • Bearing": [
+      48,
+      false
+    ],
+    "Boom.Low.L • Beam / Boom.Low.L • Shoulder pin": [
+      44,
+      false
+    ],
+    "Boom.Low.R • Beam / Boom.Low.R • Bearing": [
+      48,
+      false
+    ],
+    "Boom.Low.R • Beam / Boom.Low.R • Shoulder pin": [
+      44,
+      false
+    ],
+    "Bracket.Low.L • Mount / Bracket.Low.L • Socket": [
+      72,
+      false
+    ],
+    "Bracket.Low.L • Mount / Bracket.Low.L • Washer": [
+      36,
+      false
+    ],
+    "Bracket.Low.L • Mount / Carriage • Skirt": [
+      94,
+      false
+    ],
+    "Bracket.Low.L • Socket / Bracket.Low.L • Washer": [
+      40,
+      false
+    ],
+    "Bracket.Low.R • Mount / Bracket.Low.R • Socket": [
+      73,
+      false
+    ],
+    "Bracket.Low.R • Mount / Bracket.Low.R • Washer": [
+      32,
+      false
+    ],
+    "Bracket.Low.R • Mount / Carriage • Skirt": [
+      96,
+      false
+    ],
+    "Bracket.Low.R • Socket / Bracket.Low.R • Washer": [
+      40,
+      false
+    ],
+    "Carriage • Anchor / Carriage • Floor": [
+      62,
+      false
+    ],
+    "Carriage • Anchor.001 / Carriage • Floor": [
+      62,
+      false
+    ],
+    "Carriage • Anchor.002 / Carriage • Floor": [
+      62,
+      false
+    ],
+    "Carriage • Anchor.003 / Carriage • Floor": [
+      62,
+      false
+    ],
+    "Carriage • Axle / Carriage • Fork": [
+      43,
+      false
+    ],
+    "Carriage • Axle.001 / Carriage • Fork.001": [
+      43,
+      false
+    ],
+    "Carriage • Axle.002 / Carriage • Fork.002": [
+      43,
+      false
+    ],
+    "Carriage • Axle.003 / Carriage • Fork.003": [
+      43,
+      false
+    ],
+    "Carriage • Floor / Carriage • Fork": [
+      26,
+      false
+    ],
+    "Carriage • Floor / Carriage • Fork.001": [
+      26,
+      false
+    ],
+    "Carriage • Floor / Carriage • Fork.002": [
+      26,
+      false
+    ],
+    "Carriage • Floor / Carriage • Fork.003": [
+      26,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead": [
+      58,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.001": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.002": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.003": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.004": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.005": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.006": [
+      62,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.007": [
+      58,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.008": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.009": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.010": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.011": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.012": [
+      58,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.013": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.014": [
+      58,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.015": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.016": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.017": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.018": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.019": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.020": [
+      62,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.021": [
+      58,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.022": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.023": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.024": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.025": [
+      56,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.026": [
+      58,
+      false
+    ],
+    "Carriage • Hem / Carriage • Lead.027": [
+      60,
+      false
+    ],
+    "Carriage • Hem / Carriage • Piping": [
+      941,
+      false
+    ],
+    "Carriage • Hem / Carriage • Skirt": [
+      764,
+      false
+    ],
+    "Carriage • Lead / Carriage • Piping": [
+      64,
+      false
+    ],
+    "Carriage • Lead.001 / Carriage • Piping": [
+      64,
+      false
+    ],
+    "Carriage • Lead.002 / Carriage • Piping": [
+      62,
+      false
+    ],
+    "Carriage • Lead.003 / Carriage • Piping": [
+      66,
+      false
+    ],
+    "Carriage • Lead.004 / Carriage • Piping": [
+      62,
+      false
+    ],
+    "Carriage • Lead.005 / Carriage • Piping": [
+      66,
+      false
+    ],
+    "Carriage • Lead.006 / Carriage • Piping": [
+      64,
+      false
+    ],
+    "Carriage • Lead.007 / Carriage • Piping": [
+      64,
+      false
+    ],
+    "Carriage • Lead.008 / Carriage • Piping": [
+      66,
+      false
+    ],
+    "Carriage • Lead.009 / Carriage • Piping": [
+      62,
+      false
+    ],
+    "Carriage • Lead.010 / Carriage • Piping": [
+      66,
+      false
+    ],
+    "Carriage • Lead.011 / Carriage • Piping": [
+      62,
+      false
+    ],
+    "Carriage • Lead.012 / Carriage • Piping": [
+      66,
+      false
+    ],
+    "Carriage • Lead.013 / Carriage • Piping": [
+      62,
+      false
+    ],
+    "Carriage • Lead.014 / Carriage • Piping": [
+      64,
+      false
+    ],
+    "Carriage • Lead.015 / Carriage • Piping": [
+      64,
+      false
+    ],
+    "Carriage • Lead.016 / Carriage • Piping": [
+      62,
+      false
+    ],
+    "Carriage • Lead.017 / Carriage • Piping": [
+      66,
+      false
+    ],
+    "Carriage • Lead.018 / Carriage • Piping": [
+      62,
+      false
+    ],
+    "Carriage • Lead.019 / Carriage • Piping": [
+      66,
+      false
+    ],
+    "Carriage • Lead.020 / Carriage • Piping": [
+      64,
+      false
+    ],
+    "Carriage • Lead.021 / Carriage • Piping": [
+      64,
+      false
+    ],
+    "Carriage • Lead.022 / Carriage • Piping": [
+      66,
+      false
+    ],
+    "Carriage • Lead.023 / Carriage • Piping": [
+      62,
+      false
+    ],
+    "Carriage • Lead.024 / Carriage • Piping": [
+      66,
+      false
+    ],
+    "Carriage • Lead.025 / Carriage • Piping": [
+      62,
+      false
+    ],
+    "Carriage • Lead.026 / Carriage • Piping": [
+      66,
+      false
+    ],
+    "Carriage • Lead.027 / Carriage • Piping": [
+      62,
+      false
+    ],
+    "Carriage • Piping / Carriage • Skirt": [
+      764,
+      false
+    ],
+    "Carriage • Skirt / Waist • Belt": [
+      620,
+      false
+    ],
+    "Carriage • Skirt / Waist • Belt enamel": [
+      452,
+      false
+    ],
+    "Carriage • Skirt / Waist • Bib": [
+      120,
+      false
+    ],
+    "Carriage • Skirt / Waist • Buckle": [
+      127,
+      false
+    ],
+    "Carriage • Skirt / Waist • Buckle.001": [
+      67,
+      false
+    ],
+    "Carriage • Skirt / Waist • Buckle.002": [
+      68,
+      false
+    ],
+    "Carriage • Skirt / Waist • Tailcoat": [
+      270,
+      false
+    ],
+    "Door.Low.L • Books.010 / Door.Low.L • Shelf back.001": [
+      16,
+      false
+    ],
+    "Door.Low.L • Books.011 / Door.Low.L • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.L • Books.012 / Door.Low.L • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.L • Books.013 / Door.Low.L • Shelf back.001": [
+      20,
+      false
+    ],
+    "Door.Low.L • Books.014 / Door.Low.L • Shelf back.001": [
+      20,
+      false
+    ],
+    "Door.Low.L • Books.015 / Door.Low.L • Shelf back.001": [
+      20,
+      false
+    ],
+    "Door.Low.L • Books.016 / Door.Low.L • Shelf back.001": [
+      20,
+      false
+    ],
+    "Door.Low.L • Books.017 / Door.Low.L • Shelf back.001": [
+      20,
+      false
+    ],
+    "Door.Low.L • Books.018 / Door.Low.L • Shelf back.001": [
+      20,
+      false
+    ],
+    "Door.Low.L • Books.019 / Door.Low.L • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.L • Books.020 / Door.Low.L • Shelf back.002": [
+      11,
+      false
+    ],
+    "Door.Low.L • Books.021 / Door.Low.L • Shelf back.002": [
+      13,
+      false
+    ],
+    "Door.Low.L • Books.022 / Door.Low.L • Shelf back.002": [
+      15,
+      false
+    ],
+    "Door.Low.L • Books.023 / Door.Low.L • Shelf back.002": [
+      15,
+      false
+    ],
+    "Door.Low.L • Books.024 / Door.Low.L • Shelf back.002": [
+      15,
+      false
+    ],
+    "Door.Low.L • Books.025 / Door.Low.L • Shelf back.002": [
+      15,
+      false
+    ],
+    "Door.Low.L • Books.026 / Door.Low.L • Shelf back.002": [
+      15,
+      false
+    ],
+    "Door.Low.L • Books.027 / Door.Low.L • Shelf back.002": [
+      15,
+      false
+    ],
+    "Door.Low.L • Books.028 / Door.Low.L • Shelf back.003": [
+      11,
+      false
+    ],
+    "Door.Low.L • Books.029 / Door.Low.L • Shelf back.003": [
+      8,
+      false
+    ],
+    "Door.Low.L • Books.030 / Door.Low.L • Shelf back.003": [
+      10,
+      false
+    ],
+    "Door.Low.L • Books.031 / Door.Low.L • Shelf back.003": [
+      10,
+      false
+    ],
+    "Door.Low.L • Books.032 / Door.Low.L • Shelf back.003": [
+      8,
+      false
+    ],
+    "Door.Low.L • Books.033 / Door.Low.L • Shelf back.003": [
+      8,
+      false
+    ],
+    "Door.Low.L • Frame / Door.Low.L • Hinge": [
+      36,
+      false
+    ],
+    "Door.Low.L • Frame / Door.Low.L • Rosette": [
+      68,
+      false
+    ],
+    "Door.Low.L • Frame / Door.Low.L • Shield": [
+      36,
+      false
+    ],
+    "Door.Low.L • Frame / Door.Low.L • Shield.001": [
+      42,
+      false
+    ],
+    "Door.Low.L • Frame / Door.Low.L • Spire": [
+      52,
+      false
+    ],
+    "Door.Low.L • Hinge / Door.Low.L • Post": [
+      66,
+      false
+    ],
+    "Door.Low.L • Hinge / Door.Low.L • Rosette": [
+      68,
+      false
+    ],
+    "Door.Low.L • Rosette / Door.Low.L • Shield.001": [
+      79,
+      false
+    ],
+    "Door.Low.L • Shelf back / Door.Low.L • Shield": [
+      15,
+      false
+    ],
+    "Door.Low.L • Shelf back.001 / Door.Low.L • Shield": [
+      15,
+      false
+    ],
+    "Door.Low.L • Shelf back.002 / Door.Low.L • Shield": [
+      17,
+      false
+    ],
+    "Door.Low.L • Shelf back.003 / Door.Low.L • Shield": [
+      25,
+      false
+    ],
+    "Door.Low.L • Spire / Door.Low.L • Spire end": [
+      93,
+      false
+    ],
+    "Door.Low.R • Books.010 / Door.Low.R • Shelf back.001": [
+      16,
+      false
+    ],
+    "Door.Low.R • Books.011 / Door.Low.R • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.R • Books.012 / Door.Low.R • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.R • Books.013 / Door.Low.R • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.R • Books.014 / Door.Low.R • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.R • Books.015 / Door.Low.R • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.R • Books.016 / Door.Low.R • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.R • Books.017 / Door.Low.R • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.R • Books.018 / Door.Low.R • Shelf back.001": [
+      18,
+      false
+    ],
+    "Door.Low.R • Books.019 / Door.Low.R • Shelf back.001": [
+      16,
+      false
+    ],
+    "Door.Low.R • Books.020 / Door.Low.R • Shelf back.002": [
+      11,
+      false
+    ],
+    "Door.Low.R • Books.021 / Door.Low.R • Shelf back.002": [
+      13,
+      false
+    ],
+    "Door.Low.R • Books.022 / Door.Low.R • Shelf back.002": [
+      13,
+      false
+    ],
+    "Door.Low.R • Books.023 / Door.Low.R • Shelf back.002": [
+      13,
+      false
+    ],
+    "Door.Low.R • Books.024 / Door.Low.R • Shelf back.002": [
+      13,
+      false
+    ],
+    "Door.Low.R • Books.025 / Door.Low.R • Shelf back.002": [
+      13,
+      false
+    ],
+    "Door.Low.R • Books.026 / Door.Low.R • Shelf back.002": [
+      13,
+      false
+    ],
+    "Door.Low.R • Books.027 / Door.Low.R • Shelf back.002": [
+      13,
+      false
+    ],
+    "Door.Low.R • Books.028 / Door.Low.R • Shelf back.003": [
+      7,
+      false
+    ],
+    "Door.Low.R • Books.029 / Door.Low.R • Shelf back.003": [
+      9,
+      false
+    ],
+    "Door.Low.R • Books.030 / Door.Low.R • Shelf back.003": [
+      9,
+      false
+    ],
+    "Door.Low.R • Books.031 / Door.Low.R • Shelf back.003": [
+      7,
+      false
+    ],
+    "Door.Low.R • Books.032 / Door.Low.R • Shelf back.003": [
+      7,
+      false
+    ],
+    "Door.Low.R • Books.033 / Door.Low.R • Shelf back.003": [
+      7,
+      false
+    ],
+    "Door.Low.R • Frame / Door.Low.R • Hinge": [
+      32,
+      false
+    ],
+    "Door.Low.R • Frame / Door.Low.R • Rosette": [
+      64,
+      false
+    ],
+    "Door.Low.R • Frame / Door.Low.R • Shield": [
+      42,
+      false
+    ],
+    "Door.Low.R • Frame / Door.Low.R • Shield.001": [
+      43,
+      false
+    ],
+    "Door.Low.R • Frame / Door.Low.R • Spire": [
+      54,
+      false
+    ],
+    "Door.Low.R • Hinge / Door.Low.R • Post": [
+      66,
+      false
+    ],
+    "Door.Low.R • Hinge / Door.Low.R • Rosette": [
+      68,
+      false
+    ],
+    "Door.Low.R • Rosette / Door.Low.R • Shield.001": [
+      79,
+      false
+    ],
+    "Door.Low.R • Shelf back / Door.Low.R • Shield": [
+      8,
+      false
+    ],
+    "Door.Low.R • Shelf back.001 / Door.Low.R • Shield": [
+      12,
+      false
+    ],
+    "Door.Low.R • Shelf back.002 / Door.Low.R • Shield": [
+      13,
+      false
+    ],
+    "Door.Low.R • Shelf back.003 / Door.Low.R • Shield": [
+      26,
+      false
+    ],
+    "Door.Low.R • Spire / Door.Low.R • Spire end": [
+      93,
+      false
+    ],
+    "Elbow.L • Cuff rim / Elbow.L • Forearm": [
+      68,
+      false
+    ],
+    "Elbow.L • Cuff rim / Elbow.L • Gauntlet": [
+      127,
+      false
+    ],
+    "Elbow.L • Forearm / Elbow.L • Gauntlet": [
+      144,
+      false
+    ],
+    "Elbow.R • Cuff rim / Elbow.R • Forearm": [
+      68,
+      false
+    ],
+    "Elbow.R • Cuff rim / Elbow.R • Gauntlet": [
+      128,
+      false
+    ],
+    "Elbow.R • Forearm / Elbow.R • Gauntlet": [
+      144,
+      false
+    ],
+    "Key • Bit / Key • Shank": [
+      52,
+      false
+    ],
+    "Key • Bit.001 / Key • Shank": [
+      2,
+      false
+    ],
+    "Key • Bit.002 / Key • Shank": [
+      52,
+      false
+    ],
+    "Key • Bow / Key • Gem stem": [
+      15,
+      false
+    ],
+    "Key • Bow / Key • Shank": [
+      140,
+      false
+    ],
+    "Key • Collar / Key • Shank": [
+      10,
+      false
+    ],
+    "Key • Gem / Key • Gem stem": [
+      74,
+      false
+    ],
+    "Key • Gem stem / Key • Shank": [
+      34,
+      false
+    ],
+    "Key • Shank / Wrist.L • Glove": [
+      158,
+      false
+    ],
+    "Key • Shank / Wrist.R • Glove": [
+      158,
+      false
+    ],
+    "Neck • Boss / Neck • Ear pivot": [
+      63,
+      false
+    ],
+    "Neck • Boss.001 / Neck • Ear pivot.001": [
+      63,
+      false
+    ],
+    "Neck • Crest / Neck • Helmet": [
+      232,
+      false
+    ],
+    "Neck • Crest / Neck • Pin": [
+      44,
+      false
+    ],
+    "Neck • Ear pivot / Neck • Helmet": [
+      69,
+      false
+    ],
+    "Neck • Ear pivot / Neck • Visor": [
+      72,
+      false
+    ],
+    "Neck • Ear pivot.001 / Neck • Helmet": [
+      69,
+      false
+    ],
+    "Neck • Ear pivot.001 / Neck • Visor": [
+      78,
+      false
+    ],
+    "Neck • Finial / Neck • Pin": [
+      72,
+      false
+    ],
+    "Neck • Helmet / Neck • Visor": [
+      290,
+      false
+    ],
+    "Neck • Helmet / Neck • Visor.001": [
+      80,
+      false
+    ],
+    "Neck • Visor / Neck • Visor.001": [
+      298,
+      false
+    ],
+    "Neck • Visor / Neck • Visor.002": [
+      276,
+      false
+    ],
+    "Neck • Visor.001 / Neck • Visor.002": [
+      306,
+      false
+    ],
+    "Shoulder.L • Elbow joint / Shoulder.L • Sleeve": [
+      119,
+      false
+    ],
+    "Shoulder.L • Shoulder pivot / Shoulder.L • Sleeve": [
+      68,
+      false
+    ],
+    "Shoulder.R • Elbow joint / Shoulder.R • Sleeve": [
+      130,
+      false
+    ],
+    "Shoulder.R • Shoulder pivot / Shoulder.R • Sleeve": [
+      68,
+      false
+    ],
+    "Tabard • 6264 / Tabard • Banner": [
+      136,
+      false
+    ],
+    "Tabard • Banner / Tabard • Border.001": [
+      23,
+      false
+    ],
+    "Tabard • Banner / Tabard • Symphony.X": [
+      1038,
+      false
+    ],
+    "Tabard • Border / Tabard • Border.001": [
+      19,
+      false
+    ],
+    "Tabard • Border / Tabard • Clasp": [
+      140,
+      false
+    ],
+    "Tabard • Border / Tabard • Clasp.001": [
+      140,
+      false
+    ],
+    "Tabard • Border / Tabard • Hanger": [
+      66,
+      false
+    ],
+    "Tabard • Border / Tabard • Hanger.001": [
+      70,
+      false
+    ],
+    "Tabard • Border.001 / Tabard • Clasp": [
+      88,
+      false
+    ],
+    "Tabard • Border.001 / Tabard • Clasp.001": [
+      90,
+      false
+    ],
+    "Tabard • Border.001 / Tabard • Hanger": [
+      32,
+      false
+    ],
+    "Tabard • Border.001 / Tabard • Hanger.001": [
+      33,
+      false
+    ],
+    "Tabard • Clasp / Tabard • Hanger": [
+      98,
+      false
+    ],
+    "Tabard • Clasp.001 / Tabard • Hanger.001": [
+      96,
+      false
+    ],
+    "Tabard • Hanger / Waist • Belt": [
+      35,
+      false
+    ],
+    "Tabard • Hanger / Waist • Belt enamel": [
+      71,
+      false
+    ],
+    "Tabard • Hanger.001 / Waist • Belt": [
+      35,
+      false
+    ],
+    "Tabard • Hanger.001 / Waist • Belt enamel": [
+      74,
+      false
+    ],
+    "Waist • Belt / Waist • Belt enamel": [
+      520,
+      false
+    ],
+    "Waist • Belt / Waist • Bib": [
+      170,
+      false
+    ],
+    "Waist • Belt / Waist • Buckle": [
+      102,
+      false
+    ],
+    "Waist • Belt / Waist • Buckle.001": [
+      84,
+      false
+    ],
+    "Waist • Belt / Waist • Buckle.002": [
+      68,
+      false
+    ],
+    "Waist • Belt / Waist • Tailcoat": [
+      142,
+      false
+    ],
+    "Waist • Belt enamel / Waist • Buckle": [
+      88,
+      false
+    ],
+    "Waist • Belt enamel / Waist • Buckle.001": [
+      116,
+      false
+    ],
+    "Waist • Belt enamel / Waist • Buckle.002": [
+      136,
+      false
+    ],
+    "Waist • Bib / Waist • Gorget": [
+      226,
+      false
+    ],
+    "Waist • Bib / Waist • Setting": [
+      135,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.001": [
+      148,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.002": [
+      147,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.003": [
+      134,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.004": [
+      144,
+      false
+    ],
+    "Waist • Bib / Waist • Setting.005": [
+      147,
+      false
+    ],
+    "Waist • Bib / Waist • Tailcoat": [
+      712,
+      false
+    ],
+    "Waist • Buckle / Waist • Buckle.001": [
+      130,
+      false
+    ],
+    "Waist • Buckle / Waist • Buckle.002": [
+      129,
+      false
+    ],
+    "Waist • Buckle.001 / Waist • Buckle.002": [
+      133,
+      false
+    ],
+    "Waist • Epaulette / Waist • Epaulette rim": [
+      156,
+      false
+    ],
+    "Waist • Epaulette / Waist • Spire": [
+      128,
+      false
+    ],
+    "Waist • Epaulette / Waist • Tailcoat": [
+      78,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe": [
+      45,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.001": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.002": [
+      40,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.003": [
+      42,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.004": [
+      35,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.005": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.006": [
+      44,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.007": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Fringe.008": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim / Waist • Tailcoat": [
+      78,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Epaulette.001": [
+      156,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.009": [
+      42,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.010": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.011": [
+      42,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.012": [
+      40,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.013": [
+      35,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.014": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.015": [
+      46,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.016": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Fringe.017": [
+      38,
+      false
+    ],
+    "Waist • Epaulette rim.001 / Waist • Tailcoat": [
+      80,
+      false
+    ],
+    "Waist • Epaulette.001 / Waist • Spire.001": [
+      128,
+      false
+    ],
+    "Waist • Epaulette.001 / Waist • Tailcoat": [
+      79,
+      false
+    ],
+    "Waist • Gorget / Waist • Neck bearing": [
+      86,
+      false
+    ],
+    "Waist • Gorget / Waist • Piping": [
+      560,
+      false
+    ],
+    "Waist • Gorget / Waist • Tailcoat": [
+      224,
+      false
+    ],
+    "Waist • Piping / Waist • Tailcoat": [
+      0,
+      true
+    ],
+    "Waist • Setting / Waist • Signal": [
+      62,
+      false
+    ],
+    "Waist • Setting / Waist • Tailcoat": [
+      59,
+      false
+    ],
+    "Waist • Setting.001 / Waist • Signal.001": [
+      64,
+      false
+    ],
+    "Waist • Setting.001 / Waist • Tailcoat": [
+      75,
+      false
+    ],
+    "Waist • Setting.002 / Waist • Signal.002": [
+      60,
+      false
+    ],
+    "Waist • Setting.002 / Waist • Tailcoat": [
+      65,
+      false
+    ],
+    "Waist • Setting.003 / Waist • Signal.003": [
+      62,
+      false
+    ],
+    "Waist • Setting.003 / Waist • Tailcoat": [
+      58,
+      false
+    ],
+    "Waist • Setting.004 / Waist • Signal.004": [
+      62,
+      false
+    ],
+    "Waist • Setting.004 / Waist • Tailcoat": [
+      75,
+      false
+    ],
+    "Waist • Setting.005 / Waist • Signal.005": [
+      64,
+      false
+    ],
+    "Waist • Setting.005 / Waist • Tailcoat": [
+      65,
+      false
+    ],
+    "Waist • Spire / Waist • Spire end": [
+      96,
+      false
+    ],
+    "Waist • Spire end.001 / Waist • Spire.001": [
+      96,
+      false
+    ],
+    "Wheel.LB • Cap / Wheel.LB • Hub": [
+      135,
+      false
+    ],
+    "Wheel.LB • Hub / Wheel.LB • Wheel disc": [
+      254,
+      false
+    ],
+    "Wheel.LB • Tyre / Wheel.LB • Wheel disc": [
+      350,
+      false
+    ],
+    "Wheel.LF • Cap / Wheel.LF • Hub": [
+      135,
+      false
+    ],
+    "Wheel.LF • Hub / Wheel.LF • Wheel disc": [
+      254,
+      false
+    ],
+    "Wheel.LF • Tyre / Wheel.LF • Wheel disc": [
+      348,
+      false
+    ],
+    "Wheel.RB • Cap / Wheel.RB • Hub": [
+      135,
+      false
+    ],
+    "Wheel.RB • Hub / Wheel.RB • Wheel disc": [
+      254,
+      false
+    ],
+    "Wheel.RB • Tyre / Wheel.RB • Wheel disc": [
+      350,
+      false
+    ],
+    "Wheel.RF • Cap / Wheel.RF • Hub": [
+      135,
+      false
+    ],
+    "Wheel.RF • Hub / Wheel.RF • Wheel disc": [
+      254,
+      false
+    ],
+    "Wheel.RF • Tyre / Wheel.RF • Wheel disc": [
+      349,
+      false
+    ]
+  },
+  "moving": {},
+  "normal": {
+    "source_sha256": "e570433645d2cd584afc40f77251160cf88439bb9c0ce5dde3d2e08e2c9abeea",
+    "offset_z": -0.3,
+    "frame": 1,
+    "meshes": 786,
+    "diameter": 349.64173212787637,
+    "bottom": -174.7,
+    "surface_hits": {
+      "Apse • Seat": 72
+    }
+  }
+}

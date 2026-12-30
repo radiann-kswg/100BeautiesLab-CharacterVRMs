@@ -1,0 +1,295 @@
+{
+  "source": {
+    "file": "Normal/72IUS8214/72IUS8214-Normal-WIP.vrm",
+    "sha256": "5f755ad2138cea56ed9c7a271ae855788f8192abb8b8ed64239853b8a165cc28"
+  },
+  "extensions": {
+    "VRMC_vrm": {
+      "specVersion": "1.0",
+      "meta": {
+        "allowAntisocialOrHateUsage": false,
+        "allowExcessivelySexualUsage": false,
+        "allowExcessivelyViolentUsage": false,
+        "allowPoliticalOrReligiousUsage": false,
+        "allowRedistribution": false,
+        "authors": [
+          "RadianN_kswg / 100BeautiesLab."
+        ],
+        "avatarPermission": "onlyAuthor",
+        "commercialUsage": "personalNonProfit",
+        "copyrightInformation": "100BeautiesLab. Primary Works/Creations © 2021-2026 RadianN_kswg",
+        "creditNotation": "required",
+        "licenseUrl": "https://vrm.dev/licenses/1.0/",
+        "modification": "allowModification",
+        "name": "72IUS8214-Normal",
+        "otherLicenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "version": "WIP-IUS350-r01"
+      },
+      "humanoid": {
+        "humanBones": {
+          "chest": {
+            "node": 2
+          },
+          "head": {
+            "node": 4
+          },
+          "hips": {
+            "node": 0
+          },
+          "leftFoot": {
+            "node": 11
+          },
+          "leftHand": {
+            "node": 8
+          },
+          "leftLowerArm": {
+            "node": 7
+          },
+          "leftLowerLeg": {
+            "node": 10
+          },
+          "leftShoulder": {
+            "node": 5
+          },
+          "leftUpperArm": {
+            "node": 6
+          },
+          "leftUpperLeg": {
+            "node": 9
+          },
+          "neck": {
+            "node": 3
+          },
+          "rightFoot": {
+            "node": 18
+          },
+          "rightHand": {
+            "node": 15
+          },
+          "rightLowerArm": {
+            "node": 14
+          },
+          "rightLowerLeg": {
+            "node": 17
+          },
+          "rightShoulder": {
+            "node": 12
+          },
+          "rightUpperArm": {
+            "node": 13
+          },
+          "rightUpperLeg": {
+            "node": 16
+          },
+          "spine": {
+            "node": 1
+          }
+        }
+      },
+      "expressions": {
+        "preset": {},
+        "custom": {}
+      }
+    }
+  },
+  "nodes": [
+    {
+      "name": "hips",
+      "translation": [
+        0.0,
+        0.2379000037908554,
+        -0.0
+      ],
+      "children": [
+        1,
+        9,
+        16
+      ]
+    },
+    {
+      "name": "spine",
+      "translation": [
+        0.0,
+        0.06710000336170197,
+        -0.0
+      ],
+      "children": [
+        2
+      ]
+    },
+    {
+      "name": "chest",
+      "translation": [
+        0.0,
+        0.09760001301765442,
+        -0.0
+      ],
+      "children": [
+        3,
+        5,
+        12
+      ]
+    },
+    {
+      "name": "neck",
+      "translation": [
+        0.0,
+        0.07319998741149902,
+        -0.0
+      ],
+      "children": [
+        4
+      ]
+    },
+    {
+      "name": "head",
+      "translation": [
+        0.0,
+        0.054900020360946655,
+        -0.0
+      ]
+    },
+    {
+      "name": "leftShoulder",
+      "translation": [
+        0.06526999920606613,
+        0.018299996852874756,
+        -0.0
+      ],
+      "children": [
+        6
+      ]
+    },
+    {
+      "name": "leftUpperArm",
+      "translation": [
+        0.06283000856637955,
+        0.0,
+        -0.0
+      ],
+      "children": [
+        7
+      ]
+    },
+    {
+      "name": "leftLowerArm",
+      "translation": [
+        0.07320000231266022,
+        0.0,
+        -0.0
+      ],
+      "children": [
+        8
+      ]
+    },
+    {
+      "name": "leftHand",
+      "translation": [
+        0.07930000126361847,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "name": "leftUpperLeg",
+      "translation": [
+        0.05490000545978546,
+        -0.012199997901916504,
+        -0.0
+      ],
+      "children": [
+        10
+      ]
+    },
+    {
+      "name": "leftLowerLeg",
+      "translation": [
+        0.018299996852874756,
+        -0.09149999916553497,
+        -0.0
+      ],
+      "children": [
+        11
+      ]
+    },
+    {
+      "name": "leftFoot",
+      "translation": [
+        0.018300004303455353,
+        -0.10065000504255295,
+        -0.0
+      ]
+    },
+    {
+      "name": "rightShoulder",
+      "translation": [
+        -0.06526999920606613,
+        0.018299996852874756,
+        -0.0
+      ],
+      "children": [
+        13
+      ]
+    },
+    {
+      "name": "rightUpperArm",
+      "translation": [
+        -0.06283000856637955,
+        0.0,
+        -0.0
+      ],
+      "children": [
+        14
+      ]
+    },
+    {
+      "name": "rightLowerArm",
+      "translation": [
+        -0.07320000231266022,
+        0.0,
+        -0.0
+      ],
+      "children": [
+        15
+      ]
+    },
+    {
+      "name": "rightHand",
+      "translation": [
+        -0.07930000126361847,
+        0.0,
+        -0.0
+      ]
+    },
+    {
+      "name": "rightUpperLeg",
+      "translation": [
+        -0.05490000545978546,
+        -0.012199997901916504,
+        -0.0
+      ],
+      "children": [
+        17
+      ]
+    },
+    {
+      "name": "rightLowerLeg",
+      "translation": [
+        -0.018299996852874756,
+        -0.09149999916553497,
+        -0.0
+      ],
+      "children": [
+        18
+      ]
+    },
+    {
+      "name": "rightFoot",
+      "translation": [
+        -0.018300004303455353,
+        -0.10065000504255295,
+        -0.0
+      ]
+    }
+  ]
+}

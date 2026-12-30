@@ -7,7 +7,7 @@
 | 755IU | 頭に74系の番号 | 胸にキリル文字の型番 | ロジケスキーロマンティカ産業 |
 | 72TS 通常姿・コアモード | 胴の正面に小さく、コア上面に大きく | `AM-LG 72TS<機番>` | [照梅テクノロジーの烙印用SVG](ShohBai/ShohBai-stamp.svg) |
 | 72TS 武装姿 | 右肩に `72/TS` と番号 | 左肩に `AM-LG 72TS<機番>` | [シンフォニー.XVI](Symphony/Symphony-XVI-stamp.svg)を型番のそばに置く。4060は左右の側面を使う |
-| 72IUS 通常姿・コアモード | 天板中央の機番を保持 | 既存の表記を保持 | [ティーポッドベリー・コンピューティング](TeapotBerry/TeapotBerry-Computing-stamp.svg)を機番の下へ。[試し彫りと原画](TeapotBerry/README.md) |
+| 72IUS 通常姿・コアモード | 天板中央の機番を保持 | 既存の表記を保持 | [ティーポットベリー・コンピューティング](TeapotBerry/TeapotBerry-Computing-stamp.svg)を機番の下へ。[試し彫りと原画](TeapotBerry/README.md) |
 
 - 数字は `PenchantManufacture`、`0` は `numeral-zero` の字形。ニッキー（ID1）の砲台番号だけは、`5` を `2` の上下反転、`6` を `9` の180°回転、`0` を `O` で作る。
 - 72TSの照梅印は黒一色で彫り、抜きは外板の地色を残す。武装外装のシンフォニー.XVIの枠とは分ける。[縮小見本・彫り込み用データ](ShohBai/README.md)を参照。

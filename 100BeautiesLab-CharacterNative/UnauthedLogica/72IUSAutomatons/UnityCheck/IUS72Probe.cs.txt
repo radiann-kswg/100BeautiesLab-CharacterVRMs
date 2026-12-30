@@ -1,0 +1,392 @@
+#if UNITY_EDITOR
+// Play Mode entry, rigid joint checks and offscreen camera adapted from TSVRMProbe / TSArmoredR07.
+// Dedicated non-auto-referenced assembly, with byte-identical copies of both playback components.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using Newtonsoft.Json;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UniVRM10;
+using Object = UnityEngine.Object;
+
+[DefaultExecutionOrder(30000)]
+public sealed class IUS72ProbeR02 : MonoBehaviour
+{
+    const string Flag="IUS72.R02.Play", Folder="Assets/IUS72Check/";
+    static string Work => Environment.GetEnvironmentVariable("IUS72_WORK");
+    static string Output => Environment.GetEnvironmentVariable("IUS72_OUTPUT");
+    static void Need(bool ok,string why) { if(!ok) throw new InvalidDataException(why); }
+    public static void Begin()
+    {
+        string assets=Path.GetFullPath(Application.dataPath).Replace('\\','/');
+        Need(Application.isBatchMode && assets.EndsWith("/.cache/pr8-core35/Project/Assets") &&
+             Path.GetFullPath(Work).Replace('\\','/').StartsWith(assets+"/IUS72Check/") &&
+             Directory.Exists(Output),"isolated batch project required");
+        Need(PlayerSettings.colorSpace==ColorSpace.Linear,"Linear required");
+        EditorApplication.delayCall+=Launch;
+    }
+    static void Launch()
+    {
+        if(EditorApplication.isUpdating || EditorApplication.isCompiling){EditorApplication.delayCall+=Launch;return;}
+        SessionState.SetBool(Flag,true);
+        Resume();
+        EditorApplication.EnterPlaymode();
+    }
+    [InitializeOnLoadMethod] static void Resume()
+    {
+        EditorApplication.update-=StartCheck;
+        if(SessionState.GetBool(Flag,false))EditorApplication.update+=StartCheck;
+    }
+    static void StartCheck()
+    {
+        if(!Application.isPlaying || EditorApplication.isCompiling)return;
+        EditorApplication.update-=StartCheck;
+        SessionState.EraseBool(Flag);
+        Time.captureFramerate=24;
+        Time.timeScale=1;
+        QualitySettings.vSyncCount=0;
+        if(!new GameObject("72IUS inspection").AddComponent<IUS72ProbeR02>())EditorApplication.Exit(3);
+    }
+
+    class Plan { public Item[] items; public Dictionary<string,string> hashes; public string urp,vrm; }
+    class Item {
+        public string id,model,version; public bool armed; public string[] bones; public int weighted,triangles,height;
+        public Surface[] materials; public Clip[] clips;
+    }
+    class Surface { public string name; public float[] rgb; }
+    class Clip { public string role,name; public int frames; public int[] source; public float[] heights; }
+    class Motion { public string model; public int frames,fps; public Track[] tracks; }
+    class Track { public string bone; public bool rotation; public float[] data; public Transform target; }
+    class LampFile { public float[][] weights; public string[] expressions; }
+    class Result {
+        public string model,shader; public int bones,weighted,materials,triangles,frames,lightFrames;
+        public float maxMm,maxDeg,maxFloorMm,maxHeightErrorMm,maxLightError,heightMm,maxScaleError,returnMm;
+        public float? diameter1Mm,diameter205Mm,bodyMm;
+        public bool imported,loaded,passed;
+        public Dictionary<string,int> samples=new Dictionary<string,int>();
+    }
+    readonly List<Result> results=new List<Result>();
+    readonly List<string> errors=new List<string>();
+    Plan plan; Item item; Result result; Clip clip; Motion motion;
+    int index=-1, sequence, frame, lastTick;
+    Vrm10Instance vrm; SkinnedMeshRenderer skin; Transform[] bones,all;
+    AutomatonDeployment normal; ArmedMotion armed; LampFile lamps;
+    Material[] materials; int organ; BoneWeight[] weights;
+    Mesh baked; readonly List<Vector3> vertices=new List<Vector3>();
+    Vector3[] closed; Quaternion[] startRot; Vector3[] startPos;
+    Camera cam; Light key; RenderTexture rt; Texture2D pixels;
+    StreamWriter csv;
+    string pipeline;
+    void Report(bool passed)
+    {
+        File.WriteAllText(Path.Combine(Output,"results.json"),JsonConvert.SerializeObject(new {
+            passed,unity=Application.unityVersion,uniVrm=plan?.vrm,urp=plan?.urp,pipeline,
+            gpu=SystemInfo.graphicsDeviceName,api=SystemInfo.graphicsDeviceType.ToString(),
+            fps=24,mode="PlayMode",normalPlayback="AutomatonDeployment.Sample per tick",
+            armedPlayback="ArmedMotion autoplay",tray="fixed",lights="constant",
+            renderPipeline=RenderPipelineManager.currentPipeline?.GetType().FullName,results,errors
+        },Formatting.Indented));
+    }
+    void OnLog(string msg,string trace,LogType type)
+    {
+        if(type==LogType.Error || type==LogType.Assert || type==LogType.Exception)
+            errors.Add(msg+"\n"+trace);
+    }
+    void Stop(bool ok)
+    {
+        enabled=false;
+        Application.logMessageReceived-=OnLog;
+        csv?.Dispose();
+        Report(ok);
+        EditorApplication.Exit(ok?0:2);
+    }
+    void Start()
+    {
+        try {
+            CultureInfo.CurrentCulture=CultureInfo.InvariantCulture;
+            Application.logMessageReceived+=OnLog;
+            plan=JsonConvert.DeserializeObject<Plan>(File.ReadAllText(Path.Combine(Work,"inputs.json")));
+            Need(Application.isPlaying && SystemInfo.graphicsDeviceType==GraphicsDeviceType.Direct3D11 &&
+                 SystemInfo.graphicsDeviceVendor.IndexOf("NVIDIA",StringComparison.OrdinalIgnoreCase)>=0,"NVIDIA D3D11 required");
+            pipeline=GraphicsSettings.currentRenderPipeline?.GetType().FullName;
+            Need(pipeline=="UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset","URP required: "+pipeline);
+            foreach(var pair in plan.hashes){
+                using var h=SHA256.Create();
+                using var stream=File.OpenRead(Folder+pair.Key);
+                Need(BitConverter.ToString(h.ComputeHash(stream)).Replace("-","").ToLowerInvariant()==pair.Value,pair.Key);
+            }
+            foreach(var c in Camera.allCameras)c.enabled=false;
+            foreach(var l in Object.FindObjectsByType<Light>())l.enabled=false;
+            RenderSettings.ambientMode=AmbientMode.Flat;
+            RenderSettings.ambientLight=new Color(.64f,.66f,.69f);
+            key=new GameObject("Key").AddComponent<Light>();
+            key.type=LightType.Directional;key.intensity=1.36f;
+            cam=new GameObject("72IUS URP").AddComponent<Camera>();
+            cam.enabled=false;cam.orthographic=true;cam.cullingMask=1<<6;cam.allowHDR=false;
+            cam.nearClipPlane=.01f;cam.farClipPlane=16;cam.clearFlags=CameraClearFlags.SolidColor;
+            cam.backgroundColor=new Color32(224,226,229,255);
+            baked=new Mesh();baked.MarkDynamic();
+            csv=new StreamWriter(Path.Combine(Output,"frames.csv"));
+            csv.WriteLine("model,clip,key,source,tick,bones,materials,triangles,floorMm,heightMm,bodyMm,diameterMm,positionMm,rotationDeg,scaleError,returnMm,emissionError,lampsRGB,pixels,pink,errors");
+            Debug.Log("IUS72 "+pipeline+" "+SystemInfo.graphicsDeviceName);
+            // Start new components after this tick so their Start and LateUpdate precede sampling.
+            lastTick=Time.frameCount;
+        } catch(Exception e){errors.Add(e.ToString());Stop(false);}
+    }
+
+    TextAsset Read(string role)
+    {
+        string path=Folder+item.model+"-"+role+".json";
+        var text=AssetDatabase.LoadAssetAtPath<TextAsset>(path);
+        Need(text && text.name==Path.GetFileNameWithoutExtension(path),path);
+        return text;
+    }
+    void Load()
+    {
+        string file=Folder+(item.armed?"":"r02/")+item.model+"-WIP.vrm";
+        var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(file);
+        var imported=prefab?prefab.GetComponent<Vrm10Instance>():null;
+        Need(imported && imported.Vrm && imported.Vrm.Meta.Name==item.model && imported.Vrm.Meta.Version==item.version,"VRM 1.0 asset import "+file);
+        result.imported=true;
+        var task=Vrm10.LoadPathAsync(Path.GetFullPath(file),canLoadVrm0X:false,
+            controlRigGenerationOption:ControlRigGenerationOption.None,showMeshes:true,
+            awaitCaller:new UniGLTF.ImmediateCaller(),materialGenerator:new UrpVrm10MaterialDescriptorGenerator());
+        Need(task.IsCompleted,"synchronous loader");
+        vrm=task.GetAwaiter().GetResult();
+        Need(vrm && vrm.Vrm && vrm.Vrm.Meta.Name==item.model && vrm.Vrm.Meta.Version==item.version,"VRM metadata");
+        vrm.UpdateType=Vrm10Instance.UpdateTypes.None;
+        var animator=vrm.GetComponent<Animator>();
+        Need(animator && animator.avatar && animator.avatar.isHuman && animator.avatar.isValid,"humanoid");
+        Need(!vrm.GetComponentsInChildren<Animation>(true).Any(),"conflicting animation");
+        all=vrm.GetComponentsInChildren<Transform>(true);
+        foreach(var t in all)t.gameObject.layer=6;
+        skin=vrm.GetComponentsInChildren<SkinnedMeshRenderer>(true).Single();
+        skin.updateWhenOffscreen=true;
+        var mesh=skin.sharedMesh;
+        bones=skin.bones;weights=mesh.boneWeights;
+        result.bones=bones.Length;
+        result.weighted=weights.Select(w=>w.boneIndex0).Distinct().Count();
+        Need(bones.All(b=>b) && bones.Select(b=>b.name).SequenceEqual(item.bones) &&
+             mesh.bindposeCount==bones.Length && result.weighted==item.weighted,"skin joints");
+        Need(mesh.blendShapeCount==0 && weights.Length==mesh.vertexCount &&
+             weights.All(w=>w.weight0==1 && w.weight1==0 && w.weight2==0 && w.weight3==0 &&
+                 w.boneIndex0>=0 && w.boneIndex0<bones.Length),"non-rigid weights");
+        organ=Array.IndexOf(item.bones,"Organ");
+        if(item.id=="8214" && item.armed)Need(organ>=0,"Organ");
+        result.triangles=Enumerable.Range(0,mesh.subMeshCount).Sum(i=>(int)mesh.GetIndexCount(i)/3);
+        var slots=skin.sharedMaterials.Distinct().ToArray();
+        result.materials=slots.Length;
+        Need(result.triangles==item.triangles && result.materials==item.materials.Length,"mesh counts");
+        materials=item.materials.Select(s=>slots.Single(m=>m && (m.name==s.name || m.name==s.name+" (Instance)"))).ToArray();
+        result.shader=string.Join(" ",materials.Select(m=>m.shader.name).Distinct());
+        Need(materials.All(m=>m.shader && m.shader.isSupported && m.shader.name=="Universal Render Pipeline/Lit" &&
+             m.HasProperty("_EmissionColor")),"URP materials: "+result.shader);
+        if(item.armed){
+            armed=vrm.gameObject.AddComponent<ArmedMotion>();
+            armed.tray=Read("tray");armed.cycle=Read("cycle");armed.lights=Read("lights");
+            armed.autoplay=true;armed.loop=false;
+            lamps=JsonConvert.DeserializeObject<LampFile>(armed.lights.text);
+            Need(lamps.expressions.Length==0 && lamps.weights.Length==96 && lamps.weights.All(w=>w.Length==0),"constant lights");
+        }else{
+            normal=vrm.gameObject.AddComponent<AutomatonDeployment>();
+            // Its autoCycle wraps at 204. Use the public sampler once per Play Mode tick, including key 205.
+            normal.enabled=false;
+        }
+        result.loaded=true;
+        sequence=0;
+        Bind();
+    }
+    void Bind()
+    {
+        clip=item.clips[sequence];frame=0;
+        var text=Read(clip.role);
+        motion=JsonConvert.DeserializeObject<Motion>(text.text);
+        Need(motion.frames==clip.frames && motion.fps==24 && motion.model+(clip.role=="steer-motion"?"-motion":"-"+clip.role)==text.name,"clip");
+        var map=bones.ToDictionary(b=>b.name);
+        foreach(var t in motion.tracks)t.target=map[t.bone];
+        if(item.armed)armed.sequence=sequence==0?ArmedMotion.Sequence.CoreTray:ArmedMotion.Sequence.ArmsCycle;
+        else normal.Bind(text);
+        result.samples.Add(clip.name,0);
+        Debug.Log($"IUS72 {item.model} {clip.name} {clip.frames}");
+    }
+
+    int before;
+    void Next()
+    {
+        while(true){
+            if(vrm){vrm.gameObject.SetActive(false);Destroy(vrm.gameObject);}
+            vrm=null;armed=null;normal=null;closed=null;
+            csv.Flush();
+            if(++index==plan.items.Length){Stop(errors.Count==0 && results.All(x=>x.passed));return;}
+            item=plan.items[index];
+            result=new Result{model=item.model};
+            results.Add(result);before=errors.Count;
+            try { Load();return; }
+            catch(Exception e){errors.Add(item.model+" "+e);Report(false);}
+        }
+    }
+    void LateUpdate()
+    {
+        if(!enabled)return;
+        try {
+            if(index<0){lastTick=Time.frameCount;Next();return;}
+            Need(Time.frameCount==lastTick+1 && Mathf.Abs(Time.deltaTime-1f/24)<.00001f,"skipped tick");
+            lastTick=Time.frameCount;
+            Sample();
+            if(++frame<clip.frames)return;
+            csv.Flush();
+            if(++sequence<item.clips.Length){Bind();return;}
+            result.passed=before==errors.Count && result.frames==item.clips.Sum(x=>x.frames)
+                && (item.armed ? result.lightFrames==96 : result.diameter1Mm.HasValue && result.diameter205Mm.HasValue);
+            Report(false);
+            Next();
+        } catch(Exception e){
+            errors.Add(item.model+" "+clip?.name+" "+(frame+1)+" "+e);
+            lastTick=Time.frameCount;
+            Report(false);Next();
+        }
+    }
+    static float Angle(Quaternion a,Quaternion b)
+    {
+        float s=Quaternion.Dot(a,b)<0?-1:1;
+        var d=new Vector4(a.x-s*b.x,a.y-s*b.y,a.z-s*b.z,a.w-s*b.w);
+        return 4*Mathf.Asin(Mathf.Clamp01(.5f*d.magnitude))*Mathf.Rad2Deg;
+    }
+    void Sample()
+    {
+        int f=frame+1;
+        if(item.armed){
+            Need(armed.frame==f && armed.Frames(armed.sequence)==clip.frames && armed.LampCount==0 &&
+                 armed.lampError==0 && armed.maxError<.00001f,"ArmedMotion key "+armed.frame);
+            if(sequence==1){Need(lamps.weights[frame].Length==0,"lamp weights");result.lightFrames++;}
+        }else{
+            normal.Sample(frame);vrm.Runtime.Process();
+        }
+        float dp=0,dq=0,scale=0;
+        foreach(var t in motion.tracks){
+            var d=t.data;int i=frame*(t.rotation?4:3);
+            if(t.rotation)dq=Math.Max(dq,Angle(t.target.localRotation,new Quaternion(d[i],d[i+1],d[i+2],d[i+3]).normalized));
+            else dp=Math.Max(dp,1000*Vector3.Distance(t.target.localPosition,new Vector3(d[i],d[i+1],d[i+2])));
+        }
+        foreach(var t in all)scale=Math.Max(scale,(t.localScale-Vector3.one).magnitude);
+        bool deploy=clip.role=="motion", ball=deploy && (f==1 || f==205);
+        if(deploy && f==1){
+            startPos=bones.Select(b=>b.localPosition).ToArray();
+            startRot=bones.Select(b=>b.localRotation).ToArray();
+        }
+        if(deploy && f==205)for(int i=0;i<bones.Length;i++){
+            dp=Math.Max(dp,1000*Vector3.Distance(startPos[i],bones[i].localPosition));
+            dq=Math.Max(dq,Angle(startRot[i],bones[i].localRotation));
+        }
+        skin.BakeMesh(baked);
+        baked.GetVertices(vertices);
+        Need(vertices.Count==weights.Length && skin.enabled && skin.gameObject.activeInHierarchy,"baked mesh");
+        var world=skin.transform.localToWorldMatrix;
+        var lo=new Vector3(float.PositiveInfinity,float.PositiveInfinity,float.PositiveInfinity);
+        var hi=-lo;float bodyTop=-1,r2=0,return2=0;
+        var center=new Vector3(0,.1747f,0);
+        if(ball && f==1)closed=new Vector3[vertices.Count];
+        for(int i=0;i<vertices.Count;i++){
+            var v=world.MultiplyPoint3x4(vertices[i]);
+            if(!float.IsFinite(v.sqrMagnitude))throw new InvalidDataException("non-finite vertex");
+            if(v.x<lo.x)lo.x=v.x;if(v.y<lo.y)lo.y=v.y;if(v.z<lo.z)lo.z=v.z;
+            if(v.x>hi.x)hi.x=v.x;if(v.y>hi.y)hi.y=v.y;if(v.z>hi.z)hi.z=v.z;
+            if(organ>=0 && v.y>bodyTop && weights[i].boneIndex0!=organ)bodyTop=v.y;
+            if(ball){
+                r2=Math.Max(r2,(v-center).sqrMagnitude);
+                if(f==1)closed[i]=v;else return2=Math.Max(return2,(v-closed[i]).sqrMagnitude);
+            }
+        }
+        float height=1000*(hi.y-lo.y),floor=1000*lo.y,back=1000*Mathf.Sqrt(return2);
+        result.maxScaleError=Math.Max(result.maxScaleError,scale);
+        if(ball && f==205)result.returnMm=back;
+        float? body=organ>=0?1000*(bodyTop-lo.y):(float?)null;
+        float? diameter=ball?2000*Mathf.Sqrt(r2):(float?)null;
+        if(ball){if(f==1)result.diameter1Mm=diameter;else result.diameter205Mm=diameter;}
+        bool rest=deploy && f==88 || item.armed && sequence==0 && f==1;
+        if(rest){result.heightMm=height;result.bodyMm=body;}
+        float errorH=Math.Abs(height-clip.heights[frame]);
+        result.maxHeightErrorMm=Math.Max(result.maxHeightErrorMm,errorH);
+        result.maxFloorMm=Math.Max(result.maxFloorMm,Math.Abs(floor));
+        result.maxMm=Math.Max(dp,result.maxMm);result.maxDeg=Math.Max(dq,result.maxDeg);
+        float light=0;
+        var colors=new List<string>();
+        for(int i=0;i<materials.Length;i++){
+            var rgb=item.materials[i].rgb;
+            var c=materials[i].GetColor("_EmissionColor");
+            var expect=new Vector3(rgb[0],rgb[1],rgb[2]);
+            light=Math.Max(light,(new Vector3(c.r,c.g,c.b)-expect).magnitude);
+            if(expect.sqrMagnitude>0){
+                if(!materials[i].IsKeywordEnabled("_EMISSION"))light=float.PositiveInfinity;
+                colors.Add($"{item.materials[i].name}:{c.r:R}/{c.g:R}/{c.b:R}");
+            }
+        }
+        result.maxLightError=Math.Max(result.maxLightError,light);
+        var box=new Bounds((lo+hi)*.5f,hi-lo);
+        string shot=deploy?(f==1?"core":f==44?"mid":f==88?"normal":null):
+            clip.role=="cycle"?(f==1?"armed":f==51?"guard":null):null;
+        bool movie=deploy || (clip.role=="steer-motion" && f<=97) || clip.role=="cycle";
+        var view=Capture(box,false,movie?Path.Combine(Work,$"{item.id}-{clip.role}-{f:000}.png"):null);
+        bool visible=view.ok;
+        if(shot!=null){
+            visible&=Capture(box,false,Path.Combine(Output,item.id+"-"+shot+".png"),true).ok;
+            if(shot=="armed")visible&=Capture(box,true,Path.Combine(Output,item.id+"-rear.png"),true).ok;
+        }
+        var bad=new List<string>();
+        if(!(dp<=.01f && dq<=.01f && scale<=1e-6f && back<=.01f))bad.Add("pose");
+        if(!(Math.Abs(floor)<=.05f && errorH<=.05f && (!rest || Math.Abs(height-item.height)<=.05f)))bad.Add("height/floor");
+        if(rest && organ>=0 && !(Math.Abs(body.Value-1520)<=.05f))bad.Add("body");
+        if(ball && !(Math.Round(diameter.Value,1)==349.6 && diameter.Value<=350))bad.Add("diameter");
+        if(!(light<=.001f))bad.Add("emission");
+        if(!visible)bad.Add("render");
+        string reason=string.Join("+",bad);
+        csv.WriteLine($"{item.model},{clip.name},{f},{clip.source[frame]},{lastTick},{result.bones},{result.materials},{result.triangles},{floor:R},{height:R},{body:R},{diameter:R},{dp:R},{dq:R},{scale:R},{back:R},{light:R},{string.Join("|",colors)},{view.count},{view.pink},{reason}");
+        if(bad.Count>0)errors.Add($"{item.model} {clip.name} F{f} {reason}");
+        result.frames++;result.samples[clip.name]++;
+    }
+
+    (bool ok,int count,int pink) Capture(Bounds box,bool rear,string path,bool still=false)
+    {
+        int size=still?800:path==null?128:plan.items.Length==2?320:400;
+        if(!rt || rt.width!=size){
+            if(rt){cam.targetTexture=null;rt.Release();Destroy(rt);Destroy(pixels);}
+            rt=new RenderTexture(size,size,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB);
+            cam.targetTexture=rt;
+            pixels=new Texture2D(size,size,TextureFormat.RGBA32,false);
+        }
+        float yaw=(rear?197:item.armed?24:31)*Mathf.Deg2Rad;
+        float pitch=(rear?10:item.armed?9:14)*Mathf.Deg2Rad;
+        var dir=new Vector3(Mathf.Sin(yaw)*Mathf.Cos(pitch),Mathf.Sin(pitch),Mathf.Cos(yaw)*Mathf.Cos(pitch));
+        cam.transform.rotation=Quaternion.LookRotation(-dir);
+        float Ext(Vector3 axis)=>Vector3.Dot(box.extents,new Vector3(Math.Abs(axis.x),Math.Abs(axis.y),Math.Abs(axis.z)));
+        var at=still?box.center:new Vector3(0,item.height*.0005f,0);
+        float Span(Vector3 axis)=>Ext(axis)+Math.Abs(Vector3.Dot(axis,box.center-at));
+        cam.orthographicSize=1.075f*Math.Max(Span(cam.transform.up),Span(cam.transform.right));
+        if(!still)cam.orthographicSize=Math.Max(cam.orthographicSize,item.height*.00068f);
+        cam.transform.position=at+dir*6;
+        key.transform.rotation=cam.transform.rotation*Quaternion.Euler(30,28,0);
+        var old=RenderTexture.active;
+        try {
+            cam.Render();
+            Need(RenderPipelineManager.currentPipeline?.GetType().FullName=="UnityEngine.Rendering.Universal.UniversalRenderPipeline",
+                 "URP did not render");
+            RenderTexture.active=rt;
+            pixels.ReadPixels(new Rect(0,0,size,size),0,0,false);
+        }finally{RenderTexture.active=old;}
+        var data=pixels.GetRawTextureData<Color32>();var bg=data[0];
+        int count=0,pink=0;
+        for(int i=0;i<data.Length;i+=3){
+            var p=data[i];
+            if(Math.Abs(p.r-bg.r)+Math.Abs(p.g-bg.g)+Math.Abs(p.b-bg.b)>36)count++;
+            if(p.r>=240 && p.b>=240 && p.g<=20)pink++;
+        }
+        if(path!=null)File.WriteAllBytes(path,pixels.EncodeToPNG());
+        return (count>size*size/600 && pink==0,count,pink);
+    }
+}
+#endif
