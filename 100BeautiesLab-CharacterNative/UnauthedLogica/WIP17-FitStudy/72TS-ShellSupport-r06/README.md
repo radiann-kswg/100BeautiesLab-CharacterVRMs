@@ -31,6 +31,11 @@ WebGL 2対応のブラウザで index.html を開き、収納から再生する�
 
 ## 再現
 
-このフォルダで Python 3.12、NumPy、SciPy を使い、順に `python -B assemble.py`、`python -B verify.py`、`python -B viewer.py` を実行する。入力は同じ制作作業コピーの `../Normal-72TS-Roundtrip-r06/`（3機・送りのGLBと読戻しJSON）と `../Armed37-Check-r07/Core350-H-r02/72TS{番号}-H-r05c.glb`。各担当の未コミット原本はこのフォルダには複製しない。手元に原本がない場合も、出力GLBと閲覧版は単独で使える。
+このフォルダで Python 3.12、NumPy、SciPy を使い、順に `python -B assemble.py`、`python -B verify.py`、`python -B viewer.py` を実行する。再生成すると出力を上書きするので、比較するときは下の入力とこのフォルダを相対位置を保って別の作業場所に複製する。
+
+- [通常姿 r06](../Normal-72TS-Roundtrip-r06/) の `4030.glb`、`4052.glb`、`4060.glb`、`4060-drive.glb` と `readback.json`、`drive-readback.json`。
+- [武装姿 r05c](../Armed37-Check-r07/Core350-H-r02/) の `72TS{番号}-H-r05c.glb` 3点。4060の変形と履板送りには同じ殻を使う。
+
+入力GLBは7点ともGit LFSの実体を使う。`results.json` の各行で `source` は通常姿、`external` は武装姿、`sha256` は組み立てた球殻付きGLBのSHA-256を表す。別の作業場所で組み立てた4点すべてが記録と一致した。出力GLBと閲覧版は単独で使える。
 
 `node viewer-test.cjs <Playwright導入済みのフォルダ> <Chrome実行ファイル>` で描画確認。ダウンロードは行わず、一度に1台を扱う。
