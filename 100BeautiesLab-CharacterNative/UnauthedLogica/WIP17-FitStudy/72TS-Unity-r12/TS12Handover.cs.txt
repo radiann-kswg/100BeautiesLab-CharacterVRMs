@@ -1,0 +1,129 @@
+// Use with TSJoin12Player and TS12Timeline.
+// Dedicated Play Mode instances of the two VRMs, same unit, at unit scale, one motion writer.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+public sealed class TS12Handover : IDisposable
+{
+    readonly TSJoin12Player dock, normal;
+    readonly Transform holder, stand;
+    readonly Vector3 startPosition;
+    readonly Quaternion startRotation;
+    readonly Renderer[] normalParts;
+    readonly List<(SkinnedMeshRenderer renderer, Mesh full, Mesh empty)> masks = new();
+    bool disposed, sampled;
+    public int HiddenTriangles { get; private set; }
+    public Vector3 NormalOrigin { get; }
+    public TS12Timeline State { get; private set; }
+
+    // Keep the dock's vertices, bones, materials, and blend shapes. Change only a private copy
+    // of the submesh indices, once, rather than hiding every part that shares a skin with the core.
+    void BuildMask(SkinnedMeshRenderer renderer, Transform core)
+    {
+        int bone = Array.IndexOf(renderer.bones, core);
+        if (bone < 0) return;
+        var mesh = renderer.sharedMesh;
+        var weights = mesh.boneWeights;
+        if (weights.Length != mesh.vertexCount || !mesh.isReadable)
+            throw new InvalidDataException("Expected readable rigid geometry");
+        var isCore = new bool[weights.Length];
+        for (int i = 0; i < weights.Length; ++i)
+        {
+            if (weights[i].weight0 != 1f) throw new InvalidDataException("Non-rigid dock vertex");
+            isCore[i] = weights[i].boneIndex0 == bone;
+        }
+        if (!Array.Exists(isCore, v => v)) return;
+        var empty = Object.Instantiate(mesh);
+        masks.Add((renderer, mesh, empty));
+        for (int sub = 0; sub < mesh.subMeshCount; ++sub)
+        {
+            if (mesh.GetTopology(sub) != MeshTopology.Triangles)
+                throw new InvalidDataException("Expected triangles");
+            int offset = checked((int)mesh.GetBaseVertex(sub));
+            var triangles = mesh.GetTriangles(sub, false);
+            int kept = TS12Timeline.RemoveCore(triangles, offset, isCore);
+            if (kept == triangles.Length) continue;
+            empty.SetTriangles(triangles, 0, kept, sub, false, offset);
+            HiddenTriangles += (triangles.Length - kept) / 3;
+        }
+        empty.bounds = mesh.bounds;
+    }
+
+    public TS12Handover(GameObject dockRoot, GameObject normalRoot,
+        TSJoin12Player dockPlayer, TSJoin12Player normalPlayer, int expectedHiddenTriangles)
+    {
+        if (!Application.isPlaying || !dockRoot || !normalRoot || normalRoot == dockRoot ||
+            dockPlayer.Duration != 25f || normalPlayer.Duration != 8.5f)
+            throw new InvalidOperationException("Use two independent r12 Play Mode instances");
+        dock = dockPlayer;
+        normal = normalPlayer;
+        holder = dockRoot.transform;
+        stand = normalRoot.transform;
+        if (holder.parent != stand.parent || holder.localScale != Vector3.one || stand.localScale != Vector3.one)
+            throw new InvalidOperationException("Place both instances in one coordinate frame at unit scale");
+        startPosition = stand.localPosition;
+        startRotation = stand.localRotation;
+        normalParts = normalRoot.GetComponentsInChildren<Renderer>(true);
+        if (normalParts.Length == 0 || normalParts.Any(r => r.forceRenderingOff))
+            throw new InvalidDataException("Normal renderers not ready");
+        var core = dockRoot.GetComponentsInChildren<Transform>(true).Single(t => t.name == "Transfer__Core");
+        try
+        {
+            foreach (var mesh in dockRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                BuildMask(mesh, core);
+            if (HiddenTriangles == 0 || HiddenTriangles != expectedHiddenTriangles)
+                throw new InvalidDataException("Unexpected removable triangle count: " + HiddenTriangles);
+            dock.Sample(TS12Timeline.Frame(TS12Timeline.Hold).DockSeconds);
+            // UniVRM already applied Axes.X. Measure the stopped core in the dock's own frame.
+            var stop = holder.InverseTransformPoint(core.position);
+            if (Mathf.Abs(stop.y - .1747f) > .00001f || new Vector2(stop.x, stop.z).magnitude < 1f)
+                throw new InvalidDataException("Not parked after the r12 retreat");
+            NormalOrigin = new Vector3(stop.x, 0, stop.z);
+            Sample(TS12Timeline.Frame(0));
+        }
+        catch
+        {
+            Dispose();
+            throw;
+        }
+    }
+
+    public void Sample(TS12Timeline next)
+    {
+        if (disposed) throw new ObjectDisposedException(nameof(TS12Handover));
+        dock.Sample(next.DockSeconds);
+        if (!sampled || next.ShowNormal || State.ShowNormal) normal.Sample(next.NormalSeconds);
+        stand.localPosition = holder.localPosition + holder.localRotation * NormalOrigin;
+        stand.localRotation = holder.localRotation;
+        foreach (var part in masks)
+        {
+            var mesh = next.ShowClosed ? part.full : part.empty;
+            if (part.renderer.sharedMesh != mesh) part.renderer.sharedMesh = mesh;
+        }
+        foreach (var r in normalParts) r.forceRenderingOff = next.ShowClosed;
+        sampled = true;
+        State = next;
+    }
+
+    public void Dispose()
+    {
+        if (disposed) return;
+        disposed = true;
+        foreach (var part in masks)
+        {
+            if (part.renderer && part.renderer.sharedMesh == part.empty) part.renderer.sharedMesh = part.full;
+            Object.Destroy(part.empty);
+        }
+        masks.Clear();
+        foreach (var r in normalParts) if (r) r.forceRenderingOff = false;
+        if (stand)
+        {
+            stand.localPosition = startPosition;
+            stand.localRotation = startRotation;
+        }
+    }
+}

@@ -1,0 +1,67 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+
+static class CheckHandover
+{
+    static void Require(bool ok)
+    {
+        if (!ok) throw new InvalidDataException("Handover check failed");
+    }
+
+    static void CheckFixture(string path)
+    {
+        using var input = new BinaryReader(File.OpenRead(path));
+        using var hash = SHA256.Create();
+        int groups = 0;
+        while (input.BaseStream.Position < input.BaseStream.Length)
+        {
+            int vertices = input.ReadInt32(), count = input.ReadInt32(), expected = input.ReadInt32();
+            var mask = input.ReadBytes(vertices).Select(x => x != 0).ToArray();
+            var triangles = new int[count];
+            Buffer.BlockCopy(input.ReadBytes(4*count), 0, triangles, 0, 4*count);
+            var signature = input.ReadBytes(32);
+            // Include Unity's base vertex case. Change prefix mask bits to expose offset mistakes.
+            int offset = groups++ % 2 == 0 ? 0 : 17;
+            var full = Enumerable.Repeat(true, offset).Concat(mask).ToArray();
+            int n = TS12Timeline.RemoveCore(triangles, offset, full);
+            Require(n == expected);
+            var bytes = new byte[4*n];
+            Buffer.BlockCopy(triangles, 0, bytes, 0, bytes.Length);
+            Require(signature.SequenceEqual(hash.ComputeHash(bytes)));
+        }
+        Require(groups > 0);
+        Console.WriteLine(Path.GetFileName(path) + ": " + groups + " primitive groups matched");
+    }
+
+    static void Main(string[] args)
+    {
+        int switches = 0;
+        for (int i = 0; i <= 804; ++i)
+        {
+            var step = TS12Timeline.Frame(i);
+            var reverse = TS12Timeline.Frame(804-i);
+            int dock = i < 300 ? i : i <= 504 ? 300 : i - 204;
+            Require(step.DockSeconds == dock/24f);
+            Require(step.ShowNormal == (i >= 300 && i <= 504) && step.ShowNormal != step.ShowClosed);
+            Require(step.NormalSeconds == (step.ShowNormal ? (i-300)/24f : 0));
+            Require(step.ShowNormal == reverse.ShowNormal);
+            Require(Math.Abs(step.DockSeconds + reverse.DockSeconds - 25) < .000003);
+            if (step.ShowNormal) Require(Math.Abs(step.NormalSeconds + reverse.NormalSeconds - 8.5) < .000002);
+            if (i > 0 && step.ShowNormal != TS12Timeline.Frame(i-1).ShowNormal) switches++;
+        }
+        Require(switches == 2 && TS12Timeline.Frame(-1).DockSeconds == 0 && TS12Timeline.Frame(805).DockSeconds == 25);
+        Require(new TS12Timeline(12.5 - 1e-7).ShowClosed && new TS12Timeline(21 + 1e-7).ShowClosed);
+        foreach (double invalid in new[] {double.NaN, double.PositiveInfinity, double.NegativeInfinity})
+        {
+            try { _ = new TS12Timeline(invalid); throw new Exception("Invalid time accepted"); }
+            catch (ArgumentOutOfRangeException) {}
+        }
+        try { TS12Timeline.RemoveCore(new[] {0,0,1}, 0, new[] {true,false}); throw new Exception("Mixed triangle accepted"); }
+        catch (InvalidDataException) {}
+        Require(args.Length == 2);
+        foreach (var path in args) CheckFixture(path);
+        Console.WriteLine("805 frames, two switches and boundary cases passed");
+    }
+}
