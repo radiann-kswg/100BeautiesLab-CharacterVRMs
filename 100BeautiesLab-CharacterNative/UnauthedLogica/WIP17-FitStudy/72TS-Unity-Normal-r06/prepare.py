@@ -3,11 +3,12 @@ import json,hashlib,struct,sys
 from pathlib import Path
 import numpy as np
 here=Path(__file__).resolve().parent
-src=here.parent/'72TS-NormalVRM-r06'
+rev=sys.argv[2] if len(sys.argv)>2 else 'r06'
+src=here.parent/{'r06':'72TS-NormalVRM-r06','r07':'72TS4060-Pivot-r07'}[rev]
 out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
 pins=json.loads((src/'readback.json').read_bytes())
 def prep(k):
-    p=src/f'72TS{k}-Normal-r06-WIP.vrm'
+    p=src/f'72TS{k}-Normal-{rev}-WIP.vrm'
     info=pins[k]
     b=p.read_bytes();sha=hashlib.sha256(b).hexdigest()
     assert sha==info['vrm']

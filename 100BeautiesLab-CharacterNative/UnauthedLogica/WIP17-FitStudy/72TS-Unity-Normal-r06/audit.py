@@ -10,9 +10,12 @@ from PIL import Image
 from scipy.spatial.transform import Rotation
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT.parent / "72TS-NormalVRM-r06"
+REV = sys.argv[2] if len(sys.argv) > 2 else "r06"
+DATA = ROOT.parent / {"r06": "72TS-NormalVRM-r06", "r07": "72TS4060-Pivot-r07"}[REV]
 OUT = Path(sys.argv[1])
 SHOTS = (0, 6, 12, 34, 56, 80, 102, 124, 148, 170, 192, 198, 204)
+if REV == "r07":
+    SHOTS = tuple(sorted((*SHOTS, 8, 9, 10, 11, 193, 194, 195, 196)))
 
 
 def sha(p):
@@ -87,5 +90,5 @@ if __name__ == "__main__":
         r = verify(entry)
         print(r["id"], r["samples"], r["max_world_mm"], r["deployed_top_mm"], r["closed_radius_mm"])
         reports.append(r)
-    assert [r["id"] for r in reports] == ["4030","4052","4060"]
+    assert [r["id"] for r in reports] == (["4060"] if REV == "r07" else ["4030","4052","4060"])
     (OUT / "results.json").write_text(json.dumps(reports, indent=2)+"\n", "utf8", newline="\n")

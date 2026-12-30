@@ -14,7 +14,9 @@ using Object = UnityEngine.Object;
 public sealed class TSNormalProbe : MonoBehaviour
 {
     const string Flag="TSNormalProbe.Play";
-    static string dir => Path.GetFullPath(Path.Combine(Application.dataPath,"../../TSNormal06"));
+    static bool Pivot => System.Environment.GetCommandLineArgs().Contains("-ts4060Pivot07");
+    static string dir => Path.GetFullPath(Path.Combine(Application.dataPath,
+        Pivot ? "../../TS4060Pivot07B" : "../../TSNormal06"));
     public static void Begin(){
         if(!Application.isBatchMode || !Application.dataPath.Replace('\\','/').EndsWith("/.cache/pr8-core35/Project/Assets"))
             throw new Exception("Use the isolated .cache/pr8-core35/Project batch project only.");
@@ -156,7 +158,8 @@ public sealed class TSNormalProbe : MonoBehaviour
         }
         log.WriteLine();
         if(frame==0 || frame==102 || frame==204)InspectMesh(frame);
-        if(Array.IndexOf(shots,frame)>=0){
+        int side=Math.Min(frame,204-frame);
+        if(Array.IndexOf(shots,frame)>=0 || (Pivot && side>=8 && side<=11)){
             var at=new Vector3(0,.29f,0);
             var front=new Vector3(-.42f,.32f,.91f).normalized;
             Shot(at,front,.51f,"");
