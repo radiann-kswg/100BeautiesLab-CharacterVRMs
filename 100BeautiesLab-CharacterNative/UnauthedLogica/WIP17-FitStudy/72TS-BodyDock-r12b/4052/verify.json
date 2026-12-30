@@ -1,0 +1,136 @@
+{
+  "vrm": "c23555dc44263cf54ac7c3a7e402b8661c39ecc8adc2095b99e53676b96ac5f4",
+  "glb": "b1ca52e8a15732eea57a4218900172dbb4c662604f0c3cddfcf7245d0ab9214f",
+  "frames": 601,
+  "meshNodes": 72,
+  "worldMatrixMax": 2.9533540125623037e-08,
+  "bindMax": 3.719329844109609e-08,
+  "groundMm": [
+    585.6361538171768,
+    1.4901161055069778e-05,
+    585.6361538171768
+  ],
+  "cycleSamplers": 46,
+  "footOrRampMm": null,
+  "projection": {
+    "motion": "2e46c80b55590340dd0d51b374bbbee19f6afa846310b528993d214637fe1c21",
+    "sourceKeys": 237,
+    "heightOffsetMm": 2.317428590004056e-05,
+    "wheels": [
+      {
+        "wheel": 0,
+        "pads": 64,
+        "vertices": 12576,
+        "matchMaxMm": 2.868691186817009e-05,
+        "groundKeys": 51,
+        "firstLastSeconds": [
+          3.8307292461395264,
+          4.627604007720947
+        ],
+        "staticGapMm": [
+          2.9806746141503027e-05,
+          2.9806746141503027e-05
+        ],
+        "fullTurnGapMm": [
+          9.44825106330427e-06,
+          0.00030546603238690295
+        ]
+      },
+      {
+        "wheel": 1,
+        "pads": 64,
+        "vertices": 12576,
+        "matchMaxMm": 3.405589037942566e-05,
+        "groundKeys": 51,
+        "firstLastSeconds": [
+          3.8307292461395264,
+          4.627604007720947
+        ],
+        "staticGapMm": [
+          2.9806746141392004e-05,
+          2.9806746141392004e-05
+        ],
+        "fullTurnGapMm": [
+          -1.6773350751009275e-05,
+          0.00031822500100986417
+        ]
+      },
+      {
+        "wheel": 2,
+        "pads": 64,
+        "vertices": 12576,
+        "matchMaxMm": 2.8798510409037502e-05,
+        "groundKeys": 51,
+        "firstLastSeconds": [
+          3.8307292461395264,
+          4.627604007720947
+        ],
+        "staticGapMm": [
+          2.9806746141503027e-05,
+          2.9806746141503027e-05
+        ],
+        "fullTurnGapMm": [
+          1.1097577413465842e-05,
+          0.0003111467172942639
+        ]
+      },
+      {
+        "wheel": 3,
+        "pads": 64,
+        "vertices": 12576,
+        "matchMaxMm": 3.3961263015158774e-05,
+        "groundKeys": 51,
+        "firstLastSeconds": [
+          3.8307292461395264,
+          4.627604007720947
+        ],
+        "staticGapMm": [
+          2.9806746141503027e-05,
+          2.9806746141503027e-05
+        ],
+        "fullTurnGapMm": [
+          -1.4220117421359646e-05,
+          0.00032242643106883406
+        ]
+      }
+    ]
+  },
+  "audit": {
+    "dock.glb": {
+      "unchangedTracks": 44,
+      "newFaces": 25528,
+      "armRadiusMm": 173.6728828658901,
+      "originalHullInradiusMm": 174.5532154733492,
+      "coreFaces": 268530,
+      "support": {
+        "LowerKeeper__-1": {
+          "samples": 23554,
+          "minMm": -0.00034340221233719603,
+          "maxMm": 0.00029129933193416946
+        },
+        "LowerKeeper__1": {
+          "samples": 23554,
+          "minMm": -0.0003112419062460958,
+          "maxMm": 0.00031489952351648753
+        }
+      }
+    },
+    "72TS4052-Armored-WIP.vrm": {
+      "unchangedTracks": 45,
+      "coreFaces": 268526,
+      "oldFaces": 242998,
+      "support": {
+        "LowerKeeper__-1": {
+          "samples": 23554,
+          "minMm": -0.00034340221233719603,
+          "maxMm": 0.00029129933193416946
+        },
+        "LowerKeeper__1": {
+          "samples": 23554,
+          "minMm": -0.0003112419062460958,
+          "maxMm": 0.00031489952351648753
+        }
+      }
+    }
+  }
+}
