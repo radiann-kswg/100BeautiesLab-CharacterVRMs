@@ -9,9 +9,9 @@ def stamp(tris, x, y, z, w, h, m=D):                 # x 面へ貼る。外か�
     s = 1 if x > 0 else -1; wd = max(abs(p[0]) for t in tris for p in t) * 2; k = min(h, w / wd); bm = bmesh.new(); [bm.faces.new([bm.verts.new((x, y + s * p[0] * k, z + p[1] * k)) for p in t]) for t in tris]; bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=.001); bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces)); [f.normal_flip() for f in bm.faces if f.normal.x * s < 0]; return solid(bm, "Mark", (0, 0, 0), m)
 def cut(txt, x, y, z, w, h):                        # 彫り込み。斜面の削り跡を縁に細く出す
     s = 1 if x > 0 else -1; a = EMB if txt is None else glyph(txt); k = min(h, w / (max(abs(p[0]) for q in a for p in q) * 2)); b = EMBE if txt is None else glyph(txt, 45 / k); stamp(b, x, y, z, 9e9, k, ML); stamp(a, x + s * .35, y, z, 9e9, k, OX)
-def marks(j, x, y, z, w, num, model="АМ-ЛГ 7274ИС"):  # 機体の左肩は産業ロゴと型番、右肩は 72・74 と番号
+def marks(j, x, y, z, w, num, model="АМ-ЛГ 7274ИС", side=0):  # 機体の左肩は産業ロゴと型番、右肩は 72・74 と番号
     k = w / 244
-    if j > 0: cut(None, x, y, z + 20 * k, 118 * k, 100 * k); cut(model + num, x, y, z - 52 * k, 228 * k, 25 * k)
+    if (side or j) > 0: cut(None, x, y, z + 20 * k, 118 * k, 100 * k); cut(model + num, x, y, z - 52 * k, 228 * k, 25 * k)
     else: [cut(t, x, y - a * k, z + b * k, c_ * k, d_ * k) for t, a, b, c_, d_ in (("72", -74, 26, 65, 42), ("74", -74, -26, 65, 42), (num, 41, 0, 132, 83))]
 ROOT = {}; NUM = None                                # NUM は単体の武装姿の機番。fleet.py の描き込みを使う印
 def bore(o, p, rad, length, axis):                  # 部品の局所座標で丸穴をあける
