@@ -1,0 +1,1005 @@
+{
+  "sha256": "645624682430cc8a71c7c3d474dafd9ccc01a0ee45f6d1a5a1d2bddeb298ba2d",
+  "height_mm": 610.0,
+  "floor_min_mm": 0.0,
+  "floor_max_mm": 0.0,
+  "times": 237,
+  "tracks": 1722,
+  "frames": 205,
+  "fps": 24,
+  "base": "b6a3d9e8fc45708c31229526e53c0be99067770436730e5216b1503b306f762c",
+  "ball": "216346a9ddaa1bb488dc1af7f91b408568268d9e41f01e96ed5fb2aef10718e9",
+  "counts": {
+    "bolts": 180,
+    "armor_triangles": 103080,
+    "panels": 33,
+    "groove": 96,
+    "port": 96,
+    "window": 24,
+    "triangles": 219922,
+    "nodes_excluding_root": 995,
+    "arm_triangles": 29704,
+    "arms": 33,
+    "arm_nodes": 511
+  },
+  "closed_radius_mm": 174.93167249229253,
+  "armor_radius_mm": 174.89997715626563,
+  "closed_low_mm": -9.499490256914545e-08,
+  "arms_closed_mm": 174.19142647653703,
+  "seat_error_mm": 5.557940266208367e-05,
+  "min_overlap_mm": 1.0075639155922982,
+  "max_angle_step_deg": 40.0029979664506,
+  "arms": [
+    {
+      "plate": "Armor__Scissor0_1",
+      "root": "Original__TS hip cover.001",
+      "faces": [
+        109093,
+        30720
+      ],
+      "radius": 1.75,
+      "first": 485,
+      "last": 489,
+      "segments": 1,
+      "closed_radius": 173.64579405651557,
+      "links": [
+        {
+          "min_mm": 84.57375489498261,
+          "max_mm": 183.27073026168296,
+          "stages": 3,
+          "overlap_mm": 23.97526209479726
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor3_1",
+      "root": "Original__TS hip cover.007",
+      "faces": [
+        176642,
+        74093
+      ],
+      "radius": 1.75,
+      "first": 490,
+      "last": 494,
+      "segments": 1,
+      "closed_radius": 173.6445228307118,
+      "links": [
+        {
+          "min_mm": 86.74979281585351,
+          "max_mm": 182.94719049921338,
+          "stages": 3,
+          "overlap_mm": 27.401074623491557
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor2_1",
+      "root": "Original__TS hip cover.005",
+      "faces": [
+        154123,
+        59637
+      ],
+      "radius": 1.75,
+      "first": 495,
+      "last": 499,
+      "segments": 1,
+      "closed_radius": 173.6449305732681,
+      "links": [
+        {
+          "min_mm": 80.2576678527125,
+          "max_mm": 179.35866229534147,
+          "stages": 3,
+          "overlap_mm": 19.457171483956696
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Shoulder2",
+      "root": "Head__TS head base",
+      "faces": [
+        147705,
+        8926
+      ],
+      "radius": 1.75,
+      "first": 500,
+      "last": 507,
+      "segments": 1,
+      "closed_radius": 173.6514345783903,
+      "links": [
+        {
+          "min_mm": 49.902573424495785,
+          "max_mm": 205.279805046116,
+          "stages": 6,
+          "overlap_mm": 7.7271101337841035
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Shoulder3",
+      "root": "Head__TS head base",
+      "faces": [
+        170285,
+        8856
+      ],
+      "radius": 1.75,
+      "first": 508,
+      "last": 514,
+      "segments": 1,
+      "closed_radius": 173.6514347586679,
+      "links": [
+        {
+          "min_mm": 67.66428900127683,
+          "max_mm": 212.9798817025993,
+          "stages": 5,
+          "overlap_mm": 20.2103714609461
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor1_1",
+      "root": "Original__TS hip cover.003",
+      "faces": [
+        131617,
+        45176
+      ],
+      "radius": 1.72,
+      "first": 515,
+      "last": 519,
+      "segments": 1,
+      "closed_radius": 173.64579103064474,
+      "links": [
+        {
+          "min_mm": 84.57374996968241,
+          "max_mm": 183.2707400361919,
+          "stages": 3,
+          "overlap_mm": 24.155243891842147
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Shoulder0",
+      "root": "Bonnet__side1__wall4",
+      "faces": [
+        102577,
+        87032
+      ],
+      "radius": 1.68,
+      "first": 520,
+      "last": 532,
+      "segments": 2,
+      "closed_radius": 173.65276822737067,
+      "links": [
+        {
+          "min_mm": 84.32429726713518,
+          "max_mm": 162.38948319245912,
+          "stages": 3,
+          "overlap_mm": 34.461700946729735
+        },
+        {
+          "min_mm": 35.58203889592613,
+          "max_mm": 107.47525874173192,
+          "stages": 5,
+          "overlap_mm": 6.903726452570924
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor0_2",
+      "root": "X0__boot",
+      "faces": [
+        111843,
+        23360
+      ],
+      "radius": 1.68,
+      "first": 533,
+      "last": 544,
+      "segments": 2,
+      "closed_radius": 173.64108692844755,
+      "links": [
+        {
+          "min_mm": 31.84145060654211,
+          "max_mm": 73.0684176440096,
+          "stages": 4,
+          "overlap_mm": 7.3524460921867
+        },
+        {
+          "min_mm": 123.15759592599973,
+          "max_mm": 217.11489982351654,
+          "stages": 3,
+          "overlap_mm": 65.3489374303973
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Instep0_0",
+      "root": "Keel",
+      "faces": [
+        117340,
+        20865
+      ],
+      "radius": 1.68,
+      "first": 545,
+      "last": 561,
+      "segments": 2,
+      "closed_radius": 173.65437544612175,
+      "links": [
+        {
+          "min_mm": 27.380350999737875,
+          "max_mm": 122.78431799692615,
+          "stages": 8,
+          "overlap_mm": 3.09977541962742
+        },
+        {
+          "min_mm": 70.1548238979388,
+          "max_mm": 204.58495346351617,
+          "stages": 4,
+          "overlap_mm": 14.598105528234397
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Shoulder1",
+      "root": "Bonnet__side-1__wall4",
+      "faces": [
+        125312,
+        86887
+      ],
+      "radius": 1.68,
+      "first": 562,
+      "last": 572,
+      "segments": 2,
+      "closed_radius": 173.6507709640078,
+      "links": [
+        {
+          "min_mm": 52.14021694061557,
+          "max_mm": 104.032691714897,
+          "stages": 3,
+          "overlap_mm": 15.363972744369601
+        },
+        {
+          "min_mm": 71.15608669044191,
+          "max_mm": 166.54687408208878,
+          "stages": 3,
+          "overlap_mm": 12.630709788656123
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor1_2",
+      "root": "X1__boot",
+      "faces": [
+        134571,
+        37779
+      ],
+      "radius": 1.68,
+      "first": 573,
+      "last": 585,
+      "segments": 2,
+      "closed_radius": 173.64215061897826,
+      "links": [
+        {
+          "min_mm": 43.04880917160208,
+          "max_mm": 107.63847726024927,
+          "stages": 4,
+          "overlap_mm": 10.77223178416936
+        },
+        {
+          "min_mm": 43.04879132592915,
+          "max_mm": 108.18984558264914,
+          "stages": 4,
+          "overlap_mm": 10.58843652443593
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor2_2",
+      "root": "X2__boot",
+      "faces": [
+        157137,
+        52238
+      ],
+      "radius": 1.68,
+      "first": 586,
+      "last": 599,
+      "segments": 2,
+      "closed_radius": 173.6433950561153,
+      "links": [
+        {
+          "min_mm": 33.46589598687433,
+          "max_mm": 96.99244051380298,
+          "stages": 5,
+          "overlap_mm": 6.879250159592669
+        },
+        {
+          "min_mm": 39.519902809882794,
+          "max_mm": 104.25313372757515,
+          "stages": 4,
+          "overlap_mm": 7.195495135665816
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Instep2_0",
+      "root": "Keel",
+      "faces": [
+        162510,
+        20863
+      ],
+      "radius": 1.68,
+      "first": 600,
+      "last": 631,
+      "segments": 2,
+      "closed_radius": 173.6601799658736,
+      "links": [
+        {
+          "min_mm": 40.68657100859082,
+          "max_mm": 166.7524972398228,
+          "stages": 7,
+          "overlap_mm": 9.012239414536943
+        },
+        {
+          "min_mm": 20.199775853115927,
+          "max_mm": 169.86573964572173,
+          "stages": 20,
+          "overlap_mm": 1.7162905641115067
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor3_2",
+      "root": "X3__boot",
+      "faces": [
+        179737,
+        66694
+      ],
+      "radius": 1.68,
+      "first": 632,
+      "last": 647,
+      "segments": 2,
+      "closed_radius": 173.6467110238172,
+      "links": [
+        {
+          "min_mm": 32.947503740267436,
+          "max_mm": 110.27379774958156,
+          "stages": 6,
+          "overlap_mm": 6.802237170742036
+        },
+        {
+          "min_mm": 29.583839567785507,
+          "max_mm": 81.94663467809795,
+          "stages": 5,
+          "overlap_mm": 5.788145599400858
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Instep3_2",
+      "root": "Keel",
+      "faces": [
+        189291,
+        20866
+      ],
+      "radius": 1.68,
+      "first": 648,
+      "last": 669,
+      "segments": 2,
+      "closed_radius": 173.6596214679189,
+      "links": [
+        {
+          "min_mm": 20.141459390854788,
+          "max_mm": 105.9215070384887,
+          "stages": 12,
+          "overlap_mm": 1.7178019533590385
+        },
+        {
+          "min_mm": 67.2662398618839,
+          "max_mm": 212.68652216930383,
+          "stages": 5,
+          "overlap_mm": 20.206165138918564
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Instep0_1",
+      "root": "X0__-1__lowerEnd",
+      "faces": [
+        119510,
+        27955
+      ],
+      "radius": 1.24,
+      "first": 670,
+      "last": 696,
+      "segments": 2,
+      "closed_radius": 173.65673311586306,
+      "links": [
+        {
+          "min_mm": 28.598595683218715,
+          "max_mm": 121.48022551763627,
+          "stages": 7,
+          "overlap_mm": 5.094986218670822
+        },
+        {
+          "min_mm": 14.062534254876214,
+          "max_mm": 80.60650061040525,
+          "stages": 15,
+          "overlap_mm": 1.3336671138723961
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Instep0_2",
+      "root": "X0__1__lowerCap",
+      "faces": [
+        121862,
+        33019
+      ],
+      "radius": 1.24,
+      "first": 697,
+      "last": 717,
+      "segments": 2,
+      "closed_radius": 173.66428492338446,
+      "links": [
+        {
+          "min_mm": 29.497027920356214,
+          "max_mm": 182.22566141820352,
+          "stages": 10,
+          "overlap_mm": 4.531611834127995
+        },
+        {
+          "min_mm": 33.92811197800984,
+          "max_mm": 122.95558290138115,
+          "stages": 6,
+          "overlap_mm": 8.082608133465357
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Instep1_0",
+      "root": "X1__-1__lowerCap",
+      "faces": [
+        139889,
+        41681
+      ],
+      "radius": 1.24,
+      "first": 718,
+      "last": 741,
+      "segments": 2,
+      "closed_radius": 173.65615013363146,
+      "links": [
+        {
+          "min_mm": 26.47648984282805,
+          "max_mm": 126.74623138021765,
+          "stages": 8,
+          "overlap_mm": 4.1408011972566445
+        },
+        {
+          "min_mm": 17.46392876107047,
+          "max_mm": 89.8790716320062,
+          "stages": 11,
+          "overlap_mm": 2.2324098396678496
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Instep1_2",
+      "root": "Keel",
+      "faces": [
+        144201,
+        20868
+      ],
+      "radius": 1.24,
+      "first": 742,
+      "last": 760,
+      "segments": 2,
+      "closed_radius": 173.65732398115222,
+      "links": [
+        {
+          "min_mm": 21.363922685021564,
+          "max_mm": 105.75116525078195,
+          "stages": 9,
+          "overlap_mm": 2.813007341356948
+        },
+        {
+          "min_mm": 52.43327141794712,
+          "max_mm": 171.17735392653444,
+          "stages": 5,
+          "overlap_mm": 14.68224718333977
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Instep2_1",
+      "root": "X2__-1__lowerEnd",
+      "faces": [
+        164538,
+        56864
+      ],
+      "radius": 1.24,
+      "first": 761,
+      "last": 777,
+      "segments": 2,
+      "closed_radius": 173.6555539396465,
+      "links": [
+        {
+          "min_mm": 42.59493002819296,
+          "max_mm": 125.82776858395724,
+          "stages": 4,
+          "overlap_mm": 6.743990547893974
+        },
+        {
+          "min_mm": 19.43653224026108,
+          "max_mm": 85.26067527578586,
+          "stages": 8,
+          "overlap_mm": 2.0216444410310483
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Instep2_2",
+      "root": "X2__1__lowerCap",
+      "faces": [
+        166835,
+        61928
+      ],
+      "radius": 1.24,
+      "first": 778,
+      "last": 797,
+      "segments": 2,
+      "closed_radius": 173.66180313808346,
+      "links": [
+        {
+          "min_mm": 30.924559039042332,
+          "max_mm": 189.48814909944358,
+          "stages": 10,
+          "overlap_mm": 5.31081477870388
+        },
+        {
+          "min_mm": 37.23412973656053,
+          "max_mm": 119.48349737392347,
+          "stages": 5,
+          "overlap_mm": 8.606782430561198
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Instep3_0",
+      "root": "X3__-1__lowerCap",
+      "faces": [
+        184926,
+        70588
+      ],
+      "radius": 1.24,
+      "first": 798,
+      "last": 819,
+      "segments": 2,
+      "closed_radius": 173.655558085329,
+      "links": [
+        {
+          "min_mm": 27.870607712814778,
+          "max_mm": 125.79318262892927,
+          "stages": 7,
+          "overlap_mm": 3.526839225256248
+        },
+        {
+          "min_mm": 17.561413077287618,
+          "max_mm": 87.26069377111978,
+          "stages": 10,
+          "overlap_mm": 1.8214837936540205
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Instep3_1",
+      "root": "X3__-1__lowerEnd",
+      "faces": [
+        187081,
+        71328
+      ],
+      "radius": 1.24,
+      "first": 820,
+      "last": 838,
+      "segments": 2,
+      "closed_radius": 173.65731938629693,
+      "links": [
+        {
+          "min_mm": 33.02237618474541,
+          "max_mm": 108.0417313319158,
+          "stages": 5,
+          "overlap_mm": 6.202532361925667
+        },
+        {
+          "min_mm": 20.994390859221358,
+          "max_mm": 101.27517308355445,
+          "stages": 9,
+          "overlap_mm": 2.9567873424204127
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Crown",
+      "root": "Head__TS head base",
+      "faces": [
+        93480,
+        8893
+      ],
+      "radius": 1.0,
+      "first": 839,
+      "last": 856,
+      "segments": 2,
+      "closed_radius": 173.6723951161047,
+      "links": [
+        {
+          "min_mm": 38.335788481553244,
+          "max_mm": 185.99006118812216,
+          "stages": 7,
+          "overlap_mm": 7.143404569468377
+        },
+        {
+          "min_mm": 31.29399464908187,
+          "max_mm": 117.11354207060917,
+          "stages": 6,
+          "overlap_mm": 7.530074431678653
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor0_0",
+      "root": "Armor__Scissor0_1",
+      "faces": [
+        104535,
+        107600
+      ],
+      "radius": 1.24,
+      "first": 857,
+      "last": 871,
+      "segments": 2,
+      "closed_radius": 174.1871395552906,
+      "links": [
+        {
+          "min_mm": 23.734631369208433,
+          "max_mm": 83.46700714639087,
+          "stages": 6,
+          "overlap_mm": 3.7481575320447105
+        },
+        {
+          "min_mm": 24.416416228372736,
+          "max_mm": 53.75850943544117,
+          "stages": 4,
+          "overlap_mm": 6.529031054786216
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor0_3",
+      "root": "Armor__Scissor0_2",
+      "faces": [
+        113858,
+        110808
+      ],
+      "radius": 1.24,
+      "first": 872,
+      "last": 887,
+      "segments": 2,
+      "closed_radius": 174.19142832981456,
+      "links": [
+        {
+          "min_mm": 17.847349841061277,
+          "max_mm": 39.45380219033489,
+          "stages": 4,
+          "overlap_mm": 2.5385320325420455
+        },
+        {
+          "min_mm": 14.194361953317685,
+          "max_mm": 40.55687102714137,
+          "stages": 7,
+          "overlap_mm": 1.777269500633343
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor1_0",
+      "root": "Armor__Scissor1_1",
+      "faces": [
+        127055,
+        130124
+      ],
+      "radius": 1.24,
+      "first": 888,
+      "last": 901,
+      "segments": 2,
+      "closed_radius": 174.1871395552906,
+      "links": [
+        {
+          "min_mm": 24.814001775145513,
+          "max_mm": 89.1672789186468,
+          "stages": 6,
+          "overlap_mm": 3.9033265443813114
+        },
+        {
+          "min_mm": 24.31289901550167,
+          "max_mm": 49.75931211799013,
+          "stages": 3,
+          "overlap_mm": 3.3997010902505567
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor1_3",
+      "root": "Armor__Scissor1_2",
+      "faces": [
+        136382,
+        133332
+      ],
+      "radius": 1.24,
+      "first": 902,
+      "last": 917,
+      "segments": 2,
+      "closed_radius": 174.19142832981456,
+      "links": [
+        {
+          "min_mm": 16.777776537755773,
+          "max_mm": 48.168210193823576,
+          "stages": 6,
+          "overlap_mm": 2.45968826270187
+        },
+        {
+          "min_mm": 13.741447605291837,
+          "max_mm": 32.41700077959477,
+          "stages": 5,
+          "overlap_mm": 1.0075639155922982
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Instep1_1",
+      "root": "X1__toe1-4",
+      "faces": [
+        142033,
+        37267
+      ],
+      "radius": 1.24,
+      "first": 918,
+      "last": 940,
+      "segments": 2,
+      "closed_radius": 173.65731938629693,
+      "links": [
+        {
+          "min_mm": 26.601537826410173,
+          "max_mm": 141.80129296245644,
+          "stages": 9,
+          "overlap_mm": 4.19905964257627
+        },
+        {
+          "min_mm": 17.499399974242987,
+          "max_mm": 76.58822358619955,
+          "stages": 9,
+          "overlap_mm": 2.110801206822097
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor2_0",
+      "root": "Armor__Scissor2_1",
+      "faces": [
+        149581,
+        152648
+      ],
+      "radius": 1.24,
+      "first": 941,
+      "last": 955,
+      "segments": 2,
+      "closed_radius": 174.1871395552906,
+      "links": [
+        {
+          "min_mm": 25.051058839837815,
+          "max_mm": 77.18756389905101,
+          "stages": 5,
+          "overlap_mm": 3.951933304881568
+        },
+        {
+          "min_mm": 24.70400389340035,
+          "max_mm": 66.12225105256807,
+          "stages": 5,
+          "overlap_mm": 6.284441529749123
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor2_3",
+      "root": "Armor__Scissor2_2",
+      "faces": [
+        158925,
+        155856
+      ],
+      "radius": 1.24,
+      "first": 956,
+      "last": 968,
+      "segments": 2,
+      "closed_radius": 174.19142470370048,
+      "links": [
+        {
+          "min_mm": 25.264491712962105,
+          "max_mm": 70.98594293186774,
+          "stages": 5,
+          "overlap_mm": 5.769121732954114
+        },
+        {
+          "min_mm": 24.59549633527442,
+          "max_mm": 48.07835085574125,
+          "stages": 3,
+          "overlap_mm": 4.66407429936254
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor3_0",
+      "root": "Armor__Scissor3_1",
+      "faces": [
+        172107,
+        175172
+      ],
+      "radius": 1.24,
+      "first": 969,
+      "last": 983,
+      "segments": 2,
+      "closed_radius": 174.1871395552906,
+      "links": [
+        {
+          "min_mm": 23.789951833524633,
+          "max_mm": 79.3184567923119,
+          "stages": 6,
+          "overlap_mm": 4.64424710611056
+        },
+        {
+          "min_mm": 24.119478126217516,
+          "max_mm": 53.10193767464249,
+          "stages": 4,
+          "overlap_mm": 6.351989090779236
+        }
+      ]
+    },
+    {
+      "plate": "Armor__Scissor3_3",
+      "root": "Armor__Scissor3_2",
+      "faces": [
+        181437,
+        178384
+      ],
+      "radius": 1.24,
+      "first": 984,
+      "last": 995,
+      "segments": 2,
+      "closed_radius": 174.19142573856797,
+      "links": [
+        {
+          "min_mm": 24.531637281112012,
+          "max_mm": 44.62128455055745,
+          "stages": 3,
+          "overlap_mm": 6.296808345159788
+        },
+        {
+          "min_mm": 19.852486301283992,
+          "max_mm": 42.79459020372927,
+          "stages": 4,
+          "overlap_mm": 4.098435351343175
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+    "frame_count": 103,
+    "triangles_per_frame": 29704,
+    "arm_triangle_tests": 3059512,
+    "mm_tolerance": 0.00025,
+    "crossings": {}
+  },
+  "unchanged_armor_basis": "r11 mesh and every motion channel identical",
+  "boundary_pairs": {
+    "0": {},
+    "23": {},
+    "102": {}
+  },
+  "travel_samples": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {},
+    "7": {},
+    "8": {},
+    "9": {},
+    "10": {},
+    "11": {},
+    "12": {},
+    "13": {},
+    "14": {},
+    "15": {},
+    "16": {},
+    "17": {},
+    "18": {},
+    "19": {},
+    "20": {},
+    "21": {},
+    "22": {},
+    "24": {},
+    "25": {},
+    "26": {},
+    "27": {},
+    "28": {},
+    "29": {},
+    "30": {},
+    "31": {},
+    "32": {},
+    "33": {},
+    "34": {},
+    "35": {},
+    "36": {},
+    "37": {},
+    "38": {},
+    "39": {},
+    "40": {},
+    "41": {},
+    "42": {},
+    "43": {},
+    "44": {},
+    "45": {},
+    "46": {},
+    "47": {},
+    "48": {},
+    "49": {},
+    "50": {},
+    "51": {},
+    "52": {},
+    "53": {},
+    "54": {},
+    "55": {},
+    "56": {},
+    "57": {},
+    "58": {},
+    "59": {},
+    "60": {},
+    "61": {},
+    "62": {},
+    "63": {},
+    "64": {},
+    "65": {},
+    "66": {},
+    "67": {},
+    "68": {},
+    "69": {},
+    "70": {},
+    "71": {},
+    "72": {},
+    "73": {},
+    "74": {},
+    "75": {},
+    "76": {},
+    "77": {},
+    "78": {},
+    "79": {},
+    "80": {},
+    "81": {},
+    "82": {},
+    "83": {},
+    "84": {},
+    "85": {},
+    "86": {},
+    "87": {},
+    "88": {},
+    "89": {},
+    "90": {},
+    "91": {},
+    "92": {},
+    "93": {},
+    "94": {},
+    "95": {},
+    "96": {},
+    "97": {},
+    "98": {},
+    "99": {},
+    "100": {},
+    "101": {}
+  }
+}
