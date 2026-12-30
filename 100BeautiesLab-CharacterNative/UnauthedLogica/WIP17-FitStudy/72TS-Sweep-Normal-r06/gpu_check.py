@@ -123,5 +123,15 @@ if __name__ == "__main__":
         raise ValueError(dev)
     sh = make_shader()
     check(sh)
-    reports = {k: run(sh, folder, k, dev) for k in ("4030", "4052", "4060")}
+    keys = ("4030", "4052") if sys.argv[-1] == "--detail" else ("4030", "4052", "4060")
+    reports = {k: run(sh, folder, k, dev) for k in keys}
+    for k, result in reports.items():
+        root = Path(__file__).resolve().parent.parent
+        if len(keys) == 2:
+            data = json.loads((root / f"72TS{k}-Detail-r07" / "checks.json").read_bytes())
+            expected = data.get("readback", data)["vrm"]
+        else:
+            expected = json.loads((root / "72TS-NormalVRM-r06" / "readback.json").read_bytes())[k]["vrm"]
+        if expected != result["vrm"]:
+            raise ValueError("wrong input revision")
     (folder/"sweep.json").write_text(json.dumps(reports, indent=2)+"\n", "utf8", newline="\n")

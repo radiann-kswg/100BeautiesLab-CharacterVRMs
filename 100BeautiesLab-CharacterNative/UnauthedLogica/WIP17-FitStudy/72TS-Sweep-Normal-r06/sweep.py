@@ -42,9 +42,16 @@ def norm(a):
     return np.linalg.norm(a, axis=-1)
 
 
-def run(folder, k, angle, stroke):
-    v = File(SOURCE/f"72TS{k}-Normal-r06-WIP.vrm")
-    check(v.sha == json.loads((SOURCE/"readback.json").read_bytes())[k]["vrm"], "VRM hash")
+def run(folder, k, angle, stroke, detail=False):
+    if detail:
+        path = HERE.parent / f"72TS{k}-Detail-r07"
+        info = json.loads((path/"checks.json").read_bytes())
+        expected = info.get("readback", info)["vrm"]
+        v = File(path/f"72TS{k}-Normal-r07-WIP.vrm")
+    else:
+        v = File(SOURCE/f"72TS{k}-Normal-r06-WIP.vrm")
+        expected = json.loads((SOURCE/"readback.json").read_bytes())[k]["vrm"]
+    check(v.sha == expected, "VRM hash")
     parts, tri, err = geometry(v)
     indices = sorted(parts)
     names = [v.nodes[i]["name"] for i in indices]
@@ -60,6 +67,25 @@ def run(folder, k, angle, stroke):
     hr = np.einsum("tij,tnjk->tnik", base_inv, r[:, :21])
     rigid_error = float(np.max(norm(hp-hp[0])))
     check(rigid_error < TOL and np.max(np.abs(hr-hr[0])) < 1.e-6, "head attachment")
+    # Separate the four raised crowns from their wider 3 mm bases. A single
+    # box would occupy the space either side of each arch needed by the ankle.
+    extra = 0
+    if detail and k == "4030":
+        boots = [i for i, name in enumerate(names[:count]) if name.endswith("__boot")]
+        check(len(boots) == 4, "boot count")
+        crowns = []
+        for i in boots:
+            faces = xyz[i].reshape(-1, 3, 3)
+            top = faces[:, :, 2].max(axis=1) > 1.5+TOL
+            check(top.any() and not top.all() and faces[top,:,2].min() > 1.5-TOL, "boot seam")
+            xyz[i] = faces[~top].reshape(-1, 3)
+            crowns.append(faces[top].reshape(-1, 3))
+        names[count:count] = [names[i]+"/crown" for i in boots]
+        xyz[count:count] = crowns
+        order = list(range(count)) + boots + list(range(count, len(indices)))
+        p, r = p[:, order], r[:, order]
+        extra = len(boots)
+        count += extra
     # Local bounds of reconstructed mesh vertices, including the original bevels.
     lo = np.stack([x.min(axis=0) for x in xyz])
     hi = np.stack([x.max(axis=0) for x in xyz])
@@ -87,7 +113,7 @@ def run(folder, k, angle, stroke):
         check(shell[:, :, 0].min() > -TOL and
               np.max(np.abs(p[:, i] @ basis - np.outer(travel, [sign, 0, 0]))) < TOL, "shell sides")
         # Separate the actual shoe primitive; the adjacent wall shares part of its footprint.
-        lengths = [len(a) for a, uv in parts[indices[i]]]
+        lengths = [len(a) for a, uv in parts[indices[i-extra]]]
         check(lengths.count(16) == 1, "shoe count")
         lug = np.repeat(np.arange(len(lengths)) == lengths.index(16), lengths)
         shoe = shell[lug].reshape(-1,3)
@@ -139,6 +165,8 @@ def run(folder, k, angle, stroke):
     info = dict(vrm=v.sha, keys=len(times), states=327, interior=count, triangles=tri,
                 head_local_mm=rigid_error, opening_mm=opening, rail_mm=guide, socket_mm=seat,
                 overlap_mm=lap, closed_mm=cavity-parked, port_mm=port-9.)
+    if detail:
+        info.update(parts_inside=count-extra, split_crowns=extra)
     print(k, info, flush=True)
     np.savez(folder/(k+".npz"), table=table, names=names[:count], times=times,
              info=json.dumps(info))
@@ -147,5 +175,10 @@ def run(folder, k, angle, stroke):
 if __name__ == "__main__":
     target = Path(sys.argv[1])
     target.mkdir(parents=True, exist_ok=True)
-    for params in (("4030", 22, 252), ("4052", -23, 272), ("4060", 90, 320)):
-        run(target, *params)
+    detail = sys.argv[2:] == ["--detail"]
+    check(detail or len(sys.argv) == 2, "use --detail for r07 feet and wheels")
+    tests = [("4030", 22, 252), ("4052", -23, 272)]
+    if not detail:
+        tests.append(("4060", 90, 320))
+    for params in tests:
+        run(target, *params, detail=detail)

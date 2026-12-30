@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>72TS　通常姿とコアモード｜r07</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b23;color:#f2f5f8;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1620px;margin:auto;padding:clamp(15px,3vw,50px)}
+h1{margin:.2em 0 .3em;line-height:1.4;font-size:clamp(22px,3vw,38px)}
+h1 span,small,footer{color:#aec5d7;font-size:.88rem;font-weight:400}
+p{margin:.45em 0} a{color:#94e9e0}
+nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:1.2em 0}
+button{background:#223744;color:inherit;font:inherit;padding:.42em .82em;border:1px solid #506979;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#a5eee4;color:#0c2630;border-color:transparent}
+button:hover{border-color:white}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #ffcf88;outline-offset:3px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
+figure{margin:0;overflow:hidden;border-radius:8px;background:#203340}
+img{width:100%;display:block;aspect-ratio:4/3}
+.number img{transform:rotate(180deg)}
+figcaption{padding:.8em 1em}strong{font-size:1.1em}
+input{flex:1;min-width:100px;accent-color:#83ece3;height:34px}
+output{min-width:8.1em;text-align:center;color:#a5eee4}
+aside{border-left:3px solid #eeb479;padding:0 1em;margin:1.5em 0;max-width:70em}
+footer{padding-top:15px;border-top:1px solid #3d5363}
+
+section[data-pair]{grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr))}
+figure[hidden],.row[hidden]{display:none}
+h1{letter-spacing:.02em}
+a:focus-visible,button:focus-visible{outline-offset:4px}
+figcaption{padding:.72em 1em}
+button{min-height:44px}
+</style>
+<main>
+
+<small>UNAUTHED LOGICA　 /　 UNITY PLAY MODE　 /　 r07</small>
+<h1>72TS　通常姿とコアモード <span>制作中</span></h1>
+<p>4030は足の甲、4052は車輪、4060は顔の前で旋回する半球を調整したよ。画像を選ぶと原寸で開くよ。</p>
+<nav aria-label="撮影方向"></nav>
+<div class="row">
+<button id="prev" aria-label="前の撮影コマ">←</button>
+<input aria-label="撮影コマ" type="range" min="0" max="12" step="1" value="6" id="frame">
+<button id="next" aria-label="次の撮影コマ">→</button>
+<output for="frame"></output>
+</div>
+<section aria-label="通常姿とコアの比較"></section>
+<aside aria-live="polite"></aside>
+<footer>Unity 6000.7.0f1 ・ UniVRM 0.131.5 ・ RTX 5060 Ti ・ 960 × 720 px<br>
+<a href="../72TS4030-Detail-r07/README.md">4030の足</a>　<a href="../72TS4052-Detail-r07/README.md">4052の車輪</a>　<a href="../72TS4060-Pivot-r07/index.html">4060の半球を旧版と比較</a>　<a href="README.md">検査記録</a></footer>
+</main>
+<script>
+const frames=[0,6,12,34,56,80,102,124,148,170,192,198,204];
+const options=[
+ ["往復","","全205コマから13枚を選んだよ。0と204が収納、102が通常姿。"],
+ ["正面","102-front","4060の手前の半球は、引き出したあとに付け根の座を中心に45度回るよ。"],
+ ["足と車輪","102-detail","左から4030の足と4052の車輪。開いた殻やレールを残したまま撮影したよ。"],
+ ["接写","102-close","4030の甲の高さは台板から8 mm、4052の車輪の溝は深さ0.16 mm。撮影倍率は機種ごとに変えているよ。"],
+ ["側面","102-side","開いた半球と支持部の位置を横から確認できるよ。"],
+ ["背面","102-back","通常姿の背面と前後の半球の位置を確認できるよ。"],
+ ["照梅印","102-plate","頭部の銘板を正面から撮影。3機とも手前の部品を描いた状態だよ。"],
+ ["断面","102-inspect","比較のためにカメラ近くの部品を切り取っているよ。外からの見え方は「照梅印」で確認してね。"],
+ ["開始時の機番","000-number","収納状態で球殻の上面を撮影。読みやすいように画像だけ180度回転しているよ。"],
+ ["復帰時の機番","204-number","変形を終えた球殻を開始時と同じ条件で撮影したよ。"]
+];
+const $=s=>document.querySelector(s);
+const figures=["4030","4052","4060"].map((k,i)=>{
+ const el=document.createElement("figure");
+ el.innerHTML='<a target="_blank" rel="noopener"><img width="960" height="720" style="height:auto"></a><figcaption><strong>72TS'+k+'</strong>　'+[610,600,600][i]+' mm<br><small>'+['105,274','138,730','104,342'][i]+' 三角形　 /　'+[491,991,1162][i]+' 剛体骨</small></figcaption>';
+ $("section").append(el);
+ return [k,el.querySelector("img"),el.querySelector("a")];
+});
+let mode=0;
+options.forEach(([name],i)=>{
+ const b=document.createElement("button");b.textContent=name;
+ b.onclick=()=>{mode=i;draw()};$("nav").append(b);
+});
+const f=$("#frame");
+function draw(){
+ const [label,suffix,note]=options[mode];
+ const frame=mode===0?frames[+f.value]:Number(suffix.slice(0,3));
+ const name=suffix||String(frame).padStart(3,"0");
+ $(".row").style.display=mode===0?"flex":"none";
+ $("output").value="F"+name.slice(0,3)+"　"+(frame/24).toFixed(2)+" 秒";
+ $("#prev").disabled=+f.value===0;$("#next").disabled=+f.value===12;
+ Array.from($("nav").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(mode===i)));
+ const pair=suffix==="102-detail"||suffix==="102-close";
+ $("section").className=suffix.endsWith("-number")?"number":"";
+ $("section").toggleAttribute("data-pair",pair);
+ for(const [k,img,a] of figures){
+  const pivot=k==="4060";
+  a.parentElement.hidden=pivot&&pair;
+  if(pivot&&pair)continue;
+  a.href=img.src=(pivot?"../72TS4060-Pivot-r07/":"")+k+"-"+name+".png";img.alt="72TS"+k+" "+label+" "+frame+"コマ目";
+ }
+ $("aside").textContent=note;
+}
+f.oninput=draw;$("#prev").onclick=()=>{f.stepDown();draw()};$("#next").onclick=()=>{f.stepUp();draw()};draw();
+</script>
+</html>

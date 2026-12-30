@@ -1,5 +1,6 @@
 ﻿# Isolated Unity batch. Start in the CharacterVRMs root.
-param([switch]$Pivot4060)
+param([switch]$Pivot4060,[switch]$Details)
+if($Pivot4060 -and $Details){throw "Choose a single test set"}
 $ErrorActionPreference='Stop'
 $proj=Join-Path (Get-Location) '.cache/pr8-core35/Project'
 $trial=Join-Path (Get-Location) '.cache/pr8-core35/TSNormal06'
@@ -7,6 +8,12 @@ $ck=$PSScriptRoot
 $revision='r06'
 $count=3
 $extra=@()
+if($Details){
+  $revision='detail'
+  $count=2
+  $trial=Join-Path (Get-Location) '.cache/pr8-core35/TSDetails07'
+  $extra=@('-tsDetails07')
+}
 if($Pivot4060){
   $revision='r07'
   $count=1

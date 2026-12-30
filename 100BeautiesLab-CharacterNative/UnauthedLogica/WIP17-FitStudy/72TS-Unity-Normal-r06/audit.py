@@ -11,7 +11,7 @@ from scipy.spatial.transform import Rotation
 
 ROOT = Path(__file__).resolve().parent
 REV = sys.argv[2] if len(sys.argv) > 2 else "r06"
-DATA = ROOT.parent / {"r06": "72TS-NormalVRM-r06", "r07": "72TS4060-Pivot-r07"}[REV]
+DATA = ROOT.parent / {"r06": "72TS-NormalVRM-r06", "r07": "72TS4060-Pivot-r07", "detail": "."}[REV]
 OUT = Path(sys.argv[1])
 SHOTS = (0, 6, 12, 34, 56, 80, 102, 124, 148, 170, 192, 198, 204)
 if REV == "r07":
@@ -65,8 +65,9 @@ def verify(item):
     assert np.max(np.abs(baked[[0, 2], 3] - (610 if k=="4030" else 600))) < .01
     assert np.max(np.abs(baked[[1, 3], 4] - 174.931673)) < .01
     images = {}
+    details = ["102-detail", "102-close"] if REV == "detail" else []
     for label in [f"{i:03}" for i in SHOTS] + ["000-number", "204-number", "102-plate",
-                                                "102-inspect", "102-front", "102-back", "102-side"]:
+                                                "102-inspect", "102-front", "102-back", "102-side"] + details:
         path = OUT / f"{k}-{label}.png"
         im = np.asarray(Image.open(path).convert("RGB"), dtype=np.int16)
         assert im.shape == (720, 960, 3)
@@ -90,5 +91,5 @@ if __name__ == "__main__":
         r = verify(entry)
         print(r["id"], r["samples"], r["max_world_mm"], r["deployed_top_mm"], r["closed_radius_mm"])
         reports.append(r)
-    assert [r["id"] for r in reports] == (["4060"] if REV == "r07" else ["4030","4052","4060"])
+    assert [r["id"] for r in reports] == {"r07":["4060"], "detail":["4030","4052"], "r06":["4030","4052","4060"]}[REV]
     (OUT / "results.json").write_text(json.dumps(reports, indent=2)+"\n", "utf8", newline="\n")

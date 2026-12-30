@@ -3,12 +3,20 @@ import json,hashlib,struct,sys
 from pathlib import Path
 import numpy as np
 here=Path(__file__).resolve().parent
-rev=sys.argv[2] if len(sys.argv)>2 else 'r06'
-src=here.parent/{'r06':'72TS-NormalVRM-r06','r07':'72TS4060-Pivot-r07'}[rev]
+mode=sys.argv[2] if len(sys.argv)>2 else 'r06'
+rev='r07' if mode=='detail' else mode
+src=here.parent/{'r06':'72TS-NormalVRM-r06','r07':'72TS4060-Pivot-r07','detail':'.'}[mode]
 out=Path(sys.argv[1]);out.mkdir(exist_ok=True,parents=True)
-pins=json.loads((src/'readback.json').read_bytes())
+if mode=='detail':
+    pins={}
+    for k in ('4030','4052'):
+        detail=json.loads((src/f'72TS{k}-Detail-r07'/'checks.json').read_bytes())
+        pins[k]=detail.get('readback',detail)
+else:
+    pins=json.loads((src/'readback.json').read_bytes())
 def prep(k):
-    p=src/f'72TS{k}-Normal-{rev}-WIP.vrm'
+    folder=src/f'72TS{k}-Detail-r07' if mode=='detail' else src
+    p=folder/f'72TS{k}-Normal-{rev}-WIP.vrm'
     info=pins[k]
     b=p.read_bytes();sha=hashlib.sha256(b).hexdigest()
     assert sha==info['vrm']
@@ -54,7 +62,7 @@ def prep(k):
         times.astype('<f').tofile(f);v.tofile(f)
     print(k,len(ns),len(times),len(keys),'grid motion reversal max mm',err)
     assert err==0 and np.array_equal(v[:205],v[204::-1])
-    return dict(id=k,sha=sha,tri=info['triangles'],file=p.name,keys=len(keys),
+    return dict(id=k,sha=sha,tri=info['triangles'],file=p.relative_to(src).as_posix(),keys=len(keys),
                 extra=len(times)-205,nodes=len(ns),channels=len(a['channels']),reversalMM=err,
                 skins=len(d['skins']),player=hashlib.sha256((here/'TSNormalPlayer.cs.txt').read_bytes()).hexdigest())
 m=dict(items=[prep(k) for k in pins])
