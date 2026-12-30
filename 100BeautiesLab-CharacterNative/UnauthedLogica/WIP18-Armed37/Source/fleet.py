@@ -41,7 +41,7 @@ def chop(j, x, upper, fore):                         # 肩と肘で振り上げ�
 def fire(i, n_, fn, d=(0, 46, 0)): moved(fn, M.Translation(V(d) * pulse(phase(i, n_), .055)))
 def detail(o, k, c, h, j, num, plate, vent, groove, trim, on, pt):   # 名前ごとの描き込み。真なら済み
     A_ = (o, c, h); MK = MARKS.get(num)
-    if MK and k == MK[0] and (o.matrix_basis @ V(c)).z > MK[6]: plate(*A_, "x", j, MK[1], MK[2], MK[3], MK[4], W if len(num) == 4 else A, False); tag(*A_, j, on, MK[5], MK[3], MK[4], num); return True
+    if MK and k == MK[0] and (o.matrix_basis @ V(c)).z > MK[6]: [(plate(*A_, "x", q, MK[1], MK[2], MK[3], MK[4], W if len(num) == 4 else A, False), tag(*A_, q, on, MK[5], MK[3], MK[4], num)) for q in (sides if k == "Brow" else (j,))]; return True
     if len(num) == 4: return k != "Door"                 # 72TS は静かな面のまま。扉の金具だけ足す
     if k == "Head" and num == "04" or k == "Pod" and num == "10": return True                  # 横顔の形から起こした頭。箱の頭の描き込みは合わない
     if k == "Road wheel": on(o, lambda: (cyl("Race", (0, 0, j * h[2]), h[0] * .78, 6, D, Z, 2), [cyl("Bolt", (h[0] * .6 * cos(radians(a)), h[0] * .6 * sin(radians(a)), j * (h[2] + 3)), 6, 6, A, Z, 1) for a in range(0, 360, 60)]))
@@ -71,8 +71,8 @@ def detail(o, k, c, h, j, num, plate, vent, groove, trim, on, pt):   # 名前ご
         [trim(*A_, "x", 1, h[1] * 1.6, 10, 0, v * (h[2] - 16), G, 6) for v in sides]; [on(o, lambda y=y, z=z: cyl("Bolt", pt(c, h, "x", 1, y * (h[1] - 22), z * (h[2] - 40), 1), 8, 8, D, X, 1)) for y in sides for z in sides]
         [groove(*A_, "y", s, 3, h[2] * 1.3, -h[0] * .35) for s in sides]; vent(*A_, "z", 1, h[0] * 1.1, h[1] * .7, 0, 0, 3) if h[1] > 85 else None
     elif k in ("Roof", "Drum roof"):                    # 銘板は屋根の左右の縁に立てる
-        for s in (sides if k == "Roof" else (1 if (o.matrix_basis @ V(c)).x > 0 else -1,)):
-            on(o, lambda s=s: (box("Seam", (c[0] + s * (h[0] - 6), c[1], c[2] - 6), (12, 206, 96), D, 2), box("Panel", (c[0] + s * (h[0] + 2), c[1], c[2] - 6), (12, 200, 90), A, 5), marks(s, c[0] + s * (h[0] + 8.6), c[1], c[2] - 6, 150, num)))
+        for s in (sides if k == "Roof" else ((1 if (o.matrix_basis @ V(c)).x > 0 else -1) * (1 if (o.matrix_basis.to_3x3() @ V(X)).x > 0 else -1),)):
+            on(o, lambda s=s: (box("Seam", (c[0] + s * (h[0] - 6), c[1], c[2] - 6), (12, 206, 96), D, 2), box("Panel", (c[0] + s * (h[0] + 2), c[1], c[2] - 6), (12, 200, 90), A, 5), marks(s, c[0] + s * (h[0] + 8.6), c[1], c[2] - 6, 150, num, side=s * (1 if (o.matrix_basis.to_3x3() @ V(X)).x > 0 else -1))))
         on(o, lambda: [cyl("Bolt", (h[0] * .84 * cos(radians(a)), h[0] * .84 * sin(radians(a)), h[2]), 9, 7, G, Z, 1) for a in range(15, 360, 30)] + [ring("Seam", (0, 0, h[2]), h[0] * .7, 2.5, D, Z)])
     elif k in ("Thigh", "Shin"): [on(o, lambda a=a, s=s, v=v: cyl("Screw", pt(c, h, a, s, 0, v * h[2] * (.35 if num == "393" else .55), 0), 9, 7, G, X if a == "x" else Y, 1)) for a in ("y" if num == "393" and k == "Shin" else "xy") for s in sides for v in sides]
     elif k == "Foot": num != "393" and groove(*A_, "z", 1, h[0] * 1.6, 3)
