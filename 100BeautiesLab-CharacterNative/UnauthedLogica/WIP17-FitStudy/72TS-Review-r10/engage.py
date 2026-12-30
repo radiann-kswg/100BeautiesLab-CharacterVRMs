@@ -39,9 +39,11 @@ def analysis(f,contacts):
         t=t[:,:,[1,0,2]]*[1,-1,1]
     return check,gaps
 
-def make(k):
-    src=ROOT.parent/'72TS-ArmorCore-r10'/k/'ball.glb'
-    fit=h.read(ROOT/'fit.json')[k]
+def make(k, *, src=None, fit=None, out=ROOT):
+    if src is None:
+        src=ROOT.parent/'72TS-ArmorCore-r10'/k/'ball.glb'
+    if fit is None:
+        fit=h.read(ROOT/'fit.json')[k]
     assert h.sha(src)==fit['sha']
     hits,margins=analysis(src,fit['contacts'])
     # Single hierarchy under the original Z-up to Y-up transform. The housing
@@ -80,7 +82,7 @@ def make(k):
     keys(base,'translation',[0,1,2,4,5,7,8,9],[[0,0,z] for z in [.2347,.1747,.1747,.4797,.4797,.1747,.1747,.2347]])
     for j in range(4):
         keys(base+2*j+2,'rotation',[0,1,2,7,8,9],[[0,-sin(a),0,cos(a)] for a in [0,0,pi/4,pi/4,0,0]])
-    dst=ROOT/('72TS'+k+'-SeatRelease.glb')
+    dst=out/('72TS'+k+'-SeatRelease.glb')
     targets(ball)
     save(dst,h.pack(ball,w.b))
     g,b=h.unpack(dst)
@@ -110,7 +112,7 @@ def make(k):
                 yoke_clearance_over_ball_mm=177-1.65-fit['radius_mm'],
                 lower_tip_above_floor_mm=174.7+Z-max(hypot(X-t[2],TH)for t in hits),
                 still_to_check=['support reactions','actuation','top restraint','shell opening','H assembly'])
-    save(ROOT/(k+'-seat.json'),(json.dumps(report,indent=2)+'\n').encode())
+    save(out/(k+'-seat.json'),(json.dumps(report,indent=2)+'\n').encode())
     print(k,report['sha'],report['max_foot_shape_error_mm'],report['lower_tip_above_floor_mm'])
 
 if __name__=='__main__':

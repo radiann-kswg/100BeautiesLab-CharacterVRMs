@@ -85,7 +85,7 @@ def check_tracks(v, d):
     return runs
 
 
-def geometry(v):
+def geometry(v, serial_nodes=("Shell__-1", "Shell__1")):
     parts = defaultdict(list)
     stamps = set()
     serial = set()
@@ -129,7 +129,7 @@ def geometry(v):
                     check(uv is not None, "serial UV")
                     serial.add(v.nodes[bone]["name"])
                 parts[bone].append((local, uv))
-    check(stamps == {"Head__Plaque"} and serial == {"Shell__-1", "Shell__1"}, "marking")
+    check(stamps == {"Head__Plaque"} and serial == set(serial_nodes), "marking")
     check(bind_error < .000001 and tri <= 300000, "bind or triangle limit")
     return parts, tri, bind_error
 
@@ -205,9 +205,10 @@ def poses(v, d, motion, parts):
     return error, radius, hi[1]-lo[1], lo, min_all
 
 
-def inspect(path, number):
+def inspect(path, number, *, source=None, serial_nodes=("Shell__-1", "Shell__1")):
     v = File(path)
-    source, = GLB.glob(f"72TS{number}*.glb")
+    if source is None:
+        source, = GLB.glob(f"72TS{number}*.glb")
     d = File(source)
     template = f"72TS{number}-Normal-A"
     a = File(HERE.parent / "72TS-Unity-r01" / "Models" / template / (template + "-WIP.vrm"))
@@ -227,12 +228,13 @@ def inspect(path, number):
     check([v.view(i["bufferView"]) for i in v.g["images"]] ==
           [d.view(i["bufferView"]) for i in d.g["images"]], "texture bytes")
     tracks = check_tracks(v, d)
-    parts, triangles, rest = geometry(v)
+    parts, triangles, rest = geometry(v, serial_nodes)
     error, radius, height, floor, min_all = poses(v, d, tracks, parts)
     check(abs(height - (610 if number == "4030" else 600)) < .001, "height")
+    marking = {"serial_halves": 2} if len(serial_nodes) == 2 else {"serial_nodes": list(serial_nodes)}
     return dict(unit=number, vrm=v.sha, shell=d.sha, template=a.sha, parts=len(parts),
                 triangles=triangles, tracks=len(tracks), materials=len(v.g["materials"]),
-                skins=len(v.g["skins"]), stamp_plates=1, serial_halves=2, fps=24, samples=205,
+                skins=len(v.g["skins"]), stamp_plates=1, **marking, fps=24, samples=205,
                 max_corner_error_mm=round(error*1000, 9), max_bind_error_mm=round(rest*1000, 9),
                 height_mm=round(float(height), 6), closed_radius_mm=round(float(radius), 6),
                 minimum_all_keys_mm=round(min_all, 7), floor_mm=[round(float(x), 7) for x in floor])

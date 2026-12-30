@@ -21,8 +21,9 @@ def support(skin,y0,y1,z=-90.):
                 if q[0]>best[0]:best=(q[0],name,q)
     return best
 
-def measure(k):
-    path=ROOT.parent/'72TS-ArmorCore-r10'/k/'ball.glb'
+def measure(k, path=None):
+    if path is None:
+        path=ROOT.parent/'72TS-ArmorCore-r10'/k/'ball.glb'
     g,b=h.unpack(path)
     world=h.world(g)
     assert len(g['nodes'][0]['children'])==len(g['nodes'])-1
