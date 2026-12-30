@@ -1,0 +1,262 @@
+{
+  "4030": {
+    "glb": "fd7fe004a46e53f341919c8c3be634db8ccc6b692c494b36c221ce229bbe5e65",
+    "vrm": "10d34ea08730ea8102586a3ec59c14f75a3ba5956a4c569f71e4c89f67970932",
+    "controller": "8854f24817fcf5c18399ea1b3e21b926fb45833c8226f129bf7141a29860676a",
+    "normal": {
+      "vrm": "2b3389f3bddd59a9ec727fc7323f07c47012744d03b02bda8788d4f64b3bd544",
+      "glb": "b6a3d9e8fc45708c31229526e53c0be99067770436730e5216b1503b306f762c",
+      "duration_s": 8.5,
+      "unity_samples": 905,
+      "max_mm": 1.49011612e-05,
+      "max_deg": 1.564993e-05
+    },
+    "max_world_error_mm": 5.0514936447143555e-05,
+    "keys": {
+      "Transfer__Core": 3885,
+      "LowerKeeper__-1": 4767,
+      "LowerKeeper__1": 4767
+    },
+    "timing": {
+      "locked": [
+        [
+          92,
+          222
+        ],
+        [
+          378,
+          508
+        ]
+      ],
+      "grounded_and_locked": [
+        [
+          191,
+          222
+        ],
+        [
+          378,
+          409
+        ]
+      ],
+      "offset_frames": [
+        [
+          267,
+          333
+        ]
+      ],
+      "shoe_clearance_min_during_offset": 25.20382226109507,
+      "stopped_center": [
+        1098.3149738311758,
+        40.000036358833164,
+        174.69998449087132
+      ],
+      "turn_deg": 360.0,
+      "displacement": 1098.314996534,
+      "bounds": {
+        "clearance_lower_bound_R175": 5.62158998630818,
+        "limiting_part": "XLink__149",
+        "max_relative": 585.8500003814697,
+        "axis": "X",
+        "subkey_input_error_max": 5.957766757092031e-05,
+        "lateral_and_height_change_max": 0.23162364959716797,
+        "rolling_lower_bound_R175": 5.389966336711012,
+        "normal_r11_margin": 107.2172429607956
+      },
+      "composed_frames": 805,
+      "controller_samples": 809
+    },
+    "geometry": {
+      "-1": {
+        "rock_z_separation": 2.8000001117587203,
+        "spindle_upper_bound_mm": [
+          0.0026622846633435897,
+          0.002662284663348026
+        ]
+      },
+      "1": {
+        "rock_z_separation": 2.8000001117587203,
+        "spindle_upper_bound_mm": [
+          0.0026622846633435897,
+          0.002662284663348026
+        ]
+      },
+      "belly": {
+        "0": {
+          "guide_overlap_min": 163.0,
+          "stage_overlap_min": 19.174974411725998,
+          "lower_end_in_ring_band_z": 1.9999993741512299
+        },
+        "1": {
+          "guide_overlap_min": 163.0,
+          "stage_overlap_min": 19.174974411725998,
+          "lower_end_in_ring_band_z": 1.9999993741512299
+        },
+        "2": {
+          "guide_overlap_min": 163.0,
+          "stage_overlap_min": 19.174974411725998,
+          "lower_end_in_ring_band_z": 1.9999993741512299
+        },
+        "3": {
+          "guide_overlap_min": 163.0,
+          "stage_overlap_min": 19.174974411725998,
+          "lower_end_in_ring_band_z": 1.9999993741512299
+        }
+      }
+    },
+    "producer_contact": {
+      "LowerKeeper__-1": {
+        "samples": 23554,
+        "minMm": -0.0003265057555381645,
+        "maxMm": 0.0003376080560428818
+      },
+      "LowerKeeper__1": {
+        "samples": 23554,
+        "minMm": -0.0003265057555381645,
+        "maxMm": 0.0003376080560428818
+      }
+    },
+    "roller_match": {
+      "LowerKeeper__-1": {
+        "samples": 23554,
+        "max_abs": 0.0003376080560428818
+      },
+      "LowerKeeper__1": {
+        "samples": 23554,
+        "max_abs": 0.0003376080560428818
+      }
+    },
+    "clearance_groups": 5
+  },
+  "4052": {
+    "glb": "b8dc173d62450d0c309dcbea917ff77f2ecc9d8542b2065a97766e17e39bc7b6",
+    "vrm": "2cfcd97193f8acbc011c59c44ecf27f6f1d0ce2929ebc7a8e12690af6597602e",
+    "controller": "8854f24817fcf5c18399ea1b3e21b926fb45833c8226f129bf7141a29860676a",
+    "normal": {
+      "vrm": "fb4e4e434cd5078ef8d0d1eb7a9239129a82bd5fa121c257a3bf6350c79c80ac",
+      "glb": "eaaf4da056890498ff2fe29797bfb8d563b1db6769dd9b608498cd623f7ee838",
+      "duration_s": 8.5,
+      "unity_samples": 905,
+      "max_mm": 2.71205226e-05,
+      "max_deg": 4.0118277e-05
+    },
+    "max_world_error_mm": 1.7881393432617188e-06,
+    "keys": {
+      "Transfer__Core": 3933,
+      "LowerKeeper__-1": 4473,
+      "LowerKeeper__1": 4473
+    },
+    "timing": {
+      "locked": [
+        [
+          92,
+          222
+        ],
+        [
+          378,
+          508
+        ]
+      ],
+      "grounded_and_locked": [
+        [
+          217,
+          222
+        ],
+        [
+          378,
+          383
+        ]
+      ],
+      "offset_frames": [
+        [
+          267,
+          333
+        ]
+      ],
+      "shoe_clearance_min_during_offset": 25.30328006148352,
+      "stopped_center": [
+        -2.6702881683604573e-05,
+        1738.7299090623858,
+        174.70002174377396
+      ],
+      "turn_deg": 360.0,
+      "displacement": 1098.729925603,
+      "bounds": {
+        "clearance_lower_bound_R175": 6.033434671108267,
+        "limiting_part": "4052_Wishbone_2",
+        "max_relative": 178.90000343322754,
+        "axis": "Y",
+        "subkey_input_error_max": 5.959114696452161e-05,
+        "lateral_and_height_change_max": 0.23162364959716797,
+        "rolling_lower_bound_R175": 5.801811021511099,
+        "normal_r11_margin": 496.0985716622947
+      },
+      "composed_frames": 805,
+      "controller_samples": 809
+    },
+    "geometry": {
+      "-1": {
+        "rock_z_separation": 2.8000001117587203,
+        "spindle_upper_bound_mm": [
+          0.0026622846633435897,
+          0.002662284663348026
+        ],
+        "guard_clearance_x": {
+          "UpperKeeper__-1": 30.849996022880077,
+          "Ceiling__-1": 28.849997222423553
+        },
+        "head_contact_y_gap": [
+          0.0,
+          0.0
+        ],
+        "head_x_offset_max": 0.0,
+        "head_above_rod_center_min": 3.9999932050704956,
+        "vertical_overlap_min": 35.55096313357353,
+        "horizontal_overlap_min": 36.9999660179019,
+        "pin_to_R175": 3.399994969367981
+      },
+      "1": {
+        "rock_z_separation": 2.8000001117587203,
+        "spindle_upper_bound_mm": [
+          0.0026622846633435897,
+          0.002662284663348026
+        ],
+        "guard_clearance_x": {
+          "UpperKeeper__1": 30.849996022880077,
+          "Ceiling__1": 28.849997222423553
+        },
+        "head_contact_y_gap": [
+          0.0,
+          0.0
+        ],
+        "head_x_offset_max": 0.0,
+        "head_above_rod_center_min": 3.9999932050704956,
+        "vertical_overlap_min": 35.55096313357353,
+        "horizontal_overlap_min": 36.9999660179019,
+        "pin_to_R175": 3.399994969367981
+      }
+    },
+    "producer_contact": {
+      "LowerKeeper__-1": {
+        "samples": 23554,
+        "minMm": -0.00034340221233719603,
+        "maxMm": 0.00029129933193416946
+      },
+      "LowerKeeper__1": {
+        "samples": 23554,
+        "minMm": -0.0003112419062460958,
+        "maxMm": 0.00031489952351648753
+      }
+    },
+    "roller_match": {
+      "LowerKeeper__-1": {
+        "samples": 23554,
+        "max_abs": 0.00034340221233719603
+      },
+      "LowerKeeper__1": {
+        "samples": 23554,
+        "max_abs": 0.00031489952351648753
+      }
+    },
+    "clearance_groups": 18
+  }
+}
