@@ -1,0 +1,378 @@
+{
+  "unit": "4030",
+  "vrm": "251a848e461a67154e13e9c1fb0146512f3c3d37a25ac2d59dfcb19d1b38dbea",
+  "shell": "3cbf4636b78560ba7129c9b0db2cae14f13756daf0484600290e8f21014577ac",
+  "template": "97d0a9e4e9148f97a6d4ac5b3506d6a89f721d6ce8fbdbfd1fe0a4e4a547286e",
+  "parts": 491,
+  "triangles": 137018,
+  "tracks": 672,
+  "materials": 19,
+  "skins": 4,
+  "stamp_plates": 1,
+  "serial_halves": 2,
+  "fps": 24,
+  "samples": 205,
+  "max_corner_error_mm": 3.3408e-05,
+  "max_bind_error_mm": 1.9195e-05,
+  "height_mm": 610.000014,
+  "closed_radius_mm": 174.931673,
+  "minimum_all_keys_mm": -2e-07,
+  "floor_mm": [
+    -2e-07,
+    -2e-07
+  ],
+  "source_vrm": "a82ea1d100a247f9a06fb719daf12959535d5c023dfc8963a60f1b010b6014bb",
+  "source_glb": "3e81c6571cbef09d86edce7e2f12ccd03928d16e4cb4fc2f9a8cf729ca9fc5b3",
+  "unchanged": 263,
+  "joints": {
+    "bore_pairs": [
+      [
+        "X0__-1__cross",
+        "X0__common"
+      ],
+      [
+        "X0__-1__lowerEnd",
+        "X0__-1__lowerPin"
+      ],
+      [
+        "X0__-1__upperEnd",
+        "X0__-1__upperPin"
+      ],
+      [
+        "X0__1__cross",
+        "X0__common"
+      ],
+      [
+        "X0__1__lowerEnd",
+        "X0__1__lowerPin"
+      ],
+      [
+        "X0__1__upperEnd",
+        "X0__1__upperPin"
+      ],
+      [
+        "X1__-1__cross",
+        "X1__common"
+      ],
+      [
+        "X1__-1__lowerEnd",
+        "X1__-1__lowerPin"
+      ],
+      [
+        "X1__-1__upperEnd",
+        "X1__-1__upperPin"
+      ],
+      [
+        "X1__1__cross",
+        "X1__common"
+      ],
+      [
+        "X1__1__lowerEnd",
+        "X1__1__lowerPin"
+      ],
+      [
+        "X1__1__upperEnd",
+        "X1__1__upperPin"
+      ],
+      [
+        "X2__-1__cross",
+        "X2__common"
+      ],
+      [
+        "X2__-1__lowerEnd",
+        "X2__-1__lowerPin"
+      ],
+      [
+        "X2__-1__upperEnd",
+        "X2__-1__upperPin"
+      ],
+      [
+        "X2__1__cross",
+        "X2__common"
+      ],
+      [
+        "X2__1__lowerEnd",
+        "X2__1__lowerPin"
+      ],
+      [
+        "X2__1__upperEnd",
+        "X2__1__upperPin"
+      ],
+      [
+        "X3__-1__cross",
+        "X3__common"
+      ],
+      [
+        "X3__-1__lowerEnd",
+        "X3__-1__lowerPin"
+      ],
+      [
+        "X3__-1__upperEnd",
+        "X3__-1__upperPin"
+      ],
+      [
+        "X3__1__cross",
+        "X3__common"
+      ],
+      [
+        "X3__1__lowerEnd",
+        "X3__1__lowerPin"
+      ],
+      [
+        "X3__1__upperEnd",
+        "X3__1__upperPin"
+      ]
+    ],
+    "bore_count": 24,
+    "sockets": [
+      [
+        "X0__-1__lowerCap",
+        "X0__-1__lowerPin"
+      ],
+      [
+        "X0__-1__shaft",
+        "X0__common"
+      ],
+      [
+        "X0__-1__upperCap",
+        "X0__-1__upperPin"
+      ],
+      [
+        "X0__1__lowerCap",
+        "X0__1__lowerPin"
+      ],
+      [
+        "X0__1__shaft",
+        "X0__common"
+      ],
+      [
+        "X0__1__upperCap",
+        "X0__1__upperPin"
+      ],
+      [
+        "X1__-1__lowerCap",
+        "X1__-1__lowerPin"
+      ],
+      [
+        "X1__-1__shaft",
+        "X1__common"
+      ],
+      [
+        "X1__-1__upperCap",
+        "X1__-1__upperPin"
+      ],
+      [
+        "X1__1__lowerCap",
+        "X1__1__lowerPin"
+      ],
+      [
+        "X1__1__shaft",
+        "X1__common"
+      ],
+      [
+        "X1__1__upperCap",
+        "X1__1__upperPin"
+      ],
+      [
+        "X2__-1__lowerCap",
+        "X2__-1__lowerPin"
+      ],
+      [
+        "X2__-1__shaft",
+        "X2__common"
+      ],
+      [
+        "X2__-1__upperCap",
+        "X2__-1__upperPin"
+      ],
+      [
+        "X2__1__lowerCap",
+        "X2__1__lowerPin"
+      ],
+      [
+        "X2__1__shaft",
+        "X2__common"
+      ],
+      [
+        "X2__1__upperCap",
+        "X2__1__upperPin"
+      ],
+      [
+        "X3__-1__lowerCap",
+        "X3__-1__lowerPin"
+      ],
+      [
+        "X3__-1__shaft",
+        "X3__common"
+      ],
+      [
+        "X3__-1__upperCap",
+        "X3__-1__upperPin"
+      ],
+      [
+        "X3__1__lowerCap",
+        "X3__1__lowerPin"
+      ],
+      [
+        "X3__1__shaft",
+        "X3__common"
+      ],
+      [
+        "X3__1__upperCap",
+        "X3__1__upperPin"
+      ]
+    ],
+    "socket_depth_mm": 0.85,
+    "socket_radial_mm": 0.06783782129635926,
+    "blade_to_shaft_mm": {
+      "X0__-1__lower1 / X0__-1__shaft": 1.0457397661659882,
+      "X0__-1__lower1 / X0__common": 1.0457242318941895,
+      "X0__-1__shaft / X0__-1__upper1": 1.0457333710894878,
+      "X0__-1__upper1 / X0__common": 1.0457441984664295,
+      "X0__1__lower1 / X0__1__shaft": 1.045717364179834,
+      "X0__1__lower1 / X0__common": 1.0457282793527267,
+      "X0__1__shaft / X0__1__upper1": 1.0457408719141879,
+      "X0__1__upper1 / X0__common": 1.0457252498466505,
+      "X1__-1__lower1 / X1__-1__shaft": 1.045739754757371,
+      "X1__-1__lower1 / X1__common": 1.0457241326898354,
+      "X1__-1__shaft / X1__-1__upper1": 1.0457333824978403,
+      "X1__-1__upper1 / X1__common": 1.0457442976707312,
+      "X1__1__lower1 / X1__1__shaft": 1.0457173527714798,
+      "X1__1__lower1 / X1__common": 1.0457281801484233,
+      "X1__1__shaft / X1__1__upper1": 1.0457408833228015,
+      "X1__1__upper1 / X1__common": 1.045725349051002,
+      "X2__-1__lower1 / X2__-1__shaft": 1.045739766165998,
+      "X2__-1__lower1 / X2__common": 1.045724231894202,
+      "X2__-1__shaft / X2__-1__upper1": 1.0457333710894772,
+      "X2__-1__upper1 / X2__common": 1.0457441984664162,
+      "X2__1__lower1 / X2__1__shaft": 1.0457173641798456,
+      "X2__1__lower1 / X2__common": 1.0457282793527392,
+      "X2__1__shaft / X2__1__upper1": 1.0457408719141745,
+      "X2__1__upper1 / X2__common": 1.0457252498466372,
+      "X3__-1__lower1 / X3__-1__shaft": 1.045739754757355,
+      "X3__-1__lower1 / X3__common": 1.0457241326898221,
+      "X3__-1__shaft / X3__-1__upper1": 1.0457333824978554,
+      "X3__-1__upper1 / X3__common": 1.0457442976707427,
+      "X3__1__lower1 / X3__1__shaft": 1.0457173527714647,
+      "X3__1__lower1 / X3__common": 1.045728180148409,
+      "X3__1__shaft / X3__1__upper1": 1.0457408833228157,
+      "X3__1__upper1 / X3__common": 1.0457253490510134
+    },
+    "min_blade_to_shaft_mm": 1.0457173527714647,
+    "deployed_sole_error_mm": 0.0,
+    "upper_rail_pairs": 8,
+    "radial_clearance_lower_mm": 0.11253008564605246,
+    "retainer_radial_overlap_lower_mm": 0.7986127973576669,
+    "slider_pairs": 160,
+    "min_flat_lap_mm": 2.3980094436036157,
+    "ankle_patches": 8,
+    "ankle_patch_mm2": 52.0,
+    "sole_pairs": 48,
+    "min_leaf_mm2": 486.9276886768854,
+    "max_sole_plane_error_mm": 6.51925802230835e-06,
+    "max_joint_error_mm": 1.875396562578402e-05
+  },
+  "other_r07": {
+    "4052": {
+      "shell": "9ce564b1e032b112f55a69ab6cc405e4d414169e56aa785368c586d398eae6b8",
+      "frame": 102,
+      "pad_mm": -9.499490256914545e-08,
+      "wheel_min_mm": [
+        [
+          0.02999999560415685,
+          "Wheel0__sole8__3"
+        ],
+        [
+          0.029999995604156796,
+          "Wheel1__sole8__3"
+        ],
+        [
+          0.02999999560415685,
+          "Wheel2__sole8__3"
+        ],
+        [
+          0.02999999560415685,
+          "Wheel3__sole8__3"
+        ]
+      ]
+    },
+    "4060": {
+      "shell": "19d06615afd30a58dcf529a0e134af262fee6d44d43c00bff8c5cec0a15fc8ed",
+      "frame": 102,
+      "pad_mm": -9.499490256914545e-08,
+      "return_box_axis_gap_mm": {
+        "Original__Road wheel.001": [
+          11.894864030182362,
+          "Track-1__-1__return0"
+        ],
+        "Original__Road wheel": [
+          9.681535884737968,
+          "Track-1__-1__return1"
+        ],
+        "Original__Road wheel.002": [
+          11.894864030182362,
+          "Track-1__0__return2"
+        ],
+        "Original__Road wheel.003": [
+          9.681535884737968,
+          "Track-1__1__return1"
+        ],
+        "Original__Road wheel.005": [
+          11.894864030182362,
+          "Track1__-1__return0"
+        ],
+        "Original__Road wheel.004": [
+          9.681535884737968,
+          "Track1__-1__return1"
+        ],
+        "Original__Road wheel.006": [
+          11.894864030182362,
+          "Track1__0__return2"
+        ],
+        "Original__Road wheel.007": [
+          9.681535884737968,
+          "Track1__1__return1"
+        ]
+      },
+      "original_shoes": {
+        "count": 30,
+        "bottom_mm": 0.0,
+        "top_mm": 16.670091077685356,
+        "touching": 30
+      },
+      "wheels": {
+        "count": 8,
+        "bottom_mm": 36.094862967729576,
+        "top_mm": 112.19945922493935,
+        "touching": 0
+      },
+      "returns": {
+        "count": 28,
+        "bottom_mm": 97.99999836832285,
+        "top_mm": 114.6700894460082,
+        "touching": 0
+      }
+    }
+  },
+  "sweep": {
+    "keys": 359,
+    "interior": 455,
+    "vrm": "251a848e461a67154e13e9c1fb0146512f3c3d37a25ac2d59dfcb19d1b38dbea",
+    "changed": 228,
+    "changed_wall_mm": 11.962067559181861,
+    "changed_opening_mm": 42.36951985023987,
+    "changed_floor_mm": 12.000000104308128,
+    "changed_rail_mm": 2.300000104308129,
+    "gpu": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+    "tolerance_mm": 0.0005,
+    "pairs_per_key": 103075,
+    "pairs_checked": 37003925,
+    "minimum_contacts": 520,
+    "maximum_contacts": 612,
+    "overlap_pairs": 80,
+    "bores_and_sockets_at_every_key": 48,
+    "shaft_pairs_separated_by_projection": 32,
+    "shaft_box_overlaps_by_key_total": 6848,
+    "unresolved_pairs": 0
+  }
+}
