@@ -1,0 +1,222 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEditor;
+
+using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
+
+// Editor-only harness. Copy to the top level of Assets in the disposable project.
+[DefaultExecutionOrder(30000)]
+public sealed class TSArmor11Probe : MonoBehaviour
+{
+    const string Flag="TSArmor11Probe.Play";
+    static string dir => Path.GetFullPath(Path.Combine(Application.dataPath,"../../TSArmor11"));
+    public static void Begin(){
+        if(!Application.isBatchMode || !Application.dataPath.Replace('\\','/').EndsWith("/.cache/pr8-core35/Project/Assets"))
+            throw new Exception("Use the isolated .cache/pr8-core35/Project batch project only.");
+        // UniGLTF expects Linear. Set it in the disposable copy before any VRM starts.
+        if(PlayerSettings.colorSpace!=ColorSpace.Linear)PlayerSettings.colorSpace=ColorSpace.Linear;
+        EditorApplication.delayCall+=()=>EditorApplication.delayCall+=Launch;
+    }
+    static void Launch(){
+        if(EditorApplication.isUpdating || EditorApplication.isCompiling){EditorApplication.delayCall+=Launch;return;}
+        SessionState.SetBool(Flag,true);
+        Resume();
+        EditorApplication.EnterPlaymode();
+    }
+    [InitializeOnLoadMethod] static void Resume(){
+        EditorApplication.update-=StartCheck;
+        if(SessionState.GetBool(Flag,false))EditorApplication.update+=StartCheck;
+    }
+    static void StartCheck(){
+        if(!Application.isPlaying || EditorApplication.isCompiling)return;
+        EditorApplication.update-=StartCheck;
+        SessionState.EraseBool(Flag);
+        Time.captureFramerate=24;
+        Time.timeScale=1;
+        QualitySettings.vSyncCount=0;
+        new GameObject("72TS Play Mode inspection").AddComponent<TSArmor11Probe>();
+    }
+    [Serializable] class Item {public string id,sha,file;public int nodes,tri,extra,skins,channels;}
+    [Serializable] class Batch {public Item[] items;}
+    TSArmor11Player player;
+    Batch batch; int index=-1,frame,first; Item item;
+    GameObject body;  Transform[] nodes;
+    Camera cam; Light key; RenderTexture target; SkinnedMeshRenderer[] meshes;
+    int[] marks; float[] times,data; TextWriter log; int bad,other;
+    readonly int[] shots={0,6,12,34,56,80,102,124,148,170,192,198,204};
+    static void Need(bool ok,string why){if(!ok)throw new Exception(why);}
+    void Fail(Exception e){log?.Dispose();enabled=false;Debug.LogException(e);EditorApplication.Exit(2);}
+    void Start(){
+        try{
+            System.Threading.Thread.CurrentThread.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
+            Need(Application.isPlaying && SystemInfo.supportsComputeShaders && SystemInfo.graphicsDeviceName.Contains("NVIDIA"),"GPU Play Mode required");
+            foreach(var c in Camera.allCameras)c.enabled=false;
+            foreach(var l in Object.FindObjectsByType<Light>())l.enabled=false;
+            RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.64f,.66f,.69f);
+            key=new GameObject("Key").AddComponent<Light>();key.type=LightType.Directional;key.intensity=1.36f;
+            cam=new GameObject("Study").AddComponent<Camera>();cam.enabled=false;cam.orthographic=true;cam.cullingMask=1<<6;
+            cam.nearClipPlane=.01f;cam.farClipPlane=16;cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.73f,.79f,.85f);
+            target=new RenderTexture(1680,1260,24);target.antiAliasing=2;cam.targetTexture=target;
+            batch=JsonUtility.FromJson<Batch>(File.ReadAllText(Path.Combine(dir,"inputs.json")));
+            Debug.Log("TSArmor11 "+Application.unityVersion+" "+SystemInfo.graphicsDeviceName+" "+SystemInfo.graphicsDeviceType);
+            Next();
+        }catch(Exception e){Fail(e);}
+    }
+    void Next(){
+        if(body){body.SetActive(false);Destroy(body);}
+        if(++index==batch.items.Length){enabled=false;Debug.Log("TSArmor11 COMPLETE "+index);EditorApplication.Exit(0);return;}
+        item=batch.items[index];string file=Path.Combine(File.ReadAllText(Path.Combine(dir,"location.txt")).Trim(),item.file);
+        using(var h=System.Security.Cryptography.SHA256.Create())
+            Need(BitConverter.ToString(h.ComputeHash(File.ReadAllBytes(file))).Replace("-","").ToLowerInvariant()==item.sha,"Changed input");
+        var task=UniVRM10.Vrm10.LoadPathAsync(file,canLoadVrm0X:false,
+            controlRigGenerationOption:UniVRM10.ControlRigGenerationOption.None,showMeshes:true,
+            awaitCaller:new UniGLTF.ImmediateCaller());
+        Need(task.IsCompleted,"Load must finish on current thread");
+        var instance=task.GetAwaiter().GetResult();
+        Need(instance && instance.Vrm,"VRM 1.0");
+        body=instance.gameObject;
+        var animator=body.GetComponent<Animator>();
+        Need(animator && animator.avatar && animator.avatar.isValid && animator.avatar.isHuman,"Invalid humanoid");
+        Need(body.GetComponentsInChildren<Animation>(true).Length==0,"Conflicting playback");
+        using(var gltf=new UniGLTF.AutoGltfFileParser(file).Parse())
+            player=new TSArmor11Player(gltf,body);
+        Need(player.Count==item.channels && player.Duration==8.5f,"Clip mismatch");
+        var map=body.GetComponentsInChildren<Transform>(true).ToDictionary(t=>t.name);
+        foreach(var t in map.Values)t.gameObject.layer=6;
+        meshes=body.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+        var tri=meshes.Sum(x=>{
+            Mesh m=x.sharedMesh;return Enumerable.Range(0,m.subMeshCount).Sum(i=>(int)m.GetIndexCount(i)/3);});
+        Need(meshes.Length==item.skins,"Skin count "+meshes.Length);
+        foreach(var m in meshes){
+            Need(m.sharedMesh.bindposeCount==m.bones.Length && m.bones.All(b=>b),"Bone bindings "+m.name);
+            m.updateWhenOffscreen=true;
+        }
+        Debug.Log($"TSArmor11 {item.id} bones {meshes.Sum(m=>m.bones.Length)} channels {player.Count} STEP rotations {player.StepRotations}");
+        Need(tri==item.tri,"Triangles "+tri+" vs "+item.tri);
+        Need(meshes.All(m=>m.enabled && m.gameObject.activeInHierarchy && m.sharedMaterials.All(x=>x && x.shader.isSupported && !x.shader.name.Contains("Error"))),"Renderers or materials");
+        using(var r=new BinaryReader(File.OpenRead(Path.Combine(dir,item.id+".bin")))){
+            int count=r.ReadInt32(),nt=r.ReadInt32();Need(count==item.nodes && nt==205+item.extra,"Size");
+            nodes=new Transform[count];int[] parent=new int[count];
+            for(int i=0;i<count;i++){
+                parent[i]=r.ReadInt32();var name=System.Text.Encoding.UTF8.GetString(r.ReadBytes(r.ReadInt32()));
+                Need(map.TryGetValue(name,out nodes[i]),"Missing node "+name);
+            }
+            for(int i=0;i<count;i++)Need(nodes[i].parent==(parent[i]<0?body.transform:nodes[parent[i]]),"Hierarchy "+nodes[i].name);
+            times=new float[nt];for(int i=0;i<nt;i++)times[i]=r.ReadSingle();
+            data=new float[nt*count*7];var bytes=r.ReadBytes(data.Length*4);
+            Need(bytes.Length==data.Length*4,"Truncated");Buffer.BlockCopy(bytes,0,data,0,bytes.Length);
+        }
+        for(int i=0;i<nodes.Length;i++){
+            int k=(102*nodes.Length+i)*7;
+            Need((nodes[i].localPosition-new Vector3(data[k],data[k+1],data[k+2])).sqrMagnitude<1e-10f && Mathf.Abs(Quaternion.Dot(nodes[i].localRotation,new Quaternion(data[k+3],data[k+4],data[k+5],data[k+6])))>.999999f,"Initial pose "+nodes[i].name);
+        }
+        marks=new[]{"Landing__pad","Armor__Crown",item.id=="4030"?"Armor__Scissor0_0":"Armor__Fender0_1","Head__TS head","Head__Plaque","Head__TS handle"}.Select(name=>Array.IndexOf(nodes,map[name])).ToArray();
+        log=new StreamWriter(Path.Combine(dir,item.id+".csv"));log.WriteLine("sample,seconds,max_mm,node_t,max_deg,node_q,bad_count,padY,crownX,crownY,crownZ,panelX,panelY,panelZ,headX,headY,headZ,plateX,plateY,plateZ,handleX,handleY,handleZ");
+        frame=bad=other=0;first=-1;
+        InspectMesh(-1);
+        Debug.Log($"TSArmor11 {item.id} {nodes.Length} nodes {meshes.Length} meshes {tri} triangles {times.Length} samples");
+    }
+    void LateUpdate(){
+        try{
+            if(first<0)first=Time.frameCount;
+            if(frame<=204)Need(Time.frameCount==first+frame,"Skipped tick");
+            int limit=frame<=204?frame+1:Math.Min(times.Length,frame+16);
+            for(;frame<limit;frame++)Sample();
+            if(frame==times.Length){
+                log.Dispose();log=null;
+                Debug.Log($"TSArmor11 {item.id} grid bad samples={bad} key bad samples={other}");
+                Next();first=Time.frameCount+1;
+            }
+        }catch(Exception e){Fail(e);}
+    }
+    void Sample(){
+        player.Sample(times[frame]);
+        int k=frame*nodes.Length*7,ip=0,iq=0,errors=0;float dp=0,dq=0;
+        for(int i=0;i<nodes.Length;i++){
+            var p=nodes[i].localPosition;var q=nodes[i].localRotation;
+            var delta=p-new Vector3(data[k++],data[k++],data[k++]);
+            var b=new Quaternion(data[k++],data[k++],data[k++],data[k++]);
+            float sign=Quaternion.Dot(q,b)<0?-1:1;
+            var d=new Vector4(q.x-sign*b.x,q.y-sign*b.y,q.z-sign*b.z,q.w-sign*b.w);
+            float pe=delta.sqrMagnitude,qe=d.sqrMagnitude;
+            if(!(pe>=0 && qe>=0))throw new Exception("Invalid transform");
+            if(pe>dp){dp=pe;ip=i;}if(qe>dq){dq=qe;iq=i;}
+            if(pe>1e-10f || qe>7.61544e-9f)errors++;
+        }
+        if(errors>0){if(frame<=204)bad++;else other++;}
+        log.Write($"{frame},{times[frame]:R},{Mathf.Sqrt(dp)*1000:R},{ip},{Mathf.Asin(Mathf.Clamp01(Mathf.Sqrt(dq)*.5f))*4*Mathf.Rad2Deg:R},{iq},{errors},{nodes[marks[0]].position.y*1000:R}");
+        for(int j=1;j<marks.Length;j++){
+            var v=nodes[marks[j]].position*1000;
+            log.Write($",{v.x:R},{v.y:R},{v.z:R}");
+        }
+        log.WriteLine();
+        if(frame==0 || frame==102 || frame==204)InspectMesh(frame);
+        if(Array.IndexOf(shots,frame)>=0){
+            var at=new Vector3(0,.29f,0);
+            var front=new Vector3(-.42f,.32f,.91f).normalized;
+            Shot(at,front,.51f,"");
+            if(frame==0 || frame==204)Shot(new Vector3(0,.1747f,0),Vector3.up,.206f,"-number");
+            if(frame==102){
+                var plaque=nodes[marks[4]];
+                var offset=plaque.position-nodes[marks[3]].position;
+                var dir=new Vector3(0,0,Mathf.Sign(offset.z));
+                Shot(at,dir,.51f,"-front");
+                Shot(at,-dir,.51f,"-back");
+                Shot(at,Vector3.right,.51f,"-side");
+                Shot(plaque.position,dir,.052f,"-plate");
+                if(item.id=="4030"){
+                    var boot=nodes.Single(t=>t.name=="X3__boot").position;
+                    Shot(boot+.014f*Vector3.up,new Vector3(-.36f,.69f,1).normalized,.097f,"-detail");
+                    Shot(boot,new Vector3(-.3f,.38f,1).normalized,.050f,"-close");
+                }else{
+                    var upper=nodes.Single(t=>t.name=="Wheel3__sole0__0").position;
+                    var lower=nodes.Single(t=>t.name=="Wheel3__sole8__0").position;
+                    Shot((upper+lower)*.5f,new Vector3(-.75f,.43f,1).normalized,.092f,"-detail");
+                    Shot(upper,new Vector3(-.25f,1,.45f).normalized,.043f,"-close");
+                }
+                cam.nearClipPlane=5.88f;
+                Shot(plaque.position,dir,.052f,"-inspect");
+                cam.nearClipPlane=.01f;
+            }
+        }
+    }
+    void InspectMesh(int sample){
+        var vertices=new List<Vector3>();var scratch=new Mesh();
+        float lo=float.PositiveInfinity,hi=float.NegativeInfinity,radius2=0;
+        int count=0;
+        try {
+            foreach(var mesh in meshes){
+                mesh.BakeMesh(scratch);
+                scratch.GetVertices(vertices);
+                var world=mesh.localToWorldMatrix;
+                foreach(var p in vertices){
+                    var v=world.MultiplyPoint3x4(p)*1000;
+                    lo=Mathf.Min(lo,v.y);hi=Mathf.Max(hi,v.y);
+                    v.y-=174.7f;radius2=Mathf.Max(radius2,v.sqrMagnitude);
+                }
+                count+=vertices.Count;
+            }
+        }finally{Destroy(scratch);}
+        Need(count>0 && float.IsFinite(lo) && float.IsFinite(hi),"Bad baked mesh");
+        var file=Path.Combine(dir,item.id+"-baked.csv");
+        if(sample<0)File.WriteAllText(file,"sample,vertices,bottom_mm,top_mm,radius_mm\n");
+        File.AppendAllText(file,$"{sample},{count},{lo:R},{hi:R},{Mathf.Sqrt(radius2):R}\n");
+    }
+    void Shot(Vector3 at,Vector3 dirToCam,float half,string suffix){
+        cam.orthographicSize=half;cam.transform.position=at+dirToCam*6;
+        cam.transform.rotation=Quaternion.LookRotation(-dirToCam,Mathf.Abs(dirToCam.y)>.99f?Vector3.forward:Vector3.up);
+        key.transform.rotation=cam.transform.rotation*Quaternion.Euler(30,28,0);
+        var old=RenderTexture.active;cam.Render();RenderTexture.active=target;
+        var tex=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
+        tex.ReadPixels(new Rect(0,0,target.width,target.height),0,0);tex.Apply();
+        RenderTexture.active=old;
+        File.WriteAllBytes(Path.Combine(dir,item.id+"-"+frame.ToString("000")+suffix+".png"),tex.EncodeToPNG());
+        Destroy(tex);
+    }
+}
+#endif
