@@ -15,9 +15,9 @@ using UniVRM10;
 using Object = UnityEngine.Object;
 
 [DefaultExecutionOrder(30000)]
-public sealed class IUS72ProbeR02 : MonoBehaviour
+public sealed class IUS72DockR02 : MonoBehaviour
 {
-    const string Flag="IUS72.R02.Play", Folder="Assets/IUS72Check/";
+    const string Flag="IUS72.DockR02.Play", Folder="Assets/IUS72Check/";
     static string Work => Environment.GetEnvironmentVariable("IUS72_WORK");
     static string Output => Environment.GetEnvironmentVariable("IUS72_OUTPUT");
     static void Need(bool ok,string why) { if(!ok) throw new InvalidDataException(why); }
@@ -50,7 +50,7 @@ public sealed class IUS72ProbeR02 : MonoBehaviour
         Time.captureFramerate=24;
         Time.timeScale=1;
         QualitySettings.vSyncCount=0;
-        if(!new GameObject("72IUS inspection").AddComponent<IUS72ProbeR02>())EditorApplication.Exit(3);
+        if(!new GameObject("72IUS inspection").AddComponent<IUS72DockR02>())EditorApplication.Exit(3);
     }
 
     class Plan { public Item[] items; public Dictionary<string,string> hashes; public string urp,vrm; }
@@ -80,6 +80,9 @@ public sealed class IUS72ProbeR02 : MonoBehaviour
     Mesh baked; readonly List<Vector3> vertices=new List<Vector3>();
     Vector3[] closed; Quaternion[] startRot; Vector3[] startPos;
     Camera cam; Light key; RenderTexture rt; Texture2D pixels;
+    GameObject passenger;
+    Transform socket;
+    string passengerId;
     StreamWriter csv;
     string pipeline;
     void Report(bool passed)
@@ -88,7 +91,7 @@ public sealed class IUS72ProbeR02 : MonoBehaviour
             passed,unity=Application.unityVersion,uniVrm=plan?.vrm,urp=plan?.urp,pipeline,
             gpu=SystemInfo.graphicsDeviceName,api=SystemInfo.graphicsDeviceType.ToString(),
             fps=24,mode="PlayMode",normalPlayback="AutomatonDeployment.Sample per tick",
-            armedPlayback="ArmedMotion autoplay",tray="fixed",lights="constant",
+            armedPlayback="ArmedMotion autoplay",tray="CoreTray + Normal F1 at DockSocket",lights="constant",
             renderPipeline=RenderPipelineManager.currentPipeline?.GetType().FullName,results,errors
         },Formatting.Indented));
     }
@@ -141,14 +144,14 @@ public sealed class IUS72ProbeR02 : MonoBehaviour
 
     TextAsset Read(string role)
     {
-        string path=Folder+item.model+"-"+role+".json";
+        string path=Folder+(item.armed?"armed-r02/":"")+item.model+"-"+role+".json";
         var text=AssetDatabase.LoadAssetAtPath<TextAsset>(path);
         Need(text && text.name==Path.GetFileNameWithoutExtension(path),path);
         return text;
     }
     void Load()
     {
-        string file=Folder+(item.armed?"":"r02/")+item.model+"-WIP.vrm";
+        string file=Folder+(item.armed?"armed-r02/":"r02/")+item.model+"-WIP.vrm";
         var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(file);
         var imported=prefab?prefab.GetComponent<Vrm10Instance>():null;
         Need(imported && imported.Vrm && imported.Vrm.Meta.Name==item.model && imported.Vrm.Meta.Version==item.version,"VRM 1.0 asset import "+file);
@@ -187,6 +190,8 @@ public sealed class IUS72ProbeR02 : MonoBehaviour
         Need(materials.All(m=>m.shader && m.shader.isSupported && m.shader.name=="Universal Render Pipeline/Lit" &&
              m.HasProperty("_EmissionColor")),"URP materials: "+result.shader);
         if(item.armed){
+            Need(passenger && passengerId==item.id,"matching Normal F1");
+            socket=bones.Single(b=>b.name=="DockSocket");
             armed=vrm.gameObject.AddComponent<ArmedMotion>();
             armed.tray=Read("tray");armed.cycle=Read("cycle");armed.lights=Read("lights");
             armed.autoplay=true;armed.loop=false;
@@ -285,6 +290,22 @@ public sealed class IUS72ProbeR02 : MonoBehaviour
         }
         skin.BakeMesh(baked);
         baked.GetVertices(vertices);
+        // Freeze the other VRM only in the review scene. Keep its skeleton out of
+        // ArmedMotion's transform lookup and the armed mesh counts.
+        if(ball && f==1){
+            if(passenger)Destroy(passenger);
+            passenger=new GameObject("Normal F1");passenger.layer=6;passengerId=item.id;
+            var snapshot=Instantiate(baked);
+            snapshot.SetVertices(vertices.Select(v=>skin.transform.TransformPoint(v)).ToList());
+            snapshot.SetNormals(snapshot.normals.Select(n=>skin.transform.TransformDirection(n)).ToList());
+            snapshot.RecalculateBounds();
+            passenger.AddComponent<MeshFilter>().sharedMesh=snapshot;
+            passenger.AddComponent<MeshRenderer>().sharedMaterials=skin.sharedMaterials.Select(m=>Instantiate(m)).ToArray();
+            passenger.SetActive(false);
+        }
+        bool docking=clip.role=="tray";
+        if(passenger)passenger.SetActive(docking);
+        if(docking)passenger.transform.SetPositionAndRotation(socket.position,socket.rotation);
         Need(vertices.Count==weights.Length && skin.enabled && skin.gameObject.activeInHierarchy,"baked mesh");
         var world=skin.transform.localToWorldMatrix;
         var lo=new Vector3(float.PositiveInfinity,float.PositiveInfinity,float.PositiveInfinity);
@@ -329,12 +350,13 @@ public sealed class IUS72ProbeR02 : MonoBehaviour
         result.maxLightError=Math.Max(result.maxLightError,light);
         var box=new Bounds((lo+hi)*.5f,hi-lo);
         string shot=deploy?(f==1?"core":f==44?"mid":f==88?"normal":null):
-            clip.role=="cycle"?(f==1?"armed":f==51?"guard":null):null;
-        bool movie=deploy || (clip.role=="steer-motion" && f<=97) || clip.role=="cycle";
-        var view=Capture(box,false,movie?Path.Combine(Work,$"{item.id}-{clip.role}-{f:000}.png"):null);
+            clip.role=="cycle"?(f==1?"armed":f==51?"guard":null):
+            docking?(f==(item.id.StartsWith("6")?23:19)?"opening":f==103?"out":null):null;
+        bool movie=docking || deploy || (clip.role=="steer-motion" && f<=97) || clip.role=="cycle";
+        var view=Capture(box,docking,movie?Path.Combine(Work,$"{item.id}-{clip.role}-{f:000}.png"):null);
         bool visible=view.ok;
         if(shot!=null){
-            visible&=Capture(box,false,Path.Combine(Output,item.id+"-"+shot+".png"),true).ok;
+            visible&=Capture(box,docking,Path.Combine(Output,item.id+"-"+shot+".png"),true).ok;
             if(shot=="armed")visible&=Capture(box,true,Path.Combine(Output,item.id+"-rear.png"),true).ok;
         }
         var bad=new List<string>();
@@ -359,8 +381,9 @@ public sealed class IUS72ProbeR02 : MonoBehaviour
             cam.targetTexture=rt;
             pixels=new Texture2D(size,size,TextureFormat.RGBA32,false);
         }
-        float yaw=(rear?197:item.armed?24:31)*Mathf.Deg2Rad;
-        float pitch=(rear?10:item.armed?9:14)*Mathf.Deg2Rad;
+        bool dock=clip.role=="tray";
+        float yaw=(dock?214:rear?197:item.armed?24:31)*Mathf.Deg2Rad;
+        float pitch=(dock?24:rear?10:item.armed?9:14)*Mathf.Deg2Rad;
         var dir=new Vector3(Mathf.Sin(yaw)*Mathf.Cos(pitch),Mathf.Sin(pitch),Mathf.Cos(yaw)*Mathf.Cos(pitch));
         cam.transform.rotation=Quaternion.LookRotation(-dir);
         float Ext(Vector3 axis)=>Vector3.Dot(box.extents,new Vector3(Math.Abs(axis.x),Math.Abs(axis.y),Math.Abs(axis.z)));
@@ -368,6 +391,11 @@ public sealed class IUS72ProbeR02 : MonoBehaviour
         float Span(Vector3 axis)=>Ext(axis)+Math.Abs(Vector3.Dot(axis,box.center-at));
         cam.orthographicSize=1.075f*Math.Max(Span(cam.transform.up),Span(cam.transform.right));
         if(!still)cam.orthographicSize=Math.Max(cam.orthographicSize,item.height*.00068f);
+        if(dock){
+            at=new Vector3(0,item.id=="8214"?.84f:item.id=="8216"?.43f:item.id=="6264"?.74f:.78f,
+                item.id=="8214"?-.55f:item.id=="8216"?-.26f:-.48f);
+            cam.orthographicSize=.575f;
+        }
         cam.transform.position=at+dir*6;
         key.transform.rotation=cam.transform.rotation*Quaternion.Euler(30,28,0);
         var old=RenderTexture.active;

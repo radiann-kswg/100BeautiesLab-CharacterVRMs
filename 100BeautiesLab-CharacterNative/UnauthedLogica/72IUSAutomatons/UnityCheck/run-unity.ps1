@@ -80,14 +80,14 @@ function Write-Media {
     $format=[Drawing.StringFormat]::new()
     $format.Alignment=[Drawing.StringAlignment]::Center
     $font=[Drawing.Font]::new('Segoe UI',22,[Drawing.FontStyle]::Regular,[Drawing.GraphicsUnit]::Pixel)
-    $names=@('core','normal','mid','armed','rear','guard')
-    $sheet=[Drawing.Bitmap]::new([int](480*$units.Count),6*524)
+    $names=@('core','normal','mid','armed','rear','guard','opening','out')
+    $sheet=[Drawing.Bitmap]::new([int](480*$units.Count),8*524)
     $g=[Drawing.Graphics]::FromImage($sheet)
     try {
         $g.Clear($bg)
         $g.TextRenderingHint=[Drawing.Text.TextRenderingHint]::AntiAliasGridFit
         $g.InterpolationMode=[Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-        for($j=0;$j -lt 6;$j++){
+        for($j=0;$j -lt $names.Count;$j++){
             for($i=0;$i -lt $units.Count;$i++){
                 $id=$units[$i];$name=$names[$j]
                 Draw-Cell $g "$out\$id-$name.png" (480*$i) (524*$j) 480 "$id   /   $($name.ToUpperInvariant())"
@@ -105,11 +105,11 @@ function Write-Media {
     $info=[Diagnostics.ProcessStartInfo]::new()
     $info.FileName=$ff
     $info.UseShellExecute=$false;$info.CreateNoWindow=$true;$info.RedirectStandardInput=$true
-    $info.Arguments='-hide_banner -loglevel error -threads 2 -filter_threads 1 -f image2pipe -framerate 24 -c:v bmp -i pipe:0 -frames:v 271 -an -c:v h264_nvenc -preset p5 -rc vbr -cq 15 -b:v 0 -pix_fmt yuv420p -movflags +faststart -n "'+$movie+'"'
+    $info.Arguments='-hide_banner -loglevel error -threads 2 -filter_threads 1 -f image2pipe -framerate 24 -c:v bmp -i pipe:0 -frames:v 476 -an -c:v h264_nvenc -preset p5 -rc vbr -cq 15 -b:v 0 -pix_fmt yuv420p -movflags +faststart -n "'+$movie+'"'
     $encoder=[Diagnostics.Process]::Start($info)
     try {
         Set-LowLoad $encoder
-        for($f=1;$f -le 271;$f++){
+        for($f=1;$f -le 476;$f++){
             $g.Clear($bg)
             for($i=0;$i -lt $units.Count;$i++){
                 $id=$units[$i]
@@ -119,6 +119,11 @@ function Write-Media {
                 elseif($id.StartsWith('6')){$role='steer-motion';$k=$f-87}
                 else{$k=88}
                 $guard=[Math]::Min(96,[Math]::Max(1,($f-87)))
+                if($f -gt 271){
+                    Draw-Cell $g (Join-Path $work ('{0}-tray-{1:000}.png' -f $id,($f-271))) ($side*$i) 0 $side "$id   /   TRAY"
+                    Draw-Cell $g (Join-Path $out "$id-out.png") ($side*$i) ($side+32) $side "$id   /   OUT"
+                    continue
+                }
                 Draw-Cell $g (Join-Path $work ('{0}-{1}-{2:000}.png' -f $id,$role,$k)) ($side*$i) 0 $side $id
                 Draw-Cell $g (Join-Path $work ('{0}-cycle-{1:000}.png' -f $id,$guard)) ($side*$i) ($side+32) $side $id
             }
@@ -136,7 +141,7 @@ function Write-Media {
     }
     if($encoder.ExitCode -ne 0){throw 'NVENC failed'}
     $progress=& $ff -nostdin -hide_banner -loglevel error -xerror -threads 2 -filter_threads 1 -i $movie -map 0:v:0 -fps_mode passthrough -progress pipe:1 -f null -
-    if($LASTEXITCODE -or $progress -notcontains 'frame=271' -or $progress -notcontains 'progress=end'){throw 'Video frame count/decode failed'}
+    if($LASTEXITCODE -or $progress -notcontains 'frame=476' -or $progress -notcontains 'progress=end'){throw 'Video frame count/decode failed'}
 }
 
 if((git -C $root branch --show-current) -ne 'codex-training'){throw 'Expected codex-training'}
@@ -180,7 +185,7 @@ try {
     Wait-FreeGpu
     if(Test-Path -LiteralPath $lock){$handle=[IO.File]::Open($lock,'Open','Read','None');$handle.Dispose()}
     $argsUnity=@('-batchmode','-force-d3d11','-job-worker-count','1','-projectPath',('"'+$project+'"'),
-                 '-executeMethod','IUS72ProbeR02.Begin','-logFile',('"'+$log+'"'))
+                 '-executeMethod','IUS72DockR02.Begin','-logFile',('"'+$log+'"'))
     $editor=Start-Process -FilePath $exe -ArgumentList $argsUnity -WorkingDirectory $project -WindowStyle Hidden -PassThru
     Set-LowLoad $editor
     Write-Host "72IUS PID $($editor.Id)"
@@ -192,7 +197,7 @@ try {
     Test-Run
     Wait-FreeGpu
     Write-Media
-    [IO.File]::WriteAllText("$out\COMPLETE","$Unit 24fps 271 frames H264 NVENC",$utf8)
+    [IO.File]::WriteAllText("$out\COMPLETE","$Unit 24fps 476 frames H264 NVENC",$utf8)
     Write-Host "COMPLETE $Unit $out"
 } catch {
     if($created){

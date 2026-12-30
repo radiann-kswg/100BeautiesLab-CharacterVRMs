@@ -1,6 +1,14 @@
 # 72IUS の Unity 確認を Claude に引き継ぐ
 
-2026-12-30 16:38 JST　GPT（Codex）　通常・コア WIP-IUS350-r02、武装 WIP-IUS350-r01、codex-training
+## 2026-12-30 19:15 JST　通常・武装 r02 の入力検査（GPT／Codex）
+
+[台帳](../models.json) の SHA-256 は `805cf6fdc540fec2962c9f9cbb2603ee98792f827e4e978874fc3e589668e211`。[照合値](armed-r02.json) と照らして `node inputs.cjs All`、`run-unity.ps1 -CheckOnly -Unit All` とも合格。通常・武装の計8本と動作18本が Assets の同名ファイルと一致し、36個の .meta の SHA-256 は更新前後で一致した。全1,213,753頂点、動作2,434キー、灯384キー、JSONと内蔵クリップの1,238,377成分を照合。格納固定の旧台帳は受け付けない。
+
+Unity の起動は Claude 担当。作業コピー直下から下記のコマンド例で8214、全機の順に確認する。以前の武装 r01 の記録は今回の合否に含めない。[制作手順](../Armed/r02/README.md) と [Blenderでの確認シート](../vrm-sheet.png) も参照。
+
+隔離プロジェクトの旧結果・ソースは保持し、次回は IUS72DockR02.Begin と armed-r02/ の武装ファイルを使う。左右開きと上開きの全キー、受けの後退距離、復路、同じ機番の通常VRMのハッシュを検査。撮影では通常F1の BakeMesh を別オブジェクトに固定し、武装の DockSocket へ追従させる。確認シート末尾に opening と out を追加し、動画は従来の271コマの後に格納往復205コマ、計476コマ。旧版と共通再生コードを含む単独コンパイルはエラー・警告0。Unity実再生は未確認。
+
+## 旧記録　2026-12-30 16:38 JST　GPT（Codex）　通常・コア WIP-IUS350-r02、武装 WIP-IUS350-r01、codex-training
 
 **この回は Unity を起動していないよ。** [以前の記録](README.md)と import.log は前回のもの。今回は Claude がサンドボックス外の専用 Windows PowerShell で起動する。作業コピー直下から実行できるよ。
 

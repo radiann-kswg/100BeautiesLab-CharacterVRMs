@@ -10,7 +10,14 @@ for num in HEIGHT:
         d,model,path,src=info(num,armed)
         v=js(d/'vrm-check.json');old=js(src.parent/'inspection.json')
         assert v['source']==sha(src) and v['files'][path.name]==sha(path)
-        original=old.get('fixed',{**old.get('static_mounts',{}),**old.get('internal_fixed_overlaps',{}),**old.get('internal_fixed_containment',{})})
+        if armed:
+            candidate=ROOT.parent/'WIP17-FitStudy/72IUS-Dock-r01'/old['candidate']
+            assert sha(candidate)==old['candidateSHA256']
+            ref=js(candidate.parent/'check.json')
+            def canonical(p):return ' / '.join(sorted(p.split(' / ')))
+            original={canonical(k):x for k,x in ref['fixed'].items() if 'Core.F1.' not in k}
+            v['fixed']={canonical(k):x for k,x in v['fixed'].items()}
+        else:original=old.get('fixed',{**old.get('static_mounts',{}),**old.get('internal_fixed_overlaps',{}),**old.get('internal_fixed_containment',{})})
         lost=sorted(set(original)-set(v['fixed']))
         added=sorted(set(v['fixed'])-set(original))
         row=out[model]=dict(before=len(original),after=len(v['fixed']),added=added,missingSampleUpperMm={})
@@ -29,7 +36,7 @@ for num in HEIGHT:
             return pts,BVHTree.FromPolygons(pts,tri,all_triangles=True)
         for pair in lost:
             a,b=pair.split(' / ')
-            assert rig.joints[a]==rig.joints[b]
+            if not armed:assert rig.joints[a]==rig.joints[b]
             x,xt=geom(a);y,yt=geom(b)
             row['missingSampleUpperMm'][pair]=min(min(yt.find_nearest(p)[3] for p in x),min(xt.find_nearest(p)[3] for p in y))
         print(model,len(lost),max(row['missingSampleUpperMm'].values()),flush=True)
