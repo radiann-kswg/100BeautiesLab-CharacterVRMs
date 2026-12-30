@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>72TS 機番の向き｜Unity 再生確認</title>
+<style>
+body{margin:0 auto;max-width:1450px;padding:1em 3vw 3em;color:#172b3e;background:#faf9f5;font:16px/1.6 system-ui,sans-serif}
+h1{font-size:1.55em;margin-bottom:.25em}h2{margin:1.5em 0 .4em;border-bottom:2px solid #283d53}p{margin:.4em 0}
+div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+figure{margin:0}figcaption{font-size:.96em;font-weight:600}a{color:inherit}img{display:block;width:100%;aspect-ratio:4/3;margin-top:.3em}
+details{margin:.8em 0}summary{cursor:pointer}small{color:#475c71}
+</style>
+<h1>72TS　頭側の機番と開閉の向き</h1>
+<p>閉球のときは機体の正面から見下ろし、展開後は後ろから円板に正対したよ。画像を選ぶとUnityの撮影原寸で見られるよ。</p>
+<small>武装H 軽量版r12　／　通常姿 r13・r14　／　24 fps　／　通し805コマ</small>
+<main></main>
+<script>
+function group(host,k,entries){
+ const row=document.createElement('div')
+ for(const [version,f,caption] of entries){
+  const fig=document.createElement('figure'), a=document.createElement('a'), img=new Image(), title=document.createElement('figcaption')
+  const path=version+'/'+k+'-'+f+'-number.png'
+  title.textContent=caption+'　F'+f
+  img.alt=k+' '+caption
+  img.onerror=()=>{img.onerror=null;img.src=a.href='../../../../.cache/pr8-core35/TSJoin13/held/'+path}
+  img.src=a.href='../72TS-Unity-r13/'+path
+  a.append(img)
+  fig.append(title,a)
+  row.append(fig)
+ }
+ host.append(row)
+}
+for(const k of ['4030','4052']){
+ const host=document.querySelector('main'), heading=document.createElement('h2')
+ heading.textContent='72TS'+k
+ host.append(heading)
+ group(host,k,[['serial',300,'閉球 r14'],['lite',402,'展開後 r13（修正前）'],['serial',402,'展開後 r14（修正後）']])
+ const d=document.createElement('details'), label=document.createElement('summary')
+ label.textContent='武装Hとの切り替え前後と再格納を開く'
+ d.append(label)
+ group(d,k,[['serial',299,'武装H'],['serial',300,'通常姿へ'],['serial',504,'再格納'],['serial',505,'武装Hへ']])
+ host.append(d)
+}
+</script>
+</html>

@@ -1,19 +1,19 @@
 {
   "model": "72IUS8216-Normal",
-  "version": "WIP-IUS350-r02",
+  "version": "WIP-IUS350-r03",
   "materials": 9,
   "files": {
-    "72IUS8216-Normal-WIP.vrm": "ca182b930019e40e6dadff18d3d51df820dee488c2656de65a7dee710e45c827",
+    "72IUS8216-Normal-WIP.vrm": "cbbb9d9d7febe0b3c66d3818e222fbaf23e7d4e83e46880443c84179f58e5c8f",
     "72IUS8216-Normal-motion.json": "dc8fe96701272d10bd5116d96f6057e78f12259d65ee4f415d41e15e76f55562"
   },
-  "source": "1f5225a8feca3dc1668114bd42d122b97612c8b02b28cc3eef1d432c371d6a26",
+  "source": "aff8889090a909359e7e7dc5057113aa10326a752ffc8f3c3dcbdca9751bdc0c",
   "reference": "7b1f572e0287e7d6f9c942dc26c1f6c15db9f16b47fc76e9a728867d589b1fc5",
-  "triangles": 270470,
+  "triangles": 270284,
   "bones": 135,
   "humanoid": 19,
   "weightedBones": 116,
   "groups": 116,
-  "meshes": 367,
+  "meshes": 368,
   "frames": 205,
   "uniquePoses": 87,
   "heightMm": 560.000017285347,
@@ -40,11 +40,11 @@
       529,
       false
     ],
-    "DB0 • Sill / DB0 • Vault": [
+    "IO3 • Sill / IO3 • Vault": [
       167,
       false
     ],
-    "IO3 • Sill / IO3 • Vault": [
+    "DB0 • Sill / DB0 • Vault": [
       167,
       false
     ],
@@ -160,11 +160,11 @@
       308,
       false
     ],
-    "DB0 • Heel / DB0 • Pivot": [
+    "IO3 • Heel / IO3 • Pivot": [
       112,
       false
     ],
-    "IO3 • Heel / IO3 • Pivot": [
+    "DB0 • Heel / DB0 • Pivot": [
       112,
       false
     ],
@@ -184,12 +184,28 @@
       94,
       false
     ],
+    "DB1 • Sill / DB1 • Vault": [
+      167,
+      false
+    ],
     "IO2 • Sill / IO2 • Vault": [
       167,
       false
     ],
-    "DB1 • Sill / DB1 • Vault": [
-      167,
+    "IO2 • Reveal / IO2 • Vault": [
+      1252,
+      false
+    ],
+    "IO2 • Twin light.001 / IO2 • Vault": [
+      238,
+      false
+    ],
+    "IO2 • Heel / IO2 • Vault": [
+      38,
+      false
+    ],
+    "IO2 • Twin light / IO2 • Vault": [
+      238,
       false
     ],
     "DB1 • Selection bar / DB1 • Vault": [
@@ -220,22 +236,6 @@
       114,
       false
     ],
-    "IO2 • Reveal / IO2 • Vault": [
-      1252,
-      false
-    ],
-    "IO2 • Twin light.001 / IO2 • Vault": [
-      238,
-      false
-    ],
-    "IO2 • Heel / IO2 • Vault": [
-      38,
-      false
-    ],
-    "IO2 • Twin light / IO2 • Vault": [
-      238,
-      false
-    ],
     "Base225 • Bearing / Base225 • Bearing seat": [
       83,
       false
@@ -260,12 +260,12 @@
       34,
       false
     ],
-    "Canopy • Capital / Canopy • Octagram": [
-      60,
-      false
-    ],
     "Canopy • Capital.001 / Canopy • Octagram": [
       75,
+      false
+    ],
+    "Canopy • Capital / Canopy • Octagram": [
+      60,
       false
     ],
     "Canopy • Cartouche / Canopy • Octagram": [
@@ -340,19 +340,19 @@
       528,
       false
     ],
-    "Drum • Tracery.007 / Drum • Tracery.008": [
-      75,
-      false
-    ],
-    "Drum • Tracery.006 / Drum • Tracery.008": [
-      71,
-      false
-    ],
     "Drum • Tracery.004 / Drum • Tracery.005": [
       75,
       false
     ],
     "Drum • Tracery.003 / Drum • Tracery.005": [
+      71,
+      false
+    ],
+    "Drum • Tracery.007 / Drum • Tracery.008": [
+      75,
+      false
+    ],
+    "Drum • Tracery.006 / Drum • Tracery.008": [
       71,
       false
     ],
@@ -362,6 +362,14 @@
     ],
     "Drum • Tracery / Drum • Tracery.002": [
       71,
+      false
+    ],
+    "Drum • Tracery.006 / Drum • Tracery.007": [
+      75,
+      false
+    ],
+    "Drum • Cabin / Drum • Tracery.007": [
+      52,
       false
     ],
     "Drum • Tracery / Drum • Tracery.001": [
@@ -380,14 +388,6 @@
       52,
       false
     ],
-    "Drum • Tracery.006 / Drum • Tracery.007": [
-      75,
-      false
-    ],
-    "Drum • Cabin / Drum • Tracery.007": [
-      52,
-      false
-    ],
     "Wheel135 • Nave / Wheel135 • Nave cap": [
       52,
       false
@@ -396,15 +396,7 @@
       50,
       false
     ],
-    "Drum • Cabin / Drum • Tracery.003": [
-      60,
-      false
-    ],
     "Drum • Cabin / Drum • Tracery": [
-      60,
-      false
-    ],
-    "Drum • Cabin / Drum • Tracery.006": [
       60,
       false
     ],
@@ -428,20 +420,20 @@
       31,
       false
     ],
+    "Drum • Cabin / Drum • Tracery.003": [
+      60,
+      false
+    ],
+    "Drum • Cabin / Drum • Tracery.006": [
+      60,
+      false
+    ],
     "Drum • Band.002 / Drum • Cabin": [
       61,
       false
     ],
     "Drum • Band.002 / Drum • Floor": [
       60,
-      false
-    ],
-    "Drum • Band.002 / Drum • Band.007": [
-      34,
-      false
-    ],
-    "Drum • Band.002 / Drum • Band.003": [
-      32,
       false
     ],
     "Drum • Band.002 / Drum • Wall": [
@@ -452,19 +444,19 @@
       32,
       false
     ],
+    "Drum • Band.002 / Drum • Band.003": [
+      32,
+      false
+    ],
+    "Drum • Band.002 / Drum • Band.007": [
+      34,
+      false
+    ],
     "Drum • Cabin / Drum • Floor": [
       55,
       false
     ],
     "Drum • Band.005 / Drum • Cabin": [
-      36,
-      false
-    ],
-    "Drum • Band.007 / Drum • Cabin": [
-      38,
-      false
-    ],
-    "Drum • Band.003 / Drum • Cabin": [
       36,
       false
     ],
@@ -480,43 +472,23 @@
       37,
       false
     ],
-    "Drum • Cabin / Drum • Post foot": [
-      14,
+    "Drum • Band.003 / Drum • Cabin": [
+      36,
+      false
+    ],
+    "Drum • Band.007 / Drum • Cabin": [
+      38,
       false
     ],
     "Drum • Cabin / Drum • Post foot.001": [
       12,
       false
     ],
-    "Wheel225 • Nave / Wheel225 • Spoke.005": [
-      30,
+    "Drum • Cabin / Drum • Post foot": [
+      14,
       false
     ],
-    "Wheel225 • Nave / Wheel225 • Spoke": [
-      30,
-      false
-    ],
-    "Wheel225 • Nave / Wheel225 • Spoke.002": [
-      34,
-      false
-    ],
-    "Wheel225 • Nave / Wheel225 • Spoke.001": [
-      34,
-      false
-    ],
-    "Wheel225 • Nave / Wheel225 • Spoke.007": [
-      34,
-      false
-    ],
-    "Wheel225 • Nave / Wheel225 • Spoke.004": [
-      34,
-      false
-    ],
-    "Wheel225 • Nave / Wheel225 • Spoke.003": [
-      34,
-      false
-    ],
-    "Wheel225 • Nave / Wheel225 • Spoke.008": [
+    "Wheel225 • Nave / Wheel225 • Spoke.009": [
       34,
       false
     ],
@@ -524,7 +496,35 @@
       34,
       false
     ],
-    "Wheel225 • Nave / Wheel225 • Spoke.009": [
+    "Wheel225 • Nave / Wheel225 • Spoke.007": [
+      34,
+      false
+    ],
+    "Wheel225 • Nave / Wheel225 • Spoke.002": [
+      34,
+      false
+    ],
+    "Wheel225 • Nave / Wheel225 • Spoke.008": [
+      34,
+      false
+    ],
+    "Wheel225 • Nave / Wheel225 • Spoke": [
+      30,
+      false
+    ],
+    "Wheel225 • Nave / Wheel225 • Spoke.005": [
+      30,
+      false
+    ],
+    "Wheel225 • Nave / Wheel225 • Spoke.003": [
+      34,
+      false
+    ],
+    "Wheel225 • Nave / Wheel225 • Spoke.004": [
+      34,
+      false
+    ],
+    "Wheel225 • Nave / Wheel225 • Spoke.001": [
       34,
       false
     ],
@@ -536,27 +536,19 @@
       24,
       false
     ],
-    "Wheel135 • Nave / Wheel135 • Spoke.004": [
-      34,
-      false
-    ],
     "Wheel135 • Nave / Wheel135 • Spoke.006": [
       34,
       false
     ],
-    "Wheel135 • Nave / Wheel135 • Spoke.001": [
+    "Wheel135 • Nave / Wheel135 • Spoke.004": [
       34,
       false
     ],
-    "Wheel135 • Nave / Wheel135 • Spoke.007": [
+    "Wheel135 • Nave / Wheel135 • Spoke.008": [
       34,
       false
     ],
-    "Wheel135 • Nave / Wheel135 • Spoke.002": [
-      34,
-      false
-    ],
-    "Wheel135 • Nave / Wheel135 • Spoke.009": [
+    "Wheel135 • Nave / Wheel135 • Spoke.003": [
       34,
       false
     ],
@@ -564,7 +556,7 @@
       30,
       false
     ],
-    "Wheel135 • Nave / Wheel135 • Spoke.008": [
+    "Wheel135 • Nave / Wheel135 • Spoke.001": [
       34,
       false
     ],
@@ -572,7 +564,15 @@
       30,
       false
     ],
-    "Wheel135 • Nave / Wheel135 • Spoke.003": [
+    "Wheel135 • Nave / Wheel135 • Spoke.002": [
+      34,
+      false
+    ],
+    "Wheel135 • Nave / Wheel135 • Spoke.007": [
+      34,
+      false
+    ],
+    "Wheel135 • Nave / Wheel135 • Spoke.009": [
       34,
       false
     ],
@@ -600,27 +600,19 @@
       685,
       false
     ],
-    "Wheel135 • Felloe / Wheel135 • Spoke.004": [
-      28,
-      false
-    ],
     "Wheel135 • Felloe / Wheel135 • Spoke.006": [
       28,
       false
     ],
-    "Wheel135 • Felloe / Wheel135 • Spoke.001": [
+    "Wheel135 • Felloe / Wheel135 • Spoke.004": [
       28,
       false
     ],
-    "Wheel135 • Felloe / Wheel135 • Spoke.007": [
+    "Wheel135 • Felloe / Wheel135 • Spoke.008": [
       28,
       false
     ],
-    "Wheel135 • Felloe / Wheel135 • Spoke.002": [
-      28,
-      false
-    ],
-    "Wheel135 • Felloe / Wheel135 • Spoke.009": [
+    "Wheel135 • Felloe / Wheel135 • Spoke.003": [
       28,
       false
     ],
@@ -628,7 +620,7 @@
       24,
       false
     ],
-    "Wheel135 • Felloe / Wheel135 • Spoke.008": [
+    "Wheel135 • Felloe / Wheel135 • Spoke.001": [
       28,
       false
     ],
@@ -636,43 +628,15 @@
       24,
       false
     ],
-    "Wheel135 • Felloe / Wheel135 • Spoke.003": [
+    "Wheel135 • Felloe / Wheel135 • Spoke.002": [
       28,
       false
     ],
-    "Wheel225 • Felloe / Wheel225 • Spoke.005": [
-      24,
-      false
-    ],
-    "Wheel225 • Felloe / Wheel225 • Spoke": [
-      24,
-      false
-    ],
-    "Wheel225 • Felloe / Wheel225 • Spoke.002": [
+    "Wheel135 • Felloe / Wheel135 • Spoke.007": [
       28,
       false
     ],
-    "Wheel225 • Felloe / Wheel225 • Spoke.001": [
-      28,
-      false
-    ],
-    "Wheel225 • Felloe / Wheel225 • Spoke.007": [
-      28,
-      false
-    ],
-    "Wheel225 • Felloe / Wheel225 • Spoke.004": [
-      28,
-      false
-    ],
-    "Wheel225 • Felloe / Wheel225 • Spoke.003": [
-      28,
-      false
-    ],
-    "Wheel225 • Felloe / Wheel225 • Spoke.008": [
-      28,
-      false
-    ],
-    "Wheel225 • Felloe / Wheel225 • Spoke.006": [
+    "Wheel135 • Felloe / Wheel135 • Spoke.009": [
       28,
       false
     ],
@@ -680,20 +644,48 @@
       28,
       false
     ],
-    "DB1 • Heel / DB1 • Pivot": [
-      112,
+    "Wheel225 • Felloe / Wheel225 • Spoke.006": [
+      28,
+      false
+    ],
+    "Wheel225 • Felloe / Wheel225 • Spoke.007": [
+      28,
+      false
+    ],
+    "Wheel225 • Felloe / Wheel225 • Spoke.002": [
+      28,
+      false
+    ],
+    "Wheel225 • Felloe / Wheel225 • Spoke.008": [
+      28,
+      false
+    ],
+    "Wheel225 • Felloe / Wheel225 • Spoke": [
+      24,
+      false
+    ],
+    "Wheel225 • Felloe / Wheel225 • Spoke.005": [
+      24,
+      false
+    ],
+    "Wheel225 • Felloe / Wheel225 • Spoke.003": [
+      28,
+      false
+    ],
+    "Wheel225 • Felloe / Wheel225 • Spoke.004": [
+      28,
+      false
+    ],
+    "Wheel225 • Felloe / Wheel225 • Spoke.001": [
+      28,
       false
     ],
     "IO2 • Heel / IO2 • Pivot": [
       110,
       false
     ],
-    "Drum • Band.007 / Drum • Floor": [
-      29,
-      false
-    ],
-    "Drum • Band.003 / Drum • Floor": [
-      29,
+    "DB1 • Heel / DB1 • Pivot": [
+      112,
       false
     ],
     "Drum • Floor / Drum • Wall": [
@@ -704,15 +696,23 @@
       46,
       false
     ],
+    "Drum • Band.003 / Drum • Floor": [
+      29,
+      false
+    ],
+    "Drum • Band.007 / Drum • Floor": [
+      29,
+      false
+    ],
     "Drum • Chassis / Drum • Floor": [
       232,
       false
     ],
-    "Drum • Floor / Drum • Suspension foot.002": [
+    "Drum • Floor / Drum • Suspension foot.001": [
       64,
       false
     ],
-    "Drum • Floor / Drum • Suspension foot.001": [
+    "Drum • Floor / Drum • Suspension foot.002": [
       64,
       false
     ],
@@ -720,12 +720,12 @@
       168,
       false
     ],
-    "Drum • Floor / Drum • Suspension foot.003": [
-      56,
-      false
-    ],
     "Drum • Floor / Drum • Suspension foot": [
       54,
+      false
+    ],
+    "Drum • Floor / Drum • Suspension foot.003": [
+      56,
       false
     ],
     "Drum • Cabin.001 / Drum • Floor": [
@@ -740,12 +740,12 @@
       94,
       false
     ],
-    "Wheel135 • Axle / Wheel135 • Knuckle": [
-      78,
-      false
-    ],
     "Wheel225 • Axle / Wheel225 • Knuckle": [
       80,
+      false
+    ],
+    "Wheel135 • Axle / Wheel135 • Knuckle": [
+      78,
       false
     ],
     "Drum • Band.005 / Drum • Wall.001": [
@@ -768,32 +768,12 @@
       34,
       false
     ],
-    "Drum • Band.007 / Drum • Wall.001": [
-      60,
-      false
-    ],
-    "Drum • Band.007 / Drum • Cabin.001": [
-      36,
-      false
-    ],
-    "Drum • Band.006 / Drum • Band.007": [
-      34,
+    "Drum • Band.001 / Drum • Wall": [
+      52,
       false
     ],
     "Drum • Band.003 / Drum • Wall": [
       56,
-      false
-    ],
-    "Drum • Band.003 / Drum • Cabin.001": [
-      38,
-      false
-    ],
-    "Drum • Band.003 / Drum • Band.006": [
-      31,
-      false
-    ],
-    "Drum • Band.001 / Drum • Wall": [
-      52,
       false
     ],
     "Drum • Post foot / Drum • Wall": [
@@ -816,12 +796,16 @@
       45,
       false
     ],
+    "Drum • Band.004 / Drum • Wall": [
+      32,
+      false
+    ],
     "Drum • Band.006 / Drum • Wall": [
       32,
       false
     ],
-    "Drum • Band.004 / Drum • Wall": [
-      32,
+    "Drum • Band.007 / Drum • Wall.001": [
+      60,
       false
     ],
     "Drum • Post foot.001 / Drum • Wall.001": [
@@ -844,11 +828,11 @@
       45,
       false
     ],
-    "Drum • Band.006 / Drum • Wall.001": [
+    "Drum • Band.004 / Drum • Wall.001": [
       32,
       false
     ],
-    "Drum • Band.004 / Drum • Wall.001": [
+    "Drum • Band.006 / Drum • Wall.001": [
       32,
       false
     ],
@@ -868,11 +852,27 @@
       31,
       false
     ],
-    "Drum • Post foot / Post-1.-1.0 • Guide": [
-      100,
+    "Drum • Band.003 / Drum • Cabin.001": [
+      38,
+      false
+    ],
+    "Drum • Band.003 / Drum • Band.006": [
+      31,
+      false
+    ],
+    "Drum • Band.007 / Drum • Cabin.001": [
+      36,
+      false
+    ],
+    "Drum • Band.006 / Drum • Band.007": [
+      34,
       false
     ],
     "Drum • Post foot.001 / Post-1.1.0 • Guide": [
+      100,
+      false
+    ],
+    "Drum • Post foot / Post-1.-1.0 • Guide": [
       100,
       false
     ],
@@ -888,16 +888,16 @@
       500,
       false
     ],
-    "Canopy • 8216 / Canopy • Crown disc": [
-      160,
-      false
-    ],
-    "Drum • Chassis / Drum • Collar.001": [
-      208,
+    "Canopy • 416 / Canopy • Crown disc": [
+      84,
       false
     ],
     "Drum • Chassis / Drum • Collar": [
       212,
+      false
+    ],
+    "Drum • Chassis / Drum • Collar.001": [
+      208,
       false
     ],
     "Helm • Gorget / Helm • Gorget piping": [
@@ -1108,19 +1108,19 @@
       38,
       false
     ],
-    "Wheel315 • Axle / Wheel315 • Knuckle": [
-      78,
-      false
-    ],
-    "Wheel315 • Knuckle / Wheel315 • Nave": [
-      24,
-      false
-    ],
     "Wheel45 • Axle / Wheel45 • Knuckle": [
       80,
       false
     ],
     "Wheel45 • Knuckle / Wheel45 • Nave": [
+      24,
+      false
+    ],
+    "Wheel315 • Axle / Wheel315 • Knuckle": [
+      78,
+      false
+    ],
+    "Wheel315 • Knuckle / Wheel315 • Nave": [
       24,
       false
     ],
@@ -1172,23 +1172,23 @@
       34,
       false
     ],
-    "Wheel45 • Nave / Wheel45 • Spoke": [
-      30,
+    "Wheel45 • Nave / Wheel45 • Spoke.002": [
+      34,
+      false
+    ],
+    "Wheel45 • Nave / Wheel45 • Spoke.003": [
+      34,
       false
     ],
     "Wheel45 • Nave / Wheel45 • Spoke.005": [
       30,
       false
     ],
-    "Wheel45 • Nave / Wheel45 • Spoke.002": [
-      34,
+    "Wheel45 • Nave / Wheel45 • Spoke": [
+      30,
       false
     ],
     "Wheel45 • Nave / Wheel45 • Spoke.009": [
-      34,
-      false
-    ],
-    "Wheel45 • Nave / Wheel45 • Spoke.007": [
       34,
       false
     ],
@@ -1200,7 +1200,7 @@
       34,
       false
     ],
-    "Wheel45 • Nave / Wheel45 • Spoke.003": [
+    "Wheel45 • Nave / Wheel45 • Spoke.007": [
       34,
       false
     ],
@@ -1208,19 +1208,11 @@
       50,
       false
     ],
-    "Wheel315 • Nave / Wheel315 • Spoke.007": [
-      34,
-      false
-    ],
     "Wheel315 • Nave / Wheel315 • Spoke.001": [
       34,
       false
     ],
-    "Wheel315 • Nave / Wheel315 • Spoke.003": [
-      34,
-      false
-    ],
-    "Wheel315 • Nave / Wheel315 • Spoke.006": [
+    "Wheel315 • Nave / Wheel315 • Spoke.007": [
       34,
       false
     ],
@@ -1228,16 +1220,16 @@
       34,
       false
     ],
-    "Wheel315 • Nave / Wheel315 • Spoke": [
-      30,
+    "Wheel315 • Nave / Wheel315 • Spoke.006": [
+      34,
+      false
+    ],
+    "Wheel315 • Nave / Wheel315 • Spoke.003": [
+      34,
       false
     ],
     "Wheel315 • Nave / Wheel315 • Spoke.005": [
       30,
-      false
-    ],
-    "Wheel315 • Nave / Wheel315 • Spoke.004": [
-      34,
       false
     ],
     "Wheel315 • Nave / Wheel315 • Spoke.009": [
@@ -1248,16 +1240,44 @@
       34,
       false
     ],
+    "Wheel315 • Nave / Wheel315 • Spoke": [
+      30,
+      false
+    ],
+    "Wheel315 • Nave / Wheel315 • Spoke.004": [
+      34,
+      false
+    ],
     "Wheel315 • Nave / Wheel315 • Nave cap": [
       52,
+      false
+    ],
+    "IO1 • Heel / IO1 • Pivot": [
+      112,
       false
     ],
     "DB2 • Heel / DB2 • Pivot": [
       110,
       false
     ],
-    "IO1 • Heel / IO1 • Pivot": [
-      112,
+    "IO0 • Reveal / IO0 • Vault": [
+      1320,
+      false
+    ],
+    "IO0 • Twin light.001 / IO0 • Vault": [
+      239,
+      false
+    ],
+    "IO0 • Twin light / IO0 • Vault": [
+      239,
+      false
+    ],
+    "IO0 • Sill / IO0 • Vault": [
+      167,
+      false
+    ],
+    "IO0 • Heel / IO0 • Vault": [
+      38,
       false
     ],
     "DB3 • Reveal / DB3 • Vault": [
@@ -1292,51 +1312,23 @@
       38,
       false
     ],
-    "IO0 • Reveal / IO0 • Vault": [
-      1320,
-      false
-    ],
-    "IO0 • Twin light.001 / IO0 • Vault": [
-      239,
-      false
-    ],
-    "IO0 • Twin light / IO0 • Vault": [
-      239,
-      false
-    ],
-    "IO0 • Sill / IO0 • Vault": [
-      167,
-      false
-    ],
-    "IO0 • Heel / IO0 • Vault": [
-      38,
+    "Wheel315 • Felloe / Wheel315 • Tyre": [
+      36,
       false
     ],
     "Wheel45 • Felloe / Wheel45 • Tyre": [
       34,
       false
     ],
-    "Wheel315 • Felloe / Wheel315 • Tyre": [
-      36,
-      false
-    ],
     "Wheel315 • Felloe / Wheel315 • Rim": [
       685,
-      false
-    ],
-    "Wheel315 • Felloe / Wheel315 • Spoke.007": [
-      28,
       false
     ],
     "Wheel315 • Felloe / Wheel315 • Spoke.001": [
       28,
       false
     ],
-    "Wheel315 • Felloe / Wheel315 • Spoke.003": [
-      28,
-      false
-    ],
-    "Wheel315 • Felloe / Wheel315 • Spoke.006": [
+    "Wheel315 • Felloe / Wheel315 • Spoke.007": [
       28,
       false
     ],
@@ -1344,16 +1336,16 @@
       28,
       false
     ],
-    "Wheel315 • Felloe / Wheel315 • Spoke": [
-      24,
+    "Wheel315 • Felloe / Wheel315 • Spoke.006": [
+      28,
+      false
+    ],
+    "Wheel315 • Felloe / Wheel315 • Spoke.003": [
+      28,
       false
     ],
     "Wheel315 • Felloe / Wheel315 • Spoke.005": [
       24,
-      false
-    ],
-    "Wheel315 • Felloe / Wheel315 • Spoke.004": [
-      28,
       false
     ],
     "Wheel315 • Felloe / Wheel315 • Spoke.009": [
@@ -1361,6 +1353,14 @@
       false
     ],
     "Wheel315 • Felloe / Wheel315 • Spoke.008": [
+      28,
+      false
+    ],
+    "Wheel315 • Felloe / Wheel315 • Spoke": [
+      24,
+      false
+    ],
+    "Wheel315 • Felloe / Wheel315 • Spoke.004": [
       28,
       false
     ],
@@ -1376,23 +1376,23 @@
       28,
       false
     ],
-    "Wheel45 • Felloe / Wheel45 • Spoke": [
-      24,
+    "Wheel45 • Felloe / Wheel45 • Spoke.002": [
+      28,
+      false
+    ],
+    "Wheel45 • Felloe / Wheel45 • Spoke.003": [
+      28,
       false
     ],
     "Wheel45 • Felloe / Wheel45 • Spoke.005": [
       24,
       false
     ],
-    "Wheel45 • Felloe / Wheel45 • Spoke.002": [
-      28,
+    "Wheel45 • Felloe / Wheel45 • Spoke": [
+      24,
       false
     ],
     "Wheel45 • Felloe / Wheel45 • Spoke.009": [
-      28,
-      false
-    ],
-    "Wheel45 • Felloe / Wheel45 • Spoke.007": [
       28,
       false
     ],
@@ -1404,23 +1404,23 @@
       28,
       false
     ],
-    "Wheel45 • Felloe / Wheel45 • Spoke.003": [
+    "Wheel45 • Felloe / Wheel45 • Spoke.007": [
       28,
-      false
-    ],
-    "Drum • Band.006 / Drum • Cabin.001": [
-      61,
       false
     ],
     "Drum • Band.004 / Drum • Cabin.001": [
       61,
       false
     ],
-    "Drum • Cabin.001 / Drum • Tracery.015": [
-      60,
+    "Drum • Band.006 / Drum • Cabin.001": [
+      61,
       false
     ],
     "Drum • Cabin.001 / Drum • Tracery.012": [
+      60,
+      false
+    ],
+    "Drum • Cabin.001 / Drum • Tracery.015": [
       60,
       false
     ],
@@ -1428,7 +1428,7 @@
       60,
       false
     ],
-    "Drum • Cabin.001 / Drum • Tracery.016": [
+    "Drum • Cabin.001 / Drum • Tracery.010": [
       52,
       false
     ],
@@ -1436,7 +1436,7 @@
       52,
       false
     ],
-    "Drum • Cabin.001 / Drum • Tracery.010": [
+    "Drum • Cabin.001 / Drum • Tracery.016": [
       52,
       false
     ],
@@ -1452,19 +1452,19 @@
       593,
       false
     ],
-    "Drum • Tracery.015 / Drum • Tracery.016": [
-      73,
-      false
-    ],
-    "Drum • Tracery.015 / Drum • Tracery.017": [
-      71,
-      false
-    ],
     "Drum • Tracery.012 / Drum • Tracery.013": [
       73,
       false
     ],
     "Drum • Tracery.012 / Drum • Tracery.014": [
+      71,
+      false
+    ],
+    "Drum • Tracery.015 / Drum • Tracery.016": [
+      73,
+      false
+    ],
+    "Drum • Tracery.015 / Drum • Tracery.017": [
       71,
       false
     ],
@@ -1476,24 +1476,24 @@
       71,
       false
     ],
-    "Drum • Tracery.016 / Drum • Tracery.017": [
-      73,
-      false
-    ],
-    "Drum • Gate foot.004 / Drum • Tracery.016": [
-      34,
-      false
-    ],
-    "Drum • Tracery.013 / Drum • Tracery.014": [
-      73,
-      false
-    ],
     "Drum • Tracery.010 / Drum • Tracery.011": [
       73,
       false
     ],
     "Drum • Gate foot.003 / Drum • Tracery.010": [
       30,
+      false
+    ],
+    "Drum • Tracery.013 / Drum • Tracery.014": [
+      73,
+      false
+    ],
+    "Drum • Tracery.016 / Drum • Tracery.017": [
+      73,
+      false
+    ],
+    "Drum • Gate foot.004 / Drum • Tracery.016": [
+      34,
       false
     ],
     "Drum • Gate foot.003 / Drum • Tracery.011": [

@@ -1,4 +1,4 @@
-"""72IUS Normal r02 / Armed r02. Blender mm -> glTF metres, Unity sidecars mirror X."""
+"""72IUS Normal r02/r03 / Armed r02. Blender mm -> glTF metres, Unity sidecars mirror X."""
 import bpy, json, struct, hashlib, sys
 import numpy as np
 from pathlib import Path
@@ -7,7 +7,8 @@ from mathutils import Matrix, Quaternion
 ROOT=Path(__file__).resolve().parent
 REPO=ROOT.parents[2]
 TN=ROOT/'Normal/r02/humanoid.json'
-def version(armed):return 'WIP-IUS350-r02'
+def version(armed,num=None):
+    return 'WIP-IUS350-r03' if not armed and num in ('8214','8216') else 'WIP-IUS350-r02'
 AX=np.array([[1.,0,0],[0,0,1],[0,-1,0]])
 HEIGHT={'8214':(610,2060),'8216':(560,1390),'6264':(590,1400),'62256':(590,1440)}
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -17,7 +18,7 @@ def info(num,armed):
     unit='72IUS'+num
     folder=ROOT/('Armed/r02' if armed else 'Normal')/unit
     model=unit+('-Armored' if armed else '-Normal')
-    return folder,model,folder/(model+'-WIP.vrm'),(folder if armed else ROOT/'Normal/r02'/unit)/(unit+'.blend')
+    return folder,model,folder/(model+'-WIP.vrm'),(folder if armed else ROOT/'Normal'/version(False,num)[-3:]/unit)/(unit+'.blend')
 def load(path):
     b=path.read_bytes()
     magic,v,size,n,tag=struct.unpack_from('<4sIII4s',b)
@@ -69,7 +70,7 @@ def export(num,armed):
     ref=ROOT/'Armed'/('72IUS'+num)/(model+'-WIP.vrm') if armed else TN
     base=load(ref)[0] if armed else js(ref)
     ext=base['extensions']['VRMC_vrm']
-    meta=dict(ext['meta'],name=model,version=version(armed))
+    meta=dict(ext['meta'],name=model,version=version(armed,num))
     vr=dict(specVersion=ext['specVersion'],meta=meta,humanoid=ext['humanoid'],expressions={'preset':{},'custom':{}})
     nodes=base['nodes'][:19]
     scale=1 if armed else HEIGHT[num][armed]/610
@@ -78,7 +79,7 @@ def export(num,armed):
         if 'children' in n:
             n['children']=[i for i in n['children'] if i<19]
             if not n['children']:del n['children']
-    g=dict(asset=dict(version='2.0',generator='72IUS rigid export '+version(armed)[-3:]),extensionsUsed=['VRMC_vrm','KHR_materials_emissive_strength'],extensions={'VRMC_vrm':vr},
+    g=dict(asset=dict(version='2.0',generator='72IUS rigid export '+version(armed,num)[-3:]),extensionsUsed=['VRMC_vrm','KHR_materials_emissive_strength'],extensions={'VRMC_vrm':vr},
         nodes=nodes,bufferViews=[],accessors=[],materials=[],animations=[],scene=0)
     buf=bytearray()
     def add(a,typ,component=5126,bounds=False,target=None):

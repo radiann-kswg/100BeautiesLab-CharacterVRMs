@@ -1,5 +1,9 @@
 # 72IUS の Unity 取り込み記録
 
+## 2026-12-30 23:00 JST　通常 r03（414・416）
+
+Claude が Unity 6000.7.0f1 で再生。[8214](Runs/20261230-225231-942-8214/results.json) は合格。[8216](Runs/20261230-225736-778-8216/results.json) も全コマの測定は合格したが、Unity の AI アシスタントの通信の警告（RelayDisconnectedException、モデルとは無関係）がログの検査に掛かり、スクリプトの判定は FAILED のまま残した。
+
 ## 2026-12-30 19:25 JST　Claude　**現行の8本すべて合格**（通常・コア r02、武装 r02）
 
 隔離プロジェクト、Unity 6000.7.0f1、Direct3D 11 の Play Mode。[確認シート](Runs/20261230-191728-593-All/sheet.png)、[動画](Runs/20261230-191728-593-All/cycle.mp4)（476コマ）、[数値](Runs/20261230-191728-593-All/results.json)。

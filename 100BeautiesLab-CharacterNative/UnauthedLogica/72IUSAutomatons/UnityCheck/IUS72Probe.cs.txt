@@ -15,9 +15,9 @@ using UniVRM10;
 using Object = UnityEngine.Object;
 
 [DefaultExecutionOrder(30000)]
-public sealed class IUS72DockR02 : MonoBehaviour
+public sealed class IUS72DockR03 : MonoBehaviour
 {
-    const string Flag="IUS72.DockR02.Play", Folder="Assets/IUS72Check/";
+    const string Flag="IUS72.DockR03.Play", Folder="Assets/IUS72Check/";
     static string Work => Environment.GetEnvironmentVariable("IUS72_WORK");
     static string Output => Environment.GetEnvironmentVariable("IUS72_OUTPUT");
     static void Need(bool ok,string why) { if(!ok) throw new InvalidDataException(why); }
@@ -50,7 +50,7 @@ public sealed class IUS72DockR02 : MonoBehaviour
         Time.captureFramerate=24;
         Time.timeScale=1;
         QualitySettings.vSyncCount=0;
-        if(!new GameObject("72IUS inspection").AddComponent<IUS72DockR02>())EditorApplication.Exit(3);
+        if(!new GameObject("72IUS inspection").AddComponent<IUS72DockR03>())EditorApplication.Exit(3);
     }
 
     class Plan { public Item[] items; public Dictionary<string,string> hashes; public string urp,vrm; }
@@ -151,7 +151,7 @@ public sealed class IUS72DockR02 : MonoBehaviour
     }
     void Load()
     {
-        string file=Folder+(item.armed?"armed-r02/":"r02/")+item.model+"-WIP.vrm";
+        string file=Folder+(item.armed?"armed-r02/":item.version.EndsWith("-r03")?"r03/":"r02/")+item.model+"-WIP.vrm";
         var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(file);
         var imported=prefab?prefab.GetComponent<Vrm10Instance>():null;
         Need(imported && imported.Vrm && imported.Vrm.Meta.Name==item.model && imported.Vrm.Meta.Version==item.version,"VRM 1.0 asset import "+file);

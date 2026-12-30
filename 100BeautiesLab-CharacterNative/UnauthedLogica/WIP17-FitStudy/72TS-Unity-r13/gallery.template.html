@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>72TS ｜ 支持腕とドックの動作比較</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1320px;padding:clamp(15px,3vw,46px);background:#f3f6f7;color:#162637;font:15px/1.65 system-ui,'Yu Gothic UI',sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(22px,4vw,36px);line-height:1.25;margin:.3em 0 .6em;letter-spacing:.02em}
+b{color:#076957}a{color:#10586a;text-underline-offset:3px}nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+small{letter-spacing:.085em;font-weight:750;color:#516370}button,select{font:inherit;background:white;border:1px solid #b1c1cb;border-radius:7px;padding:7px 16px;cursor:pointer;color:inherit;max-width:100%}
+button:hover{background:#e3edf1}button[aria-pressed=true]{color:white;background:#12354b;border-color:#12354b}
+.row{margin:.9em 0}input{accent-color:#167060;flex:1;min-width:80px;cursor:pointer}figure{margin:0;background:white;border-radius:10px;overflow:hidden}
+img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#b9c9d9}
+main{display:grid;grid-template-columns:1fr 1fr;gap:12px}figcaption{padding:.55em 1em;font-weight:650}
+.panel{margin-top:16px;background:white;padding:12px 20px;border-radius:10px}
+svg{display:block;width:100%;height:135px;overflow:visible}#hint{max-width:78em;margin:.75em 0 1em}
+footer{padding:18px 0;color:#516370;font-size:13px}#links{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:680px){main{grid-template-columns:1fr}.row{gap:5px}button,select{padding:6px 10px}figcaption{font-size:13px}.panel{padding:10px}svg{height:100px}}
+</style>
+<header><small>72TS　 /　UNITY PLAY MODE　 /　24 FPS</small><h1>支持腕とドックの動作比較</h1>
+<nav aria-label="機体を選択"><button>4030</button><button>4052</button><button>4060</button></nav></header>
+<div class="row"><select id="mode" aria-label="比較対象"></select><select id="where" aria-label="撮影位置"></select></div>
+<div id="metrics"></div>
+<p id="hint"></p>
+<main><figure><a target="_blank" rel="noopener"><img alt=""></a><figcaption></figcaption></figure>
+<figure><a target="_blank" rel="noopener"><img alt=""></a><figcaption></figcaption></figure></main>
+<div class="row"><button id="prev" aria-label="前の記録">←</button><input id="range" type="range" min="0" aria-label="撮影した時点"><button id="next" aria-label="次の記録">→</button><output id="tick" aria-live="polite"></output></div>
+<div class="panel"><div class="row"><strong id="title"></strong><select aria-label="グラフの値" id="type"><option value="axis">軸の方向変化</option><option value="rotation">ひねり込みの回転</option></select></div>
+<svg role="img" viewBox="0 0 1040 140" preserveAspectRatio="none" id="plot"></svg>
+<div id="note"></div></div>
+<footer><div id="links"></div><p>Unity 6000.7.0f1　·　UniVRM 0.131.5　·　GeForce RTX 5060 Ti<br>
+画像は各記録時点のUnity出力。クリックで原寸表示。矢印で撮影した時点を順番に移動できるよ。グラフは全コマの値を結んだもの。通常姿の再生には STEP の時刻を使っているよ。強度や実荷重は未評価。</p></footer>
+<script>
+const {data,frames,results}=/*DATA*/null;
+const $=id=>document.getElementById(id),buttons=[...document.querySelectorAll('nav button')],figs=[...document.querySelectorAll('figure')];
+let unit,choices=[],feed,sets,normal;
+const fmt=n=>n.toLocaleString('ja-JP'),opt=(val,txt)=>new Option(txt,val);
+function select(n){
+ unit=n;feed=unit==='4060';buttons.forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));
+ $('mode').replaceChildren(...(feed?[opt('view','送りローラーと受け渡し'),opt('feed','武装全体とドック'),opt('support','通常姿の往復')]:[opt('arms','支持腕の動き'),opt('light','武装用コアの軽量化'),opt('number','機番の向き')]));
+ show();
+}
+function show(){
+ const mode=$('mode').value,light=mode==='light',serial=mode==='number';
+ normal=mode==='support';
+ if(normal){
+   sets=['support','support'];
+   $('metrics').innerHTML='<b>通常姿　Claude r12</b>　'+fmt(data.normal.tris)+' 面　·　F16 → 17 の肘の移動は '+results.support['4060N'].deck3.step_mm.toFixed(2)+' mm';
+   $('hint').textContent='F9 は支柱と干渉していた甲板1、F14〜18 は甲板3の支持腕。行きと戻りを同じ時点で比べられるよ。武装は旧球のまま、追加部分と桟の間隔は別の検査で確認済み。';
+   choices=frames.support.filter(p=>Number(p.slice(6,9))<=102);
+   $('where').replaceChildren(...choices.map((f,i)=>opt(i,'F'+f.slice(6,9)+'　'+({joint:'甲板1',deck3:'甲板3',front:'正面',side:'側面',back:'背面',body:'全身'}[f.split('-')[2].split('.')[0]]))));
+   $('range').max=choices.length-1;
+   $('links').replaceChildren(...[['Unityの実測','support/results.json'],['新しい閉球と桟の検査','../72TS-Path-r12/FeedR12/README.md']].map(([txt,url])=>Object.assign(document.createElement('a'),{href:url,textContent:txt})));
+   pick(choices.findIndex(n=>n.includes('009-joint')));return;
+ }
+ sets=serial?['lite','serial']:feed?(mode==='view'?['view','view']:['feed','feed']):light?['smooth','lite']:['full','smooth'];
+ const d=data[unit],a=d.full,b=d.smooth,c=d.lite,r=results.smooth[unit];
+ $('metrics').innerHTML=serial?'<b>機番の向き</b>　閉球で 0°　・　展開時に円板を半回転　・　復帰時に 0°':feed?'<b>送り機構 r12</b>　9,157 時点を照合　·　F151 で桟へ、F449 でローラーへ':
+ light?'<b>格納コア</b>　'+fmt(b.core)+' → '+fmt(c.core)+' 面　／　<b>武装全体</b>　'+fmt(b.armed)+' → '+fmt(c.armed)+' 面　（'+((1-c.armed/b.armed)*100).toFixed(1)+'% 減）':
+ '<b>支持腕 '+r.joints.count+' 節</b>　最大の向きの変化 '+data[unit].full.axis.reduce((x,y)=>Math.max(x,y)).toFixed(2)+'° → '+r.joints.axisDeg.toFixed(2)+'°　／　切替中心差 '+r.join_mm.toFixed(6)+' mm';
+ $('hint').textContent=serial?'F299・300 と F504・505 は真上から、F402 は背中側から見た数字だよ。武装側は左右とも同じ軽量版。':feed?'旧コアを使った確認。見通せるように、断面では履帯や外装を、ローラーの図ではさらに球も隠したよ。':
+ light?'輸送中の球の内部を簡略化。F300〜504は左右とも同じ可動版に切り替わるよ。F299・300の継ぎ目と再格納のF504・505を比べてね。':
+ 'F300でドックが停止。F301から開き、F402で立ち姿になり、F504で閉じるよ。装甲の奥で折れる肘の変化は下のグラフでも確認できるよ。';
+ choices=frames[sets[0]].filter(n=>n.startsWith(unit+'-') && (serial||!n.endsWith('-number.png')) && (!feed || (mode==='view'?n.endsWith('-section.png'):!n.endsWith('-feed.png'))));
+ const names={'':'全景',joint:'開き始め',core:'コア',dock:'移送',supported:'支持腕',stamp:'銘板',front:'正面',side:'側面',rear:'背面',number:'機番',section:'断面'};
+ $('where').replaceChildren(...choices.map((f,i)=>opt(i,'F'+f.slice(5,8)+'　'+names[f.slice(0,-4).split('-')[2]||''])));
+ $('range').max=choices.length-1;
+ const targets=serial?[['通常 r14',d.serial.normalUri],['軽量武装',c.uri],['機番の実測','serial/results.json'],['回転機構','../72TS-Serial-r14/README.md']]:feed?[['武装VRM','../72TS4060-BodyDock-r12/4060/72TS4060-Armored-WIP.vrm'],['送りの実測','feed/results.json'],['機構の記録','../72TS4060-BodyDock-r12/README.md']]:
+ [['通常 r13',b.normalUri],['軽量武装',c.uri],['フル武装',b.uri],['関節の実測','smooth/'+unit+'-angles.json'],['切替の実測','lite/results.json']];
+ $('links').replaceChildren(...targets.map(([txt,url])=>Object.assign(document.createElement('a'),{href:url,textContent:txt})));
+ pick(choices.findIndex(n=>n.includes(serial?'402-number':feed?'151':light?'299-core':'334-supported')));
+}
+function pick(i){
+ const ix=(i+choices.length)%choices.length,f=choices[ix],frame=Number(normal?f.slice(6,9):f.slice(5,8));
+ $('range').value=ix;$('where').selectedIndex=ix;$('tick').textContent='F'+frame+'　'+(ix+1)+' / '+choices.length;
+ const labels=sets[1]==='serial'?['固定の機番面　通常 r13','回転する機番面　通常 r14']:normal?['展開時','復帰時']:feed?sets[0]==='view'?['断面　球と桟','球を非表示　送りローラー']:['武装全体','足回りの接写']:sets[0]==='full'?['変更前　通常 r12','経路調整後　通常 r13']:['フル版　武装 r12b','軽量版　武装 Lite r12'];
+ figs.forEach((fig,j)=>{
+    const k=normal&&j?204-frame:frame;
+    const p=sets[j]+'/'+(normal?f.replace(/-\d{3}-/,'-'+String(k).padStart(3,'0')+'-'):!feed||!j?f:sets[0]==='view'?f.replace('-section','-roller'):f.replace('.png','-feed.png'));
+    const label=labels[j]+'　/　F'+k;
+    fig.querySelector('a').href=p;const img=fig.querySelector('img');img.alt=unit+' '+label;img.src=p;fig.querySelector('figcaption').textContent=label;
+ });
+ plot(frame);
+}
+function plot(f){
+ const d=data[unit],tag=$('type').value;
+ const serial=sets[1]==='serial';
+ $('type').hidden=feed||serial;
+ if(serial){
+    const i=Math.min(204,Math.max(0,f-300));
+    const angles=d.serial.degrees, x=k=>1040*k/204;
+    $('title').textContent='機番面が縁に対して回る角度　/　通常姿の指定値';
+    $('plot').setAttribute('aria-label',$('title').textContent);
+    $('plot').innerHTML='<path stroke="#dfe6ed" d="M0 130h1040 M0 10h1040"/><polyline fill="none" stroke="#08766d" stroke-width="2" points="'+angles.map((v,j)=>x(j)+','+(130-120*v/180)).join(' ')+'"/><path stroke="#af5427" stroke-dasharray="4 4" d="M'+x(i)+' 0v140"/><circle cx="'+x(i)+'" cy="'+(130-120*angles[i]/180)+'" r="5" fill="#af5427"/>';
+    $('note').textContent=(f<300||f>504?'武装の軽量球を表示':'通常姿 F'+i+'　機番面 '+angles[i]+'°')+'　　F8〜48 で半回転し、F156〜196 で戻るよ。';
+    return;
+ }
+ if(normal){
+    $('title').textContent='肘の原点と支柱の原点との距離　/　mm';
+    const a=data.normal[data.normal.arm], b=data.normal['Bogie__-1__-1__upright1'];
+    if(f>=14 && f<=18){
+      const step=data.normal.travel;
+      $('title').textContent='甲板3　次のコマまでの肘の移動量　/　mm';
+      $('plot').setAttribute('aria-label',$('title').textContent);
+      const x=i=>i*1040/203,top=Math.max(...step);
+      $('plot').innerHTML='<path stroke="#dfe6ed" d="M0 130h1040"/><polyline fill="none" stroke="#08766d" stroke-width="2" points="'+step.map((v,i)=>x(i)+','+(130-120*v/top)).join(' ')+'"/>'+[f,203-f].map(i=>'<path stroke="#af5427" stroke-dasharray="4 4" d="M'+x(i)+' 0v140"/>').join('');
+      $('note').textContent='F'+f+' → '+(f+1)+'　'+step[f].toFixed(2)+' mm。中央は F102 の立ち姿。';
+      return;
+    }
+    const gap=a.map((v,i)=>Math.hypot(...v.map((n,j)=>n-b[i][j])));
+    const top=Math.max(...gap), mark=i=>i*1040/204;
+    $('plot').innerHTML='<path stroke="#dfe6ed" d="M0 130h1040"/><polyline fill="none" stroke="#08766d" stroke-width="2" points="'+gap.map((v,i)=>mark(i)+','+(130-120*v/top)).join(' ')+'"/>'+[f,204-f].map(i=>'<path stroke="#af5427" stroke-dasharray="4 4" d="M'+mark(i)+' 0v140"/>').join('');
+    $('plot').setAttribute('aria-label',$('title').textContent);
+    $('note').textContent='F'+f+' と F'+(204-f)+' の原点間距離は '+gap[f].toFixed(3)+' mm。部品表面の隙間は三角形で別途検査。';
+    return;
+ }
+ const lines=feed?[d.map(r=>r.feedL),d.map(r=>r.feedR),d.map(r=>r.skidL)]:[d.full[tag], d.smooth[tag]];
+ const peak=lines.map(x=>Math.max(...x)),top=feed?0.4:Math.ceil(Math.max(...peak)/10)*10;
+ const focus=feed?f:f<=300?0:f>=504?203:f-301;
+ const x=i=>i*1040/(lines[0].length-1),y=v=>130-120*v/top;
+ const colors=['#af5427','#08766d','#354785'];
+ $('title').textContent=feed?'左右の持ち上げ量と桟の移動量　0〜0.4 mm':'全支持腕のうち隣のコマで最も大きく動いた節　0〜'+top+'°';
+ const el=$('plot');el.setAttribute('aria-label',$('title').textContent);
+ el.innerHTML=[0,.5,1].map(t=>'<path stroke="#dfe6ed" d="M0 '+y(t*top)+'h1040"/>').join('')+
+ lines.map((a,i)=>'<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2.4" vector-effect="non-scaling-stroke" points="'+a.map((v,j)=>x(j).toFixed(2)+','+y(v).toFixed(2)).join(' ')+'"/>').join('')+
+ '<path stroke="#162637" stroke-dasharray="4 4" d="M'+x(focus)+' 0v140"/>';
+ $('note').innerHTML=lines.map((a,i)=>'<strong style="color:'+colors[i]+'">'+(feed?['−X 側','＋X 側','桟'][i]+' '+a[focus].toFixed(5)+' mm':['変更前','調整後'][i]+'　最大 '+peak[i].toFixed(2)+'°')+'</strong>').join('　')+(feed?'　F'+f:'　通常姿 F0〜204（通し F300〜504）');
+}
+buttons.forEach(b=>b.onclick=()=>select(b.textContent));$('mode').onchange=show;
+$('where').onchange=()=>pick($('where').selectedIndex);$('range').oninput=()=>pick(+$('range').value);
+$('prev').onclick=()=>pick(+$('range').value-1);$('next').onclick=()=>pick(+$('range').value+1);
+$('type').onchange=()=>pick(+$('range').value);
+document.onkeydown=e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(+$('range').value+(e.key==='ArrowLeft'?-1:1));}};
+select('4030');
+</script></html>
