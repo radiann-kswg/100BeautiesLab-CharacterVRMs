@@ -1,0 +1,8 @@
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+
+# build.json records the byte-level SHA-256 of these two inputs.
+retreat12.py -text !eol
+subkeys12.py -text !eol

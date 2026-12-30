@@ -1,0 +1,104 @@
+{
+  "device": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+  "glb": "fd7fe004a46e53f341919c8c3be634db8ccc6b692c494b36c221ce229bbe5e65",
+  "base": "52ce20604814fc4f99ee756255bd95de0d7384c8e70da355fbcc50b9eab5d37f",
+  "groups": {
+    "keepers vs H": {
+      "poses": 85,
+      "matingPlane": {},
+      "left": [
+        "UpperKeeper__-1",
+        "Ceiling__-1",
+        "UpperKeeper__1",
+        "Ceiling__1",
+        "LowerKeeper__-1",
+        "Trunnion__-1",
+        "Rock__-1_-1",
+        "Rock__-1_1",
+        "LowerKeeper__1",
+        "Trunnion__1",
+        "Rock__1_-1",
+        "Rock__1_1"
+      ],
+      "right": [
+        "Dock__Frame",
+        "4030_TS_deck_1",
+        "XLink__111"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "keepers vs ring": {
+      "poses": 203,
+      "matingPlane": {},
+      "left": [
+        "LowerKeeper__-1",
+        "Rock__-1_-1",
+        "Rock__-1_1",
+        "LowerKeeper__1",
+        "Rock__1_-1",
+        "Rock__1_1"
+      ],
+      "right": [
+        "Ring",
+        "Yoke_0",
+        "Shoe_0",
+        "Yoke_2",
+        "Shoe_2"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "top guides": {
+      "poses": 6,
+      "matingPlane": {},
+      "left": [
+        "UpperKeeper__-1",
+        "UpperKeeper__1"
+      ],
+      "right": [
+        "Ceiling__-1",
+        "Ceiling__1"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "arm pivots": {
+      "poses": 54,
+      "matingPlane": {},
+      "left": [
+        "Rock__-1_-1",
+        "Rock__-1_1",
+        "Rock__1_-1",
+        "Rock__1_1"
+      ],
+      "right": [
+        "LowerKeeper__-1",
+        "Trunnion__-1",
+        "LowerKeeper__1",
+        "Trunnion__1"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "arms": {
+      "poses": 0,
+      "disjointBounds": true,
+      "pairs": {}
+    }
+  },
+  "radialMm": {
+    "UpperKeeper__-1": 0.8341441332832176,
+    "Ceiling__-1": 31.768622893048843,
+    "UpperKeeper__1": 0.8341441332832176,
+    "Ceiling__1": 31.768622893048843,
+    "LowerKeeper__-1": 6.069175261212905,
+    "Trunnion__-1": 6.373633879376968,
+    "Rock__-1_-1": 4.748984831525405,
+    "Rock__-1_1": 6.264670866681655,
+    "LowerKeeper__1": 6.069175261212905,
+    "Trunnion__1": 6.373633879376968,
+    "Rock__1_-1": 4.748984831525405,
+    "Rock__1_1": 6.264670866681655
+  }
+}

@@ -1,0 +1,477 @@
+{
+  "device": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+  "glb": "b8dc173d62450d0c309dcbea917ff77f2ecc9d8542b2065a97766e17e39bc7b6",
+  "base": "448f8cff7ecfd3d6aee323d846ca018c1c73e0d410e6d863f41e34a49eee9c56",
+  "groups": {
+    "keepers vs H": {
+      "poses": 62,
+      "matingPlane": {},
+      "left": [
+        "UpperKeeper__-1",
+        "Ceiling__-1",
+        "UpperKeeper__1",
+        "Ceiling__1",
+        "LowerKeeper__-1",
+        "Trunnion__-1",
+        "Rock__-1_-1",
+        "Rock__-1_1",
+        "LowerKeeper__1",
+        "Trunnion__1",
+        "Rock__1_-1",
+        "Rock__1_1"
+      ],
+      "right": [
+        "Dock__Frame",
+        "4052_TS_deck_1",
+        "4052_TS_leaf_1",
+        "4052_TS_leaf_2"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "keepers vs ring": {
+      "poses": 0,
+      "disjointBounds": true,
+      "pairs": {}
+    },
+    "top guides": {
+      "poses": 6,
+      "matingPlane": {},
+      "left": [
+        "UpperKeeper__-1",
+        "UpperKeeper__1"
+      ],
+      "right": [
+        "Ceiling__-1",
+        "Ceiling__1"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "arm pivots": {
+      "poses": 62,
+      "matingPlane": {},
+      "left": [
+        "Rock__-1_-1",
+        "Rock__-1_1",
+        "Rock__1_-1",
+        "Rock__1_1"
+      ],
+      "right": [
+        "LowerKeeper__-1",
+        "Trunnion__-1",
+        "LowerKeeper__1",
+        "Trunnion__1"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "arms": {
+      "poses": 0,
+      "disjointBounds": true,
+      "pairs": {}
+    },
+    "lift vs H": {
+      "poses": 192,
+      "matingPlane": {},
+      "left": [
+        "FeedSocket__-1",
+        "Send__-1_0",
+        "Hang__-1_0",
+        "Send__-1_1",
+        "Hang__-1_1",
+        "Send__-1_2",
+        "Hang__-1_2",
+        "Send__-1_3",
+        "Hang__-1_3",
+        "Send__-1_4",
+        "Hang__-1_4",
+        "FeedSocket__1",
+        "Send__1_0",
+        "Hang__1_0",
+        "Send__1_1",
+        "Hang__1_1",
+        "Send__1_2",
+        "Hang__1_2",
+        "Send__1_3",
+        "Hang__1_3",
+        "Send__1_4",
+        "Hang__1_4"
+      ],
+      "right": [
+        "Dock__Frame",
+        "Rotor__Rear",
+        "4052_TS_deck_1",
+        "4052_TS_leaf_1",
+        "4052_TS_leaf_2",
+        "4052_Select_rod_1",
+        "4052_Select_rod_2"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "lift vs keepers": {
+      "poses": 0,
+      "disjointBounds": true,
+      "pairs": {}
+    },
+    "lift vs ring": {
+      "poses": 135,
+      "matingPlane": {},
+      "left": [
+        "Hang__-1_0",
+        "Hang__-1_1",
+        "Hang__-1_2",
+        "Hang__-1_3",
+        "Hang__1_0",
+        "Hang__1_1",
+        "Hang__1_2",
+        "Hang__1_3"
+      ],
+      "right": [
+        "Ring"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "slide vs socket": {
+      "poses": 58,
+      "matingPlane": {},
+      "left": [
+        "Send__-1_0",
+        "Send__-1_1",
+        "Send__-1_2",
+        "Send__-1_3",
+        "Send__-1_4",
+        "Send__1_0",
+        "Send__1_1",
+        "Send__1_2",
+        "Send__1_3",
+        "Send__1_4"
+      ],
+      "right": [
+        "FeedSocket__-1",
+        "FeedSocket__1"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "vertical vs feed": {
+      "poses": 58,
+      "matingPlane": {
+        "Hang__-1_0/Send__-1_4": [
+          0,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155
+        ],
+        "Hang__1_0/Send__1_4": [
+          0,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155
+        ]
+      },
+      "left": [
+        "Hang__-1_0",
+        "Hang__1_0"
+      ],
+      "right": [
+        "Send__-1_4",
+        "Send__1_4"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "Send__0": {
+      "poses": 58,
+      "matingPlane": {},
+      "left": [
+        "Send__-1_0",
+        "Send__1_0"
+      ],
+      "right": [
+        "Send__-1_1",
+        "Send__1_1"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "Hang__0": {
+      "poses": 135,
+      "matingPlane": {},
+      "left": [
+        "Hang__-1_0",
+        "Hang__1_0"
+      ],
+      "right": [
+        "Hang__-1_1",
+        "Hang__1_1"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "Send__1": {
+      "poses": 58,
+      "matingPlane": {},
+      "left": [
+        "Send__-1_1",
+        "Send__1_1"
+      ],
+      "right": [
+        "Send__-1_2",
+        "Send__1_2"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "Hang__1": {
+      "poses": 135,
+      "matingPlane": {},
+      "left": [
+        "Hang__-1_1",
+        "Hang__1_1"
+      ],
+      "right": [
+        "Hang__-1_2",
+        "Hang__1_2"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "Send__2": {
+      "poses": 58,
+      "matingPlane": {},
+      "left": [
+        "Send__-1_2",
+        "Send__1_2"
+      ],
+      "right": [
+        "Send__-1_3",
+        "Send__1_3"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "Hang__2": {
+      "poses": 135,
+      "matingPlane": {},
+      "left": [
+        "Hang__-1_2",
+        "Hang__1_2"
+      ],
+      "right": [
+        "Hang__-1_3",
+        "Hang__1_3"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "Send__3": {
+      "poses": 58,
+      "matingPlane": {},
+      "left": [
+        "Send__-1_3",
+        "Send__1_3"
+      ],
+      "right": [
+        "Send__-1_4",
+        "Send__1_4"
+      ],
+      "pairs": {},
+      "first": {}
+    },
+    "Hang__3": {
+      "poses": 135,
+      "matingPlane": {},
+      "left": [
+        "Hang__-1_3",
+        "Hang__1_3"
+      ],
+      "right": [
+        "Hang__-1_4",
+        "Hang__1_4"
+      ],
+      "pairs": {},
+      "first": {}
+    }
+  },
+  "radialMm": {
+    "UpperKeeper__-1": 0.8341441332832176,
+    "Ceiling__-1": 30.718513029767593,
+    "UpperKeeper__1": 0.8341441332832176,
+    "Ceiling__1": 30.718513029767593,
+    "LowerKeeper__-1": 51.86624862547072,
+    "Trunnion__-1": 68.57117416258009,
+    "Rock__-1_-1": 15.99541427488478,
+    "Rock__-1_1": 22.721503752423843,
+    "LowerKeeper__1": 51.86624862547072,
+    "Trunnion__1": 68.57117416258009,
+    "Rock__1_-1": 15.99541427488478,
+    "Rock__1_1": 22.721503752423843,
+    "FeedSocket__-1": 54.25769760008009,
+    "Send__-1_0": 58.01030685300978,
+    "Hang__-1_0": 4.138312834455093,
+    "Send__-1_1": 58.540793913556655,
+    "Hang__-1_1": 4.768317717267593,
+    "Send__-1_2": 59.08881332273634,
+    "Hang__-1_2": 5.39830734129103,
+    "Send__-1_3": 59.65422775144728,
+    "Hang__-1_3": 6.02831222410353,
+    "Send__-1_4": 60.41600753660353,
+    "Hang__-1_4": 6.858314055158218,
+    "FeedSocket__1": 54.25769760008009,
+    "Send__1_0": 58.01030685300978,
+    "Hang__1_0": 4.138312834455093,
+    "Send__1_1": 58.540793913556655,
+    "Hang__1_1": 4.768317717267593,
+    "Send__1_2": 59.08881332273634,
+    "Hang__1_2": 5.39830734129103,
+    "Send__1_3": 59.65422775144728,
+    "Hang__1_3": 6.02831222410353,
+    "Send__1_4": 60.41600753660353,
+    "Hang__1_4": 6.858314055158218
+  },
+  "joints": {
+    "-1": {
+      "topJointGapMm": 0.0,
+      "sendOverlapMm": [
+        40.99999740719795,
+        40.000006556510925,
+        38.999978452920914,
+        38.000031374394894,
+        36.9999660179019
+      ],
+      "hangOverlapMm": [
+        35.55096313357353,
+        36.55095770955086,
+        37.55094110965729,
+        38.550965487957
+      ]
+    },
+    "1": {
+      "topJointGapMm": 0.0,
+      "sendOverlapMm": [
+        40.99999740719795,
+        40.000006556510925,
+        38.999978452920914,
+        38.000031374394894,
+        36.9999660179019
+      ],
+      "hangOverlapMm": [
+        35.55096313357353,
+        36.55095770955086,
+        37.55094110965729,
+        38.550965487957
+      ]
+    }
+  }
+}
