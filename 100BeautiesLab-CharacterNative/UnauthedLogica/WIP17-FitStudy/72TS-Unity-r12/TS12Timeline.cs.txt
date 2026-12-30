@@ -1,0 +1,42 @@
+// 72TS4030 / 4052 r12. Times are in seconds. The dock is held throughout normal deployment.
+using System;
+using System.IO;
+
+public readonly struct TS12Timeline
+{
+    public const int FPS = 24, Hold = 300, NormalFrames = 204, Last = 600 + NormalFrames;
+    public readonly float DockSeconds, NormalSeconds;
+    public readonly bool ShowNormal;
+    public bool ShowClosed => !ShowNormal;
+
+    // Subtract in double precision before converting to the clip's float32 time.
+    // This keeps the STEP keys at integer frame boundaries on the intended side.
+    public TS12Timeline(double seconds)
+    {
+        if (double.IsNaN(seconds) || double.IsInfinity(seconds))
+            throw new ArgumentOutOfRangeException(nameof(seconds));
+        var t = Math.Max(0, Math.Min(Last/(double)FPS, seconds));
+        const double start = Hold/(double)FPS, length = NormalFrames/(double)FPS;
+        ShowNormal = t >= start && t <= start + length;
+        DockSeconds = (float)(ShowNormal ? start : t < start ? t : t - length);
+        NormalSeconds = ShowNormal ? (float)(t - start) : 0f;
+    }
+
+    public static TS12Timeline Frame(int frame) => new TS12Timeline(frame/(double)FPS);
+
+    // Compact a private index array in place. Keep each original index relative to its base vertex.
+    public static int RemoveCore(int[] indices, int baseVertex, bool[] isCore)
+    {
+        if (indices.Length % 3 != 0) throw new InvalidDataException("Expected triangles");
+        int dst = 0;
+        for (int i = 0; i < indices.Length; i += 3)
+        {
+            bool core = isCore[indices[i] + baseVertex];
+            if (isCore[indices[i+1] + baseVertex] != core || isCore[indices[i+2] + baseVertex] != core)
+                throw new InvalidDataException("Triangle spans dock and removable core");
+            if (core) continue;
+            for (int j = 0; j < 3; ++j) indices[dst++] = indices[i+j];
+        }
+        return dst;
+    }
+}

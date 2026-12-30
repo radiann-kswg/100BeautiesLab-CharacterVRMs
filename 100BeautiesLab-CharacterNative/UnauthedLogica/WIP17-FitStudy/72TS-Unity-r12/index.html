@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>72TS4030・4052　支持腕とドックの動作比較</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(16px,3vw,42px);max-width:1840px;color:#e6eeef;background:#101820;font:16px/1.6 system-ui,sans-serif;font-feature-settings:"tnum";letter-spacing:.015em}
+header,nav,.pair{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between} h1{font-size:clamp(21px,2.6vw,39px);margin:.1em 0} small,footer,p{color:#b6cbd1} small{letter-spacing:.09em}p{margin:.2em 0 1em}
+a{color:#9bebe1;text-underline-offset:.2em}
+nav{margin:1em 0;gap:8px}select,button{font:inherit;cursor:pointer;min-height:44px;border:1px solid #41515f;background:#1b2833;color:#ecf6f8;border-radius:7px;padding:.5em .9em}
+button[aria-pressed=true]{background:#89e4d5;color:#072b29;border-color:transparent;font-weight:700}
+button:hover{border-color:#89e4d5}:focus-visible{outline:3px solid #fed28d;outline-offset:3px}
+figure{margin:0;flex:1;min-width:0;background:#202f3b;border-radius:10px;overflow:hidden}
+figure a{display:block}figure a:focus-visible{outline-offset:-4px}
+img{width:100%;display:block;aspect-ratio:4/3;background:#bacad9}
+figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;padding:.6em 1em}
+b{font-size:1.22em} figcaption span{color:#bcdae1;font-size:14px}
+#stage{font-weight:bold;color:#a7f1de;min-height:1.6em;margin-top:12px}
+footer{font-size:14px;margin-top:1.5em;border-top:1px solid #41515f;padding-top:1em}
+@media(max-width:760px){.pair{display:block}figure+figure{margin-top:14px}button{padding:.4em .7em}figcaption{padding:.5em .8em}}
+</style>
+<header><div><small>72TS　/　r12　・　Unity Play Mode　/　24 fps</small>
+<h1>装甲を支える腕とコアの移載</h1></div><a href="results.json">実測値を開く</a></header>
+<p>両機の同じ時点を見比べられるよ。画像を選ぶと原寸で開くよ。</p>
+<nav aria-label="比較する場面"></nav>
+<div class="pair">
+<figure><figcaption><b>72TS4030</b><span>装甲 33 枚　通常 219,922 三角形</span></figcaption><a href="4030-402-supported.png"><img alt="4030 支持腕と通常姿" src="4030-402-supported.png"></a></figure>
+<figure><figcaption><b>72TS4052</b><span>装甲 37 枚　通常 268,530 三角形</span></figcaption><a href="4052-402-supported.png"><img alt="4052 支持腕と通常姿" src="4052-402-supported.png"></a></figure>
+</div>
+<div id="stage" aria-live="polite"></div>
+<footer>通し 805 時点のうち F300〜504 はドックを静止し、通常 VRM を表示。武装側は r11 の閉球を保持。通常側は r12 の伸縮腕を含む。各支持部の先端は点接触で、連続補間時の干渉と耐荷重は未確認。<br><a href="README.md">検査条件</a>　<a href="inputs.json">使用した4本のバージョン</a></footer>
+<script>
+const picks = [
+ ["402-supported","立ち姿"],["402-front","正面"],["402-side","側面"],["402-rear","背面"],["402-stamp","照梅印"],
+ ["092-dock","保持部"],["217-dock","降下"],["281-dock","転動"],["299-core","切り替え直前"],
+ ["300-core","閉球"],["334-supported","展開途中"],["402","ドックと通常姿"],["504-core","閉球へ復帰"],["505-core","武装へ復帰"],["804","再格納"]
+];
+const nav=document.querySelector("nav"), stage=document.querySelector("#stage");
+function show(n){
+ const [tag,label]=picks[n];
+ document.querySelectorAll("figure a").forEach((a,i)=>{
+  const model=i?"4052":"4030", file=model+"-"+tag+".png";
+  a.setAttribute("href",file);a.firstElementChild.src=file;a.firstElementChild.alt=model+" "+label;
+ });
+ extra.value=String(n);
+ [...nav.querySelectorAll("button")].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===n)));
+ stage.textContent="F"+tag.slice(0,3)+"　"+label;
+}
+picks.forEach(([,text],i)=>{const b=document.createElement("button");b.type="button";b.textContent=text;b.addEventListener("click",()=>show(i));nav.appendChild(b)});
+const extra=document.createElement("select");
+extra.setAttribute("aria-label","撮影したすべての場面");
+const reset=new Option("全43場面から選ぶ","");
+extra.add(reset);
+const poses=[0,50,92,97,155,217,246,266,281,296,299,300,334,402,470,504,505,508,523,538,558,587,649,707,712,754,804];
+for(const f of poses){
+ const code=String(f).padStart(3,"0");
+ if(!picks.some(p=>p[0]===code))picks.push([code,"全景"]);
+ if(f===155||f===266)picks.push([code+"-dock","支持部"]);
+ if(f===402)picks.push([code+"-core","通常姿の周囲"]);
+}
+picks.map(([key,label],i)=>[key,label,i]).sort().forEach(([key,label,i])=>{
+ extra.add(new Option("F"+key.slice(0,3)+"　"+label,String(i)));
+});
+extra.addEventListener("change",()=>{if(extra.value!=="")show(Number(extra.value))});
+nav.appendChild(extra);
+show(0);
+</script>
+</html>
