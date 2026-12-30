@@ -1,0 +1,116 @@
+{
+  "vrm": "2cfcd97193f8acbc011c59c44ecf27f6f1d0ce2929ebc7a8e12690af6597602e",
+  "glb": "b8dc173d62450d0c309dcbea917ff77f2ecc9d8542b2065a97766e17e39bc7b6",
+  "frames": 601,
+  "meshNodes": 72,
+  "worldMatrixMax": 2.9533540125623037e-08,
+  "bindMax": 3.719329844109609e-08,
+  "groundMm": [
+    585.6361538171768,
+    1.4901161055069778e-05,
+    585.6361538171768
+  ],
+  "cycleSamplers": 46,
+  "footOrRampMm": null,
+  "projection": {
+    "motion": "eaaf4da056890498ff2fe29797bfb8d563b1db6769dd9b608498cd623f7ee838",
+    "sourceKeys": 237,
+    "heightOffsetMm": 2.317428590004056e-05,
+    "wheels": [
+      {
+        "wheel": 0,
+        "pads": 64,
+        "vertices": 12576,
+        "matchMaxMm": 2.868691186817009e-05,
+        "groundKeys": 51,
+        "firstLastSeconds": [
+          3.8307292461395264,
+          4.627604007720947
+        ],
+        "staticGapMm": [
+          2.9806746141503027e-05,
+          2.9806746141503027e-05
+        ],
+        "fullTurnGapMm": [
+          9.44825106330427e-06,
+          0.00030546603238690295
+        ]
+      },
+      {
+        "wheel": 1,
+        "pads": 64,
+        "vertices": 12576,
+        "matchMaxMm": 3.405589037942566e-05,
+        "groundKeys": 51,
+        "firstLastSeconds": [
+          3.8307292461395264,
+          4.627604007720947
+        ],
+        "staticGapMm": [
+          2.9806746141392004e-05,
+          2.9806746141392004e-05
+        ],
+        "fullTurnGapMm": [
+          -1.6773350751009275e-05,
+          0.00031822500100986417
+        ]
+      },
+      {
+        "wheel": 2,
+        "pads": 64,
+        "vertices": 12576,
+        "matchMaxMm": 2.8798510409037502e-05,
+        "groundKeys": 51,
+        "firstLastSeconds": [
+          3.8307292461395264,
+          4.627604007720947
+        ],
+        "staticGapMm": [
+          2.9806746141503027e-05,
+          2.9806746141503027e-05
+        ],
+        "fullTurnGapMm": [
+          1.1097577413465842e-05,
+          0.0003111467172942639
+        ]
+      },
+      {
+        "wheel": 3,
+        "pads": 64,
+        "vertices": 12576,
+        "matchMaxMm": 3.3961263015158774e-05,
+        "groundKeys": 51,
+        "firstLastSeconds": [
+          3.8307292461395264,
+          4.627604007720947
+        ],
+        "staticGapMm": [
+          2.9806746141503027e-05,
+          2.9806746141503027e-05
+        ],
+        "fullTurnGapMm": [
+          -1.4220117421359646e-05,
+          0.00032242643106883406
+        ]
+      }
+    ]
+  },
+  "extraTracks": {
+    "Transfer__Core": 3933,
+    "LowerKeeper__-1": 4473,
+    "LowerKeeper__1": 4473
+  },
+  "division": 128,
+  "support": {
+    "LowerKeeper__-1": {
+      "samples": 23554,
+      "minMm": -0.00034340221233719603,
+      "maxMm": 0.00029129933193416946
+    },
+    "LowerKeeper__1": {
+      "samples": 23554,
+      "minMm": -0.0003112419062460958,
+      "maxMm": 0.00031489952351648753
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "model": "4052",
+  "mode": "check",
+  "source": "b8dc173d62450d0c309dcbea917ff77f2ecc9d8542b2065a97766e17e39bc7b6",
+  "route": "16ab5d6c7d4b3ba601cb27110771580ebd66df4f00c051309d6fb4b398facd2d",
+  "hook": "61f2170e1253aacc4bdf2cf5bfff579cc36e6b2592f14a8b8cf19d334a5f786a",
+  "device": "NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+  "extra_keys": {
+    "('Transfer__Core', 'translation')": 3933,
+    "('LowerKeeper__-1', 'translation')": 4473,
+    "('LowerKeeper__1', 'translation')": 4473
+  },
+  "ground": {
+    "touch": [
+      [
+        217,
+        383
+      ]
+    ],
+    "min_z": -0.0,
+    "peak_abs_rolling": 0.0
+  },
+  "continuous_ground": {
+    "out": {
+      "samples": 1697,
+      "intervals": 30,
+      "max_sag": 0.0003497803320136684,
+      "sample_min": -3.5399262401369924e-05,
+      "continuous_lower": -0.00037287549349397653,
+      "continuous_upper": 5.240224280100847e-05,
+      "center_chord_error": 0.18383124593565148
+    },
+    "back": {
+      "samples": 1697,
+      "intervals": 30,
+      "max_sag": 0.0003497803320136684,
+      "sample_min": -3.53992626287436e-05,
+      "continuous_lower": -0.0003728754937214028,
+      "continuous_upper": 5.2402242573634794e-05,
+      "center_chord_error": 0.18383124593588085
+    }
+  },
+  "closed_radius": 174.9316792309746,
+  "roll": {
+    "closest": "Shoe_1",
+    "segment_start": 273,
+    "min_R175": 25.18306633707192,
+    "nearest_by_node": {
+      "4052_Wishbone_2": [
+        266,
+        124.81616875406411
+      ],
+      "4052_TS_fender_1": [
+        266,
+        124.81616875406411
+      ],
+      "4052_Wheel_1": [
+        266,
+        124.81616875406411
+      ],
+      "4052_Wishbone_10": [
+        266,
+        124.81616875406411
+      ],
+      "4052_TS_fender_3": [
+        266,
+        124.81616875406411
+      ],
+      "4052_Wheel_3": [
+        266,
+        124.81616875406411
+      ],
+      "Ring": [
+        273,
+        57.665335624181296
+      ],
+      "Yoke_0": [
+        267,
+        111.37174126382973
+      ],
+      "Shoe_0": [
+        267,
+        91.22995659586098
+      ],
+      "Yoke_1": [
+        273,
+        50.828909842931296
+      ],
+      "Shoe_1": [
+        273,
+        25.18306633707192
+      ],
+      "Yoke_2": [
+        267,
+        111.37174126382973
+      ],
+      "Shoe_2": [
+        267,
+        91.22995659586098
+      ],
+      "Yoke_3": [
+        266,
+        111.66193291422036
+      ],
+      "Shoe_3": [
+        266,
+        91.35449883218911
+      ]
+    },
+    "farthest_component": "Ring",
+    "extent": 818.9000636339188
+  },
+  "normal": {
+    "sha": "eaaf4da056890498ff2fe29797bfb8d563b1db6769dd9b608498cd623f7ee838",
+    "times": 237,
+    "end": 8.5,
+    "triangles": 243002,
+    "collapsed": {},
+    "clearance_lower": 514.9904509156088,
+    "nearest": "Armor__Fender3_0",
+    "time": 3.2057292461395264,
+    "closed_max_component_error": 1.3737007975578308e-05
+  },
+  "center_landed": [
+    -2.6702881683604573e-05,
+    640.0000602006912,
+    174.7000217437742
+  ],
+  "center_clear": [
+    -2.6702881683604573e-05,
+    1738.7299090623858,
+    174.70002174377396
+  ],
+  "distance": 1098.7298488616946,
+  "return_error": 0.0,
+  "H_triangles": 149878,
+  "vrm": {
+    "sha": "2cfcd97193f8acbc011c59c44ecf27f6f1d0ce2929ebc7a8e12690af6597602e",
+    "keys": 3933,
+    "max_center_error": 1.7881395706353942e-06,
+    "core_faces": 242998,
+    "retained_in_same_skins": 54696
+  }
+}
