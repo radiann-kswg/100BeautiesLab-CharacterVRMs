@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="770" viewBox="0 0 1280 770" role="img" aria-labelledby="title desc">
+<title id="title">72TS　機内ドックから接地までの球中心の経路</title>
+<desc id="desc">4030は腰を100ミリ下げて腹床から下降する。4052は後ろの端子だけを45度回して後ろに600ミリ送り下降する。地上の球心高さは174.7ミリ。</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 0 8Z" fill="#006f73"/></marker>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse" x="300" y="616"><path d="M0 48V0H48" stroke="#d4dfe6" fill="none"/></pattern>
+  <g id="ball"><circle r="84" fill="#b7e6de" fill-opacity=".33" stroke="#006f73" stroke-width="2"/><circle r="4" fill="#006f73"/></g>
+  <g id="start"><circle r="84" stroke="#526a80" stroke-width="2" stroke-dasharray="6 5" fill="#dfeaf3" fill-opacity=".45"/><circle r="4" fill="#526a80"/></g>
+  <style>
+    text {font-family:"Yu Gothic UI","Meiryo",sans-serif;font-size:18px;fill:#1d3547}
+    .head{font-size:28px;font-weight:bold}.id{font-weight:bold;font-size:23px}
+    .note{font-size:16px;fill:#4b6277}.measure{font-weight:bold;fill:#006f73}
+    .move{fill:none;stroke:#006f73;stroke-width:4;marker-end:url(#arrow)}
+    .wall{fill:#536c81}.alert{fill:#934421;font-weight:bold}
+  </style>
+</defs>
+<rect width="1280" height="770" fill="#f8fafc"/>
+<text class="head" x="46" y="49">72TS　機内ドックから接地まで</text>
+<text class="note" x="1232" y="48" text-anchor="end">r10　／　検討用　　側面　＋Y → 後方　　1目盛 100 mm</text>
+<path d="M46 73H1234" stroke="#849aab"/>
+<text x="48" y="114" class="id">4030　腹床を下げる</text>
+<text x="631" y="114" class="id">4052　後方の端子と刃を回す</text>
+<path d="M596 96V717" stroke="#c7d3db"/>
+<path d="M48 135H558V616H48ZM631 135H1233V616H631Z" fill="url(#grid)"/>
+<path d="M48 616H559M631 616H1233" stroke="#1d3547" stroke-width="2"/>
+<use href="#start" x="300" y="208"/>
+<use href="#ball" x="300" y="532.144"/>
+<rect x="211.2" y="256" width="177.6" height="276.144" fill="#006f73" opacity=".045"/>
+<path d="M211.2 352.5V394.7M388.8 352.5V394.7" stroke="#536c81" stroke-width="7"/>
+<path d="M300 209V254" stroke="#a04a25" stroke-width="4"/>
+<path d="M300 256V525" class="move"/>
+<circle cx="300" cy="385.6" r="5" fill="#f8fafc" stroke="#006f73" stroke-width="2"/>
+<text x="72" y="199">格納　850</text>
+<text x="402" y="240" class="alert">腰 −100</text>
+<text x="402" y="270">下降開始　750</text>
+<text x="72" y="377">開口 R185</text>
+<text x="319" y="375">途中 480</text>
+<text x="401" y="433" class="measure">↓ 575.3</text>
+<text x="72" y="539">接地　174.7</text>
+<use href="#start" x="767" y="250.962"/>
+<use href="#ball" x="1055" y="250.962"/>
+<use href="#ball" x="1055" y="532.144"/>
+<path d="M772 250.962H1047M1055 258V525" class="move"/>
+<text x="652" y="157">格納　760.496</text>
+<text x="912" y="224" text-anchor="middle" class="measure">600 →</text>
+<text x="1075" y="400" class="measure">↓ 585.796</text>
+<text x="828" y="540">接地　174.7</text>
+<text x="650" y="376">上から見た回転</text>
+<circle cx="738" cy="473" r="62" fill="#f1f5f8" stroke="#839bad"/>
+<path d="M738 473V411A62 62 0 0 0 694.16 429.16Z" fill="#f7d8bc" stroke="#934421" stroke-width="2"/>
+<path d="M738 473H792M738 473V527M738 473H684" stroke="#839bad" stroke-width="4"/>
+<text x="738" y="404" class="note" text-anchor="middle">後方</text>
+<text x="818" y="460" class="alert">＋45°</text>
+<text x="818" y="489" class="note">ほかの3組は固定</text>
+<text x="48" y="654" class="measure">腰と脚の根元を放射方向へ60 mm移す</text>
+<text x="48" y="686" class="note">接地後に4爪を下へ畳み、環を上へ戻す。</text>
+<text x="631" y="654" class="measure">先端ピンの内端を中心から176.5 mmに変更</text>
+<text x="631" y="686" class="note">羽根の根元と胴・台座の重なりは要修正。</text>
+<text x="48" y="738" class="note">破線は格納位置。球と経路は同じ縮尺で、開口・回転の表示は模式図。機体の輪郭と駆動部は省略。</text>
+</svg>

@@ -1,0 +1,7 @@
+*.py text eol=lf
+# Keep the exact script bytes identified in 72TS-Path-r10/path.json.
+shell.py -text !eol
+*.ps1 text eol=crlf
+*.md text eol=lf
+*.png -text
+*.json -text
