@@ -164,8 +164,8 @@ def smooth(n,lo,hi,N=260):                 # 区間の肘を、空いた点の�
     for k in range(len(Q)-1,0,-1): e[lo+k]=Q[k][i]; i=int(bk[k-1][i])
     A_[n]["e"]=e.tolist()
 for n,d in arr.items():
-    for _ in range(3):
+    for _ in range(5):
         j=J(np.diff(d["e"],axis=0),axis=1); f=int(j.argmax())
-        if j[f]<58: break
+        if j[f]<(36 if n=="deck3" else 65): break
         json.dump(A_,open(W/"arms.json","w")); smooth(n,max(0,f-9),min(NF-1,f+10)); k=J(np.diff(d["e"],axis=0),axis=1); print(n,"smooth at",f,j[f].round(),"->",k.max().round(),int(k.argmax()),flush=True)
 json.dump(A_,open(W/"arms.json","w")); print("left",left)
