@@ -1,0 +1,566 @@
+{
+  "4030": {
+    "normal_sha": "b6a3d9e8fc45708c31229526e53c0be99067770436730e5216b1503b306f762c",
+    "ball_sha": "49e076aac96a97dc388efc60d19511fff19fc8d7509f80e41f05b0fcfd43ab79",
+    "dock_sha": "e97db98896ec2f097de71e6b8947216dab777c228169eb1406fdecad29b17956",
+    "normal": {
+      "tracks": 700,
+      "frames": 205,
+      "timestamps": 237
+    },
+    "dock": {
+      "tracks": 236,
+      "frames": 601,
+      "timestamps": 601
+    },
+    "support": {
+      "locked": [
+        [
+          92,
+          222
+        ],
+        [
+          378,
+          508
+        ]
+      ],
+      "floor": [
+        [
+          191,
+          409
+        ]
+      ],
+      "both": [
+        [
+          191,
+          222
+        ],
+        [
+          378,
+          409
+        ]
+      ],
+      "neither": [
+        [
+          0,
+          91
+        ],
+        [
+          509,
+          600
+        ]
+      ],
+      "both_roller_gaps_over_001": [
+        [
+          0,
+          92
+        ]
+      ],
+      "lower_roller_gap_max": 0.393222,
+      "both_lower_gap_max": 0.340692,
+      "both_lower_gap_frame": 31,
+      "max_pad_error": 1.8349279500284865e-06
+    },
+    "arm": {
+      "0": {
+        "guide_overlap_min": 163.0,
+        "stage_overlap_min": 19.174974411725998,
+        "lower_end_in_ring_band_z": 1.9999993741512299
+      },
+      "1": {
+        "guide_overlap_min": 163.0,
+        "stage_overlap_min": 19.174974411725998,
+        "lower_end_in_ring_band_z": 1.9999993741512299
+      },
+      "2": {
+        "guide_overlap_min": 163.0,
+        "stage_overlap_min": 19.174974411725998,
+        "lower_end_in_ring_band_z": 1.9999993741512299
+      },
+      "3": {
+        "guide_overlap_min": 163.0,
+        "stage_overlap_min": 19.174974411725998,
+        "lower_end_in_ring_band_z": 1.9999993741512299
+      }
+    },
+    "splice": {
+      "parked_ring_z": 493.6999902129173,
+      "conditions": {
+        "ring": [
+          175.51,
+          178.64,
+          407.7099902129173,
+          442.68999021291734
+        ],
+        "floor": [
+          185.01,
+          249.8,
+          471.0100223517418,
+          533.9900223517418
+        ]
+      },
+      "upper_bound_radius": 405.2477531917348,
+      "witness": {
+        "ring": {
+          "part": "Armor__Crown",
+          "frame": 24,
+          "xyz": [
+            48.508722335100174,
+            170.2961176279284,
+            412.7554754077913
+          ],
+          "r": 177.07022285446266
+        },
+        "floor": {
+          "part": "Armor__Crown",
+          "frame": 44,
+          "xyz": [
+            -19.669340923428535,
+            205.47714503481984,
+            492.4859696507454
+          ],
+          "r": 206.41642401713688
+        }
+      },
+      "any_witness": {
+        "ring": [
+          [
+            24,
+            26
+          ],
+          [
+            44,
+            47
+          ],
+          [
+            50,
+            50
+          ],
+          [
+            154,
+            154
+          ],
+          [
+            157,
+            160
+          ],
+          [
+            178,
+            180
+          ]
+        ],
+        "floor": [
+          [
+            35,
+            49
+          ],
+          [
+            155,
+            169
+          ]
+        ]
+      },
+      "by_part": {
+        "ring": {
+          "Head__TS bezel": [
+            [
+              44,
+              46
+            ],
+            [
+              158,
+              160
+            ]
+          ],
+          "Head__TS screen": [
+            [
+              44,
+              47
+            ],
+            [
+              157,
+              160
+            ]
+          ],
+          "Armor__Crown": [
+            [
+              24,
+              26
+            ],
+            [
+              50,
+              50
+            ],
+            [
+              154,
+              154
+            ],
+            [
+              178,
+              180
+            ]
+          ]
+        },
+        "floor": {
+          "Armor__Crown": [
+            [
+              35,
+              49
+            ],
+            [
+              155,
+              169
+            ]
+          ]
+        }
+      }
+    },
+    "proposal": {
+      "clearance_lower_bound_R175": 5.62158998630818,
+      "limiting_part": "XLink__149",
+      "max_relative": 585.8500003814697,
+      "axis": "X",
+      "shift": 1010,
+      "margin_in_all_poses": 18.9022464267955
+    }
+  },
+  "4052": {
+    "normal_sha": "eaaf4da056890498ff2fe29797bfb8d563b1db6769dd9b608498cd623f7ee838",
+    "ball_sha": "9c996847e9b1d39949e060f7023f0835548d1ae4bb1cfdfdda16dab29f5de368",
+    "dock_sha": "1f88f1323e2348812b1c695be5a72232a924326801ef0da3f41ddffa43158558",
+    "normal": {
+      "tracks": 1152,
+      "frames": 205,
+      "timestamps": 237
+    },
+    "dock": {
+      "tracks": 42,
+      "frames": 601,
+      "timestamps": 601
+    },
+    "support": {
+      "locked": [
+        [
+          92,
+          222
+        ],
+        [
+          378,
+          508
+        ]
+      ],
+      "floor": [
+        [
+          217,
+          383
+        ]
+      ],
+      "both": [
+        [
+          217,
+          222
+        ],
+        [
+          378,
+          383
+        ]
+      ],
+      "neither": [
+        [
+          0,
+          91
+        ],
+        [
+          509,
+          600
+        ]
+      ],
+      "both_roller_gaps_over_001": [
+        [
+          0,
+          92
+        ]
+      ],
+      "lower_roller_gap_max": 0.468544,
+      "both_lower_gap_max": 0.06596,
+      "both_lower_gap_frame": 52,
+      "max_pad_error": 3.0657823657520566e-07
+    },
+    "arm": {
+      "-1": {
+        "gap_frames": [
+          [
+            166,
+            434
+          ]
+        ],
+        "gap_max": 114.15923992171884,
+        "gap_at_300": 50.359240267425776,
+        "overlap_min": 92.84075260162354,
+        "upper_keeper_axis_inside": [
+          [
+            96,
+            103
+          ],
+          [
+            497,
+            504
+          ]
+        ],
+        "fixed_case_witness": [
+          [
+            0,
+            105
+          ],
+          [
+            495,
+            600
+          ]
+        ],
+        "pin_inner_clearance_R175": 1.5,
+        "pin_outer_x": 187.00000643730164
+      },
+      "1": {
+        "gap_frames": [
+          [
+            166,
+            434
+          ]
+        ],
+        "gap_max": 114.15923992171884,
+        "gap_at_300": 50.359240267425776,
+        "overlap_min": 92.84075260162354,
+        "upper_keeper_axis_inside": [
+          [
+            96,
+            103
+          ],
+          [
+            497,
+            504
+          ]
+        ],
+        "fixed_case_witness": [
+          [
+            0,
+            105
+          ],
+          [
+            495,
+            600
+          ]
+        ],
+        "pin_inner_clearance_R175": 1.5,
+        "pin_outer_x": 187.00000643730164
+      }
+    },
+    "splice": {
+      "parked_ring_z": 493.6999976634979,
+      "conditions": {
+        "ring": [
+          175.51,
+          178.64,
+          407.7099976634979,
+          442.68999766349793
+        ]
+      },
+      "upper_bound_radius": 423.7313505074778,
+      "witness": {
+        "ring": {
+          "part": "Armor__Crown",
+          "frame": 24,
+          "xyz": [
+            48.508722335100174,
+            170.2961176279284,
+            412.7555126606943
+          ],
+          "r": 177.07022285446266
+        }
+      },
+      "any_witness": {
+        "ring": [
+          [
+            24,
+            26
+          ],
+          [
+            52,
+            54
+          ],
+          [
+            89,
+            115
+          ],
+          [
+            150,
+            152
+          ],
+          [
+            178,
+            180
+          ]
+        ]
+      },
+      "by_part": {
+        "ring": {
+          "Armor__Crown": [
+            [
+              24,
+              26
+            ],
+            [
+              52,
+              54
+            ],
+            [
+              150,
+              152
+            ],
+            [
+              178,
+              180
+            ]
+          ],
+          "Armor__Contact0_1_0": [
+            [
+              89,
+              95
+            ],
+            [
+              109,
+              115
+            ]
+          ],
+          "Armor__Contact0_1_1": [
+            [
+              96,
+              108
+            ]
+          ],
+          "Armor__Contact0_1_2": [
+            [
+              89,
+              95
+            ],
+            [
+              109,
+              115
+            ]
+          ],
+          "Armor__Contact1_1_0": [
+            [
+              89,
+              95
+            ],
+            [
+              109,
+              115
+            ]
+          ],
+          "Armor__Contact1_1_1": [
+            [
+              96,
+              108
+            ]
+          ],
+          "Armor__Contact1_1_2": [
+            [
+              89,
+              95
+            ],
+            [
+              109,
+              115
+            ]
+          ],
+          "Armor__Contact2_1_0": [
+            [
+              89,
+              95
+            ],
+            [
+              109,
+              115
+            ]
+          ],
+          "Armor__Contact2_1_1": [
+            [
+              96,
+              108
+            ]
+          ],
+          "Armor__Contact2_1_2": [
+            [
+              89,
+              95
+            ],
+            [
+              109,
+              115
+            ]
+          ],
+          "Armor__Contact3_1_0": [
+            [
+              89,
+              95
+            ],
+            [
+              109,
+              115
+            ]
+          ],
+          "Armor__Contact3_1_1": [
+            [
+              96,
+              108
+            ]
+          ],
+          "Armor__Contact3_1_2": [
+            [
+              89,
+              95
+            ],
+            [
+              109,
+              115
+            ]
+          ]
+        }
+      }
+    },
+    "proposal": {
+      "clearance_lower_bound_R175": 6.033434671108267,
+      "limiting_part": "4052_Wishbone_2",
+      "max_relative": 178.90000343322754,
+      "axis": "Y",
+      "shift": 620,
+      "margin_in_all_poses": 17.368646059294633
+    },
+    "wheels": [
+      {
+        "wheel": 0,
+        "tread_radius": 69.00001072027474,
+        "central_guard_radius_lower_bound": 71.49029561739911,
+        "clearance_lower_bound": 2.4902848971243685
+      },
+      {
+        "wheel": 1,
+        "tread_radius": 69.00001072027474,
+        "central_guard_radius_lower_bound": 71.49029561739911,
+        "clearance_lower_bound": 2.4902848971243685
+      },
+      {
+        "wheel": 2,
+        "tread_radius": 69.00001072027474,
+        "central_guard_radius_lower_bound": 71.49029561739911,
+        "clearance_lower_bound": 2.4902848971243685
+      },
+      {
+        "wheel": 3,
+        "tread_radius": 69.00001072027474,
+        "central_guard_radius_lower_bound": 71.49029561739911,
+        "clearance_lower_bound": 2.4902848971243685
+      }
+    ]
+  }
+}
