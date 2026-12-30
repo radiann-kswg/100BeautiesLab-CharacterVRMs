@@ -22,7 +22,7 @@ def fold(c, ax, k, end, hold, g):                      # 車輪が下を通る�
     K = [(0, (0,)), (.40 + .08 * g, (0,)), (.62 + .06 * g, (hold,)), (.90 - .04 * g, (hold,)), (1 - .05 * g, (end,))]; return lambda u: about(c, ax, rad(k * path(K, u)[0]))
 def build(n):
     S = SPEC[n]; un = Unit(n); wheels = []; un.trunk((0, 0, 0), (0, 0, 40)); add = un.add; H = headline(GAP); LK = lambda *q: un.links.add(frozenset(q)); s_ = 20 if S.get("split") else 9; up_ = S.get("tall", 0); PX = S.get("P", (94, 66) if S.get("split") else (88, 66)); WX = 144 if S.get("split") else 133
-    headset(un, (112 + up_, .0, .26), -60, 3.4); add("Neck sleeve", tube((0, 0, 27), (0, 0, 66), 17.6, 23), "joint", "chest")
+    headset(un, (112 + up_, .0, .26), -60 - up_, 3.4); add("Neck sleeve", tube((0, 0, 27), (0, 0, 66), 17.6, 23), "joint", "chest")
     for a in (45, 135, 225, 315): add(f"Frame arm {a}", box((61 + up_ / 2, 0, 47), (82 + up_, 26, 24), 2), "dark", "chest", tf=Z(a))
     for k in (-1, 1):                                  # 床の付け根を支える前後の柱と灯
         add(f"Spine post {k}", join(box((0, k * 98, 90), (14 if S.get("port") else 24, 12, 52), 2), box((0, k * 66, 65), (20, 92, 8), 2)), "joint", "chest")
@@ -31,7 +31,9 @@ def build(n):
         c = V((0, k, 0)); x, z = V((1, 0, 0)), V((0, 0, 1)); add(f"Lamp {k}", patch([c * cos(rad(6.4)) + (x * cos(t) + z * sin(t)) * sin(rad(6.4)) for t in np.linspace(0, 2 * math.pi, 24, endpoint=False)], 16), "cyan" if k < 0 else "gold", lb)
     # ---- 床：片側4枚。内側から順に蝶番でつながり、22.5°ずつ起きて平らになる
     Hx = lambda j: [V((j * abs(p[0]), p[1])) for p in H if p[0] >= 0]
-    if s_ == 20 and not S.get("port"):                 # 左右へ開いても、床の棒が柱の受けに入ったまま残る
+    if S.get("port"):
+        for y in (-98, 98): add(f"Wing guide {y}", box((0, math.copysign(97.75, y), 74), (2 * s_ + 12, 9.5, 12), 1), "joint", "chest"); [add(f"Wing rest {k}{y}", box((k * 13, y, 101.75), (8, 8, 51.5), 1), "steel", "Wing" + ("R" if k < 0 else "L")) for k in (-1, 1)]
+    else:                                              # 左右へ開いても、床の棒が柱の受けに入ったまま残る
         for y in (-98, 98): add(f"Wing guide {y}", box((0, y, 112), (2 * s_ + 12, 12, 12), 1), "joint", "chest"); [add(f"Wing rest {k}{y}", box((k * 11, y, 120.5), (12, 8, 14), 1), "steel", "Wing" + ("R" if k < 0 else "L")) for k in (-1, 1)]
     for j in (-1, 1):
         s = "R" if j < 0 else "L"; W = un.bone("Wing" + s, "chest", slide((j * s_, 0, 0), .10, .30), (0, 0, 120)); LK("chest", W); pa = W

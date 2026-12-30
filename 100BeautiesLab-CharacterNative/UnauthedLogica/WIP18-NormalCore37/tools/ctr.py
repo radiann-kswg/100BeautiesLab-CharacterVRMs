@@ -25,7 +25,7 @@ def b161(n):
                 o = [bd(j * w(p), p) for p in np.linspace(PHI - e, pc, 4)] + cor + [bd(j * w(p), p) for p in np.linspace(-pc, -PHI + e, 4)] + [bd(j * (t1 - w(p)), p) for p in np.linspace(-PHI + e, PHI - e, 20)]
             else: o = sel.strip(t0, t1, -PHI, PHI, j, m=20)
             add("Deck " + nm, patch(o, 6, floor=roof_thin if i == 0 else None), "ivory", b); T = M.Rotation(rad(tm), 4, "Y")
-            for y0 in ((-74, 64) if i else (-94, 84)): add(f"Deck rib {nm}{y0}", box((0, y0 + 5, 123), (90 - 26 * i, 10, 10), 2), "dark", b, tf=T)
+            for y0 in ((-74, 64) if i else (-94, 84)): add(f"Deck rib {nm}{y0}", box((0, y0 + 5, 123), (90 - 26 * i, 10, 10), 2), "dark", b, tf=T); sel.lugs(add, nm, y0, 90 - 26 * i, b, T)
             if i: add(f"Deck hinge {nm}", rod((pv.x, -40, pv.z), (pv.x, 40, pv.z), 2.4), "brass", b)
             on = lambda x, y, T=T: (lambda d: (d * R, d))((T @ V((x, y, math.sqrt(max(1, R * R - x * x - y * y))))).normalized())
             add(f"Load {nm}", decal(ribbon([(0, y) for y in np.linspace(104, 88 if i == 0 else 40, 8)], 8), on, .5), "gold", b)
@@ -44,14 +44,15 @@ def b161(n):
         for a0, a1 in (((az - 38.2, az - 17), (az + 17, az + 38.2)) if j > 0 else ((az - 38.2, az + 38.2),)): add(f"Skirt {s}{round(a0)}", cut(patch(gore(a0, a1, 90, 135, n=14), 7), cyl(j, 1), cyl(j, -1)), "ivory", sk)
         if j > 0: cl = un.bone("Pawl", pa, spin(pp, (0, 1, 0), -84, .66, .92), pp); LK(pa, cl); add("Carry pawl", cut(patch(gore(-17, 17, 90, 135, n=14), 7), cyl(j, 1), cyl(j, -1)), "violet", cl)      # 桁上げの爪
         for k in (-1, 1): wheels.append(drive(un, j, k, (144, 103, 1), P=(84, 60), t=(.52, .76, .54, .80), out=72, level=1))
+    sel.rails(add, s_, B[1] / 2); [add(f"Axle post {x}{y}", box((x, y, 31), (12, 12, 14), 1), "joint", "chest") for x in (-55, 55) for y in (-60, 60)]      # 車軸の筒を枠へ留める
     lift(un, 62); import dress; return dress.dress(un, wheels)
 def boat(n):
     S = SPEC[n]; un = Unit(n); wheels = []; un.trunk((0, 0, 0), (0, 0, 40)); add = un.add; H = headline(GAP); LK = lambda *q: un.links.add(frozenset(q)); G = -23; T0, PT0 = 39.5, 28.5
     headset(un, (360 + G - 87 - 174, .0, .30), -30, 3.4); add("Neck sleeve", tube((0, 0, 20), (0, 0, 58), 17.6, 23), "joint", "chest")
     for y in (-70, 70): add(f"Cross beam {y}", box((0, y, 24), (150, 16, 14), 2), "dark", "chest")
-    if S.get("dial"): [add(f"Arm seat {k}{y}", box((k * 79, y, 18), (10, 8, 11), 1), "dark", "chest") for k in (-1, 1) for y in (-66, 66)]      # 車輪の腕の付け根を受ける
+    [add(f"Arm seat {k}{y}", box((k * 79, y, 18), (10, 8, 11), 1), "dark", "chest") for k in (-1, 1) for y in (-66, 66)]      # 車輪の腕の付け根を受ける
     add("Keel beam", join(box((0, -50, 24), (24, 52, 14), 2), box((0, 50, 24), (24, 52, 14), 2), box((55, 0, 24), (16, 156, 12), 2), box((-55, 0, 24), (16, 156, 12), 2)), "dark", "chest")
-    lift(un, 52, **(dict(top=-36, low=10) if S.get("dial") else {}))      # 途中でいちど下がる間も、棒が筒から抜けない長さ
+    lift(un, 52, top=-36, low=10)      # 途中でいちど下がる間も、棒が筒から抜けない長さ
     for j in (-1, 1):
         s = "R" if j < 0 else "L"; az = 0 if j > 0 else 180; tc = (T0 + 90) / 2; tm = j * tc; ex = V((cos(rad(tm)), 0, -sin(rad(tm)))); nr = bd(tm, 0); T = M.Rotation(rad(tm), 4, "Y"); pp = V((j * 163, 0, 0))
         tr = un.bone("Slide" + s, "chest", slide((0, 0, 62), .42, .56), (j * 70, 0, 24)); LK("chest", tr)
