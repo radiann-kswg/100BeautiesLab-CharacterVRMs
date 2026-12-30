@@ -1,0 +1,97 @@
+// Save as TSNormalPlayer.cs in the consuming Unity project. UniGLTF 0.131.5, VRM 1.0.
+// Construct from the same .vrm used by Vrm10.LoadPathAsync. Data can be disposed after construction.
+// Keep a single motion writer on these transforms. All lengths below are in metres.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+using UniGLTF;
+
+public sealed class TSNormalPlayer
+{
+    sealed class Clock
+    {
+        public readonly float[] times;
+        public int left;
+        public Clock(float[] times) {
+            this.times = times;
+            if (times.Length == 0) throw new InvalidDataException("Empty clock");
+            for (int i=0;i<times.Length;i++)
+                if (!float.IsFinite(times[i]) || times[i]<0 || (i>0 && times[i]<=times[i-1]))
+                    throw new InvalidDataException("Invalid time");
+        }
+        public void Seek(float t) {
+            int found=Array.BinarySearch(times,t);
+            // The new STEP value belongs to the exact key and remains until the next key.
+            left=found>=0 ? found : Math.Max(0,~found-1);
+        }
+    }
+
+    sealed class Track
+    {
+        public Clock clock;
+        public Transform target;
+        public Vector3[] p;
+        public Quaternion[] q;
+        public void Apply() {
+            int i=clock.left;
+            if (q!=null) target.localRotation=q[i];
+            else target.localPosition=p[i];
+        }
+    }
+
+    readonly List<Track> tracks=new List<Track>();
+    readonly Clock[] clocks;
+    public int Count => tracks.Count;
+    public int StepRotations {get;}
+    public float Duration {get;}
+    public TSNormalPlayer(GltfData data, GameObject root) {
+        if (data==null || !root) throw new ArgumentNullException();
+        var required=new HashSet<string>(data.GLTF.nodes.Select(n=>n.name));
+        var names=root.GetComponentsInChildren<Transform>(true).Where(t=>required.Contains(t.name)).ToDictionary(t=>t.name);
+        var anim=data.GLTF.animations.Single(a=>a.name=="CoreDeploy");
+        var known=new Dictionary<int,Clock>();
+        var used=new HashSet<string>();
+        foreach(var ch in anim.channels) {
+            var s=anim.samplers[ch.sampler];
+            if (s.interpolation!="STEP")
+                throw new InvalidDataException("Unsupported interpolation");
+            if (!known.TryGetValue(s.input,out Clock clock)) {
+                clock=new Clock(data.GetArrayFromAccessor<float>(s.input).ToArray());
+                known.Add(s.input,clock);
+            }
+            string name=data.GLTF.nodes[ch.target.node].name;
+            if (!used.Add(name+"/"+ch.target.path) || !names.ContainsKey(name))
+                throw new InvalidDataException("Duplicate track or missing bone "+name);
+            var track=new Track {clock=clock,target=names[name]};
+            var a=data.FlatternFloatArrayFromAccessor(s.output);
+            int n=clock.times.Length;
+            if (a.Any(v=>!float.IsFinite(v))) throw new InvalidDataException(name);
+            // Vrm10Importer (0.131.5) uses Axes.X. Quaternions are axial, translations are polar.
+            if (ch.target.path=="rotation" && a.Length==4*n) {
+                track.q=new Quaternion[n];
+                for(int i=0;i<n;i++) {
+                    var q=new Quaternion(a[4*i],-a[4*i+1],-a[4*i+2],a[4*i+3]);
+                    if(Math.Abs(Quaternion.Dot(q,q)-1f)>.0001f) throw new InvalidDataException("Bad rotation "+name);
+                    track.q[i]=q.normalized;
+                }
+                StepRotations++;
+            } else if (ch.target.path=="translation" && a.Length==3*n) {
+                track.p=new Vector3[n];
+                for(int i=0;i<n;i++) track.p[i]=new Vector3(-a[3*i],a[3*i+1],a[3*i+2]);
+            } else throw new InvalidDataException("Unexpected property or size "+name);
+            tracks.Add(track);
+        }
+        clocks=known.Values.ToArray();
+        Duration=clocks.Max(c=>c.times[c.times.Length-1]);
+        if (Duration!=8.5f || StepRotations==0 || !used.Contains("Shell__-1/translation") || !used.Contains("Head__TS head/translation"))
+            throw new InvalidDataException("Expected 72TS r06 normal CoreDeploy");
+    }
+    public void Sample(float seconds) {
+        if (!float.IsFinite(seconds)) throw new ArgumentOutOfRangeException(nameof(seconds));
+        seconds=Mathf.Clamp(seconds,0f,Duration);
+        foreach(var c in clocks)c.Seek(seconds);
+        foreach(var track in tracks)track.Apply();
+    }
+}

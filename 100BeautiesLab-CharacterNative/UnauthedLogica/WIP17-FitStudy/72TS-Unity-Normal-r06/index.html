@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>72TS　通常姿とコアモード｜r06</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b23;color:#f2f5f8;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1620px;margin:auto;padding:clamp(15px,3vw,50px)}
+h1{margin:.2em 0 .3em;line-height:1.4;font-size:clamp(22px,3vw,38px)}
+h1 span,small,footer{color:#aec5d7;font-size:.88rem;font-weight:400}
+p{margin:.45em 0} a{color:#94e9e0}
+nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:1.2em 0}
+button{background:#223744;color:inherit;font:inherit;padding:.42em .82em;border:1px solid #506979;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:#a5eee4;color:#0c2630;border-color:transparent}
+button:hover{border-color:white}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #ffcf88;outline-offset:3px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
+figure{margin:0;overflow:hidden;border-radius:8px;background:#203340}
+img{width:100%;display:block;aspect-ratio:4/3}
+.number img{transform:rotate(180deg)}
+figcaption{padding:.8em 1em}strong{font-size:1.1em}
+input{flex:1;min-width:100px;accent-color:#83ece3;height:34px}
+output{min-width:8.1em;text-align:center;color:#a5eee4}
+aside{border-left:3px solid #eeb479;padding:0 1em;margin:1.5em 0;max-width:70em}
+footer{padding-top:15px;border-top:1px solid #3d5363}
+</style>
+<main>
+<small>UNAUTHED LOGICA　 /　UNITY PLAY MODE　 /　r06</small>
+<h1>72TS　通常姿とコアモード <span>制作中</span></h1>
+<p>殻が開いてから通常姿へ。3機を同じ時刻で比べられるよ。画像を選ぶとUnityの原寸記録を開くよ。</p>
+<nav aria-label="撮影方向"></nav>
+<div class="row">
+<button id="prev" aria-label="前の撮影コマ">←</button>
+<input aria-label="撮影コマ" type="range" min="0" max="12" step="1" value="6" id="frame">
+<button id="next" aria-label="次の撮影コマ">→</button>
+<output for="frame"></output>
+</div>
+<section aria-label="同時刻の比較"></section>
+<aside aria-live="polite"></aside>
+<footer>Unity 6000.7.0f1 ・ UniVRM 0.131.5 ・ RTX 5060 Ti ・ 960 × 720 px<br>
+<a href="README.md">測定方法</a>　<a href="results.json">全計測値と画像ハッシュ</a>　<a href="../72TS-Sweep-Normal-r06/README.md">干渉検査</a></footer>
+</main>
+<script>
+const frames=[0,6,12,34,56,80,102,124,148,170,192,198,204];
+const options=[
+ ["往復","", "全205コマから13枚を抜き出したよ。0と204が収納、102が通常姿。4060の手前にあるのは開いた半球だよ。"],
+ ["正面","front","通常姿を正面から撮影。4060は開いた殻が顔と銘板を隠しているよ。"],
+ ["側面","side","4060の頭部と履帯は半球の間にあるよ。"],
+ ["背面","back","背面から見た半球と展開部の位置関係だよ。"],
+ ["照梅印","plate","銘板を正面から撮影。4030と4052は外から読めるよ。4060は手前の半球で隠れるため、次の「断面」で印を確認できるよ。"],
+ ["断面","inspect","カメラの近くにある部品を描かず、照梅印と機番を確認したよ。外からの視認性は「照梅印」で見てね。"],
+ ["開始時の機番","number","上から見た球殻。文字を読むため画面だけを180度回転したよ。画像のリンク先は撮影時の向きだよ。"],
+ ["復帰時の機番","number","同じカメラで再収納を確認。読みやすいよう、この画面では文字を上に向けたよ。"]
+];
+const $=s=>document.querySelector(s);
+const figures=["4030","4052","4060"].map((k,i)=>{
+ const el=document.createElement("figure");
+ el.innerHTML='<a target="_blank" rel="noopener"><img width="960" height="720" style="height:auto"></a><figcaption><strong>72TS'+k+'</strong>　'+[610,600,600][i]+' mm<br><small>'+['96,986','110,058','104,342'][i]+' 三角形　 /　'+[491,991,1162][i]+' 剛体骨</small></figcaption>';
+ $("section").append(el);
+ return [k,el.querySelector("img"),el.querySelector("a")];
+});
+let mode=0;
+options.forEach(([name],i)=>{
+ const b=document.createElement("button");b.textContent=name;
+ b.onclick=()=>{mode=i;draw()};$("nav").append(b);
+});
+const f=$("#frame");
+function draw(){
+ const [label,suffix,note]=options[mode];
+ const frame=mode===0?frames[+f.value]:suffix==="number"?(mode===7?204:0):102;
+ const name=String(frame).padStart(3,"0")+(suffix?"-"+suffix:"");
+ $(".row").style.display=mode===0?"flex":"none";
+ $("output").value="F"+name.slice(0,3)+"　"+(frame/24).toFixed(2)+" 秒";
+ $("#prev").disabled=+f.value===0;$("#next").disabled=+f.value===12;
+ Array.from($("nav").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(mode===i)));
+ $("section").className=suffix;
+ for(const [k,img,a] of figures){
+  a.href=img.src=k+"-"+name+".png";img.alt="72TS"+k+" "+label+" "+frame+"コマ目";
+ }
+ $("aside").textContent=note;
+}
+f.oninput=draw;$("#prev").onclick=()=>{f.stepDown();draw()};$("#next").onclick=()=>{f.stepUp();draw()};draw();
+</script>
+</html>
