@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using UniGLTF;
 using UnityEditor;
+using UnityEditor.IMGUI.Controls;
 using UnityEngine;
 
 namespace UnauthedLogica.Editor
@@ -100,7 +101,7 @@ namespace UnauthedLogica.Editor
                 .OrderBy(e => e.number).ThenBy(e => e.version, StringComparer.Ordinal)
                 .ToArray();
             numberPaths = entries.Select(e => e.path).ToArray();
-            numberLabels = entries.Select(e => $"#{e.number}" +
+            numberLabels = entries.Select(e => NumberLabel(e.number) +
                 (e.version == "" ? "" : "   ·   " + e.version)).ToArray();
             if (!numberPaths.Contains(numberPath))
             {
@@ -261,6 +262,7 @@ namespace UnauthedLogica.Editor
             studio?.Cleanup();
             studio = null;
             model = null;
+            importPending = false;
             loaded = loadError = null;
             motion = null;
             motionNames = null;
@@ -302,9 +304,22 @@ namespace UnauthedLogica.Editor
             }
         }
 
+        // UniVRM can leave a DefaultAsset after a failed initial import. Only retry
+        // the selected model, outside OnGUI, once per selection or explicit reload.
+        string attemptedImport;
+        bool importPending;
+
         void Load()
         {
             ReleasePreview();
+            if (attemptedImport != SelectedPath) attemptedImport = null;
+            if (!Numbers && attemptedImport == null &&
+                AssetDatabase.GetMainAssetTypeAtPath(unitPath) == typeof(DefaultAsset))
+            {
+                loaded = attemptedImport = unitPath;
+                importPending = true;
+                return;
+            }
             try
             {
                 studio = new PreviewRenderUtility();
@@ -370,6 +385,19 @@ namespace UnauthedLogica.Editor
         }
         void Update()
         {
+            if (importPending && !EditorApplication.isCompiling && !EditorApplication.isUpdating)
+            {
+                importPending = false;
+                if (!Numbers && unitPath == attemptedImport &&
+                    AssetDatabase.GetMainAssetTypeAtPath(unitPath) == typeof(DefaultAsset))
+                {
+                    try { AssetDatabase.ImportAsset(unitPath, ImportAssetOptions.ForceUpdate); }
+                    catch (Exception ex) { loadError = ex.Message; }
+                }
+                if (loadError == null) loaded = null;
+                Repaint();
+                return;
+            }
             if (!playing || !model) return;
             var now = EditorApplication.timeSinceStartup;
             float elapsed = (float)(now-last);
@@ -417,24 +445,116 @@ namespace UnauthedLogica.Editor
             finally { DestroyImmediate(shot); }
         }
 
-        void DrawNumberSelector()
+        // CreationsDB Works_NumberTales/db_Primary.json (Name_JP). New badges still work by number.
+        static string NumberLabel(int number) => $"#{number}" + (number switch
         {
-            using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
+            4 => " モチ", 5 => " イズ", 6 => " ムイ", 16 => " ソロク", 20 => " ハツカ",
+            22 => " フジ", 23 => " ツグミ", 25 => " フィズ", 49 => " ヨチカ", 57 => " イズナ",
+            58 => " イソヤ", 75 => " シチゴ", 85 => " ハッコ / パコ", 93 => " クミ",
+            _ => ""
+        });
+
+        sealed class ModelPicker : AdvancedDropdown
+        {
+            // AddChild can regenerate Unity IDs, so carry the catalog key on the item.
+            sealed class ModelItem : AdvancedDropdownItem
             {
-                GUILayout.Label("コアフォルダ", GUILayout.Width(88));
-                int index = Array.IndexOf(numberPaths, numberPath);
-                if (GUILayout.Button("前", EditorStyles.toolbarButton, GUILayout.Width(32)))
-                    index = (index + numberPaths.Length - 1) % numberPaths.Length;
-                index = EditorGUILayout.Popup(index, numberLabels, EditorStyles.toolbarPopup);
-                if (GUILayout.Button("次", EditorStyles.toolbarButton, GUILayout.Width(32)))
-                    index = (index + 1) % numberPaths.Length;
-                if (numberPath != numberPaths[index])
-                {
-                    numberPath = numberPaths[index];
-                    expression = 0;
-                    strength = 1;
-                }
+                public readonly string Key;
+                public ModelItem(string label, string key) : base(label) => Key = key;
             }
+
+            readonly AutomatonReview owner;
+            readonly string[] keys, labels;
+            readonly bool numbers;
+
+            public ModelPicker(AutomatonReview owner) : base(new AdvancedDropdownState())
+            {
+                this.owner = owner;
+                numbers = owner.Numbers;
+                keys = numbers ? owner.numberPaths : owner.units;
+                labels = numbers ? owner.numberLabels : owner.units;
+                minimumSize = new Vector2(290, 350);
+            }
+
+            static string Group(string id)
+            {
+                if (id.StartsWith("7274IS") && int.TryParse(id.Substring(6).Split('-')[0], out int n))
+                {
+                    int start = n / 100 * 100;
+                    return $"7274IS   {start:00}–{start + 99}";
+                }
+                if (id.StartsWith("755IU")) return "755IU";
+                if (id.StartsWith("72IUS")) return "72IUS";
+                if (id.StartsWith("72TS")) return "72TS";
+                return "その他";
+            }
+
+            protected override AdvancedDropdownItem BuildRoot()
+            {
+                var root = new AdvancedDropdownItem(numbers ? "番号・名前で検索" : "系列・機番で検索");
+                var groups = new Dictionary<string, AdvancedDropdownItem>();
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    var parent = root;
+                    string label = labels[i];
+                    if (!numbers)
+                    {
+                        string group = Group(keys[i]);
+                        if (!groups.TryGetValue(group, out parent))
+                        {
+                            parent = new AdvancedDropdownItem(group);
+                            groups.Add(group, parent);
+                            root.AddChild(parent);
+                        }
+                        var forms = owner.paths.Where(p => UnitOf(p) == keys[i]).Select(FormOf).OrderBy(f => f);
+                        label += "    " + string.Join("・", forms.Select(f => Forms[f].Split('・')[0]));
+                    }
+                    if (keys[i] == (numbers ? owner.numberPath : owner.unitId)) label += "    ✓";
+                    parent.AddChild(new ModelItem(label, keys[i]));
+                }
+                return root;
+            }
+
+            protected override void ItemSelected(AdvancedDropdownItem item)
+            {
+                if (owner && owner.Numbers == numbers && item is ModelItem modelItem)
+                    owner.SelectModel(modelItem.Key);
+            }
+        }
+
+        void SelectModel(string key)
+        {
+            if (Numbers)
+            {
+                if (numberPath == key || !numberPaths.Contains(key)) return;
+                numberPath = key;
+                expression = 0;
+                strength = 1;
+            }
+            else
+            {
+                if (unitId == key || !units.Contains(key)) return;
+                unitId = key;
+                SelectForm(form);
+            }
+            Repaint();
+        }
+
+        void DrawModelPicker()
+        {
+            var keys = Numbers ? numberPaths : units;
+            int i = Array.IndexOf(keys, Numbers ? numberPath : unitId);
+            if (i < 0) return;
+            if (GUILayout.Button("前", EditorStyles.toolbarButton, GUILayout.Width(32)))
+                SelectModel(keys[(i + keys.Length - 1) % keys.Length]);
+            var content = new GUIContent(Numbers ? numberLabels[i] : units[i],
+                Numbers ? "番号・名前で検索" : "系列・機番で検索");
+            var rect = GUILayoutUtility.GetRect(content, EditorStyles.toolbarPopup,
+                Numbers ? GUILayout.ExpandWidth(true) : GUILayout.Width(154));
+            if (EditorGUI.DropdownButton(rect, content, FocusType.Keyboard, EditorStyles.toolbarPopup))
+                new ModelPicker(this).Show(rect);
+            if (GUILayout.Button("次", EditorStyles.toolbarButton, GUILayout.Width(32)))
+                SelectModel(keys[(i + 1) % keys.Length]);
         }
 
         void DrawNumberControls()
@@ -496,7 +616,11 @@ namespace UnauthedLogica.Editor
                     EditorGUILayout.HelpBox("ナンバーテールズの VRM と同名の Prefab がありません。", MessageType.Info);
                     return;
                 }
-                DrawNumberSelector();
+                using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
+                {
+                    GUILayout.Label("コアフォルダ", GUILayout.Width(88));
+                    DrawModelPicker();
+                }
             }
             else
             {
@@ -508,13 +632,7 @@ namespace UnauthedLogica.Editor
                 }
                 using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
                 {
-                    int index = EditorGUILayout.Popup(Array.IndexOf(units, unitId), units,
-                        EditorStyles.toolbarPopup, GUILayout.Width(150));
-                    if (units[index] != unitId)
-                    {
-                        unitId = units[index];
-                        SelectForm(form);
-                    }
+                    DrawModelPicker();
                     for (int i = 0; i < Forms.Length; i++)
                     {
                         int choice = i;
@@ -524,11 +642,17 @@ namespace UnauthedLogica.Editor
                     }
                 }
             }
-            if (loaded != SelectedPath || (!model && loadError == null)) Load();
+            if (importPending ? attemptedImport != SelectedPath : loaded != SelectedPath || (!model && loadError == null))
+                Load();
+            if (importPending)
+            {
+                EditorGUILayout.HelpBox("VRM を再インポートしています…", MessageType.Info);
+                return;
+            }
             if (loadError != null)
             {
                 EditorGUILayout.HelpBox(Tag + "   " + loadError, MessageType.Warning);
-                if (GUILayout.Button("再読み込み")) { RefreshCatalog(); loaded = null; }
+                if (GUILayout.Button("再読み込み")) { RefreshCatalog(); attemptedImport = loaded = null; }
                 return;
             }
             var area = GUILayoutUtility.GetRect(1,1,GUILayout.ExpandWidth(true),GUILayout.ExpandHeight(true));
